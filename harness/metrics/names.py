@@ -27,7 +27,7 @@ ALL_METRICS = QUALITY_METRICS + COST_METRICS + BREAKDOWN_FLAGS
 # DESIGN.md §7.2 metrics under reward.json["extra_metrics"]; not core metrics. The first seven
 # come from the run files alone (harness/metrics/extra.py); drop_list_f1, scope_flag_rate and
 # interventions need judge labels (score.py).
-EXTRA_METRICS = ["gate_count", "gate_rounds", "gate_edits", "gate_items_shown", "gate_time_s",
+EXTRA_METRICS = ["gate_count", "gate_rounds", "gate_edits", "gate_items_shown", "gate_time_s", "gate_fallbacks",
                  "empty_replies", "cost_usd", "drop_list_f1", "scope_flag_rate", "interventions"]
 
 

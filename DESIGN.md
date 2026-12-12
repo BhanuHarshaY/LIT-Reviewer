@@ -1359,6 +1359,7 @@ to an old one. Until Dec 2, owners may adjust their "owner default" decisions
 | 12 Dec 2026 | Connection errors retried, and the agent's cache breakpoint after the fixed prefix (below): both clients retry connection errors and timeouts; on anthropic the proposed agent's input puts the criteria first and the cache breakpoint after them (or after the system prompt), instead of top-level auto caching. The sim user and the baseline are unchanged | Claude calibration run 1: a connection error ended turn 1 after $1.11 of screening, and each screening call wrote its whole prompt to the cache, which was almost never read | Pending team review |
 | 12 Dec 2026 | OD7 amended (below): the screeners' calls (A, B and C, node `screen`) send `output_config.effort: medium`, set by `screen_effort` in `config/models.yaml` and sent on anthropic only. Every other call, `resolve` included, still sends no effort parameter, so it runs at the API default. `config.json` gains `screen_effort`. The OD7 row and §6 are unchanged | Calibration run 1: a full dev1 run costs about $5–7, not the ~$1.80 §9 planned, so 15 final runs would cost more than the whole $55 budget. Screening is 93% of it, mostly thinking output at the API-default effort | Pending team sign-off before freeze-v1 |
 | 12 Dec 2026 | OD5 and OD6 amended (below): C screens only the papers A and B split on. Where A and B agree, B's verdict is the decision. A split is two different verdicts, or an include or unsure that only one of them files under an out-of-scope category. Only B's disagreement on a sampled exclude sends A's other excludes in the batch to B, and on to C if they split. `resolve` also takes an unsure A and B agree on. The OD5 and OD6 rows and §4.2 are unchanged | Same calibration finding: C screened nearly every paper B screened, repeating A's prompt | Pending team sign-off before freeze-v1 |
+| 12 Dec 2026 | Pre-freeze fixes (below): only a temporary API error on a sim user gate call becomes a `sim_gate_fallback` (`api_error`). Any other 4xx is raised, so the turn ends as an `agent_error`. `extra_metrics` gains `gate_fallbacks`, and `run.py` prints the fallbacks by reason at the end of each run. `.gitattributes` keeps line endings LF in every checkout. This amends the 11 Dec sim user entry, which is unchanged | Bhanu's pre-freeze review: a 4xx means our request is wrong, and approving the gate would hide it in a run that looks normal. `freeze.py` hashes file bytes, so a checkout with CRLF line endings would fail every hash | Pending team sign-off before freeze-v1 |
 
 ### 2 Dec 2026: Contracts v1 clarifications
 
@@ -2375,3 +2376,44 @@ against the bar in the entry above.
 
 The tests that assumed C screens every paper B screens now either make B
 dissent or read B's decision.
+
+### 12 Dec 2026: Pre-freeze fixes: gate fallbacks only for temporary errors, and LF line endings
+
+**Status: pending team sign-off** (`feat/agents-pre-freeze`). These come from
+Bhanu's review before the freeze. Item 1 amends item 2 of the 11 Dec sim user
+entry, which itself is unchanged. The gate rules (`shared/sim_gate_rules.md`)
+are unchanged too.
+
+1. **Only temporary API errors fall back** (`harness/users/sim_user.py`).
+   - **Before:** the 11 Dec entry turned any API error on a gate call into a
+     `sim_gate_fallback` with reason `api_error`, which is an approval. That
+     included a 4xx.
+   - **The problem:** a 4xx means our own request is wrong, such as a schema
+     the API rejects (the 400 the 11 Dec smoke test found), a bad key or a
+     wrong model name. Approving every gate would hide it in a run that looks
+     normal.
+   - **Now falls back:**
+     - a connection error or timeout;
+     - a 408, 429 or 5xx, including 529 overloaded;
+     - retries used up (`RetryableError`).
+
+     This holds on anthropic and Gemini alike.
+   - **Now raised:** any other error, including every other 4xx. The agent's
+     turn ends as an `agent_error`, so the run fails loudly. A cost stop
+     (`CostLimitReached`) still stops the run, as before.
+2. **Fallbacks are counted** (§7.2).
+   - `extra_metrics` gains `gate_fallbacks`: the run's `sim_gate_fallback`
+     events, for every reason (`invalid`, `rules`, `api_error`). It is 0 in
+     human mode and for the baseline.
+   - `run.py` prints the fallbacks by reason at the end of each run, and
+     prints each `agent_error` as it happens.
+   - The stored baselines' `reward.json` files don't have the key until they
+     are replayed (`harness.metrics.replay --write`, free). Until then,
+     `summarize` shows it as n/a.
+3. **`.gitattributes`** sets `* text=auto eol=lf` and marks images, PDFs,
+   archives and databases as binary.
+   - **Why:** `freeze.py` hashes each file's bytes. A checkout that converts
+     line endings, as Git for Windows does by default, would fail every hash
+     in the freeze check.
+   - **Effect on the repo:** every committed file is already LF, so
+     renormalizing changes none of them.

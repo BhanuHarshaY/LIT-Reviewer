@@ -37,6 +37,7 @@ from .config import (
 )
 from .cost_guard import CostGuard, CostLimitReached
 from .llm.pricing import run_cost
+from .metrics.extra import gate_fallbacks_by_reason
 from .metrics.score import score_run, write_scores
 from .recorder import Recorder, git_commit, now_iso, null_reward, sha256_file
 from .survey.survey import run_survey, write_interview_template
@@ -107,6 +108,9 @@ def sim_progress(run_index: int):
                   f"({el:.0f}s)", flush=True)
         elif ev["type"] in ("user_done", "max_user_turns_reached", "error"):
             print(f"[run {run_index}] {ev['type']} ({el:.0f}s)", flush=True)
+        elif ev["type"] == "agent_error":     # e.g. a 4xx at a gate (no longer approved by the sim user)
+            print(f"[run {run_index}] turn {ev.get('turn')}: AGENT ERROR {ev.get('error_type')}: "
+                  f"{str(ev.get('message'))[:200]} ({el:.0f}s)", file=sys.stderr, flush=True)
     return show
 
 
@@ -283,6 +287,10 @@ def run_session(case_name: str, mode: str, agent_name: str = "baseline", run_ind
         status = "done" if ok else "stopped by cost (--max-cost-usd)" if stopped else "aborted" if aborted \
             else "FAILED"
         print(f"[run {run_index}] {status}: {recorder.run_dir}", flush=True)
+        fallbacks = gate_fallbacks_by_reason(recorder.events)
+        if fallbacks:             # each one approved a gate automatically (extra_metrics gate_fallbacks)
+            print(f"[run {run_index}] sim gate fallbacks (approved automatically): "
+                  + ", ".join(f"{k} {n}" for k, n in sorted(fallbacks.items())), flush=True)
 
     # Failed runs keep null quality metrics (scoring a broken conversation would mislead).
     if ok and mode == "human":

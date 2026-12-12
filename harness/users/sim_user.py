@@ -46,21 +46,36 @@ GATE_ATTEMPTS = 2      # one retry after a structurally invalid answer, then app
 FENCE_RE = re.compile(r"^```(?:json)?\s*|\s*```$")
 
 
-def api_errors() -> tuple[type[BaseException], ...]:
-    """Errors a provider's API raises that the retry policy doesn't retry (or that are left after it):
-    a gate call that ends in one is answered by the fallback (reason api_error), not passed to the agent."""
-    out: list[type[BaseException]] = [RetryableError]
+TEMPORARY_STATUS = {408, 429}   # request timeout, rate limit; and every 5xx (overloaded 529 included)
+
+
+def temporary_api_error(e: BaseException) -> bool:
+    """Whether a provider error left after the client's retries is temporary: a RetryableError, a connection
+    error or timeout, or an HTTP 408, 429 or 5xx. A gate call that ends in one is answered by the fallback
+    (reason api_error), so a passing outage doesn't break the agent's turn. Any other error (400, 401, 403, 404,
+    422, ...) means the request or the setup is wrong: it propagates and the run fails, because approving
+    every gate would hide it (the 11 Dec review of 113037c)."""
+    if isinstance(e, RetryableError):
+        return True
     try:
         import anthropic
-        out.append(anthropic.APIError)
+        if isinstance(e, anthropic.APIConnectionError):          # includes APITimeoutError
+            return True
+        if isinstance(e, anthropic.APIStatusError):
+            return e.status_code in TEMPORARY_STATUS or e.status_code >= 500
     except ImportError:
         pass
     try:
         from google.genai import errors as genai_errors
-        out.append(genai_errors.APIError)
+        if isinstance(e, genai_errors.APIError):
+            return e.code in TEMPORARY_STATUS or (e.code or 0) >= 500
     except ImportError:
         pass
-    return tuple(out)
+    try:
+        from ..llm.gemini_client import TRANSPORT_ERRORS     # httpx connection errors and timeouts (Gemini)
+        return isinstance(e, TRANSPORT_ERRORS)
+    except ImportError:
+        return False
 RESEARCHER = "Researcher (you)"
 CARD = "Assistant (approval card)"
 CARD_ANSWER = "Researcher (you, card answer)"
@@ -244,9 +259,10 @@ class SimUser(User):
         rejects SimGateAnswer's edit union ("The compiled grammar is too large",
         a 400), so the reply text is parsed with SimGateAnswer here, and the gate
         rules' reply format says what to write. Gemini and fake keep the schema.
-        A reply that fails either way gets the one retry, then the fallback. An
-        API error the retry policy doesn't clear is also answered by the
-        fallback (reason api_error), so it never breaks the agent's turn."""
+        A reply that fails either way gets the one retry, then the fallback. A
+        temporary API error the retry policy doesn't clear (temporary_api_error)
+        is also answered by the fallback (reason api_error), so a passing outage
+        doesn't break the agent's turn; any other API error fails the run."""
         system = self.system + GATE_SYSTEM_SUFFIX.format(rules=self.gate_rules.strip())
         convo = "\n\n".join(f"=== {who} ===\n{text}" for who, text in self.transcript) or "(nothing yet)"
         ops = sim_ops(gate)
@@ -271,7 +287,9 @@ class SimUser(User):
                 messages = messages + [{"role": "assistant", "content": getattr(e, "raw_text", "") or "(no answer)"},
                                        {"role": "user", "content": self._retry_note(errors)}]
                 continue
-            except api_errors() as e:              # not retried here: the client's retry policy already ran
+            except Exception as e:                 # not retried here: the client's retry policy already ran
+                if not temporary_api_error(e):     # a wrong request or setup fails the run (a cost stop too)
+                    raise
                 api_error = f"{type(e).__name__}: {e}"[:1000]
                 break
             self._record_usage(result, turn=self.turn)

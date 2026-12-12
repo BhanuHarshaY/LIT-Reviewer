@@ -8,6 +8,9 @@ score_run writes them under reward.json["extra_metrics"], for both agents:
     gate_items_shown  items shown across gates: criteria, categories, queries, papers and outline
                       sections (reading load)
     gate_time_s       time a person spent answering gates (human mode; null when no person answered)
+    gate_fallbacks    gate answers the sim user's fallback gave (sim_gate_fallback events: an approve after a
+                      temporary API error, an invalid answer or a broken rule); they count in gate_rounds too,
+                      so read the gate metrics of a sim run with this next to them
     empty_replies     agent messages with no text
     cost_usd          agent + sim user + judge, from token usage x prices_usd_per_mtok, priced by
                       harness.llm.pricing (the same total as cost.json)
@@ -41,7 +44,17 @@ def gate_metrics(events: list[dict]) -> dict:
         "gate_edits": sum(1 for r in responses if r.get("action") == "edit"),
         "gate_items_shown": sum(len(g.get("items") or []) for g in requests),
         "gate_time_s": round(sum(latencies), 2) if latencies else None,
+        "gate_fallbacks": sum(1 for e in events if e.get("type") == "sim_gate_fallback"),
     }
+
+
+def gate_fallbacks_by_reason(events: list[dict]) -> dict[str, int]:
+    """sim_gate_fallback events by reason (api_error, invalid, rules), for the run's status line."""
+    out: dict[str, int] = {}
+    for e in events:
+        if e.get("type") == "sim_gate_fallback":
+            out[e.get("reason") or "unknown"] = out.get(e.get("reason") or "unknown", 0) + 1
+    return out
 
 
 def empty_replies(events: list[dict]) -> int:
