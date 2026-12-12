@@ -4,8 +4,10 @@ One call: a system prompt, text messages and an optional Pydantic schema in;
 a validated object (or text) plus token usage out. No tool calling.
 
 No client ever sends sampling parameters (temperature, top_p, top_k, seed) or
-an effort parameter (OD7: every call runs at the API default). Gemini may get
-a development-only thinking_level; anthropic never does.
+an effort parameter (OD7: every call runs at the API default), with one
+exception since 12 Dec: on anthropic, the proposed agent's screener calls
+carry screen_effort (anthropic_client.py, node_effort), added after the check
+below. Gemini may get a development-only thinking_level; anthropic never does.
 """
 from __future__ import annotations
 

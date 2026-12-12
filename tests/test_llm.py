@@ -306,6 +306,38 @@ class TestAnthropicClient(unittest.TestCase):
                 check_no_forbidden_fields({"model": "m", **bad})
         check_no_forbidden_fields({"output_config": {"format": {"schema": {"properties": {"seed": {}}}}}})
 
+    def test_screen_effort_goes_on_the_screeners_calls_only(self):
+        """OD7 as amended 12 Dec: node_effort puts output_config.effort on the screen node's requests (A, B and
+        C) and nowhere else; resolve, drafting and claim checking keep the API default."""
+        stub = SimpleNamespace(messages=StubMessages([claude_reply(json.dumps(sample("screening_output.json")))]))
+        c = AnthropicClient("claude-sonnet-5-5", client=stub, node_effort={"screen": "medium"}, **NO_SLEEP)
+        req = c.request("sys", MSG, ScreeningOutput, node="screen")
+        self.assertEqual(req["output_config"]["effort"], "medium")
+        self.assertEqual(set(req["output_config"]), {"format", "effort"})
+        self.assertEqual(req["output_config"]["format"]["type"], "json_schema")
+        self.assertEqual(c.request("sys", MSG, node="screen")["output_config"], {"effort": "medium"})
+        for node in ("resolve", "draft", "claim_check", "respond", None):
+            with self.subTest(node=node):
+                self.assertNotIn("effort", c.request("sys", MSG, ScreeningOutput, node=node)["output_config"])
+        c.complete("screen", "sys", MSG, ScreeningOutput)
+        self.assertEqual(stub.messages.requests[0]["output_config"]["effort"], "medium")
+
+    def test_node_effort_takes_the_screen_node_and_the_apis_levels_only(self):
+        for bad in ({"resolve": "medium"}, {"screen": "minimal"}, {"screen": "none"}):
+            with self.subTest(bad), self.assertRaises(ValueError):
+                AnthropicClient("claude-sonnet-5-5", client=SimpleNamespace(), node_effort=bad, **NO_SLEEP)
+
+    def test_make_client_gives_screen_effort_to_the_agent_on_anthropic_only(self):
+        models = resolve_models(load_models())
+        self.assertEqual(models["screen_effort"], "medium")                # config/models.yaml
+        with mock.patch("anthropic.Anthropic"):
+            agent, sim, judge = (make_client(r, models) for r in ("agent", "sim_user", "judge"))
+        self.assertEqual((agent.node_effort, sim.node_effort, judge.node_effort), ({"screen": "medium"}, {}, {}))
+        self.assertIsNone(resolve_models(dict(CFG, provider="gemini"))["screen_effort"])
+        self.assertIsNone(resolve_models(dict(CFG, provider="fake"))["screen_effort"])
+        with self.assertRaises(ValueError):
+            resolve_models(dict(load_models(), screen_effort="minimal"))
+
 
 # ---------- request settings: gemini ----------
 class StubModels:
@@ -517,9 +549,10 @@ class TestRunConfig(unittest.TestCase):
     def test_config_fields(self):
         from harness.run import provider_config
         self.assertEqual(provider_config(resolve_models(load_models())),
-                         {"provider": "anthropic", "effort": "api_default", "thinking_level": None})
+                         {"provider": "anthropic", "effort": "api_default", "screen_effort": "medium",
+                          "thinking_level": None})
         g = provider_config(resolve_models(dict(CFG, provider="gemini")))
-        self.assertEqual((g["provider"], g["thinking_level"]), ("gemini", "low"))
+        self.assertEqual((g["provider"], g["thinking_level"], g["screen_effort"]), ("gemini", "low", None))
         self.assertIn("google_genai_version", g)
 
     def test_baseline_refuses_other_providers(self):

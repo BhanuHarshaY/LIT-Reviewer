@@ -53,7 +53,8 @@ ANTHROPIC_ONLY_AGENTS = {"baseline"}
 
 def provider_config(models: dict) -> dict:
     """config.json fields for the provider (DESIGN.md §3.1, §6)."""
-    out = {"provider": models["provider"], "effort": EFFORT, "thinking_level": models["thinking_level"]}
+    out = {"provider": models["provider"], "effort": EFFORT, "screen_effort": models.get("screen_effort"),
+           "thinking_level": models["thinking_level"]}
     if models["provider"] == "gemini":
         out["google_genai_version"] = version("google-genai")
     return out

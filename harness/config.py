@@ -31,7 +31,12 @@ PROVIDERS = ("anthropic", "gemini", "ollama", "fake")
 TEST_CASES = ("case1_systematic_review", "case2_related_work", "case3_field_map")
 THINKING_LEVELS = ("minimal", "low", "medium", "high")
 DEFAULT_THINKING_LEVEL = {"gemini": "low"}   # development only; anthropic never gets one
-EFFORT = "api_default"   # OD7: no effort parameter is ever sent; recorded in config.json
+EFFORT = "api_default"   # OD7: no effort parameter on any call but the screeners' (screen_effort); in config.json
+# OD7 as amended 12 Dec: screen_effort in config/models.yaml is sent as output_config.effort on screeners A, B and
+# C's calls (node "screen") under provider anthropic only. Resolve, drafting, claim checking, the sim user, the
+# judge and the baseline send none. The levels are the API's (anthropic.types.OutputConfigParam).
+EFFORT_LEVELS = ("low", "medium", "high", "xhigh", "max")
+EFFORT_NODES = ("screen",)
 _ROLE_KEYS = ("agent_model", "sim_user_model", "judge_model")
 
 
@@ -57,10 +62,13 @@ def resolve_models(cfg: dict | None = None) -> dict:
         raise ValueError(f"provider must be one of {PROVIDERS}, got {provider!r}")
     if "thinking_level" in cfg:
         raise ValueError("thinking_level is development-only: set it under dev_models.<provider>")
-    out = {"provider": provider, "temperature": cfg["temperature"], "thinking_level": None,
+    effort = cfg.get("screen_effort")
+    if effort is not None and effort not in EFFORT_LEVELS:
+        raise ValueError(f"screen_effort must be one of {EFFORT_LEVELS} or null, got {effort!r}")
+    out = {"provider": provider, "temperature": cfg["temperature"], "thinking_level": None, "screen_effort": None,
            "prices_usd_per_mtok": cfg.get("prices_usd_per_mtok") or {}}
     if provider == "anthropic":
-        out.update({k: cfg[k] for k in _ROLE_KEYS})
+        out.update({k: cfg[k] for k in _ROLE_KEYS}, screen_effort=effort)     # anthropic only: Gemini has no effort
         return out
     dev = (cfg.get("dev_models") or {}).get(provider)
     if not dev:

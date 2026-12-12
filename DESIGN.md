@@ -1357,6 +1357,7 @@ to an old one. Until Dec 2, owners may adjust their "owner default" decisions
 | 12 Dec 2026 | Report preference (§7.2, §7.3): `python -m harness.metrics.preference` (`--dry-run` is free) writes `runs/<case>/report_preference_sim.json`, and `harness.metrics.compare` adds a `report_preference` row to the case table. How it reads §7.2: sim mode only. The final report is the agent's last non-empty chat reply to a request for the report (the opening request, or a followup of kind `criteria_reveal`, `criteria_change` or `final_section`), never a reply to a probe. The judge sees the script's requests (no probes) and the two reports as A and B, and never which agent wrote which. Every report of ours is compared with every baseline report (`--pairs matched`: run i with run i), in both orders. A pair scores 1, 0.5 or 0 for ours, averaged over the two orders, so an order flip is a tie. Each run's score is its mean over its pairs, so the two agents' means add up to 1. A run without a report loses without a judge call. About $1.30 for the three cases through the Batch API with reports as long as the stored baselines' ($0.26 matched) | §7.3: a quality measure where the baseline could win | Pending team review |
 | 12 Dec 2026 | Cost dashboard (§9, OD22): `python -m harness.metrics.cost_dashboard`, free. How it reads the budgets: a call counts against the budget of its model; runs that started before 1 Dec were paid for before the budgets, except their Batch judge calls (the judge additions for stored runs); after that, the run gives the item (a proposed sim run on Claude is a final run on a test case and a calibration run elsewhere; a human session on Claude on a test case is the user study, and on Gemini the interface pilot; anything else is checks and other, or development). The projection prices the rest of the Claude plan from measured runs, with §9's estimates where nothing is measured yet, and applies the cut order. The consoles stay the full record (`--claude-spent`, `--gemini-spent`) | The cost dashboard (Phase 2): spending against both budgets, and numbers for the decision after calibration | Pending team review |
 | 12 Dec 2026 | Connection errors retried, and the agent's cache breakpoint after the fixed prefix (below): both clients retry connection errors and timeouts; on anthropic the proposed agent's input puts the criteria first and the cache breakpoint after them (or after the system prompt), instead of top-level auto caching. The sim user and the baseline are unchanged | Claude calibration run 1: a connection error ended turn 1 after $1.11 of screening, and each screening call wrote its whole prompt to the cache, which was almost never read | Pending team review |
+| 12 Dec 2026 | OD7 amended (below): the screeners' calls (A, B and C, node `screen`) send `output_config.effort: medium`, set by `screen_effort` in `config/models.yaml` and sent on anthropic only. Every other call, `resolve` included, still sends no effort parameter, so it runs at the API default. `config.json` gains `screen_effort`. The OD7 row and §6 are unchanged | Calibration run 1: a full dev1 run costs about $5–7, not the ~$1.80 §9 planned, so 15 final runs would cost more than the whole $55 budget. Screening is 93% of it, mostly thinking output at the API-default effort | Pending team sign-off before freeze-v1 |
 
 ### 2 Dec 2026: Contracts v1 clarifications
 
@@ -2267,3 +2268,51 @@ problems.
      $0.37 over its 55 calls, about 12% of screening's $2.81. Output tokens,
      mostly thinking at the API-default effort (OD7, unchanged), are the rest
      of the cost.
+
+### 12 Dec 2026: OD7 amended: medium effort for the screeners
+
+**Status: pending team sign-off** (`feat/agents-pre-freeze`). The OD7 row in
+§11 and §6's effort paragraph are unchanged. This entry overrides them for the
+screeners' calls only.
+
+**Why.** Calibration run 1 on Claude (Bhanu, 12 Dec) found these figures:
+- A full dev1 run costs about $5–7, not the ~$1.80 §9 planned, so 15 final
+  runs would cost $75–100.
+- Screening is 93% of that cost. Most of it is thinking output at the
+  API-default effort (`high` on Sonnet 5.5), across 20–35 screening calls per
+  working turn.
+- The cache fix (the entry above) saves about 12% of screening; output tokens
+  are the rest.
+- Quality was good: 26 of 28 gold papers were kept at turn 2.
+
+**The change.**
+- `config/models.yaml` gains `screen_effort: medium`. `resolve_models` checks
+  it against the API's levels (`low`, `medium`, `high`, `xhigh`, `max`).
+- On anthropic, the proposed agent's client sends `output_config.effort` on
+  the node `screen` only. A, B (with the `screen_recall` prompt) and C all
+  call that node. The check that no request carries `effort` or `thinking`
+  (`check_no_forbidden_fields`) still runs on every request, and the effort is
+  added after it, for this node only.
+- **Unchanged:**
+  - `resolve`, drafting, the claim checker and every other node still send no
+    effort parameter.
+  - The sim user, the judge and the baseline send none either.
+  - Gemini and fake requests don't change.
+- `config.json` gains `screen_effort`: `"medium"` on anthropic, else `null`.
+  `effort: "api_default"` now describes every other call.
+- The cached prefix stays the same. The cache entry above measured calls at
+  other effort levels reading the same prefix.
+
+**What it changes in the comparison.** OD7 kept every node at the baseline's
+setting. The screeners now think less than the baseline does, while the steps
+that write and check the report keep the baseline's setting. The report states
+this difference alongside the cost results.
+
+**Checked.**
+- **Unit tests:** the effort goes on the screeners' calls only, and on
+  anthropic only. An unknown node or level is refused.
+- **Still to come:** the confirming calibration run measures the cost and
+  holds screening to its bar:
+  - at least 24 of 28 gold papers at turn 2;
+  - at least 18 of 21 expected papers at turn 4;
+  - G2's "needs your call" items no more than double run 1's.
