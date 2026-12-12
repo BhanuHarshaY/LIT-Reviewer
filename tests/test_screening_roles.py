@@ -1,8 +1,8 @@
 """Screening follow-up (DESIGN.md §4.2): each screener's role prompt, quotes stored as the seen text has
 them, the order resolve opens full records in, the category of a combined decision, what resolve may decide
 (PR #16 review: B's evidence standard, never overruling two screeners on a judgement call, the screeners'
-category), and A's title-only exclusions, and its exclusions of papers the previous version included,
-going to B (OD6).
+category), A's title-only exclusions, and its exclusions of papers the previous version included, going to
+B (OD6), and C screening only the papers A and B split on (OD5/OD6 as amended 12 Dec).
 
 Everything runs on the fake provider and the mock search: no network, no API key.
 """
@@ -10,7 +10,7 @@ import json
 import unittest
 
 from harness.agents.proposed.fixtures import FIXTURES
-from harness.agents.proposed.nodes import Pipeline, cited_by_included, combined_category, resolve_order
+from harness.agents.proposed.nodes import Pipeline, cited_by_included, combined_category, resolve_order, split_ab
 from harness.agents.proposed.prompts import PROMPTS
 from harness.agents.proposed.quotes import find_quote, first_words, normalize
 from harness.contracts import quote_in_seen_text
@@ -37,7 +37,7 @@ def screening(change):
 
 class TestRolePrompts(unittest.TestCase):
     def test_each_screener_gets_its_role_prompt(self):
-        agent, rec = make_agent()
+        agent, rec = make_agent(fixtures={"screen": split_on("T002")})     # C screens only A/B splits
         agent.respond(TASK, turn=1)
         seen = set()
         for call in agent.llm.calls:
@@ -108,12 +108,18 @@ class TestVerbatimQuotes(unittest.TestCase):
 
     def test_every_verified_quote_in_a_run_is_verbatim(self):
         # The screeners quote in capitals: the quote check passes, and the decision stores the text's own span.
-        agent, rec = make_agent(fixtures=screening(lambda d, who: d.update(quote=d["quote"].upper())))
+        # B is unsure on T002, so C and the combiner join for it.
+        def change(d, who):
+            d.update(quote=d["quote"].upper())
+            if d["paper_id"] == "T002" and who == "B":
+                d.update(verdict="unsure", criterion_id=None)
+        agent, rec = make_agent(fixtures=screening(change))
         agent.respond(TASK, turn=1)
         self.assertFalse(events(rec, "llm_fallback"))
         papers = state(agent)["papers"]
         verified = [e.payload for e in log_entries(rec) if e.kind == "decision" and e.payload.quote_verified]
-        self.assertTrue({"screener:A", "screener:B", "combiner", "resolver"} <= {d.actor for d in verified})
+        self.assertTrue({"screener:A", "screener:B", "screener:C", "combiner", "resolver"}
+                        <= {d.actor for d in verified})
         for d in verified:
             self.assertTrue(quote_in_seen_text(d.quote, SeenText(**papers[d.paper_id]["seen_text"]), d.basis),
                             (d.id, d.quote))
@@ -410,6 +416,114 @@ class TestPartialRescreenExcludesGoToB(unittest.TestCase):
         self.assertEqual((comb.verdict, comb.votes.model_dump()),
                          ("unsure", {"A": "exclude", "B": "include", "C": "include"}))
         self.assertNotIn(("screener:A", "exclude"), [(d.actor, d.verdict) for d in ds[-1:]])  # A alone didn't decide
+
+
+class TestCBreaksTies(unittest.TestCase):
+    """OD5/OD6 as amended 12 Dec: C screens only the papers A and B split on (their verdicts differ, or only one
+    of them files an include or unsure out of scope); where A and B agree, B's verdict is the decision."""
+
+    @staticmethod
+    def screened(agent):
+        """{screener: ids it was asked about}, over first attempts (retries repeat ids)."""
+        saw = {}
+        for c in agent.llm.calls:
+            if c["node"] == "screen" and len(c["messages"]) == 1:
+                p = payload(c)
+                saw.setdefault(p["screener"], set()).update(x["id"] for x in p["candidates"])
+        return saw
+
+    @staticmethod
+    def decisions(rec, actor=None):
+        return [e.payload for e in log_entries(rec) if e.kind == "decision" and actor in (None, e.payload.actor)]
+
+    def test_split_ab(self):
+        def v(verdict, category="K1"):
+            return {"verdict": verdict, "category_id": category}
+        out = {"K2"}
+        cases = [(v("include"), v("include"), False),
+                 (v("include"), v("unsure"), True),
+                 (v("exclude"), v("include"), True),
+                 (v("include", "K2"), v("include"), True),          # only A puts it out of scope
+                 (v("unsure"), v("unsure", "K2"), True),            # only B does
+                 (v("include", "K2"), v("include", "K2"), False),   # two screeners agree it's out of scope
+                 (v("include"), v("include", "K3"), False),         # both in scope: B's category stands
+                 (v("exclude", "K2"), v("exclude"), False),         # an exclude keeps its decider's category
+                 (v("include", None), v("include", None), False)]
+        for a, b, want in cases:
+            with self.subTest(a=a, b=b):
+                self.assertIs(split_ab(a, b, out), want)
+
+    def test_when_a_and_b_agree_c_is_not_asked_and_bs_verdict_decides(self):
+        agent, rec = make_agent()                                   # the fake screeners always agree
+        agent.respond(TASK, turn=1)
+        saw = self.screened(agent)
+        self.assertTrue(saw["B"])
+        self.assertNotIn("C", saw)
+        self.assertFalse(self.decisions(rec, "screener:C"))
+        self.assertFalse([d for d in self.decisions(rec, "combiner") if d.votes])
+        a = {d.paper_id: d.verdict for d in self.decisions(rec, "screener:A")}
+        b = {d.paper_id: d.verdict for d in self.decisions(rec, "screener:B")}
+        self.assertEqual(set(b), saw["B"])
+        self.assertTrue(all(b[p] == a[p] for p in b))
+        self.assertTrue(state(agent)["paper_sets"][-1]["included"])
+
+    def test_a_split_goes_to_c_alone_and_then_to_resolve(self):
+        agent, rec = make_agent(fixtures={"screen": split_on("T002")})
+        agent.respond(TASK, turn=1)
+        self.assertEqual(self.screened(agent)["C"], {"T002"})
+        (comb,) = [d for d in self.decisions(rec, "combiner") if d.paper_id == "T002"]
+        self.assertEqual((comb.verdict, comb.votes.model_dump()),
+                         ("unsure", {"A": "include", "B": "unsure", "C": "include"}))
+        self.assertTrue(resolved(rec, "T002"))
+
+    def test_a_scope_split_goes_to_c_so_one_screener_cant_set_the_scope(self):
+        def change(d, who):
+            if who == "A" and d["paper_id"] == "T002":
+                d["category_id"] = "K2"                                     # K2 is out of scope in the fixtures
+        agent, rec = make_agent(fixtures={"screen": screening(change)["screen"]})
+        agent.respond(TASK, turn=1)
+        self.assertEqual(self.screened(agent)["C"], {"T002"})
+        (comb,) = [d for d in self.decisions(rec, "combiner") if d.paper_id == "T002"]
+        self.assertEqual((comb.verdict, comb.category_id), ("include", "K1"))     # B and C: in scope
+        self.assertIn("T002", state(agent)["paper_sets"][-1]["included"])
+
+    def test_an_unsure_a_and_b_agree_on_goes_to_resolve(self):
+        agent, rec = make_agent()                         # a paper seen only by title is unsure for every screener
+        agent.respond(TASK, turn=1)
+        unsure = {d.paper_id for d in self.decisions(rec, "screener:B") if d.verdict == "unsure"}
+        self.assertTrue(unsure)
+        later = {d.paper_id for d in self.decisions(rec) if d.actor == "resolver"
+                 or (d.actor == "combiner" and d.reason == "budget_exhausted")}
+        self.assertLessEqual(unsure, later)
+
+    def run_a_excludes(self, b_agrees):
+        """A excludes every paper the fake would include; B (and C) agree, or keep including."""
+        def screen(req):
+            p = payload(req)
+            out = FIXTURES["screen"](req)
+            for d in out["decisions"]:
+                if d["verdict"] == "include" and (p["screener"] == "A" or b_agrees):
+                    d.update(verdict="exclude", criterion_id=exclude_id(p))
+            return out
+        agent, rec = make_agent(fixtures={"screen": screen})
+        agent.respond(TASK, turn=1)
+        excluded = {d.paper_id for d in self.decisions(rec, "screener:A") if d.verdict == "exclude"}
+        self.assertGreaterEqual(len(excluded), 5)                 # enough for a 20% sample to be drawn
+        b = {d.paper_id: d.verdict for d in self.decisions(rec, "screener:B")}
+        return self.screened(agent), excluded, b
+
+    def test_b_agreeing_on_the_sample_leaves_the_other_excludes_to_a(self):
+        saw, excluded, _ = self.run_a_excludes(b_agrees=True)
+        self.assertTrue(saw["B"] & excluded)                      # the sample
+        self.assertTrue(excluded - saw["B"])                      # the rest stand on A's verdict
+        self.assertNotIn("C", saw)                                # no splits
+
+    def test_b_doubting_the_sample_sends_every_exclude_to_b_and_the_splits_to_c(self):
+        saw, excluded, b = self.run_a_excludes(b_agrees=False)
+        self.assertLessEqual(excluded, saw["B"])
+        splits = {p for p in excluded if b[p] != "exclude"}       # the papers the fake would include
+        self.assertTrue(splits)
+        self.assertEqual(saw["C"], splits)                        # C screens those and nothing else
 
 
 if __name__ == "__main__":

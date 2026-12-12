@@ -1358,6 +1358,7 @@ to an old one. Until Dec 2, owners may adjust their "owner default" decisions
 | 12 Dec 2026 | Cost dashboard (§9, OD22): `python -m harness.metrics.cost_dashboard`, free. How it reads the budgets: a call counts against the budget of its model; runs that started before 1 Dec were paid for before the budgets, except their Batch judge calls (the judge additions for stored runs); after that, the run gives the item (a proposed sim run on Claude is a final run on a test case and a calibration run elsewhere; a human session on Claude on a test case is the user study, and on Gemini the interface pilot; anything else is checks and other, or development). The projection prices the rest of the Claude plan from measured runs, with §9's estimates where nothing is measured yet, and applies the cut order. The consoles stay the full record (`--claude-spent`, `--gemini-spent`) | The cost dashboard (Phase 2): spending against both budgets, and numbers for the decision after calibration | Pending team review |
 | 12 Dec 2026 | Connection errors retried, and the agent's cache breakpoint after the fixed prefix (below): both clients retry connection errors and timeouts; on anthropic the proposed agent's input puts the criteria first and the cache breakpoint after them (or after the system prompt), instead of top-level auto caching. The sim user and the baseline are unchanged | Claude calibration run 1: a connection error ended turn 1 after $1.11 of screening, and each screening call wrote its whole prompt to the cache, which was almost never read | Pending team review |
 | 12 Dec 2026 | OD7 amended (below): the screeners' calls (A, B and C, node `screen`) send `output_config.effort: medium`, set by `screen_effort` in `config/models.yaml` and sent on anthropic only. Every other call, `resolve` included, still sends no effort parameter, so it runs at the API default. `config.json` gains `screen_effort`. The OD7 row and §6 are unchanged | Calibration run 1: a full dev1 run costs about $5–7, not the ~$1.80 §9 planned, so 15 final runs would cost more than the whole $55 budget. Screening is 93% of it, mostly thinking output at the API-default effort | Pending team sign-off before freeze-v1 |
+| 12 Dec 2026 | OD5 and OD6 amended (below): C screens only the papers A and B split on. Where A and B agree, B's verdict is the decision. A split is two different verdicts, or an include or unsure that only one of them files under an out-of-scope category. Only B's disagreement on a sampled exclude sends A's other excludes in the batch to B, and on to C if they split. `resolve` also takes an unsure A and B agree on. The OD5 and OD6 rows and §4.2 are unchanged | Same calibration finding: C screened nearly every paper B screened, repeating A's prompt | Pending team sign-off before freeze-v1 |
 
 ### 2 Dec 2026: Contracts v1 clarifications
 
@@ -2316,3 +2317,61 @@ this difference alongside the cost results.
   - at least 24 of 28 gold papers at turn 2;
   - at least 18 of 21 expected papers at turn 4;
   - G2's "needs your call" items no more than double run 1's.
+
+### 12 Dec 2026: OD5 and OD6 amended: C as the tie-breaker
+
+**Status: pending team sign-off** (`feat/agents-pre-freeze`). The OD5 and OD6
+rows, §4.2 and the contracts are unchanged. A combined decision still has
+three votes.
+
+**Why.** The same calibration finding. C screened nearly every paper B
+screened, with A's prompt: A's includes and unsures, the 20% sample, and the
+excludes from 11 Dec items 7 and 8 that B didn't also make. Where A and B
+agreed, the only thing C's vote could do was turn their verdict into a 2–1
+split for `resolve`.
+
+**The rule** (`Pipeline._screen_ids`, `split_ab`):
+1. A screens every paper. B screens what it screened before:
+   - A's includes and unsures;
+   - a seeded 20% of A's excludes;
+   - every other exclude A made from a title alone, or of a paper the previous
+     version included (11 Dec items 7 and 8).
+2. If B doesn't also exclude a sampled paper, B screens A's other excludes in
+   the batch. Before, a disagreement by B or C sent them to both.
+3. C screens only the papers A and B split on. It uses one call per batch,
+   with A's prompt and the papers in a seeded order (OD5). A paper is a split
+   in either of two cases:
+   - A and B gave different verdicts.
+   - Both include it, or both leave it unsure, but only one of them files it
+     under an out-of-scope category. One screener alone never puts a paper out
+     of scope (11 Dec item 4), so this case also takes a third vote.
+4. On a split, the three votes combine as §4.2 says: a unanimous verdict is
+   final, and a 2–1 split goes to `resolve`.
+5. Where A and B agree, B's verdict is the decision:
+   - B's decision is logged as `screener:B`, with B's category.
+   - C isn't called, and there is no combiner decision.
+   - 11 Dec items 7 and 8 already worked this way for an exclude B also made.
+6. `resolve` takes an unsure that A and B agree on, as it takes a unanimous
+   unsure. There is no majority to overrule, so `resolve` decides it (11 Dec
+   item 5). It is opened after the splits (11 Dec item 3).
+
+**How the gate and interface show it.** G2 shows B's decision as the
+combiner's, with no votes, as it already did for B's excludes. The interface
+shows a paper that only screeners decided by its latest proposal, which is
+B's.
+
+**What it gives up.** C on its own can no longer send a paper that A and B
+agree on to `resolve`. The confirming calibration run checks that recall holds,
+against the bar in the entry above.
+
+**Checked.** Unit tests on the fake provider:
+- When A and B agree, C isn't called, and B's verdict decides.
+- A split goes to C alone, and then to `resolve`.
+- A scope split goes to C, so one screener can't set the scope.
+- An unsure that A and B agree on goes to `resolve`.
+- When B agrees on the sample, A's other excludes are left alone.
+- When B disagrees on the sample, all of A's excludes go to B, and only the
+  splits go to C.
+
+The tests that assumed C screens every paper B screens now either make B
+dissent or read B's decision.
