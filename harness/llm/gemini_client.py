@@ -18,6 +18,21 @@ from .schema import to_gemini_schema
 RETRYABLE_CODES = {429, 503}
 
 
+def _transport_errors() -> tuple[type[BaseException], ...]:
+    """httpx's (and httpx2's) transport errors: connection failures and timeouts. google-genai raises them as they
+    are and, with no retry options set, doesn't retry them."""
+    out = []
+    for name in ("httpx", "httpx2"):
+        try:
+            out.append(__import__(name).TransportError)
+        except (ImportError, AttributeError):
+            pass
+    return tuple(out) or (OSError,)
+
+
+TRANSPORT_ERRORS = _transport_errors()
+
+
 class GeminiClient(LLMClient):
     provider = "gemini"
 
@@ -61,6 +76,8 @@ class GeminiClient(LLMClient):
             if e.code in RETRYABLE_CODES:
                 raise RetryableError(f"gemini {e.code}: {e.message}") from e
             raise
+        except TRANSPORT_ERRORS as e:                 # network failures and timeouts (the SDK doesn't retry by default)
+            raise RetryableError(f"gemini connection error: {type(e).__name__}: {e}") from e
         cand = (response.candidates or [None])[0]
         finish = str(getattr(cand, "finish_reason", None) or "").split(".")[-1] or None
         blocked = finish in ("SAFETY", "PROHIBITED_CONTENT", "BLOCKLIST", "SPII") or bool(

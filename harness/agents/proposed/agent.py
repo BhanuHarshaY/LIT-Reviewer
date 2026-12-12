@@ -51,7 +51,9 @@ class ProposedAgent(Agent):
             raise TypeError("the proposed agent takes BudgetedTools only (DESIGN.md §3.6)")
         self.models, self.tools, self.recorder = models, tools, recorder
         self.budget = budget or load_budget()          # the measured split (config/budget.yaml, §4.5)
-        extra = {"fixtures": FIXTURES} if models["provider"] == "fake" else {}
+        # Fake fixtures; on anthropic one cache breakpoint after each node's fixed prefix (DESIGN.md §9).
+        extra = {"fixtures": FIXTURES} if models["provider"] == "fake" else \
+            {"cache": "prefix"} if models["provider"] == "anthropic" else {}
         self.llm = llm or make_client("agent", models, **extra)
         self.pipeline = Pipeline(self)
         self.answer_gate = None

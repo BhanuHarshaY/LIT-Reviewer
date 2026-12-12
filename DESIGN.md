@@ -1351,6 +1351,7 @@ to an old one. Until Dec 2, owners may adjust their "owner default" decisions
 | 11 Dec 2026 | Rescoring with only the new judge steps (§7.1): `harness.metrics.score --batch --only-new` answers every judge call it can from a run's stored `judgments.json`, as replay does, and sends through the batch only the calls of steps added since the run was scored (today the drop list's two). It takes only runs scored without judge errors and writes a run only when no stored answer is missing, so stored labels and the metrics built on them don't change; `cost.json` is rewritten only where the run has one. `--dry-run` lists the requests a batch would carry and sends nothing | Scoring (Phase 1): `drop_list_f1` for the stored case 3 baselines and the dev1 run without re-judging them | Pending team review |
 | 11 Dec 2026 | Judge validation tooling (§7.7): `python -m harness.metrics.validation` (`sample`, then `report`). How it reads §7.7: the 20 random statements per agent and case come from those that count toward `claim_support_rate`, plus every `misattributed` label; the grounding items are the exclusion-list reasons the judge checked against seen text; the 30 paper roles per agent are 10 per case; the "0.1 apart" check compares the two agents' κ (raw agreement is reported too). Labellers get the judge's definitions and the evidence it had, trimmed to be readable: a statement shows its cited records and 4 other candidate papers (the judge saw up to 40), always including the paper the judge named; a paper role shows each mention, with an anonymised transcript | Judge validation (Phase 2): a blind sample and κ for both agents | Pending team review |
 | 11 Dec 2026 | Sim user gate answers on Claude (below): on anthropic the gate call carries no API schema and the reply text is parsed with `SimGateAnswer` (same retry and fallback); an API error on a gate call becomes a `sim_gate_fallback` with reason `api_error` instead of breaking the agent's turn. Gemini and fake requests are unchanged | The Claude smoke test before calibration: the API rejects `SimGateAnswer`'s schema (400, "The compiled grammar is too large"), which would have broken every sim-mode turn with a gate | Pending team review |
+| 12 Dec 2026 | Connection errors retried, and the agent's cache breakpoint after the fixed prefix (below): both clients retry connection errors and timeouts; on anthropic the proposed agent's input puts the criteria first and the cache breakpoint after them (or after the system prompt), instead of top-level auto caching. The sim user and the baseline are unchanged | Claude calibration run 1: a connection error ended turn 1 after $1.11 of screening, and each screening call wrote its whole prompt to the cache, which was almost never read | Pending team review |
 
 ### 2 Dec 2026: Contracts v1 clarifications
 
@@ -2201,3 +2202,63 @@ node went through our own `AnthropicClient` on Sonnet 5.5, for $0.30 in all.
 came back as an edit that validates against `SimGateAnswer` and
 `GateResponse`. The baseline's sim user never answers gates, so its requests
 are unchanged; the baseline replay confirms it.
+
+### 12 Dec 2026: Connection errors retried; the agent's cache breakpoint after the fixed prefix
+
+**Status: pending team review** (on `main`, uncommitted at the time of
+writing). Calibration run 1 on Claude (dev1, `20261212T045335Z_1`) showed both
+problems.
+
+1. **Connection errors are retried** (`harness/llm/anthropic_client.py`,
+   `harness/llm/gemini_client.py`).
+   - **Anthropic:** the client turns off the SDK's own retries and retried only
+     the status codes 429, 503 and 529, so one `APIConnectionError` ended run
+     1's turn 1 as an `agent_error` after $1.11 of screening.
+     `anthropic.APIConnectionError`, which includes `APITimeoutError`, now
+     raises `RetryableError`, so `RetryPolicy` retries it and reports it like
+     a 429.
+   - **Gemini had the same gap:** google-genai doesn't retry by default, and
+     httpx/httpx2 transport errors are now `RetryableError` too.
+   - **The sim user's client is unchanged:** one attempt on top of the SDK's
+     own 5 retries. A connection error still surfaces as the SDK's error, as
+     before, and the 11 Dec gate fallback handles it.
+2. **The cache layout** (`Pipeline.first_message`; `AnthropicClient(cache="prefix")`,
+   which the proposed agent uses on anthropic only).
+   - **What §9 intends:** the prefix is "each node's frozen system prompt and
+     the active criteria version".
+   - **What the agent did instead:** it used top-level auto caching, which puts
+     the breakpoint at the end of the prompt. So every screening call wrote its
+     whole prompt (about 6k tokens) at 1.25× the input price and almost never
+     read it back. In run 1's 55 screening calls, about 300k tokens were
+     written and about 23k read.
+   - **What it does now:**
+     - Each node's input is still one JSON object after `INPUT:`, but the
+       criteria come first and the rest follows, sorted.
+     - On anthropic that text goes as two blocks, with the breakpoint after the
+       criteria. A node with no criteria in its input gets the breakpoint after
+       its system prompt.
+     - Gemini and fake receive the same text, with only the top-level key order
+       changed. The marker never reaches an API.
+   - **Unchanged:** the sim user (`cache=False`) and the baseline (its own SDK
+     calls). The baseline conversation replay is identical.
+   - **Prefix sizes** (Sonnet 5.5's minimum is 512 tokens):
+
+     | Node | Prefix | Tokens |
+     |---|---|---|
+     | screen (A and C) | system + criteria | 1,642 |
+     | screen_recall (B) | system + criteria | 1,647 |
+     | resolve | system + criteria | 1,756 |
+     | claim_check | system | 562 |
+
+     In real calls the cached prefix is 2,622 tokens, because the API adds the
+     structured-output schema to it. The other nodes' prefixes are under the
+     minimum, from 50 to 427 tokens. They are called once a turn or have
+     nothing to share, so they are no longer cached at all, and they no longer
+     pay the 1.25× write.
+   - **Measured:** on Claude, a second 25-paper batch with the same criteria,
+     and calls at other effort levels, each read the 2,622-token prefix from
+     the cache.
+   - **Estimated saving on run 1's screening:** about $0.007 per call, about
+     $0.37 over its 55 calls, about 12% of screening's $2.81. Output tokens,
+     mostly thinking at the API-default effort (OD7, unchanged), are the rest
+     of the cost.

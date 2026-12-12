@@ -17,6 +17,14 @@ every retry goes through RetryPolicy and is reported.
 Two options let an existing caller keep its exact requests: cache=False
 leaves out cache_control, and sdk_max_retries keeps the SDK's retries (the
 simulated user uses both, so its requests match the stored baseline runs).
+
+cache="prefix" (the proposed agent's nodes, DESIGN.md §9) puts one breakpoint
+after the fixed part of the request instead of top-level auto caching, which
+writes the whole prompt every call: a user message that carries
+``cache_prefix_chars`` is sent as two text blocks, the first (its fixed part:
+the criteria) marked ``cache_control``; with no such message, the system prompt
+is marked. The marker key never reaches the API. A prefix under the model's
+minimum (512 tokens on Sonnet 5.5) silently isn't cached.
 """
 from __future__ import annotations
 
@@ -27,14 +35,16 @@ from .base import (
     LLMClient, Reply, RetryableError, Usage, check_no_forbidden_fields,
 )
 
-# 429 rate limit, 529 overloaded, 503 unavailable: worth waiting for.
+# 429 rate limit, 529 overloaded, 503 unavailable: worth waiting for. Connection errors and timeouts
+# (APIConnectionError, which includes APITimeoutError) are retried too.
 RETRYABLE_STATUS = {429, 503, 529}
+EPHEMERAL = {"type": "ephemeral"}
 
 
 class AnthropicClient(LLMClient):
     provider = "anthropic"
 
-    def __init__(self, model: str, max_tokens: int = AGENT_MAX_TOKENS, client=None, cache: bool = True,
+    def __init__(self, model: str, max_tokens: int = AGENT_MAX_TOKENS, client=None, cache: bool | str = True,
                  sdk_max_retries: int = 0, **kw):
         if "thinking_level" in kw:
             raise TypeError("thinking_level is never applied to anthropic")
@@ -43,14 +53,25 @@ class AnthropicClient(LLMClient):
         self.client = client or anthropic.Anthropic(max_retries=sdk_max_retries)
 
     def request(self, system: str, messages: list[dict], schema=None) -> dict:
+        msgs = [{"role": m["role"], "content": m["content"]} for m in messages]    # no marker keys to the API
         req = dict(
             model=self.model,
             max_tokens=self.max_tokens,
             system=system,
-            messages=messages,
+            messages=msgs,
         )
-        if self.cache:
-            req["cache_control"] = {"type": "ephemeral"}
+        if self.cache == "prefix":
+            at = next((i for i, m in enumerate(messages) if m.get("cache_prefix_chars")), None)
+            if at is None:
+                req["system"] = [{"type": "text", "text": system, "cache_control": EPHEMERAL}]
+            else:
+                text, n = messages[at]["content"], messages[at]["cache_prefix_chars"]
+                blocks = [{"type": "text", "text": text[:n], "cache_control": EPHEMERAL}]
+                if text[n:]:
+                    blocks.append({"type": "text", "text": text[n:]})
+                msgs[at] = {"role": messages[at]["role"], "content": blocks}
+        elif self.cache:
+            req["cache_control"] = dict(EPHEMERAL)
         if schema is not None:
             req["output_config"] = {"format": {"type": "json_schema",
                                                "schema": anthropic.transform_schema(schema)}}
@@ -66,6 +87,8 @@ class AnthropicClient(LLMClient):
                 raise RetryableError(f"anthropic {e.status_code}: {e.message}",
                                      retry_after=_retry_after(e)) from e
             raise
+        except anthropic.APIConnectionError as e:     # network failures and timeouts (APITimeoutError)
+            raise RetryableError(f"anthropic connection error: {type(e).__name__}: {e}") from e
         blocks = [b.text for b in response.content if b.type == "text"]
         stop = {"refusal": "refusal", "max_tokens": "max_tokens"}.get(response.stop_reason, "ok")
         u = response.usage
