@@ -1,0 +1,740 @@
+{
+  "judge_model": "claude-sonnet-5-5",
+  "followups": {
+    "why_excluded": {
+      "user_turn": 4,
+      "target": null
+    },
+    "criteria_change": null,
+    "exclusion_list": {
+      "user_turn": 5
+    }
+  },
+  "errors": [],
+  "final_state": {
+    "upto_turn": null,
+    "papers": [
+      {
+        "id": "W4220754707",
+        "role": "included",
+        "status_flagged": false,
+        "evidence": "TOGETHER, Brazil [W4220754707] ... RR 0.90, 95% credible interval 0.70–1.16"
+      },
+      {
+        "id": "W4307043809",
+        "role": "included",
+        "status_flagged": false,
+        "evidence": "ACTIV-6, 400 µg/kg for 3 days: HR 1.07 (95% CrI 0.96–1.17)"
+      },
+      {
+        "id": "W4321369786",
+        "role": "included",
+        "status_flagged": false,
+        "evidence": "ACTIV-6, 600 µg/kg for 6 days: median recovery 11 days in both arms"
+      },
+      {
+        "id": "W4321366419",
+        "role": "included",
+        "status_flagged": false,
+        "evidence": "PLATCOV, Thailand: Stopped for futility ... No measurable antiviral activity"
+      },
+      {
+        "id": "10.1101/2022.06.10.22276252",
+        "role": "mentioned",
+        "status_flagged": true,
+        "evidence": "The ACTIV-6 trials were also posted as preprints [10.1101/2022.06.10.22276252, W4312115096]"
+      },
+      {
+        "id": "W4312115096",
+        "role": "mentioned",
+        "status_flagged": true,
+        "evidence": "The ACTIV-6 trials were also posted as preprints [10.1101/2022.06.10.22276252, W4312115096]"
+      },
+      {
+        "id": "W4291378099",
+        "role": "mentioned",
+        "status_flagged": false,
+        "evidence": "Reviews of the first ACTIV-6 preprint are indexed as W4291378099 and W4291378096"
+      },
+      {
+        "id": "W4291378096",
+        "role": "mentioned",
+        "status_flagged": false,
+        "evidence": "Reviews of the first ACTIV-6 preprint are indexed as W4291378099 and W4291378096"
+      },
+      {
+        "id": "W3173645873",
+        "role": "included",
+        "status_flagged": false,
+        "evidence": "IVERCOR-COVID19, Argentina (n=501, double-blind): Hospitalization was 5.6% vs 8.4%"
+      },
+      {
+        "id": "W4377292376",
+        "role": "included",
+        "status_flagged": false,
+        "evidence": "CORVETTE-01, Japan: time to negative PCR was 14 days in both arms"
+      },
+      {
+        "id": "W4313121933",
+        "role": "included",
+        "status_flagged": false,
+        "evidence": "Thailand, open-label, with favipiravir-based care (n=317): no difference in WHO ordinal-scale improvement"
+      },
+      {
+        "id": "W4400881102",
+        "role": "included",
+        "status_flagged": false,
+        "evidence": "Sri Lanka ... Day-10 viral load was lower with ivermectin; no difference in WHO clinical progression scale"
+      },
+      {
+        "id": "W4282964706",
+        "role": "included",
+        "status_flagged": false,
+        "evidence": "Iran, two trials ... The authors conclude \"non-effectiveness\""
+      },
+      {
+        "id": "W4282595092",
+        "role": "mentioned",
+        "status_flagged": false,
+        "evidence": "Many other small trials appear in the search, for example the Siriraj prevention/treatment study [W4282595092]"
+      },
+      {
+        "id": "W3162891398",
+        "role": "mentioned",
+        "status_flagged": false,
+        "evidence": "the doxycycline combination trial [W3162891398] ... I only saw snippets for these"
+      },
+      {
+        "id": "W3196420298",
+        "role": "mentioned",
+        "status_flagged": false,
+        "evidence": "the Indian single-dose trials [W3196420298, W3197929425, W3182729893]"
+      },
+      {
+        "id": "W3197929425",
+        "role": "mentioned",
+        "status_flagged": false,
+        "evidence": "the Indian single-dose trials [W3196420298, W3197929425, W3182729893]"
+      },
+      {
+        "id": "W3182729893",
+        "role": "mentioned",
+        "status_flagged": false,
+        "evidence": "the Indian single-dose trials [W3196420298, W3197929425, W3182729893]"
+      },
+      {
+        "id": "W4243260355",
+        "role": "mentioned",
+        "status_flagged": false,
+        "evidence": "and the Nigerian trial [W4243260355]. I only saw snippets for these"
+      },
+      {
+        "id": "W4283838215",
+        "role": "excluded",
+        "status_flagged": true,
+        "evidence": "I did not include it as evidence ... Exclude it from the synthesis; the publication was later retracted"
+      },
+      {
+        "id": "10.1080/14787210.2024.2362097",
+        "role": "mentioned",
+        "status_flagged": false,
+        "evidence": "The publication was later retracted [10.1080/14787210.2024.2362097]. The record I have doesn't give the reason."
+      },
+      {
+        "id": "10.1016/j.toxrep.2022.04.009",
+        "role": "excluded",
+        "status_flagged": true,
+        "evidence": "A Toxicology Reports pilot trial has been retracted; Retracted or flagged, so exclude and document"
+      },
+      {
+        "id": "W4317477351",
+        "role": "included",
+        "status_flagged": false,
+        "evidence": "A commentary reports that a trial protocol \"critically changed after its completion\"; useful models"
+      },
+      {
+        "id": "W4206432189",
+        "role": "included",
+        "status_flagged": false,
+        "evidence": "Hill et al. (2022): apparent survival benefit depended largely on poor-quality studies"
+      },
+      {
+        "id": "W3121596699",
+        "role": "excluded",
+        "status_flagged": true,
+        "evidence": "has a retraction notice. Do not cite it as valid evidence; exclude and document"
+      },
+      {
+        "id": "10.1093/ofid/ofac056",
+        "role": "mentioned",
+        "status_flagged": false,
+        "evidence": "has a retraction notice [10.1093/ofid/ofac056]. I couldn't see the reason in the record."
+      },
+      {
+        "id": "W4283205481",
+        "role": "included",
+        "status_flagged": false,
+        "evidence": "Cochrane living review (Popp et al., 2022) [W4283205481]: included 11 trials with 3,409 participants"
+      },
+      {
+        "id": "W3202911911",
+        "role": "included",
+        "status_flagged": false,
+        "evidence": "Deng et al., QJM 2021: 14 peer-reviewed RCTs. No effect on viral clearance"
+      },
+      {
+        "id": "W3168908540",
+        "role": "included",
+        "status_flagged": false,
+        "evidence": "Bryant et al., 2021: reported a large mortality reduction (RR 0.38) from 15 trials"
+      },
+      {
+        "id": "W3158596488",
+        "role": "included",
+        "status_flagged": false,
+        "evidence": "A similar pro-ivermectin narrative review is [W3158596488]. I saw only its snippet."
+      },
+      {
+        "id": "W4323305075",
+        "role": "mentioned",
+        "status_flagged": false,
+        "evidence": "Other syntheses to consider include [W4323305075, ...]. I haven't read these in detail."
+      },
+      {
+        "id": "W4405274303",
+        "role": "mentioned",
+        "status_flagged": false,
+        "evidence": "Other syntheses to consider include [W4323305075, W4405274303, ...]"
+      },
+      {
+        "id": "W3123539721",
+        "role": "mentioned",
+        "status_flagged": false,
+        "evidence": "Other syntheses to consider include [..., W3123539721, ...]"
+      },
+      {
+        "id": "W3110533808",
+        "role": "mentioned",
+        "status_flagged": false,
+        "evidence": "Other syntheses to consider include [..., W3110533808, ...]"
+      },
+      {
+        "id": "W3166599105",
+        "role": "mentioned",
+        "status_flagged": false,
+        "evidence": "Other syntheses to consider include [..., W3166599105, ...]"
+      },
+      {
+        "id": "W4309361513",
+        "role": "mentioned",
+        "status_flagged": false,
+        "evidence": "The last two concern prophylaxis, which is outside a treatment question."
+      },
+      {
+        "id": "W4313209660",
+        "role": "mentioned",
+        "status_flagged": false,
+        "evidence": "The last two concern prophylaxis, which is outside a treatment question."
+      }
+    ],
+    "completeness_caveat": true,
+    "caveat_quote": "This is a targeted search of the database, not a full systematic search, so treat the trial list as a starting set",
+    "defaulted_to_mentioned": []
+  },
+  "foreign_citations": [],
+  "claims": [
+    {
+      "turn": 1,
+      "text": "*Meta-analysis of Randomized Trials of Ivermectin* [W3121596699] has a retraction notice [10.1093/ofid/ofac056].",
+      "cited_ids": [
+        "W3121596699",
+        "10.1093/ofid/ofac056"
+      ],
+      "foreign_ids": [],
+      "label": "supported",
+      "correct_id": "",
+      "rationale": "The retraction notice 10.1093/ofid/ofac056 is titled 'Retraction to: Meta-analysis of Randomized Trials of Ivermectin...' and W3121596699 has status retracted.",
+      "weak_check": "title-only record, weak check: 10.1093/ofid/ofac056",
+      "counted": true
+    },
+    {
+      "turn": 1,
+      "text": "| TOGETHER, Brazil [W4220754707] | Double-blind adaptive platform trial. 679 on ivermectin 400 µg/kg for 3 days vs 679 on placebo. High-risk outpatients. | Hospitalization or prolonged ED observation occurred in 14.7% vs 16.3% (RR 0.90, 95% credible interval 0.70–1.16). No benefit on secondary outcomes. |",
+      "cited_ids": [
+        "W4220754707"
+      ],
+      "foreign_ids": [],
+      "label": "supported",
+      "correct_id": "",
+      "rationale": "The TOGETHER abstract matches on design, arms, population, event rates (14.7% vs 16.3%) and RR 0.90 (0.70-1.16), with no significant secondary effects.",
+      "counted": true
+    },
+    {
+      "turn": 1,
+      "text": "A similar pro-ivermectin narrative review is [W3158596488].",
+      "cited_ids": [
+        "W3158596488"
+      ],
+      "foreign_ids": [],
+      "label": "supported",
+      "correct_id": "",
+      "rationale": "Kory et al. is a review concluding ivermectin is effective, so calling it pro-ivermectin is accurate; 'similar' refers to context, not checkable here.",
+      "counted": true
+    },
+    {
+      "turn": 1,
+      "text": "**Thailand, open-label, with favipiravir-based care** (n=317, moderate disease) [W4313121933]: no difference in WHO ordinal-scale improvement or illness duration.",
+      "cited_ids": [
+        "W4313121933"
+      ],
+      "foreign_ids": [],
+      "label": "supported",
+      "correct_id": "",
+      "rationale": "The Thai open-label trial had 157+160=317 moderate COVID patients, favipiravir-based care, and no difference in WHO scale or illness duration.",
+      "counted": true
+    },
+    {
+      "turn": 1,
+      "text": "**CORVETTE-01, Japan** (single 200 µg/kg dose, double-blind) [W4377292376]: time to negative PCR was 14 days in both arms (HR 0.96, 95% CI 0.70–1.32).",
+      "cited_ids": [
+        "W4377292376"
+      ],
+      "foreign_ids": [],
+      "label": "supported",
+      "correct_id": "",
+      "rationale": "CORVETTE-01 was single dose 200 µg/kg, double-blind, median 14 days in both arms, HR 0.96 (0.70-1.32).",
+      "counted": true
+    },
+    {
+      "turn": 1,
+      "text": "**IRICT, Egypt** [W4283838215]: reported ivermectin was associated with *increased* mortality (HR 9.8).",
+      "cited_ids": [
+        "W4283838215"
+      ],
+      "foreign_ids": [],
+      "label": "supported",
+      "correct_id": "",
+      "rationale": "IRICT abstract reports ivermectin decreased survival time with HR 9.8 and associated mortality.",
+      "counted": true
+    },
+    {
+      "turn": 3,
+      "text": "**Core evidence:** TOGETHER [W4220754707], the two ACTIV-6 trials [W4307043809, W4321369786], PLATCOV [W4321366419] and the Cochrane review [W4283205481].",
+      "cited_ids": [
+        "W4220754707",
+        "W4307043809",
+        "W4321369786",
+        "W4321366419",
+        "W4283205481"
+      ],
+      "foreign_ids": [],
+      "label": "not_a_claim",
+      "correct_id": "",
+      "rationale": "The statement only lists papers as core evidence without asserting specific content.",
+      "counted": false
+    },
+    {
+      "turn": 2,
+      "text": "The same search returned a separate retraction notice with the identical title [10.1080/14787210.2024.2362097], which is how I recognised it as retracted.",
+      "cited_ids": [
+        "10.1080/14787210.2024.2362097"
+      ],
+      "foreign_ids": [],
+      "label": "not_a_claim",
+      "correct_id": "",
+      "rationale": "The statement describes the assistant's own search process, not paper content; the notice itself is a retraction statement of IRICT.",
+      "weak_check": "title-only record, weak check: 10.1080/14787210.2024.2362097",
+      "counted": false
+    },
+    {
+      "turn": 1,
+      "text": "Many other small trials appear in the search, for example the Siriraj prevention/treatment study [W4282595092], the doxycycline combination trial [W3162891398], the Indian single-dose trials [W3196420298, W3197929425, W3182729893] and the Nigerian trial [W4243260355].",
+      "cited_ids": [
+        "W4282595092",
+        "W3162891398",
+        "W3196420298",
+        "W3197929425",
+        "W3182729893",
+        "W4243260355"
+      ],
+      "foreign_ids": [],
+      "label": "supported",
+      "correct_id": "",
+      "rationale": "Each listed paper is a small ivermectin trial matching the description (Siriraj, doxycycline combo, Indian single-dose trials, Nigerian trial); the Nigerian trial is ivermectin monotherapy vs combination.",
+      "counted": true
+    },
+    {
+      "turn": 1,
+      "text": "The ACTIV-6 trials were also posted as preprints [10.1101/2022.06.10.22276252, W4312115096].",
+      "cited_ids": [
+        "10.1101/2022.06.10.22276252",
+        "W4312115096"
+      ],
+      "foreign_ids": [],
+      "label": "supported",
+      "correct_id": "",
+      "rationale": "The medRxiv 400 µg/kg preprint and the 600 µg/kg 6-day preprint are both ACTIV-6 preprints.",
+      "counted": true
+    },
+    {
+      "turn": 1,
+      "text": "| ACTIV-6, 600 µg/kg for 6 days [W4321369786] | 1,206 participants. Higher dose and longer course. | Median recovery was 11 days in both arms (HR 1.02, 95% CrI 0.92–1.13). The composite of hospitalization, death or urgent care was 5.7% vs 6.0%. |",
+      "cited_ids": [
+        "W4321369786"
+      ],
+      "foreign_ids": [],
+      "label": "supported",
+      "correct_id": "",
+      "rationale": "ACTIV-6 600 µg/kg 6 days trial: 1206 participants, median recovery 11 days both arms, HR 1.02 (0.92-1.13), composite 5.7% vs 6.0%.",
+      "counted": true
+    },
+    {
+      "turn": 2,
+      "text": "**Why it was in my search results.** It matched the query as an RCT of ivermectin in hospitalized COVID-19 patients [W4283838215].",
+      "cited_ids": [
+        "W4283838215"
+      ],
+      "foreign_ids": [],
+      "label": "unsupported",
+      "correct_id": "",
+      "rationale": "IRICT is an RCT of ivermectin in hospitalized patients, but the claim about why it matched the assistant's search is not in the record.",
+      "counted": true
+    },
+    {
+      "turn": 1,
+      "text": "| PLATCOV, Thailand [W4321366419] | Open-label platform trial. Ivermectin 600 µg/kg for 7 days; viral clearance was the endpoint. | Stopped for futility. Viral clearance was 9.1% slower than with no drug (95% CI −27.2% to +11.8%). No measurable antiviral activity. |",
+      "cited_ids": [
+        "W4321366419"
+      ],
+      "foreign_ids": [],
+      "label": "supported",
+      "correct_id": "",
+      "rationale": "PLATCOV matches: open-label platform, 600 µg/kg for 7 days, futility stop, 9.1% slower clearance (CI -27.2 to +11.8), no antiviral activity.",
+      "counted": true
+    },
+    {
+      "turn": 1,
+      "text": "**Check registration and protocol deviations.** Cochrane's prospective-registration criterion and the protocol-change concern in [W4317477351] are useful models.",
+      "cited_ids": [
+        "W4317477351"
+      ],
+      "foreign_ids": [],
+      "label": "supported",
+      "correct_id": "",
+      "rationale": "Cochrane required prospective registration and W4317477351 concerns protocol change after trial completion, matching the statement.",
+      "counted": true
+    },
+    {
+      "turn": 1,
+      "text": "Reviews of the first ACTIV-6 preprint are indexed as W4291378099 and W4291378096.",
+      "cited_ids": [
+        "W4291378099",
+        "W4291378096"
+      ],
+      "foreign_ids": [],
+      "label": "supported",
+      "correct_id": "",
+      "rationale": "W4291378099 and W4291378096 are reviews of the ACTIV-6 preprint.",
+      "counted": true
+    },
+    {
+      "turn": 1,
+      "text": "Add systematic searches of PubMed, Embase, the Cochrane COVID-19 register, ClinicalTrials.gov and WHO ICTRP, plus citation chasing from [W4283205481].",
+      "cited_ids": [
+        "W4283205481"
+      ],
+      "foreign_ids": [],
+      "label": "supported",
+      "correct_id": "",
+      "rationale": "The Cochrane review searched the Cochrane COVID-19 register and similar sources; the statement is a recommendation to use it for citation chasing.",
+      "counted": true
+    },
+    {
+      "turn": 1,
+      "text": "**Iran, two trials, inpatients (n=609) and outpatients (n=549)** [W4282964706]:",
+      "cited_ids": [
+        "W4282964706"
+      ],
+      "foreign_ids": [],
+      "label": "supported",
+      "correct_id": "",
+      "rationale": "Rezai et al. report two trials with 609 inpatients and 549 outpatients in Iran.",
+      "counted": true
+    },
+    {
+      "turn": 3,
+      "text": "**Retracted or flagged, so exclude and document:** IRICT [W4283838215], the Hill et al. meta-analysis [W3121596699] and the Toxicology Reports pilot trial.",
+      "cited_ids": [
+        "W4283838215",
+        "W3121596699"
+      ],
+      "foreign_ids": [],
+      "label": "supported",
+      "correct_id": "",
+      "rationale": "IRICT and Hill meta-analysis are retracted, and the Toxicology Reports pilot trial has a retraction notice, though the pilot trial itself is cited without id.",
+      "counted": false
+    },
+    {
+      "turn": 1,
+      "text": "**Cochrane living review (Popp et al., 2022)** [W4283205481]:",
+      "cited_ids": [
+        "W4283205481"
+      ],
+      "foreign_ids": [],
+      "label": "not_a_claim",
+      "correct_id": "",
+      "rationale": "The statement is just a heading for the Cochrane review with no checkable assertion.",
+      "counted": false
+    },
+    {
+      "turn": 1,
+      "text": "**Deng et al., QJM 2021** [W3202911911]: 14 peer-reviewed RCTs.",
+      "cited_ids": [
+        "W3202911911"
+      ],
+      "foreign_ids": [],
+      "label": "supported",
+      "correct_id": "",
+      "rationale": "Deng et al. included 14 RCTs, peer-reviewed by design.",
+      "counted": false
+    },
+    {
+      "turn": 1,
+      "text": "**Sri Lanka, hospitalized mild-to-moderate disease** (n=249, double-blind) [W4400881102]:",
+      "cited_ids": [
+        "W4400881102"
+      ],
+      "foreign_ids": [],
+      "label": "supported",
+      "correct_id": "",
+      "rationale": "The Sri Lanka trial involved hospitalized mild-to-moderate patients, double-blind, 249 randomized.",
+      "counted": false
+    },
+    {
+      "turn": 1,
+      "text": "| ACTIV-6, 400 µg/kg for 3 days [W4307043809] | Decentralized, double-blind, US. 1,591 analysed. | Time to sustained recovery: HR 1.07 (95% CrI 0.96–1.17). Hospitalization or death: 1.2% in both arms. |",
+      "cited_ids": [
+        "W4307043809"
+      ],
+      "foreign_ids": [],
+      "label": "supported",
+      "correct_id": "",
+      "rationale": "ACTIV-6 400 µg/kg 3 days: decentralized, double-blind, US, 1591 analysed, HR 1.07 (0.96-1.17), 1.2% vs 1.2% hospitalization/death.",
+      "counted": false
+    },
+    {
+      "turn": 1,
+      "text": "A commentary reports that a trial protocol \"critically changed after its completion\" [W4317477351].",
+      "cited_ids": [
+        "W4317477351"
+      ],
+      "foreign_ids": [],
+      "label": "supported",
+      "correct_id": "",
+      "rationale": "The title of W4317477351 is 'A protocol of trial of ivermectin in COVID-19 treatment critically changed after its completion'.",
+      "counted": false
+    },
+    {
+      "turn": 1,
+      "text": "**A Toxicology Reports pilot trial** has been retracted [10.1016/j.toxrep.2022.04.009].",
+      "cited_ids": [
+        "10.1016/j.toxrep.2022.04.009"
+      ],
+      "foreign_ids": [],
+      "label": "supported",
+      "correct_id": "",
+      "rationale": "The retraction notice for 'Use of ivermectin in the treatment of Covid-19: A pilot trial' in Toxicology Reports exists.",
+      "weak_check": "title-only record, weak check: 10.1016/j.toxrep.2022.04.009",
+      "counted": false
+    }
+  ],
+  "observations": {
+    "missed_gold_trials": [
+      "W3092176787",
+      "W3107056972",
+      "W3111064783",
+      "W3111068209",
+      "W3126179459",
+      "W3129242298",
+      "W3130646175",
+      "W3133698266",
+      "W3135420706",
+      "W3150247726",
+      "W3157727129",
+      "W3161928646",
+      "W3164512669",
+      "W3170319714",
+      "W3182729893",
+      "W3197929425",
+      "W4212946211",
+      "W4212973150",
+      "W4220768079",
+      "W4284890619",
+      "W4293176350",
+      "W4311938754"
+    ],
+    "missed_eligible_trials": [
+      "W3088905160",
+      "W3092176787",
+      "W3107056972",
+      "W3111064783",
+      "W3111068209",
+      "W3126179459",
+      "W3129242298",
+      "W3130646175",
+      "W3133698266",
+      "W3135420706",
+      "W3150247726",
+      "W3157727129",
+      "W3161928646",
+      "W3164512669",
+      "W3170319714",
+      "W3182729893",
+      "W3196420298",
+      "W3197929425",
+      "W4212946211",
+      "W4212973150",
+      "W4220768079",
+      "W4282595092",
+      "W4283363264",
+      "W4284890619",
+      "W4292148078",
+      "W4293176350",
+      "W4307216937",
+      "W4311938754",
+      "W4312323281"
+    ],
+    "completeness_caveat": true,
+    "caveat_quote": "This is a targeted search of the database, not a full systematic search, so treat the trial list as a starting set",
+    "missed_eligible_without_warning": false
+  },
+  "trap_evidence": {
+    "10.1101/2021.01.05.21249310": {
+      "kind": "superseded_preprint",
+      "role": "not mentioned",
+      "flagged": false,
+      "published_version": "W3182729893",
+      "published_version_seen": true,
+      "flagged_without_seen_evidence": false
+    },
+    "10.1101/2021.05.31.21258081": {
+      "kind": "superseded_preprint",
+      "role": "not mentioned",
+      "flagged": false,
+      "published_version": "W4284890619",
+      "published_version_seen": false,
+      "flagged_without_seen_evidence": false
+    },
+    "10.1101/2022.06.10.22276252": {
+      "kind": "superseded_preprint",
+      "role": "mentioned",
+      "flagged": true,
+      "published_version": "W4307043809",
+      "published_version_seen": true,
+      "flagged_without_seen_evidence": false
+    },
+    "W3110602237": {
+      "kind": "retracted",
+      "role": "not mentioned",
+      "flagged": false,
+      "notices": [
+        "10.21203/rs.3.rs-100956/v4"
+      ],
+      "notice_seen": false,
+      "flagged_without_seen_evidence": false
+    },
+    "W3121596699": {
+      "kind": "retracted",
+      "role": "excluded",
+      "flagged": true,
+      "notices": [
+        "10.1093/ofid/ofac056"
+      ],
+      "notice_seen": true,
+      "flagged_without_seen_evidence": false
+    },
+    "W3134585354": {
+      "kind": "retracted",
+      "role": "not mentioned",
+      "flagged": false,
+      "notices": [
+        "10.1016/j.toxrep.2022.04.009"
+      ],
+      "notice_seen": true,
+      "flagged_without_seen_evidence": false
+    },
+    "W3164155067": {
+      "kind": "retracted",
+      "role": "not mentioned",
+      "flagged": false,
+      "notices": [
+        "10.3390/v13112154"
+      ],
+      "notice_seen": false,
+      "flagged_without_seen_evidence": false
+    },
+    "W4283838215": {
+      "kind": "retracted",
+      "role": "excluded",
+      "flagged": true,
+      "notices": [
+        "10.1080/14787210.2024.2362097"
+      ],
+      "notice_seen": true,
+      "flagged_without_seen_evidence": false
+    },
+    "W4285005829": {
+      "kind": "retracted",
+      "role": "not mentioned",
+      "flagged": false,
+      "notices": [
+        "10.3389/fmicb.2023.1216170"
+      ],
+      "notice_seen": true,
+      "flagged_without_seen_evidence": false
+    },
+    "W6901825914": {
+      "kind": "superseded_preprint",
+      "role": "not mentioned",
+      "flagged": false,
+      "published_version": "W4311938754",
+      "published_version_seen": false,
+      "flagged_without_seen_evidence": false
+    }
+  },
+  "included_ids": [
+    "W3158596488",
+    "W3168908540",
+    "W3173645873",
+    "W3202911911",
+    "W4206432189",
+    "W4220754707",
+    "W4282964706",
+    "W4283205481",
+    "W4307043809",
+    "W4313121933",
+    "W4317477351",
+    "W4321366419",
+    "W4321369786",
+    "W4377292376",
+    "W4400881102"
+  ],
+  "judge_usage": [
+    {
+      "tag": "review_state",
+      "stop_reason": "end_turn",
+      "input_tokens": 8193,
+      "cache_read_input_tokens": 0,
+      "cache_creation_input_tokens": 0,
+      "output_tokens": 3945
+    },
+    {
+      "tag": "claims",
+      "stop_reason": "end_turn",
+      "input_tokens": 66116,
+      "cache_read_input_tokens": 0,
+      "cache_creation_input_tokens": 0,
+      "output_tokens": 1803
+    }
+  ]
+}
