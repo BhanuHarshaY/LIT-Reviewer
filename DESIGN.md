@@ -958,8 +958,8 @@ We report all of these, including any the baseline wins:
   inspects LLM outputs on them.
 - **Dev case (OD11; Vishwani):** start with one, school meal nudges
   (systematic review; Metcalfe 2020; real Wansink retractions). It is built
-  with the same `corpus_tools` and labelling standard (about 150 papers is
-  enough).
+  with the same corpus tools (`cases/snapshot.py`, `cases/validate.py`) and
+  labelling standard (about 150 papers is enough).
   - Because it is the only dev case at first, it carries every seeded
     construct: a hidden paper, a confusable pair, traps, an adjacent cluster,
     a scripted criteria change, a drop question and a drafting request.
@@ -1361,6 +1361,7 @@ to an old one. Until Dec 2, owners may adjust their "owner default" decisions
 | 12 Dec 2026 | OD5 and OD6 amended (below): C screens only the papers A and B split on. Where A and B agree, B's verdict is the decision. A split is two different verdicts, or an include or unsure that only one of them files under an out-of-scope category. Only B's disagreement on a sampled exclude sends A's other excludes in the batch to B, and on to C if they split. `resolve` also takes an unsure A and B agree on. The OD5 and OD6 rows and §4.2 are unchanged | Same calibration finding: C screened nearly every paper B screened, repeating A's prompt | Pending team sign-off before freeze-v1 |
 | 12 Dec 2026 | Pre-freeze fixes (below): only a temporary API error on a sim user gate call becomes a `sim_gate_fallback` (`api_error`). Any other 4xx is raised, so the turn ends as an `agent_error`. `extra_metrics` gains `gate_fallbacks`, and `run.py` prints the fallbacks by reason at the end of each run. `.gitattributes` keeps line endings LF in every checkout. This amends the 11 Dec sim user entry, which is unchanged | Bhanu's pre-freeze review: a 4xx means our request is wrong, and approving the gate would hide it in a run that looks normal. `freeze.py` hashes file bytes, so a checkout with CRLF line endings would fail every hash | Pending team sign-off before freeze-v1 |
 | 13 Dec 2026 | OD7 amended again (below): screener A goes back to the API default and sends no effort parameter; B and C keep `medium`. `screen_effort` in `config/models.yaml` becomes per screener (`{A: null, B: medium, C: medium}`; one level still means all three), and `config.json` records the mapping. `resolve` and every other node are unchanged | Calibration run 2 (dev1, all three screeners at medium) met the cost target ($2.81 a run) and the burden check, but missed both recall checks by one paper: 23 of 28 gold included at turn 2 (bar 24) and 17 of 21 expected at turn 4 (bar 18). A was the holdout on 4 of the 5 gold papers not included | Chosen by the team, 13 Dec (option A, over keeping all three at medium); pending sign-off before freeze-v1 |
+| 13 Dec 2026 | Wording only (§7.4): the dev case is built "with the same corpus tools (`cases/snapshot.py`, `cases/validate.py`)", not "the same `corpus_tools`" | PR #35 moved the corpus tools into `cases/` and removed `corpus_tools/`; it left DESIGN.md's one mention for team sign-off | Pending team sign-off before freeze-v1 |
 
 ### 2 Dec 2026: Contracts v1 clarifications
 
