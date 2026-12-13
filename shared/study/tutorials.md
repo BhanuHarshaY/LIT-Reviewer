@@ -15,9 +15,10 @@ difference is the approval cards.
 
 ## Baseline: chat view tour (about 75 more seconds)
 
-Show this before the session, on a screenshot of an earlier baseline chat (or the pilot's), so both tours
-come before the timer starts. It names only what is on the screen: task advice comes from the protocol.md
-briefing, which both systems get.
+Show this before the session, on the screenshot saved from the interface pilot's baseline session on the dev
+case (moderator checklist), so both tours come before the timer starts. Never use a screenshot of a study
+session: it would show a test case's papers and another participant's words. The tour names only what is on
+the screen: task advice comes from the protocol.md briefing, which both systems get.
 
 > The assistant searches a fixed collection of papers and writes a report, citing papers by their id in
 > square brackets. It works on its own between your messages, so a reply can take a minute or two. While it
@@ -29,11 +30,13 @@ briefing, which both systems get.
 Show this before the session, on the app's **Gate preview** page (sidebar → View → Gate preview). It shows
 sample cards and costs nothing.
 
-> This assistant stops twice to ask for your approval, on cards like these.
+> This assistant stops to ask for your approval on cards like these: first on its plan, then on the papers
+> it found. When a message of yours changes your criteria, it asks again.
 >
 > **First card: the plan.** It lists the criteria it will screen with, the topic categories (untick one to
 > put it out of scope), and the searches it will run. You can edit any row, or press **Approve** to let it go
-> ahead. **Send edits** sends your changes, and it will show you a revised plan.
+> ahead. **Send edits** sends your changes. If you changed a criterion, it shows you the revised plan to
+> approve; other changes go ahead without another card.
 >
 > **Second card: the paper set and outline.** Papers are grouped as included, needs your call, status flags,
 > outside your scope and excluded, each with the reason and a quote. Change a paper's verdict to move it.

@@ -140,6 +140,28 @@ class TestFakeSession(unittest.TestCase):
         self.assertEqual(users[1]["text"], WHY)
         self.assertTrue(turn_activity(session.activity, 1))              # tool calls reached the feed
 
+    def test_a_failed_run_is_recorded_as_an_error(self):
+        """run_session records an agent failure and returns ok=False instead of raising: the page must not
+        show it as saved, and study.json says ended: error."""
+        with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as d:
+            run_dir = Path(d) / "run"
+
+            def failing(case_name, mode, agent_name, **kw):
+                run_dir.mkdir()
+                kw["user_factory"](mode, kw["case"], None, kw["models"], mock.Mock(run_dir=run_dir))
+                kw["on_event"]({"type": "error", "error_type": "APIConnectionError", "message": "Connection error."})
+                return run.RunResult(ok=False, run_dir=run_dir, config={}, reward={})
+
+            session = UISession("_toy", "baseline", FAKE, run_session=failing, study_session=1).start()
+            item = next_item(session)
+            session._thread.join(timeout=30)
+            study = json.loads((run_dir / "study.json").read_text(encoding="utf-8"))
+        self.assertEqual((item["kind"], item["ok"], item["error"], item["aborted"]), ("finished", False, None, None))
+        self.assertEqual(item["failed"], "APIConnectionError: Connection error.")
+        self.assertEqual(study["ended"], "error")
+        session.result = run.RunResult(ok=False, run_dir=run_dir, config={"stopped_by_cost": True}, reward={})
+        self.assertIn("cost limit", session.failure())
+
     def test_stop_mid_gate_is_an_aborted_run(self):
         with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as d, \
                 mock.patch.object(run, "RUNS_DIR", Path(d)):

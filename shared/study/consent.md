@@ -1,6 +1,6 @@
 # Consent form: literature-review assistant study (CS 6983, Team 6)
 
-**DRAFT.** Contacts are still to be decided (marked TBD). The course does not require an ethics review for this study.
+**DRAFT.** Contacts are still to be decided (marked TBD), and the 9 pm withdrawal time is a proposal. The course does not require an ethics review for this study.
 
 ## What this study is
 
@@ -27,11 +27,11 @@ All records use a participant code (for example `P2`) and no name, email or othe
 name appears only on this form and on the list that matches names to codes. Both are kept on paper or on a
 team member's computer, apart from the data, and never go online.
 
-**The coded records will be public.** Our course project's code repository is public on GitHub. On the day of
-your sessions we add the coded records (chat, questionnaire answers and interview notes) to it, and anyone
-can read them. Before we add them, we read them and remove anything that could identify you, such as names
-of people, your lab or university, or the title of your own work. Your words may also be quoted, without your
-name, in our course report.
+**The coded records will be public.** Our course project's code repository is public on GitHub. After 9 pm on
+the day of your sessions, we add the coded records (chat, questionnaire answers and interview notes) to it,
+and anyone can read them. Before we add them, we read them and remove anything that could identify you, such
+as names of people, your lab or university, or the title of your own work. Your words may also be quoted,
+without your name, in our course report.
 
 Your messages are sent to an AI model provider (Anthropic) to run the assistant. Please don't type personal
 or confidential information into the chat.
@@ -41,7 +41,7 @@ or confidential information into the chat.
 - Taking part is voluntary. It does not affect your grades or your relationship with anyone on the team or
   the course staff.
 - You can skip any question, take a break, or stop at any time without giving a reason.
-- You can withdraw until the end of the day of your sessions, before your records are added to the public
+- You can withdraw until 9 pm on the day of your sessions, before your records are added to the public
   repository: tell the moderator, or give your participant code to [contact: TBD]. We then delete your
   records. **Once they are public, they can't be fully removed**, because the repository keeps their history
   and others may have copied them.

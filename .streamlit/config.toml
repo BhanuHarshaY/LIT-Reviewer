@@ -1,5 +1,8 @@
 # Streamlit settings for harness/ui/app.py (read from the working directory, /app in Docker).
 # Nothing goes to external systems: no usage statistics, no browser auto-open.
+# No server.address here: in Docker the app must listen on the container's own interfaces, and compose
+# publishes it on 127.0.0.1 only. A native launch passes --server.address 127.0.0.1 instead
+# (shared/study/moderator_checklist.md); without it, anyone on the same network could open a session.
 [browser]
 gatherUsageStats = false   # no usage statistics from user-study sessions
 serverAddress = "localhost"
