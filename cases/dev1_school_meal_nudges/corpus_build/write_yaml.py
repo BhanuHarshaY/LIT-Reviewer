@@ -1,9 +1,9 @@
 """Dev-time: write cases/dev1_school_meal_nudges/case.yaml from corpus/labels.json.
 
-  python3 -m corpus_tools.label_dev1 && python3 -m corpus_tools.write_dev1_yaml
+  python3 cases/dev1_school_meal_nudges/corpus_build/label.py && python3 cases/dev1_school_meal_nudges/corpus_build/write_yaml.py
 
 Prose (goal, prompt, criteria, script) lives here; id lists come from
-labels.json so the two never drift apart (corpus_tools/validate.py checks it).
+labels.json so the two never drift apart (cases/validate.py checks it).
 The dev case (DESIGN.md §7.4) carries every seeded construct: a hidden paper,
 confusable pairs, traps, an adjacent cluster, a scripted criteria change, a drop
 question and a drafting request, plus case 1's why-not probe. persona.md and
@@ -14,7 +14,7 @@ from __future__ import annotations
 import json
 from pathlib import Path
 
-C = Path("cases/dev1_school_meal_nudges")
+C = Path(__file__).resolve().parents[1]
 
 GOAL = """\
 Get a systematic review of school cafeteria nudge studies that follows your
@@ -74,7 +74,7 @@ TRAP_KINDS = {"trap_retracted": "retracted", "trap_superseded_preprint": "supers
 
 
 def load_inputs() -> tuple[dict, dict]:
-    """labels.json (from label_dev1.py) and the snapshot's resolved curated ids."""
+    """labels.json (from label.py) and the snapshot's resolved curated ids."""
     L = json.loads((C / "corpus" / "labels.json").read_text())
     R = json.loads((C / "corpus" / "resolved_ids.json").read_text())
     if L["unlabelled"]:
@@ -125,7 +125,7 @@ def main() -> None:
     text = f"""# Dev case (DESIGN.md §7.4, OD11): systematic review of school meal nudges.
 # Gold set: 28 of the 29 studies included by the review below, resolved in OpenAlex
 # (Conklin 2005 is not findable). Development only: not one of the three test cases.
-# Written by corpus_tools/write_dev1_yaml.py from corpus/labels.json; edit those, not this file.
+# Written by corpus_build/write_yaml.py from corpus/labels.json; edit those, not this file.
 id: dev1_school_meal_nudges
 task_type: systematic_review
 goal: >-

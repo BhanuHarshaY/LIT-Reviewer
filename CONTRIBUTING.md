@@ -63,7 +63,7 @@ Use the part of the repo you changed:
 | `tools` | `harness/tools/mock_search.py` |
 | `metrics` | `harness/metrics/` |
 | `survey` | `harness/survey/` |
-| `corpus` | `corpus_tools/` |
+| `corpus` | `cases/snapshot.py`, `cases/validate.py` |
 | `case1`, `case2`, `case3`, `toy` | Everything inside one case folder, plus its runs |
 | `dev1`, `dev2`, `dev3` | Everything inside one development case folder (DESIGN.md §7.4), plus its runs: `dev1` is the first dev case (school meal nudges), `dev2` and `dev3` are for dev cases added later |
 | `shared` | `shared/` |
@@ -131,4 +131,4 @@ data(case1): add 5 final baseline runs and summary
 - [ ] `harness/agents/baseline_prompt.md` is unchanged. It is frozen after the first committed run.
 - [ ] Final runs go in `runs/<case>/`. A pilot that a `REJECTED.md` cites goes in `runs/pilots/<case>/<variant>/` and is committed. Scratch runs go in `runs/_pilots/` (gitignored).
 - [ ] Paid commands (`harness.run`, `harness.metrics.score`) were agreed with the team first.
-- [ ] Corpus files under `cases/*/corpus/` change only through `corpus_tools/`, never by hand.
+- [ ] Corpus files under `cases/*/corpus/` change only through `cases/snapshot.py` and the case's `corpus_build/` scripts, never by hand.

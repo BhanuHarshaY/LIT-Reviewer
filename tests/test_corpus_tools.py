@@ -1,4 +1,4 @@
-"""corpus_tools: Semantic Scholar abstract fallback helpers, Crossref notices and validate's new checks (no network)."""
+"""Corpus tools (cases/snapshot.py, cases/validate.py): Semantic Scholar abstract fallback helpers, Crossref notices and validate's new checks (no network)."""
 import json
 import tempfile
 import unittest
@@ -7,7 +7,7 @@ from unittest import mock
 
 import yaml
 
-from corpus_tools import snapshot, validate
+from cases import snapshot, validate
 
 
 class TestAbstractFallback(unittest.TestCase):

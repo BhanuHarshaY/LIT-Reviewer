@@ -1,6 +1,6 @@
 # Case 2: related-work section (when people rely on algorithms vs human judgment).
 # Gold set: the source paper's references on that topic, resolved in OpenAlex (corpus/labels.json).
-# Written by build/write_yaml.py from corpus/labels.json; edit those, not this file.
+# Written by corpus_build/write_yaml.py from corpus/labels.json; edit those, not this file.
 id: case2_related_work
 task_type: related_work
 search_ranking: bm25_citations   # BM25 plus a small log-citations boost (harness/tools/mock_search.py)

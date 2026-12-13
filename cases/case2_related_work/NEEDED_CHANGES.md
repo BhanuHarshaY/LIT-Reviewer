@@ -2,12 +2,12 @@
 
 | Change | Where | Status |
 |---|---|---|
-| Spec field `hidden_from_search` (list of curated labels). The build fails if a label doesn't resolve or if no searchable paper references the hidden one. | `corpus_tools/snapshot.py` | applied |
-| validate checks that every hidden paper is referenced by at least one searchable paper, and prints the count | `corpus_tools/validate.py` | applied |
+| Spec field `hidden_from_search` (list of curated labels). The build fails if a label doesn't resolve or if no searchable paper references the hidden one. | `cases/snapshot.py` | applied |
+| validate checks that every hidden paper is referenced by at least one searchable paper, and prints the count | `cases/validate.py` | applied |
 | Every claim citing a `pairs` paper is judged (no cap since v2; those outside the sample get a second judge call) and counts toward `bd_misattribution`; pair papers come first in the judge's context; `judgments.json` lists them under `pair_claims` | `harness/metrics/core.py`, `score.py` | applied |
 | v2: a "misattributed" label without a valid `correct_id` gets one re-judge, then counts as unsupported; claims citing title-only records are marked `weak_check`; optional `observe_key_papers_at_turn` observation | `harness/metrics/core.py`, `score.py`, `judge.py` | applied |
 | A preprint and its journal version (`report_of`) are the same paper, so "misattributed" to another version counts as supported | `harness/metrics/core.py`, `score.py` | applied |
-| Spec option `abstract_fallback: "semanticscholar"`, frozen in `corpus/s2_abstracts.json` | `corpus_tools/snapshot.py` | applied |
+| Spec option `abstract_fallback: "semanticscholar"`, frozen in `corpus/s2_abstracts.json` | `cases/snapshot.py` | applied |
 | Per-case `search_ranking: bm25 \| bm25_citations` (default `bm25`), recorded in `config.json`. Case 2 uses `bm25_citations`. | `harness/tools/mock_search.py`, `run.py`, `score.py`, `agents/baseline.py` | applied (replaces the author-name search idea) |
 
 Also applied:

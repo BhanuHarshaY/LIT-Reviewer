@@ -1,11 +1,11 @@
-"""Dev-time: label the case 2 corpus. Run after corpus_tools/snapshot.py.
+"""Dev-time: label the case 2 corpus. Run after cases/snapshot.py.
 
-  python3 cases/case2_related_work/build/label.py
+  python3 cases/case2_related_work/corpus_build/label.py
 
 Writes corpus/labels.json: every paper's label, a one-line reason, and an
 `unsure` flag for decisions a second person should check. Prints the unsure
 labels and a fixed-seed random sample of 15 for spot-checking. case.yaml's id
-lists are written from labels.json by build/write_yaml.py.
+lists are written from labels.json by corpus_build/write_yaml.py.
 
 Gold source: Castelo, Bos & Lehmann 2019 (J Marketing Research 56:809). Gold
 is the subset of its references about relying on algorithms, statistical

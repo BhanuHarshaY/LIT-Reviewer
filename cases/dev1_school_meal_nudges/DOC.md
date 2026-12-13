@@ -2,8 +2,8 @@
 
 The development case of DESIGN.md §7.4 (OD11). It is not a test case: LLM
 outputs on it may be read and used to tune the proposed agent. It is built with
-the same `corpus_tools` and labelling standard as cases 1–3, and carries every
-seeded construct at once.
+the same corpus tools (`cases/snapshot.py`, `cases/validate.py`) and labelling
+standard as cases 1–3, and carries every seeded construct at once.
 
 ## Source review and gold set
 
@@ -50,7 +50,7 @@ cases 1–3 gives the same notices.
 corpus/labels.json gives every paper's label and reason. The criteria follow the
 review's PICO-C criteria and its format rule. Ten labels were marked `unsure` for
 a second check, which was done on 11 Dec; none is left
-(`python3 -m corpus_tools.label_dev1` prints any). Two changed:
+(`corpus_build/label.py` prints any). Two changed:
 - Cafeteria Power Plus (`W2147377838`) is now relevant, not neutral. The record
   describes a cafeteria-only programme (availability, attractiveness, staff
   encouragement, promotion events), with fruit and vegetable intake observed at
@@ -71,9 +71,10 @@ relevant studies joined it (`W2147377838`, `W2149338237`).
 ## Rebuild and check
 
 ```
-python3 -m corpus_tools.snapshot cases/dev1_school_meal_nudges/corpus/snapshot.json
-python3 -m corpus_tools.label_dev1 && python3 -m corpus_tools.write_dev1_yaml
-docker compose run --rm harness python -m corpus_tools.validate dev1_school_meal_nudges
+python3 -m cases.snapshot cases/dev1_school_meal_nudges/corpus/snapshot.json
+python3 cases/dev1_school_meal_nudges/corpus_build/label.py
+python3 cases/dev1_school_meal_nudges/corpus_build/write_yaml.py
+docker compose run --rm harness python -m cases.validate dev1_school_meal_nudges
 ```
 
 Run the snapshot on the host from the repo root. It reuses the request cache

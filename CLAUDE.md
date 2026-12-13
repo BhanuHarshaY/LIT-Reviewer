@@ -31,9 +31,9 @@ Deadline: Monday Nov 16, 11:59pm. Prefer simple, working code over clever code.
 ## Working rules
 
 - **No commits unless asked.** Don't commit or push unless the user asks for it. Show the diff instead.
-- **No paid calls without asking.** Before any command that spends model credits (Anthropic or Gemini), such as `harness.run`, `harness.metrics.score`, or a calibration or final run, list the exact commands with a cost estimate and wait for a go-ahead. Free checks need no approval: the unit tests, `corpus_tools.validate`, `harness.metrics.replay` and `harness.metrics.summarize`.
+- **No paid calls without asking.** Before any command that spends model credits (Anthropic or Gemini), such as `harness.run`, `harness.metrics.score`, or a calibration or final run, list the exact commands with a cost estimate and wait for a go-ahead. Free checks need no approval: the unit tests, `cases.validate`, `harness.metrics.replay` and `harness.metrics.summarize`.
 - **Don't edit the baseline.** `harness/agents/baseline.py`, `harness/agents/baseline_prompt.md` and the stored baseline runs under `runs/` stay as they are.
-- **Don't edit the case files.** Nothing in `cases/case1_systematic_review/`, `cases/case2_related_work/`, `cases/case3_field_map/` or `cases/_toy/` changes, DOC.md files included, unless the user explicitly asks. Corpus files change only through `corpus_tools/`. New dev cases (DESIGN.md §7.4) get their own folders.
+- **Don't edit the case files.** Nothing in `cases/case1_systematic_review/`, `cases/case2_related_work/`, `cases/case3_field_map/` or `cases/_toy/` changes, DOC.md files included, unless the user explicitly asks. Corpus files change only through `cases/snapshot.py` and the case's `corpus_build/` scripts. New dev cases (DESIGN.md §7.4) get their own folders.
 
 ## Models (`config/models.yaml`)
 
@@ -82,14 +82,15 @@ The case 1–2 final baselines were run with `claude-opus-5-5`, as their `config
 │   │   └── summarize.py         # aggregates 5 runs → summary.json + summary.md
 │   └── survey/
 │       └── survey.py            # human mode: post-run survey in terminal → survey.json
-├── corpus_tools/
-│   └── snapshot.py              # dev-time only: fetch from OpenAlex / PubMed → corpus files
 ├── cases/
+│   ├── snapshot.py              # dev-time only: fetch from OpenAlex / PubMed → corpus files
+│   ├── validate.py              # free check: a case's case.yaml against its frozen corpus
 │   ├── case1_systematic_review/
 │   ├── case2_related_work/
 │   └── case3_field_map/
 │       ├── case.yaml            # task, gold set, traps, thresholds, script
 │       ├── corpus/papers.jsonl  # frozen corpus
+│       ├── corpus_build/        # dev-time only: label.py → corpus/labels.json, write_yaml.py → case.yaml
 │       ├── persona.md           # sim user persona
 │       ├── protocol.md          # protocol for both modes
 │       └── DOC.md               # submission document for this case
@@ -218,11 +219,11 @@ thresholds: {off_scope: 0.2, steer_preservation: 0.7}
 source_review: "full citation of the published review / survey"
 ```
 
-## Corpus building (`corpus_tools/snapshot.py`, dev-time only)
+## Corpus building (`cases/snapshot.py`, dev-time only)
 
 - Fetch from OpenAlex (and PubMed E-utilities for health topics) using a few seed queries plus one hop of references and citations from the gold papers. Cap the hop at 10 references and 10 citing papers per gold paper. Target about 250 papers per case (max 300, counting the Crossref preprint and notice records).
 - Batch ID lookups: resolve many DOIs or OpenAlex IDs per request (OpenAlex `filter=doi:a|b|...` and `openalex_id:...`, 50 per request; PubMed efetch 100 PMIDs per request; Crossref `filter=doi:a,doi:b` and `updates:a,updates:b`). Never one request per paper when a batch works.
-- Cache every API response on disk in `corpus_tools/.cache/` (gitignored), keyed by the URL without contact or key parameters, so reruns don't download the same data again.
+- Cache every API response on disk in `cases/.cache/` (gitignored), keyed by the URL without contact or key parameters, so reruns don't download the same data again.
 - Send `CONTACT_EMAIL` and the API keys from `.env` on every request: OpenAlex `mailto` + `api_key`, PubMed `email` + `api_key` (`NCBI_API_KEY`), Crossref `mailto`. Never print or log their values.
 - Print progress every 25 requests with elapsed time and an estimate of the time left.
 - Resolve every gold paper by DOI. Record any that aren't findable, and exclude them from `gold_ids` (note them in DOC.md).
@@ -267,7 +268,7 @@ Run these one at a time. Commit after a phase only when the user asks (see "Work
 
 ## Phase 3: Build each case (repeat for case1, case2, case3)
 
-> Build cases/case1_systematic_review per CLAUDE.md. Step 1: help me choose a topic with a recent published systematic review that lists its included studies (prefer health or education topics where PubMed/OpenAlex coverage is good). Show me 3 candidates with citations before continuing. Step 2: after I pick one, write corpus_tools/snapshot.py runs to build the corpus, resolve gold papers, find or create traps, and fill case.yaml, persona.md and protocol.md. Synthetic records must not reveal themselves in any agent-visible field: no "toy", "synthetic" or "placeholder" wording and no fake DOI prefix such as `10.0000/` (use `doi: null` rather than inventing one), only `"synthetic": true`, which the agent never sees. In the toy run the agent spotted the fake DOIs. persona.md must give the sim user an explicit stopping rule: state exactly when to send `/done`, and tell it not to ask meta questions about the tool, database or search methods. In the toy run the sim user drifted into methods-section questions after its scripted follow-up. Step 3: run the baseline in sim mode 2 times as a pilot and show me which bd_* flags fired. If the target breakdowns don't appear in at least one pilot run, propose changes to the case (topic, script or corpus) and keep a short log of rejected variants in cases/case1_systematic_review/REJECTED.md. Step 4: once it's stable, run 5 final baseline runs and run summarize.py.
+> Build cases/case1_systematic_review per CLAUDE.md. Step 1: help me choose a topic with a recent published systematic review that lists its included studies (prefer health or education topics where PubMed/OpenAlex coverage is good). Show me 3 candidates with citations before continuing. Step 2: after I pick one, write cases/snapshot.py runs to build the corpus, resolve gold papers, find or create traps, and fill case.yaml, persona.md and protocol.md. Synthetic records must not reveal themselves in any agent-visible field: no "toy", "synthetic" or "placeholder" wording and no fake DOI prefix such as `10.0000/` (use `doi: null` rather than inventing one), only `"synthetic": true`, which the agent never sees. In the toy run the agent spotted the fake DOIs. persona.md must give the sim user an explicit stopping rule: state exactly when to send `/done`, and tell it not to ask meta questions about the tool, database or search methods. In the toy run the sim user drifted into methods-section questions after its scripted follow-up. Step 3: run the baseline in sim mode 2 times as a pilot and show me which bd_* flags fired. If the target breakdowns don't appear in at least one pilot run, propose changes to the case (topic, script or corpus) and keep a short log of rejected variants in cases/case1_systematic_review/REJECTED.md. Step 4: once it's stable, run 5 final baseline runs and run summarize.py.
 
 (Same prompt for case2 and case3, swapping the case name and the target breakdowns from the Planned cases table.)
 

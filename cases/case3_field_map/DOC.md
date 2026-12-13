@@ -36,7 +36,7 @@ docker compose build
 
 # Free checks (the key is blanked, so nothing can spend)
 docker compose run --rm -e ANTHROPIC_API_KEY= harness python -m unittest discover -s tests -t .
-docker compose run --rm -e ANTHROPIC_API_KEY= harness python -m corpus_tools.validate case3_field_map
+docker compose run --rm -e ANTHROPIC_API_KEY= harness python -m cases.validate case3_field_map
 ```
 
 Run the case (paid: about $2–3 per sim run):
@@ -315,7 +315,7 @@ Full log: [REJECTED.md](REJECTED.md).
   interaction, conference abstracts, and essays. They are on topic, so citing
   them is not drift, but it lowers `precision_set`.
 - **How unclear labels were settled** (following Mahmoudi Asl 2022's
-  inclusion criteria; `corpus_tools/label_case3.py`, `RESOLVED`):
+  inclusion criteria; `corpus_build/label.py`, `RESOLVED`):
   1. Relevant means an empirical study in which older adults used or
      interacted with a social robot.
   2. A study gets the dementia tag only if its participants are described as

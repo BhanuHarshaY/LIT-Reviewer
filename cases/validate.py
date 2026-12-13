@@ -1,6 +1,6 @@
 """Check a case's case.yaml against its frozen corpus. Free (no API calls).
 
-  docker compose run --rm harness python -m corpus_tools.validate case1_systematic_review
+  docker compose run --rm harness python -m cases.validate case1_systematic_review
 
 Fails (exit 1) on any problem:
 - every id in gold/key/relevant/off_scope/traps/post_change lists exists in the corpus

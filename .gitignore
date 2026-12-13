@@ -9,7 +9,7 @@ venv/
 .pytest_cache/
 AGENTS.md
 runs/_pilots/
-corpus_tools/.cache/
+cases/.cache/
 # LangGraph checkpoints: a cache, not the record (log.jsonl is)
 runs/**/checkpoints.sqlite*
 runs/_toy/

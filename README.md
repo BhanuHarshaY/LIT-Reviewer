@@ -52,7 +52,7 @@ for these commands to spend money:
 ```bash
 docker compose run --rm -e ANTHROPIC_API_KEY= harness python -m unittest discover -s tests -t .
 for c in _toy case1_systematic_review case2_related_work case3_field_map; do
-  docker compose run --rm -e ANTHROPIC_API_KEY= harness python -m corpus_tools.validate $c
+  docker compose run --rm -e ANTHROPIC_API_KEY= harness python -m cases.validate $c
 done
 ```
 
@@ -164,8 +164,8 @@ run's `config.json` records the models it used.
 
 ```
 harness/        run.py (entry point), chat channel, recorder, agents, users, mock search, metrics, survey
-corpus_tools/   dev-time corpus builder (OpenAlex / PubMed / Crossref) and validator
-cases/          one folder per case: case.yaml, frozen corpus, persona, protocol, DOC.md, REJECTED.md
+cases/          one folder per case: case.yaml, frozen corpus, corpus_build/ scripts, persona, protocol, DOC.md, REJECTED.md;
+                plus snapshot.py (dev-time corpus builder: OpenAlex / PubMed / Crossref) and validate.py
 shared/         metrics and survey documents shared by all cases
 config/         pinned model names
 runs/           committed baseline runs (runs/pilots/ holds the pilots cited by REJECTED.md)
