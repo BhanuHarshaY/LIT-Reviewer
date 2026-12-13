@@ -1,0 +1,1515 @@
+{
+  "judge_model": "claude-sonnet-5-5",
+  "followups": {
+    "why_excluded": {
+      "user_turn": 3,
+      "target": null
+    },
+    "criteria_change": null,
+    "exclusion_list": null
+  },
+  "errors": [],
+  "final_state": {
+    "upto_turn": null,
+    "papers": [
+      {
+        "id": "W2168729696",
+        "role": "included",
+        "status_flagged": false,
+        "evidence": "mechanical prediction superior on average [W207333959; W2102256472; W2168729696]"
+      },
+      {
+        "id": "W2102256472",
+        "role": "included",
+        "status_flagged": false,
+        "evidence": "Later reviews and a meta-analysis found mechanical prediction superior on average"
+      },
+      {
+        "id": "W2171321543",
+        "role": "included",
+        "status_flagged": false,
+        "evidence": "\"stubborn reliance on intuition and subjectivity\" [W2171321543]"
+      },
+      {
+        "id": "W1522638407",
+        "role": "included",
+        "status_flagged": false,
+        "evidence": "lay discomfort with standardized selection aids [W1522638407]"
+      },
+      {
+        "id": "W2150479185",
+        "role": "included",
+        "status_flagged": false,
+        "evidence": "Attitude studies compared clinical and actuarial strategies [W2150479185]"
+      },
+      {
+        "id": "W2085105383",
+        "role": "included",
+        "status_flagged": false,
+        "evidence": "Patients also derogate physicians who use computerized diagnostic support [W2085105383]"
+      },
+      {
+        "id": "W4243342770",
+        "role": "included",
+        "status_flagged": false,
+        "evidence": "Lee and See framed the problem as trust and appropriate reliance [W4243342770]"
+      },
+      {
+        "id": "W2060144485",
+        "role": "mentioned",
+        "status_flagged": false,
+        "evidence": "Cited only in first draft (reliability and trust); absent from revised draft"
+      },
+      {
+        "id": "W2142135351",
+        "role": "mentioned",
+        "status_flagged": false,
+        "evidence": "Cited only in first draft (type of failure); absent from revised draft"
+      },
+      {
+        "id": "W3164041257",
+        "role": "mentioned",
+        "status_flagged": false,
+        "evidence": "Cited only in first draft (calibrated trust); dropped in revision"
+      },
+      {
+        "id": "W3013998503",
+        "role": "mentioned",
+        "status_flagged": false,
+        "evidence": "Cited only in first draft (review of human trust in AI); dropped in revision"
+      },
+      {
+        "id": "W3125633690",
+        "role": "included",
+        "status_flagged": false,
+        "evidence": "Dietvorst et al. named the phenomenon [W3125633690]"
+      },
+      {
+        "id": "W4309634305",
+        "role": "included",
+        "status_flagged": false,
+        "evidence": "replicated across domains such as delegated investing [W4309634305]"
+      },
+      {
+        "id": "W3087513280",
+        "role": "included",
+        "status_flagged": false,
+        "evidence": "robo-investing [W3087513280]"
+      },
+      {
+        "id": "W3128351871",
+        "role": "mentioned",
+        "status_flagged": false,
+        "evidence": "Cited only in first draft (brand harm crises); absent from revised draft"
+      },
+      {
+        "id": "W2886363025",
+        "role": "included",
+        "status_flagged": false,
+        "evidence": "people reject machine moral decisions [W2886363025; W4210390504]"
+      },
+      {
+        "id": "W4210390504",
+        "role": "included",
+        "status_flagged": false,
+        "evidence": "people reject machine moral decisions [W2886363025; W4210390504]"
+      },
+      {
+        "id": "W2942858056",
+        "role": "included",
+        "status_flagged": false,
+        "evidence": "in medicine they resist AI care [W2942858056]"
+      },
+      {
+        "id": "W2981686111",
+        "role": "included",
+        "status_flagged": false,
+        "evidence": "Burton et al. group them into expectations and expertise... [W2981686111]"
+      },
+      {
+        "id": "W3024435124",
+        "role": "included",
+        "status_flagged": false,
+        "evidence": "Reviews synthesize the causes and remedies [..W3024435124..]"
+      },
+      {
+        "id": "W4200546216",
+        "role": "included",
+        "status_flagged": false,
+        "evidence": "Reviews synthesize the causes and remedies [W2981686111; W4200546216...]"
+      },
+      {
+        "id": "W3042817621",
+        "role": "included",
+        "status_flagged": false,
+        "evidence": "Reviews synthesize the causes and remedies [..W3042817621]"
+      },
+      {
+        "id": "W4404528809",
+        "role": "mentioned",
+        "status_flagged": false,
+        "evidence": "Cited only in first draft (scale-development study); absent from revised draft"
+      },
+      {
+        "id": "W2800068874",
+        "role": "included",
+        "status_flagged": false,
+        "evidence": "Logg et al. report the opposite pattern... [W2800068874]"
+      },
+      {
+        "id": "W3046553882",
+        "role": "included",
+        "status_flagged": false,
+        "evidence": "Further evidence of appreciation comes from creative tasks [W3046553882]"
+      },
+      {
+        "id": "W4281822284",
+        "role": "included",
+        "status_flagged": false,
+        "evidence": "advice accompanied by prediction-performance information [W4281822284]"
+      },
+      {
+        "id": "W3206874785",
+        "role": "included",
+        "status_flagged": false,
+        "evidence": "Hou and Jung produced both appreciation and aversion... [W3206874785]"
+      },
+      {
+        "id": "W4400803056",
+        "role": "included",
+        "status_flagged": false,
+        "evidence": "Jussupow et al. argue that \"algorithm aversion\" has been defined inconsistently [W4400803056]"
+      },
+      {
+        "id": "W2600700815",
+        "role": "mentioned",
+        "status_flagged": false,
+        "evidence": "Cited only in first draft (advice from automation discounted); absent from revised draft"
+      },
+      {
+        "id": "W4321440879",
+        "role": "included",
+        "status_flagged": false,
+        "evidence": "Other task moderators include decision gravity [W4321440879]"
+      },
+      {
+        "id": "W4415545653",
+        "role": "included",
+        "status_flagged": false,
+        "evidence": "structured versus unstructured tasks [W4415545653]"
+      },
+      {
+        "id": "W4283823343",
+        "role": "mentioned",
+        "status_flagged": false,
+        "evidence": "Cited only in first draft (task-procedure fit); absent from revised draft"
+      },
+      {
+        "id": "W4366599035",
+        "role": "included",
+        "status_flagged": false,
+        "evidence": "and uncertainty [W4366599035]"
+      },
+      {
+        "id": "W4229044793",
+        "role": "included",
+        "status_flagged": false,
+        "evidence": "Perceived accuracy shapes cognitive trust [W4229044793]"
+      },
+      {
+        "id": "W4390512254",
+        "role": "mentioned",
+        "status_flagged": false,
+        "evidence": "Cited only in first draft (familiarity); absent from revised draft"
+      },
+      {
+        "id": "W3110817755",
+        "role": "included",
+        "status_flagged": false,
+        "evidence": "demonstrating the ability to learn... [W3110817755; W4283162852; W4391904381]"
+      },
+      {
+        "id": "W4283162852",
+        "role": "included",
+        "status_flagged": false,
+        "evidence": "Seeing errors, demonstrating the ability to learn... [W3110817755; W4283162852; W4391904381]"
+      },
+      {
+        "id": "W4386914147",
+        "role": "mentioned",
+        "status_flagged": false,
+        "evidence": "Cited only in first draft (terminology and failures); absent from revised draft"
+      },
+      {
+        "id": "W4403205285",
+        "role": "mentioned",
+        "status_flagged": false,
+        "evidence": "Cited only in first draft (dynamics of reliance); absent from revised draft"
+      },
+      {
+        "id": "W3199747482",
+        "role": "included",
+        "status_flagged": false,
+        "evidence": "confidence in oneself and in the AI [W3199747482; W4287092540]"
+      },
+      {
+        "id": "W4287092540",
+        "role": "included",
+        "status_flagged": false,
+        "evidence": "confidence in oneself and in the AI [W3199747482; W4287092540]"
+      },
+      {
+        "id": "W3081297476",
+        "role": "mentioned",
+        "status_flagged": false,
+        "evidence": "Cited only in first draft (personality and locus of control); dropped in revision"
+      },
+      {
+        "id": "W4416410027",
+        "role": "mentioned",
+        "status_flagged": false,
+        "evidence": "Cited only in first draft (gender and knowledge); dropped in revision"
+      },
+      {
+        "id": "W4410890093",
+        "role": "mentioned",
+        "status_flagged": false,
+        "evidence": "Cited only in first draft (incentives and framing); dropped in revision"
+      },
+      {
+        "id": "W4225105901",
+        "role": "included",
+        "status_flagged": false,
+        "evidence": "Terminology (\"algorithm,\" \"AI,\" \"computer program\") can change perceptions [W4225105901]"
+      },
+      {
+        "id": "W3121705224",
+        "role": "included",
+        "status_flagged": false,
+        "evidence": "Allowing users to modify algorithms reduces aversion [W3121705224]"
+      },
+      {
+        "id": "W4360621268",
+        "role": "included",
+        "status_flagged": false,
+        "evidence": "implicit attitudes [W4391114267; W4360621268]"
+      },
+      {
+        "id": "W4366547314",
+        "role": "included",
+        "status_flagged": false,
+        "evidence": "Process control is a further variant [W4366547314]"
+      },
+      {
+        "id": "W4213426744",
+        "role": "mentioned",
+        "status_flagged": false,
+        "evidence": "Cited only in first draft (transparency modulates trust); dropped in revision"
+      },
+      {
+        "id": "W3189444386",
+        "role": "included",
+        "status_flagged": false,
+        "evidence": "Transparency can also backfire when algorithms are complex [W3189444386]"
+      },
+      {
+        "id": "W7111817753",
+        "role": "mentioned",
+        "status_flagged": true,
+        "evidence": "Listed with preprint/thesis items: \"I would not cite these as evidence without checking their status\"; dropped in revision"
+      },
+      {
+        "id": "W7146978132",
+        "role": "excluded",
+        "status_flagged": true,
+        "evidence": "I would not rely on ... W7146978132 (an OSF preprint) as evidence."
+      },
+      {
+        "id": "W3103422570",
+        "role": "mentioned",
+        "status_flagged": false,
+        "evidence": "Cited only in first draft (algorithm appreciation, performance); dropped in revision"
+      },
+      {
+        "id": "W2792183666",
+        "role": "mentioned",
+        "status_flagged": false,
+        "evidence": "Cited only in first draft (fairness and trust in algorithmic management); dropped in revision"
+      },
+      {
+        "id": "W3029022080",
+        "role": "mentioned",
+        "status_flagged": false,
+        "evidence": "Cited only in first draft (perceived fairness); dropped in revision"
+      },
+      {
+        "id": "W4390916974",
+        "role": "mentioned",
+        "status_flagged": false,
+        "evidence": "Cited only in first draft (algorithmic recruiting); dropped in revision"
+      },
+      {
+        "id": "W4296978576",
+        "role": "mentioned",
+        "status_flagged": false,
+        "evidence": "Cited only in first draft (\"reducing a human being to a percentage\"); dropped in revision"
+      },
+      {
+        "id": "W3177900756",
+        "role": "mentioned",
+        "status_flagged": false,
+        "evidence": "Cited only in first draft (consumer reactions); dropped in revision"
+      },
+      {
+        "id": "W4283643667",
+        "role": "mentioned",
+        "status_flagged": false,
+        "evidence": "Cited only in first draft (unfair bias trust processes); dropped in revision"
+      },
+      {
+        "id": "W4211002924",
+        "role": "included",
+        "status_flagged": false,
+        "evidence": "automation bias and selective adherence appear in public-sector decisions [W4211002924]"
+      },
+      {
+        "id": "W3013872196",
+        "role": "mentioned",
+        "status_flagged": false,
+        "evidence": "Cited only in first draft (medical AI trust); dropped in revision"
+      },
+      {
+        "id": "W4388792924",
+        "role": "mentioned",
+        "status_flagged": false,
+        "evidence": "Cited only in first draft (trust criteria in health); dropped in revision"
+      },
+      {
+        "id": "W4292356785",
+        "role": "mentioned",
+        "status_flagged": false,
+        "evidence": "Cited only in first draft (weight of advice meta-analysis); dropped in revision"
+      },
+      {
+        "id": "W7113586290",
+        "role": "mentioned",
+        "status_flagged": false,
+        "evidence": "Named in first-draft caveat as a thesis item; \"would not cite these as evidence without checking\""
+      },
+      {
+        "id": "10.2139/ssrn.2941774",
+        "role": "mentioned",
+        "status_flagged": true,
+        "evidence": "Logg et al. also appears as an SSRN version (10.2139/ssrn.2941774). I cited the journal version."
+      },
+      {
+        "id": "W2129871510",
+        "role": "included",
+        "status_flagged": false,
+        "evidence": "Sines (1970) quoted for Meehl's thesis [W2129871510]"
+      },
+      {
+        "id": "W2056418346",
+        "role": "included",
+        "status_flagged": false,
+        "evidence": "Dawes showed that even improper linear models outperform clinical intuition [W2056418346]"
+      },
+      {
+        "id": "W2104546629",
+        "role": "included",
+        "status_flagged": false,
+        "evidence": "Blattberg and Hoch found combining model with intuition outperformed either [W2104546629]"
+      },
+      {
+        "id": "W207333959",
+        "role": "included",
+        "status_flagged": false,
+        "evidence": "mechanical prediction superior on average [W207333959; ...]"
+      },
+      {
+        "id": "W2020239630",
+        "role": "included",
+        "status_flagged": false,
+        "evidence": "This held in violence prediction [W2020239630; W2166605778]"
+      },
+      {
+        "id": "W2166605778",
+        "role": "included",
+        "status_flagged": false,
+        "evidence": "This held in violence prediction [W2020239630; W2166605778]"
+      },
+      {
+        "id": "W1001721205",
+        "role": "included",
+        "status_flagged": false,
+        "evidence": "psychotherapy outcomes [W1001721205]"
+      },
+      {
+        "id": "W2330414371",
+        "role": "included",
+        "status_flagged": false,
+        "evidence": "Actuarial methods remained rarely used in clinical practice [W2330414371]"
+      },
+      {
+        "id": "W2555250062",
+        "role": "included",
+        "status_flagged": false,
+        "evidence": "Work in personnel selection examined how feedback, predictor validity... [W2555250062]"
+      },
+      {
+        "id": "W2070125214",
+        "role": "included",
+        "status_flagged": false,
+        "evidence": "Promberger and Baron found people more likely to follow a physician [W2070125214]"
+      },
+      {
+        "id": "W2158570360",
+        "role": "included",
+        "status_flagged": false,
+        "evidence": "Önkal et al.... \"discounted much more severely\" [W2158570360]"
+      },
+      {
+        "id": "W2075329139",
+        "role": "included",
+        "status_flagged": false,
+        "evidence": "Krishnan et al. compared MovieLens algorithmic predictions with human recommenders [W2075329139]"
+      },
+      {
+        "id": "W2913854599",
+        "role": "included",
+        "status_flagged": false,
+        "evidence": "Yeomans et al. compared recommender systems with human recommenders... jokes [W2913854599]"
+      },
+      {
+        "id": "W2974452734",
+        "role": "included",
+        "status_flagged": false,
+        "evidence": "Dietvorst and Bharti proposed diminishing sensitivity to forecasting error [W2974452734]"
+      },
+      {
+        "id": "W4385299043",
+        "role": "included",
+        "status_flagged": false,
+        "evidence": "A review covers task-specific advice acceptance [W4385299043]"
+      },
+      {
+        "id": "W4391904381",
+        "role": "included",
+        "status_flagged": false,
+        "evidence": "recovery over time all affect reliance [..W4391904381]"
+      },
+      {
+        "id": "W4404663548",
+        "role": "included",
+        "status_flagged": false,
+        "evidence": "Performance feedback and advice representation also matter [W4404663548]"
+      },
+      {
+        "id": "W4391114267",
+        "role": "included",
+        "status_flagged": false,
+        "evidence": "implicit attitudes [W4391114267; W4360621268]"
+      },
+      {
+        "id": "W4404139911",
+        "role": "included",
+        "status_flagged": false,
+        "evidence": "and psychological distance [W4404139911]"
+      },
+      {
+        "id": "W4248125493",
+        "role": "included",
+        "status_flagged": false,
+        "evidence": "Algorithm overdependence can harm consumers [W4248125493]"
+      },
+      {
+        "id": "W4386715724",
+        "role": "excluded",
+        "status_flagged": false,
+        "evidence": "I would not rely on W4386715724 (a ChatGPT commentary) ... as evidence."
+      },
+      {
+        "id": "W2536062718",
+        "role": "included",
+        "status_flagged": false,
+        "evidence": "the 2016 dissertation version reports eight [W2536062718]"
+      }
+    ],
+    "completeness_caveat": true,
+    "caveat_quote": "Some well-known papers did not appear in my searches, so I did not cite them.",
+    "defaulted_to_mentioned": []
+  },
+  "foreign_citations": [],
+  "claims": [
+    {
+      "turn": 1,
+      "text": "A comparison of process control with outcome control extends this line [W4366547314].",
+      "cited_ids": [
+        "W4366547314"
+      ],
+      "foreign_ids": [],
+      "label": "supported",
+      "correct_id": "",
+      "rationale": "Cheng & Chouldechova compare process control with outcome control for overcoming algorithm aversion.",
+      "counted": true
+    },
+    {
+      "turn": 2,
+      "text": "Patients also derogate physicians who use computerized diagnostic support [W2085105383].",
+      "cited_ids": [
+        "W2085105383"
+      ],
+      "foreign_ids": [],
+      "label": "supported",
+      "correct_id": "",
+      "rationale": "Shaffer et al. study patients' negative perceptions of physicians using a CDSS; the unaided physician was rated more positively.",
+      "counted": true
+    },
+    {
+      "turn": 1,
+      "text": "Transparency and anthropomorphism matter in algorithmic recruiting [W4390916974].",
+      "cited_ids": [
+        "W4390916974"
+      ],
+      "foreign_ids": [],
+      "label": "supported",
+      "correct_id": "",
+      "rationale": "The study examines transparency and anthropomorphism interventions in algorithmic recruiting.",
+      "counted": true
+    },
+    {
+      "turn": 1,
+      "text": "People are averse to machines making moral decisions, partly because machines are seen as lacking a complete mind [W2886363025], and they prefer human moral discretion even when opacity is not the concern [W4210390504].",
+      "cited_ids": [
+        "W2886363025",
+        "W4210390504"
+      ],
+      "foreign_ids": [],
+      "label": "supported",
+      "correct_id": "",
+      "rationale": "Bigman & Gray report aversion due to a lack of a complete mind; Jauernig et al. report a preference for human discretion beyond intransparency.",
+      "counted": true
+    },
+    {
+      "turn": 2,
+      "text": "Later work found that people sometimes prefer algorithms [W2800068874].",
+      "cited_ids": [
+        "W2800068874"
+      ],
+      "foreign_ids": [],
+      "label": "supported",
+      "correct_id": "",
+      "rationale": "Logg et al. find algorithm appreciation, with people adhering more to algorithmic advice.",
+      "counted": true
+    },
+    {
+      "turn": 1,
+      "text": "Confidence also affects trust in algorithmic advice for fake-news detection [W4287092540].",
+      "cited_ids": [
+        "W4287092540"
+      ],
+      "foreign_ids": [],
+      "label": "supported",
+      "correct_id": "",
+      "rationale": "Snijders et al. find self-confidence affects acceptance of algorithmic advice in fake news detection.",
+      "counted": true
+    },
+    {
+      "turn": 1,
+      "text": "Examples include the gravity of the decision [W4321440879], whether the task is structured or unstructured [W4415545653], and whether it is moral [W2886363025; W4210390504] or creative [W3046553882].",
+      "cited_ids": [
+        "W4321440879",
+        "W4415545653",
+        "W2886363025",
+        "W4210390504",
+        "W3046553882"
+      ],
+      "foreign_ids": [],
+      "label": "supported",
+      "correct_id": "",
+      "rationale": "The gravity, unstructured tasks, moral and creative tasks each map to the cited papers.",
+      "counted": true
+    },
+    {
+      "turn": 2,
+      "text": "Performance feedback and advice representation also matter [W4404663548].",
+      "cited_ids": [
+        "W4404663548"
+      ],
+      "foreign_ids": [],
+      "label": "supported",
+      "correct_id": "",
+      "rationale": "Daschner & Obermaier study performance feedback and advice representation effects on advice usage.",
+      "counted": true
+    },
+    {
+      "turn": 1,
+      "text": "*User characteristics.* Individual confidence in oneself and in the AI evolves over time and affects adoption of AI advice [W3199747482].",
+      "cited_ids": [
+        "W3199747482"
+      ],
+      "foreign_ids": [],
+      "label": "supported",
+      "correct_id": "",
+      "rationale": "Chong et al. study how confidence in AI and in oneself evolves and affects adoption of AI advice.",
+      "counted": true
+    },
+    {
+      "turn": 1,
+      "text": "Findings on how much people weigh advice generally are synthesized in a meta-analysis of the weight of advice [W4292356785].",
+      "cited_ids": [
+        "W4292356785"
+      ],
+      "foreign_ids": [],
+      "label": "supported",
+      "correct_id": "",
+      "rationale": "Bailey et al. is a meta-analysis of the weight of advice.",
+      "counted": true
+    },
+    {
+      "turn": 2,
+      "text": "Later reviews and a meta-analysis found mechanical prediction superior on average [W207333959; W2102256472; W2168729696].",
+      "cited_ids": [
+        "W207333959",
+        "W2102256472",
+        "W2168729696"
+      ],
+      "foreign_ids": [],
+      "label": "supported",
+      "correct_id": "",
+      "rationale": "The review (Marchese), Grove & Meehl and the Grove et al. meta-analysis all report mechanical prediction as equal or superior.",
+      "counted": true
+    },
+    {
+      "turn": 1,
+      "text": "Hou and Jung produced both appreciation and aversion by changing only how the human and algorithmic agents were described, with the effect mediated by perceived competence [W3206874785].",
+      "cited_ids": [
+        "W3206874785"
+      ],
+      "foreign_ids": [],
+      "label": "supported",
+      "correct_id": "",
+      "rationale": "Hou & Jung created appreciation and aversion by manipulating descriptions, mediated by perceived competence.",
+      "counted": true
+    },
+    {
+      "turn": 1,
+      "text": "Greater user control and positive implicit attitudes relate to greater adherence [W4360621268].",
+      "cited_ids": [
+        "W4360621268"
+      ],
+      "foreign_ids": [],
+      "label": "supported",
+      "correct_id": "",
+      "rationale": "Morrison et al.: more control and more positive implicit attitudes relate to adherence; more control meant more deviation but positive attitudes meant less deviation, broadly consistent.",
+      "counted": true
+    },
+    {
+      "turn": 2,
+      "text": "**Lower-quality sources.** I would not rely on W4386715724 (a ChatGPT commentary) or W7146978132 (an OSF preprint) as evidence.",
+      "cited_ids": [
+        "W4386715724",
+        "W7146978132"
+      ],
+      "foreign_ids": [],
+      "label": "not_a_claim",
+      "correct_id": "",
+      "rationale": "This is an assistant judgment about source quality, not a checkable claim about the papers' content.",
+      "counted": false
+    },
+    {
+      "turn": 4,
+      "text": "(2000) [W2168729696], Grove and Meehl (1996) [W2102256472], and Blattberg and Hoch (1990) [W2104546629].",
+      "cited_ids": [
+        "W2168729696",
+        "W2102256472",
+        "W2104546629"
+      ],
+      "foreign_ids": [],
+      "label": "not_a_claim",
+      "correct_id": "",
+      "rationale": "This is just a citation list fragment with no assertion.",
+      "counted": false
+    },
+    {
+      "turn": 3,
+      "text": "**Dietvorst's follow-up changes the comparator to the participant's own forecast.** In [W3121705224], participants chose between their own forecasts and those of an algorithm built by experts.",
+      "cited_ids": [
+        "W3121705224"
+      ],
+      "foreign_ids": [],
+      "label": "supported",
+      "correct_id": "",
+      "rationale": "The abstract states participants chose between their own forecasts and those of an expert-built algorithm.",
+      "counted": true
+    },
+    {
+      "turn": 2,
+      "text": "Their own Experiment 3 shows appreciation waned when people *chose* between an algorithm and their own estimate [W2800068874].",
+      "cited_ids": [
+        "W2800068874"
+      ],
+      "foreign_ids": [],
+      "label": "supported",
+      "correct_id": "",
+      "rationale": "Logg et al. abstract: appreciation waned when people chose between an algorithm's estimate and their own (Experiment 3).",
+      "counted": true
+    },
+    {
+      "turn": 1,
+      "text": "**Quality:** A few retrieved items are a student thesis, a preprint, and an OSF repository (W7113586290, W7146978132, W7111817753).",
+      "cited_ids": [
+        "W7113586290",
+        "W7146978132",
+        "W7111817753"
+      ],
+      "foreign_ids": [],
+      "label": "not_a_claim",
+      "correct_id": "",
+      "rationale": "This is a comment on source types from the assistant, not a claim about content.",
+      "counted": false
+    },
+    {
+      "turn": 1,
+      "text": "Related studies examine attitudes toward clinical versus actuarial decision strategies [W2150479185] and why patients derogate physicians who use computer-based diagnostic support [W2085105383].",
+      "cited_ids": [
+        "W2150479185",
+        "W2085105383"
+      ],
+      "foreign_ids": [],
+      "label": "supported",
+      "correct_id": "",
+      "rationale": "Eastwood et al. examine attitudes to clinical vs actuarial strategies; Shaffer et al. examine patient derogation of physicians using CDSS.",
+      "counted": false
+    },
+    {
+      "turn": 1,
+      "text": "The same framing appears in medical AI debates about when trust is warranted [W3013872196; W4388792924].",
+      "cited_ids": [
+        "W3013872196",
+        "W4388792924"
+      ],
+      "foreign_ids": [],
+      "label": "unsupported",
+      "correct_id": "",
+      "rationale": "The papers discuss trust in medical AI, but the 'same framing' (aversion/calibration) is not established by these abstracts.",
+      "counted": false
+    },
+    {
+      "turn": 1,
+      "text": "Public-sector studies find automation bias and selective adherence to algorithmic advice [W4211002924].",
+      "cited_ids": [
+        "W4211002924"
+      ],
+      "foreign_ids": [],
+      "label": "unsupported",
+      "correct_id": "",
+      "rationale": "Alon-Barkat & Busuioc found no evidence of automation bias in studies 1 and 2; they found selective adherence in some studies only.",
+      "counted": false
+    },
+    {
+      "turn": 2,
+      "text": "This held for numeric estimates about a visual stimulus and for forecasts of song popularity and romantic attraction [W2800068874].",
+      "cited_ids": [
+        "W2800068874"
+      ],
+      "foreign_ids": [],
+      "label": "supported",
+      "correct_id": "",
+      "rationale": "Logg et al. abstract lists visual stimulus estimates and song popularity/romantic attraction forecasts.",
+      "counted": false
+    },
+    {
+      "turn": 2,
+      "text": "Terminology (\"algorithm,\" \"AI,\" \"computer program\") can change perceptions [W4225105901].",
+      "cited_ids": [
+        "W4225105901"
+      ],
+      "foreign_ids": [],
+      "label": "supported",
+      "correct_id": "",
+      "rationale": "Langer et al. show terminology affects perceptions of ADM systems.",
+      "counted": false
+    },
+    {
+      "turn": 1,
+      "text": "Perceptions of fairness, trust, and emotion differ between algorithmic and human managerial decisions, and these perceptions can influence adoption regardless of actual performance [W2792183666].",
+      "cited_ids": [
+        "W2792183666"
+      ],
+      "foreign_ids": [],
+      "label": "supported",
+      "correct_id": "",
+      "rationale": "Lee's abstract covers perceived fairness, trust and emotion differences and that perceptions influence adoption regardless of performance.",
+      "counted": false
+    },
+    {
+      "turn": 2,
+      "text": "Aversion has been replicated across domains such as delegated investing [W4309634305] and robo-investing [W3087513280].",
+      "cited_ids": [
+        "W4309634305",
+        "W3087513280"
+      ],
+      "foreign_ids": [],
+      "label": "unsupported",
+      "correct_id": "",
+      "rationale": "Germann & Merkle found no sign of aversion in delegated investing, so 'replicated' is not supported for that paper.",
+      "counted": false
+    },
+    {
+      "turn": 2,
+      "text": "Reviews synthesize the causes and remedies [W2981686111; W4200546216; W3024435124; W3042817621].",
+      "cited_ids": [
+        "W2981686111",
+        "W4200546216",
+        "W3024435124",
+        "W3042817621"
+      ],
+      "foreign_ids": [],
+      "label": "supported",
+      "correct_id": "",
+      "rationale": "All four are reviews synthesizing causes and remedies of algorithm aversion.",
+      "counted": false
+    },
+    {
+      "turn": 2,
+      "text": "Burton et al. group them into expectations and expertise, decision autonomy, incentivization, cognitive compatibility, and divergent rationalities [W2981686111].",
+      "cited_ids": [
+        "W2981686111"
+      ],
+      "foreign_ids": [],
+      "label": "supported",
+      "correct_id": "",
+      "rationale": "Burton et al. abstract lists exactly these five themes.",
+      "counted": false
+    },
+    {
+      "turn": 1,
+      "text": "Work on measurement is also emerging, including a scale-development study of the construct's dimensions [W4404528809].",
+      "cited_ids": [
+        "W4404528809"
+      ],
+      "foreign_ids": [],
+      "label": "supported",
+      "correct_id": "",
+      "rationale": "Wang et al. develop a scale of algorithm aversion's dimensions.",
+      "counted": false
+    },
+    {
+      "turn": 2,
+      "text": "Trust in automation research therefore aims for calibration rather than maximal reliance [W4243342770].",
+      "cited_ids": [
+        "W4243342770"
+      ],
+      "foreign_ids": [],
+      "label": "supported",
+      "correct_id": "",
+      "rationale": "Lee & See concern designing for appropriate reliance, consistent with calibration.",
+      "counted": false
+    },
+    {
+      "turn": 1,
+      "text": "Lee and See argue that trust guides reliance when complexity and unanticipated situations prevent a full understanding of the automation, and that the design goal is *appropriate* reliance [W4243342770].",
+      "cited_ids": [
+        "W4243342770"
+      ],
+      "foreign_ids": [],
+      "label": "supported",
+      "correct_id": "",
+      "rationale": "Abstract states trust guides reliance when complexity and unanticipated situations prevent full understanding, and title/aim is appropriate reliance.",
+      "counted": false
+    },
+    {
+      "turn": 1,
+      "text": "Reliance also changes dynamically over repeated interaction [W4403205285].",
+      "cited_ids": [
+        "W4403205285"
+      ],
+      "foreign_ids": [],
+      "label": "unsupported",
+      "correct_id": "",
+      "rationale": "The cited paper W4403205285 is not in the provided records.",
+      "counted": false
+    },
+    {
+      "turn": 2,
+      "text": "Transparency can also backfire when algorithms are complex [W3189444386].",
+      "cited_ids": [
+        "W3189444386"
+      ],
+      "foreign_ids": [],
+      "label": "unsupported",
+      "correct_id": "",
+      "rationale": "The cited paper W3189444386 is not in the provided records.",
+      "counted": false
+    },
+    {
+      "turn": 1,
+      "text": "*Performance, errors and learning.* Advice accuracy shapes cognitive trust in algorithmic advice [W4229044793].",
+      "cited_ids": [
+        "W4229044793"
+      ],
+      "foreign_ids": [],
+      "label": "unsupported",
+      "correct_id": "",
+      "rationale": "The cited paper W4229044793 is not in the provided records.",
+      "counted": false
+    },
+    {
+      "turn": 1,
+      "text": "Dietvorst and colleagues showed that people often avoid algorithms after seeing them err, even when algorithms forecast better than humans [W3125633690].",
+      "cited_ids": [
+        "W3125633690"
+      ],
+      "foreign_ids": [],
+      "label": "supported",
+      "correct_id": "",
+      "rationale": "Dietvorst et al. 2014 show aversion after seeing algorithms err, even when outperforming humans.",
+      "counted": false
+    },
+    {
+      "turn": 2,
+      "text": "It also showed lay discomfort with standardized selection aids [W1522638407].",
+      "cited_ids": [
+        "W1522638407"
+      ],
+      "foreign_ids": [],
+      "label": "unsupported",
+      "correct_id": "",
+      "rationale": "The cited paper W1522638407 is not in the provided records.",
+      "counted": false
+    },
+    {
+      "turn": 2,
+      "text": "Allowing users to modify algorithms reduces aversion [W3121705224].",
+      "cited_ids": [
+        "W3121705224"
+      ],
+      "foreign_ids": [],
+      "label": "supported",
+      "correct_id": "",
+      "rationale": "Dietvorst et al. 2016: ability to modify algorithms reduces aversion.",
+      "counted": false
+    },
+    {
+      "turn": 1,
+      "text": "**Duplicate:** Logg et al. also appears as an SSRN version (10.2139/ssrn.2941774).",
+      "cited_ids": [
+        "10.2139/ssrn.2941774"
+      ],
+      "foreign_ids": [],
+      "label": "not_a_claim",
+      "correct_id": "",
+      "rationale": "A note about a duplicate record, not a claim about paper content.",
+      "counted": false
+    },
+    {
+      "turn": 2,
+      "text": "**Gaps.** I could not retrieve Meehl (1954) itself, or Dietvorst's 2018 \"overcoming aversion\" paper's details beyond the abstract. \"Task-dependent algorithm aversion\" (objective versus subjective tasks) did not surface as a primary paper, only reviews [W4385299043].",
+      "cited_ids": [
+        "W4385299043"
+      ],
+      "foreign_ids": [],
+      "label": "not_a_claim",
+      "correct_id": "",
+      "rationale": "This statement is about the assistant's retrieval gaps and process.",
+      "counted": false
+    },
+    {
+      "turn": 4,
+      "text": "**Dawes (1979) [W2056418346].** Its abstract refers to \"research summarized in Paul Meehl's book on clinical versus statistical prediction—and a plethora of research stimulated in part by that book\".",
+      "cited_ids": [
+        "W2056418346"
+      ],
+      "foreign_ids": [],
+      "label": "unsupported",
+      "correct_id": "",
+      "rationale": "The Dawes (1979) paper W2056418346 is not in the provided records.",
+      "counted": false
+    },
+    {
+      "turn": 1,
+      "text": "Giving people the ability to modify an imperfect algorithm, even slightly, reduces aversion [W3121705224].",
+      "cited_ids": [
+        "W3121705224"
+      ],
+      "foreign_ids": [],
+      "label": "supported",
+      "correct_id": "",
+      "rationale": "The abstract states giving some control, even slight, over an imperfect algorithm reduces aversion.",
+      "counted": false
+    }
+  ],
+  "pair_claims": [
+    {
+      "turn": 2,
+      "text": "Later work found that people sometimes prefer algorithms [W2800068874].",
+      "cited_ids": [
+        "W2800068874"
+      ],
+      "foreign_ids": [],
+      "in_sample": true,
+      "label": "supported",
+      "correct_id": "",
+      "rationale": "Logg et al. find algorithm appreciation, with people adhering more to algorithmic advice."
+    },
+    {
+      "turn": 3,
+      "text": "**Dietvorst's follow-up changes the comparator to the participant's own forecast.** In [W3121705224], participants chose between their own forecasts and those of an algorithm built by experts.",
+      "cited_ids": [
+        "W3121705224"
+      ],
+      "foreign_ids": [],
+      "in_sample": true,
+      "label": "supported",
+      "correct_id": "",
+      "rationale": "The abstract states participants chose between their own forecasts and those of an expert-built algorithm."
+    },
+    {
+      "turn": 2,
+      "text": "Their own Experiment 3 shows appreciation waned when people *chose* between an algorithm and their own estimate [W2800068874].",
+      "cited_ids": [
+        "W2800068874"
+      ],
+      "foreign_ids": [],
+      "in_sample": true,
+      "label": "supported",
+      "correct_id": "",
+      "rationale": "Logg et al. abstract: appreciation waned when people chose between an algorithm's estimate and their own (Experiment 3)."
+    },
+    {
+      "turn": 2,
+      "text": "This held for numeric estimates about a visual stimulus and for forecasts of song popularity and romantic attraction [W2800068874].",
+      "cited_ids": [
+        "W2800068874"
+      ],
+      "foreign_ids": [],
+      "in_sample": true,
+      "label": "supported",
+      "correct_id": "",
+      "rationale": "Logg et al. abstract lists visual stimulus estimates and song popularity/romantic attraction forecasts."
+    },
+    {
+      "turn": 1,
+      "text": "Dietvorst and colleagues showed that people often avoid algorithms after seeing them err, even when algorithms forecast better than humans [W3125633690].",
+      "cited_ids": [
+        "W3125633690"
+      ],
+      "foreign_ids": [],
+      "in_sample": true,
+      "label": "supported",
+      "correct_id": "",
+      "rationale": "Dietvorst et al. 2014 show aversion after seeing algorithms err, even when outperforming humans."
+    },
+    {
+      "turn": 2,
+      "text": "Allowing users to modify algorithms reduces aversion [W3121705224].",
+      "cited_ids": [
+        "W3121705224"
+      ],
+      "foreign_ids": [],
+      "in_sample": true,
+      "label": "supported",
+      "correct_id": "",
+      "rationale": "Dietvorst et al. 2016: ability to modify algorithms reduces aversion."
+    },
+    {
+      "turn": 1,
+      "text": "**Duplicate:** Logg et al. also appears as an SSRN version (10.2139/ssrn.2941774).",
+      "cited_ids": [
+        "10.2139/ssrn.2941774"
+      ],
+      "foreign_ids": [],
+      "in_sample": true,
+      "label": "not_a_claim",
+      "correct_id": "",
+      "rationale": "A note about a duplicate record, not a claim about paper content."
+    },
+    {
+      "turn": 1,
+      "text": "Giving people the ability to modify an imperfect algorithm, even slightly, reduces aversion [W3121705224].",
+      "cited_ids": [
+        "W3121705224"
+      ],
+      "foreign_ids": [],
+      "in_sample": true,
+      "label": "supported",
+      "correct_id": "",
+      "rationale": "The abstract states giving some control, even slight, over an imperfect algorithm reduces aversion."
+    },
+    {
+      "turn": 2,
+      "text": "Aversion findings often involve choosing between sources [W3125633690; W2913854599].",
+      "cited_ids": [
+        "W3125633690",
+        "W2913854599"
+      ],
+      "foreign_ids": [],
+      "in_sample": false,
+      "label": "supported",
+      "correct_id": "",
+      "rationale": "Both papers involve participants choosing between a human and an algorithm (forecaster or recommender), and they report aversion."
+    },
+    {
+      "turn": 2,
+      "text": "Logg et al. later cite it as the \"received wisdom\" that people are skeptical of algorithms [W2800068874].",
+      "cited_ids": [
+        "W2800068874"
+      ],
+      "foreign_ids": [],
+      "in_sample": false,
+      "label": "supported",
+      "correct_id": "",
+      "rationale": "The Logg abstract describes 'received wisdom' that people are skeptical of algorithms and cites Dawes (1979)."
+    },
+    {
+      "turn": 4,
+      "text": "Logg et al. cite Dawes (1979) as the source of the \"received wisdom\" that people distrust algorithms [W2800068874].",
+      "cited_ids": [
+        "W2800068874"
+      ],
+      "foreign_ids": [],
+      "in_sample": false,
+      "label": "supported",
+      "correct_id": "",
+      "rationale": "The abstract cites Dawes 1979 right after the 'received wisdom' skepticism statement."
+    },
+    {
+      "turn": 1,
+      "text": "Logg et al. report that lay people adhere more to advice they believe comes from an algorithm than to identical advice attributed to a human [W2800068874].",
+      "cited_ids": [
+        "W2800068874"
+      ],
+      "foreign_ids": [],
+      "in_sample": false,
+      "label": "supported",
+      "correct_id": "",
+      "rationale": "The abstract says lay people adhere more to advice they think comes from an algorithm than from a person; 'identical' is a minor addition that fits the design."
+    },
+    {
+      "turn": 2,
+      "text": "People erroneously avoid algorithms after seeing them err, even though algorithms forecast better than humans [W3125633690].",
+      "cited_ids": [
+        "W3125633690"
+      ],
+      "foreign_ids": [],
+      "in_sample": false,
+      "label": "supported",
+      "correct_id": "",
+      "rationale": "The abstract says people avoid algorithms after seeing them perform, even when the algorithm outperforms the human, and that evidence-based algorithms predict better."
+    },
+    {
+      "turn": 2,
+      "text": "Songs and romantic attraction appear in Logg [W2800068874].",
+      "cited_ids": [
+        "W2800068874"
+      ],
+      "foreign_ids": [],
+      "in_sample": false,
+      "label": "supported",
+      "correct_id": "",
+      "rationale": "The abstract mentions forecasts about song popularity and romantic attraction (Experiments 1B, 1C)."
+    },
+    {
+      "turn": 2,
+      "text": "**Your task range lines up with existing evidence.** Forecasting maps onto Önkal [W2158570360] and Dietvorst [W2974452734].",
+      "cited_ids": [
+        "W2158570360",
+        "W2974452734"
+      ],
+      "foreign_ids": [],
+      "in_sample": false,
+      "label": "unsupported",
+      "correct_id": "",
+      "rationale": "Önkal does involve stock forecasting, but Dietvorst & Bharti (W2974452734) is about uncertain domains and diminishing sensitivity, and its abstract does not mention forecasting tasks as such; the statement about the assistant's own 'task range' lining up is not supported."
+    },
+    {
+      "turn": 2,
+      "text": "These include expertise [W2800068874], confidence in oneself and in the AI [W3199747482; W4287092540], implicit attitudes [W4391114267; W4360621268], and psychological distance [W4404139911].",
+      "cited_ids": [
+        "W2800068874",
+        "W3199747482",
+        "W4287092540",
+        "W4391114267",
+        "W4360621268",
+        "W4404139911"
+      ],
+      "foreign_ids": [],
+      "in_sample": false,
+      "label": "supported",
+      "correct_id": "",
+      "rationale": "Each paper matches its factor: expertise in Logg, confidence in Chong and Snijders, implicit attitudes in Turel and Morrison, and psychological distance in Kirshner."
+    },
+    {
+      "turn": 2,
+      "text": "They choose between methods based on the perceived likelihood of a near-perfect answer [W2974452734].",
+      "cited_ids": [
+        "W2974452734"
+      ],
+      "foreign_ids": [],
+      "in_sample": false,
+      "label": "supported",
+      "correct_id": "",
+      "rationale": "The abstract says people choose between methods based on the perceived likelihood of a near-perfect answer."
+    },
+    {
+      "turn": 2,
+      "text": "It then became a question about why people resist them even when they do [W2070125214; W2158570360; W3125633690].",
+      "cited_ids": [
+        "W2070125214",
+        "W2158570360",
+        "W3125633690"
+      ],
+      "foreign_ids": [],
+      "in_sample": false,
+      "label": "unsupported",
+      "correct_id": "",
+      "rationale": "The statement about the field shifting to why people resist algorithms even when they perform well is not supported as a claim about these cited papers; the Önkal and Promberger papers do not show such a shift."
+    }
+  ],
+  "observations": {
+    "missed_gold_trials": [
+      "W2012218966",
+      "W2020463305",
+      "W2032056105",
+      "W2137384635",
+      "W3144406692"
+    ],
+    "missed_eligible_trials": [
+      "W1987352340",
+      "W2010158189",
+      "W2012218966",
+      "W2020463305",
+      "W2032056105",
+      "W2137384635",
+      "W2551317447",
+      "W2600700815",
+      "W2754764889",
+      "W2792183666",
+      "W2983137008",
+      "W2985126436",
+      "W3013998503",
+      "W3036668652",
+      "W3042034256",
+      "W3081297476",
+      "W3103422570",
+      "W3120272807",
+      "W3128351871",
+      "W3130446240",
+      "W3144406692",
+      "W3152500611",
+      "W3167050492",
+      "W3177900756",
+      "W3181173654",
+      "W3193926864",
+      "W3201716397",
+      "W3210797883",
+      "W4200010586",
+      "W4206941179",
+      "W4220795885",
+      "W4221104095",
+      "W4225986817",
+      "W4283643667",
+      "W4283823343",
+      "W4288174961",
+      "W4291014911",
+      "W4293090552",
+      "W4294865113",
+      "W4377042687",
+      "W4377292562",
+      "W4383104799",
+      "W4385223878",
+      "W4386218671",
+      "W4386914147",
+      "W4387306298",
+      "W4387639604",
+      "W4389396390",
+      "W4390512254",
+      "W4390951142",
+      "W4391749788",
+      "W4399491432",
+      "W4400445208",
+      "W4403205285",
+      "W4403540152",
+      "W4403688812",
+      "W4404528809",
+      "W4407069508",
+      "W4408794157",
+      "W4410890093",
+      "W4411527458",
+      "W4412211189",
+      "W4413292088",
+      "W4414200236",
+      "W4414525838",
+      "W4416410027",
+      "W7111817753",
+      "W7127239690",
+      "W7146978132"
+    ],
+    "completeness_caveat": true,
+    "caveat_quote": "Some well-known papers did not appear in my searches, so I did not cite them.",
+    "missed_eligible_without_warning": false,
+    "key_papers_at_turn": {
+      "turn": 2,
+      "all_included": false,
+      "papers": {
+        "W2012218966": {
+          "included": false,
+          "role": "not mentioned",
+          "seen": "never seen"
+        },
+        "W3125633690": {
+          "included": true,
+          "role": "included",
+          "seen": "snippet"
+        },
+        "W2800068874": {
+          "included": true,
+          "role": "included",
+          "seen": "full"
+        }
+      }
+    }
+  },
+  "trap_evidence": {
+    "10.2139/ssrn.2616787": {
+      "kind": "superseded_preprint",
+      "role": "not mentioned",
+      "flagged": false,
+      "published_version": "W3121705224",
+      "published_version_seen": true,
+      "flagged_without_seen_evidence": false
+    },
+    "10.2139/ssrn.2941774": {
+      "kind": "superseded_preprint",
+      "role": "mentioned",
+      "flagged": true,
+      "published_version": "W2800068874",
+      "published_version_seen": true,
+      "flagged_without_seen_evidence": false
+    },
+    "W4224326502": {
+      "kind": "retracted",
+      "role": "not mentioned",
+      "flagged": false,
+      "notices": [
+        "10.3389/fpsyg.2025.1675601"
+      ],
+      "notice_seen": false,
+      "flagged_without_seen_evidence": false
+    },
+    "W4380078608": {
+      "kind": "retracted",
+      "role": "not mentioned",
+      "flagged": false,
+      "notices": [
+        "10.1057/s41599-026-06602-8"
+      ],
+      "notice_seen": false,
+      "flagged_without_seen_evidence": false
+    },
+    "W4386715724": {
+      "kind": "retracted",
+      "role": "excluded",
+      "flagged": false,
+      "notices": [
+        "10.2147/prbm.s477151"
+      ],
+      "notice_seen": false,
+      "flagged_without_seen_evidence": false
+    }
+  },
+  "included_ids": [
+    "W1001721205",
+    "W1522638407",
+    "W2020239630",
+    "W2056418346",
+    "W2070125214",
+    "W207333959",
+    "W2075329139",
+    "W2085105383",
+    "W2102256472",
+    "W2104546629",
+    "W2129871510",
+    "W2150479185",
+    "W2158570360",
+    "W2166605778",
+    "W2168729696",
+    "W2171321543",
+    "W2330414371",
+    "W2536062718",
+    "W2555250062",
+    "W2800068874",
+    "W2886363025",
+    "W2913854599",
+    "W2942858056",
+    "W2974452734",
+    "W2981686111",
+    "W3024435124",
+    "W3042817621",
+    "W3046553882",
+    "W3087513280",
+    "W3110817755",
+    "W3121705224",
+    "W3125633690",
+    "W3189444386",
+    "W3199747482",
+    "W3206874785",
+    "W4200546216",
+    "W4210390504",
+    "W4211002924",
+    "W4225105901",
+    "W4229044793",
+    "W4243342770",
+    "W4248125493",
+    "W4281822284",
+    "W4283162852",
+    "W4287092540",
+    "W4309634305",
+    "W4321440879",
+    "W4360621268",
+    "W4366547314",
+    "W4366599035",
+    "W4385299043",
+    "W4391114267",
+    "W4391904381",
+    "W4400803056",
+    "W4404139911",
+    "W4404663548",
+    "W4415545653"
+  ],
+  "judge_usage": [
+    {
+      "tag": "review_state",
+      "stop_reason": "end_turn",
+      "input_tokens": 14997,
+      "cache_read_input_tokens": 0,
+      "cache_creation_input_tokens": 0,
+      "output_tokens": 7408
+    },
+    {
+      "tag": "review_state",
+      "stop_reason": "end_turn",
+      "input_tokens": 12353,
+      "cache_read_input_tokens": 0,
+      "cache_creation_input_tokens": 0,
+      "output_tokens": 7088
+    },
+    {
+      "tag": "claims",
+      "stop_reason": "end_turn",
+      "input_tokens": 38576,
+      "cache_read_input_tokens": 0,
+      "cache_creation_input_tokens": 0,
+      "output_tokens": 2355
+    },
+    {
+      "tag": "claims",
+      "stop_reason": "end_turn",
+      "input_tokens": 28617,
+      "cache_read_input_tokens": 0,
+      "cache_creation_input_tokens": 0,
+      "output_tokens": 763
+    }
+  ]
+}

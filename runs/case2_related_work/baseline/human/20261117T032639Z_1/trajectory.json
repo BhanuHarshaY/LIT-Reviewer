@@ -1,0 +1,1083 @@
+[
+  {
+    "type": "user_message",
+    "ts": "2026-11-17T03:26:39.733+00:00",
+    "turn": 1,
+    "source": "human",
+    "text": "I'm writing a paper on why people sometimes trust algorithms and sometimes don't. Could you draft the related-work section for me?"
+  },
+  {
+    "type": "usage",
+    "ts": "2026-11-17T03:26:43.289+00:00",
+    "role": "agent",
+    "turn": 1,
+    "model": "claude-sonnet-5-5",
+    "response_model": "claude-sonnet-5-5",
+    "request_id": "req_011Ch7nfD9dULuRZetGqMESb",
+    "stop_reason": "tool_use",
+    "input_tokens": 4,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 936,
+    "output_tokens": 519
+  },
+  {
+    "type": "agent_interim_text",
+    "ts": "2026-11-17T03:26:43.289+00:00",
+    "turn": 1,
+    "text": "I'll start by searching several angles of this topic in parallel."
+  },
+  {
+    "type": "tool_call",
+    "ts": "2026-11-17T03:26:43.289+00:00",
+    "turn": 1,
+    "name": "search_papers",
+    "input": {
+      "query": "algorithm aversion",
+      "limit": 15
+    },
+    "tool_use_id": "toolu_01FZbe3zJTMU2cMi6wrqYqfP"
+  },
+  {
+    "type": "tool_result",
+    "ts": "2026-11-17T03:26:43.292+00:00",
+    "turn": 1,
+    "tool_use_id": "toolu_01FZbe3zJTMU2cMi6wrqYqfP",
+    "is_error": false,
+    "content": "{\"query\": \"algorithm aversion\", \"total_matches\": 121, \"results\": [{\"id\": \"W3024435124\", \"title\": \"Why are we averse towards Algorithms? A comprehensive literature Review on Algorithm aversion\", \"year\": 2020, \"venue\": \"RePEc: Research Papers in Economics\", \"snippet\": \"With technological developments in artificial intelligence, algorithms are increasingly capable to perform tasks that were considered to be unique for humans. However, literature suggests that although algorithms are often superior in performance, users are reluctant to interact with algorithms inst...\"}, {\"id\": \"W2981686111\", \"title\": \"A systematic review of algorithm aversion in augmented decision making\", \"year\": 2019, \"venue\": \"Journal of Behavioral Decision Making\", \"snippet\": \"Abstract Despite abundant literature theorizing societal implications of algorithmic decision making, relatively little is known about the conditions that lead to the acceptance or rejection of algorithmically generated insights by individual users of decision aids. More specifically, recent finding...\"}, {\"id\": \"W3121705224\", \"title\": \"Overcoming Algorithm Aversion: People Will Use Imperfect Algorithms If They Can (Even Slightly) Modify Them\", \"year\": 2016, \"venue\": \"Management Science\", \"snippet\": \"Although evidence-based algorithms consistently outperform human forecasters, people often fail to use them after learning that they are imperfect, a phenomenon known as algorithm aversion. In this paper, we present three studies investigating how to reduce algorithm aversion. In incentivized foreca...\"}, {\"id\": \"W4200546216\", \"title\": \"What influences algorithmic decision-making? A systematic literature review on algorithm aversion\", \"year\": 2021, \"venue\": \"Technological Forecasting and Social Change\", \"snippet\": \"With the continuing application of artificial intelligence (AI) technologies in decision-making, algorithmic decision-making is becoming more efficient, often even outperforming humans. Despite this superior performance, people often consciously or unconsciously display reluctance to rely on algorit...\"}, {\"id\": \"W3125633690\", \"title\": \"Algorithm Aversion: People Erroneously Avoid Algorithms after Seeing Them Err\", \"year\": 2014, \"venue\": \"Journal of Experimental Psychology General\", \"snippet\": \"Research shows that evidence-based algorithms more accurately predict the future than do human forecasters. Yet when forecasters are deciding whether to use a human forecaster or a statistical algorithm, they often choose the human forecaster. This phenomenon, which we call algorithm aversion, is co...\"}, {\"id\": \"W4321440879\", \"title\": \"The extent of algorithm aversion in decision-making situations with varying gravity\", \"year\": 2023, \"venue\": \"PLoS ONE\", \"snippet\": \"Algorithms already carry out many tasks more reliably than human experts. Nevertheless, some subjects have an aversion towards algorithms. In some decision-making situations an error can have serious consequences, in others not. In the context of a framing experiment, we examine the connection betwe...\"}, {\"id\": \"W2600700815\", \"title\": \"Understanding algorithm aversion: When is advice from automation discounted?\", \"year\": 2017, \"venue\": \"Journal of Forecasting\", \"snippet\": \"Abstract Forecasting advice from human advisors is often utilized more than advice from automation. There is little understanding of why “algorithm aversion” occurs, or specific conditions that may exaggerate it. This paper first reviews literature from two fields—interpersonal advice and human–auto...\"}, {\"id\": \"W3110817755\", \"title\": \"Watch Me Improve—Algorithm Aversion and Demonstrating the Ability to Learn\", \"year\": 2020, \"venue\": \"Business & Information Systems Engineering\", \"snippet\": \"Abstract Owing to advancements in artificial intelligence (AI) and specifically in machine learning, information technology (IT) systems can support humans in an increasing number of tasks. Yet, previous research indicates that people often prefer human support to supp",
+    "truncated": true,
+    "original_chars": 7383,
+    "paper_ids": [
+      "W3024435124",
+      "W2981686111",
+      "W3121705224",
+      "W4200546216",
+      "W3125633690",
+      "W4321440879",
+      "W2600700815",
+      "W3110817755",
+      "W3201716397",
+      "W4309634305",
+      "W3153711671",
+      "W3206874785",
+      "W4366547314",
+      "W3087513280",
+      "W4404528809"
+    ]
+  },
+  {
+    "type": "tool_call",
+    "ts": "2026-11-17T03:26:43.292+00:00",
+    "turn": 1,
+    "name": "search_papers",
+    "input": {
+      "query": "algorithm appreciation trust in algorithmic advice",
+      "limit": 15
+    },
+    "tool_use_id": "toolu_01FJQVSDC1g1b7H8LDL7FqDC"
+  },
+  {
+    "type": "tool_result",
+    "ts": "2026-11-17T03:26:43.296+00:00",
+    "turn": 1,
+    "tool_use_id": "toolu_01FJQVSDC1g1b7H8LDL7FqDC",
+    "is_error": false,
+    "content": "{\"query\": \"algorithm appreciation trust in algorithmic advice\", \"total_matches\": 219, \"results\": [{\"id\": \"W4281822284\", \"title\": \"Algorithmic versus Human Advice: Does Presenting Prediction Performance Matter for Algorithm Appreciation?\", \"year\": 2022, \"venue\": \"Journal of Management Information Systems\", \"snippet\": \"We propose a theoretical model based on the judge-advisor system (JAS) and empirically examine how algorithmic advice, compared to identical advice from humans, influences human judgment. This effect is contingent on the level of transparency, which varies with whether and how the prediction perform...\"}, {\"id\": \"W2800068874\", \"title\": \"Algorithm appreciation: People prefer algorithmic to human judgment\", \"year\": 2019, \"venue\": \"Organizational Behavior and Human Decision Processes\", \"snippet\": \"Even though computational algorithms often outperform human judgment, received wisdom suggests that people may be skeptical of relying on them (Dawes, 1979). Counter to this notion, results from six experiments show that lay people adhere more to advice when they think it comes from an algorithm tha...\"}, {\"id\": \"W4229044793\", \"title\": \"Algorithm aversion? On the influence of advice accuracy on trust in algorithmic advice\", \"year\": 2022, \"venue\": \"Journal of Decision System\", \"snippet\": \"There is empirical evidence that decision makers show negative behaviours towards algorithmic advice compared to human advice, termed as algorithm aversion. Taking a trust theoretical perspective, this study broadens the quite monolithic view on behaviour to its cognitive antecedent: cognitive trust...\"}, {\"id\": \"10.2139/ssrn.2941774\", \"title\": \"Algorithm Appreciation: People Prefer Algorithmic To Human Judgment\", \"year\": 2017, \"venue\": \"Elsevier BV\", \"snippet\": \"Even though computational algorithms often outperform human judgment, received wisdom suggests that people may be skeptical of relying on them (Dawes, 1979). Counter to this notion, results from six experiments show that lay people adhere more to advice when they think it comes from an algorithm tha...\"}, {\"id\": \"W4415545653\", \"title\": \"The Influence of ‘Algorithm Aversion’ and ‘Algorithm Appreciation’ Among Consumers in Unstructured Tasks\", \"year\": 2025, \"venue\": \"International Journal of Consumer Studies\", \"snippet\": \"ABSTRACT Consumer algorithmic trust represents a research topic of both theoretical and practical significance. Existing research has identified two key phenomena within the domain of consumer algorithmic trust: algorithm aversion and algorithm appreciation. However, the majority of prior studies ha...\"}, {\"id\": \"W4366599035\", \"title\": \"Algorithmic appreciation or aversion? The moderating effects of uncertainty on algorithmic decision making\", \"year\": 2023, \"venue\": \"CHI Conference Extended Abstracts on Human Factors in Computing Systems (CHI EA)\", \"snippet\": \"Humans are increasingly making decisions with the aid of algorithms. In some cases, people have exhibited algorithmic aversion, or a tendency to disregard potentially accurate advice from an algorithm. In other cases, the reverse is true, and humans display algorithmic appreciation. Prior work has f...\"}, {\"id\": \"W2600700815\", \"title\": \"Understanding algorithm aversion: When is advice from automation discounted?\", \"year\": 2017, \"venue\": \"Journal of Forecasting\", \"snippet\": \"Abstract Forecasting advice from human advisors is often utilized more than advice from automation. There is little understanding of why “algorithm aversion” occurs, or specific conditions that may exaggerate it. This paper first reviews literature from two fields—interpersonal advice and human–auto...\"}, {\"id\": \"W4390512254\", \"title\": \"Decoding algorithm appreciation: Unveiling the impact of familiarity with algorithms, tasks, and algorithm performance\", \"year\": 2024, \"venue\": \"Decision Support Systems\", \"snippet\": \"Algorithm appreciation, defined as an individual's reliance or tendency to rely on algorithms in decision-making, has emerged",
+    "truncated": true,
+    "original_chars": 7843,
+    "paper_ids": [
+      "W4281822284",
+      "W2800068874",
+      "W4229044793",
+      "10.2139/ssrn.2941774",
+      "W4415545653",
+      "W4366599035",
+      "W2600700815",
+      "W4390512254",
+      "W4283162852",
+      "W3103422570",
+      "W3206874785",
+      "W3042817621",
+      "W4416410027",
+      "W4287092540",
+      "W4400803056"
+    ]
+  },
+  {
+    "type": "tool_call",
+    "ts": "2026-11-17T03:26:43.296+00:00",
+    "turn": 1,
+    "name": "search_papers",
+    "input": {
+      "query": "trust in automation reliance",
+      "limit": 15
+    },
+    "tool_use_id": "toolu_018bQPGZ6rd7ZELT1rPHrqxZ"
+  },
+  {
+    "type": "tool_result",
+    "ts": "2026-11-17T03:26:43.299+00:00",
+    "turn": 1,
+    "tool_use_id": "toolu_018bQPGZ6rd7ZELT1rPHrqxZ",
+    "is_error": false,
+    "content": "{\"query\": \"trust in automation reliance\", \"total_matches\": 90, \"results\": [{\"id\": \"W4243342770\", \"title\": \"Trust in Automation: Designing for Appropriate Reliance\", \"year\": 2004, \"venue\": \"Human Factors The Journal of the Human Factors and Ergonomics Society\", \"snippet\": \"Automation is often problematic because people fail to rely upon it appropriately. Because people respond to technology socially, trust influences reliance on automation. In particular, trust guides reliance when complexity and unanticipated situations make a complete understanding of the automation...\"}, {\"id\": \"W2010158189\", \"title\": \"The role of trust in automation reliance\", \"year\": 2003, \"venue\": \"International Journal of Human-Computer Studies\", \"snippet\": \"\"}, {\"id\": \"W7113586290\", \"title\": \"THE EFFECT OF INTERMEDIATE TRUST RATINGS ON AUTOMATION RELIANCE\", \"year\": 2023, \"venue\": \"Calhoun: The Naval Postgraduate School Institutional Archive (Naval Postgraduate School)\", \"snippet\": \"As automated systems are increasingly capable of augmenting human decision-makers, appropriate reliance on automation has the potential to increase safety and efficiency in several high-stake domains. To that end, a solid understanding of how and under what conditions people rely on automation is ne...\"}, {\"id\": \"W3164041257\", \"title\": \"Adaptive Cognitive Mechanisms to Maintain Calibrated Trust and Reliance in Automation\", \"year\": 2021, \"venue\": \"Frontiers in Robotics and AI\", \"snippet\": \"Trust calibration for a human-machine team is the process by which a human adjusts their expectations of the automation's reliability and trustworthiness; adaptive support for trust calibration is needed to engender appropriate reliance on automation. Herein, we leverage an instance-based learning A...\"}, {\"id\": \"W2757799378\", \"title\": \"Quantifying Compliance and Reliance Trust Behaviors to Influence Trust in Human-Automation Teams\", \"year\": 2017, \"venue\": \"Proceedings of the Human Factors and Ergonomics Society Annual Meeting\", \"snippet\": \"Automation is utilized heavily in many domains to increase productivity. With new, more complex automation, like the self-driving car, humans will be required to forego direct task performance in favor of maintaining a supervisory role over automation systems. While the use of these systems generall...\"}, {\"id\": \"W2142135351\", \"title\": \"Type of Automation Failure: The Effects on Trust and Reliance in Automation\", \"year\": 2004, \"venue\": \"Proceedings of the Human Factors and Ergonomics Society Annual Meeting\", \"snippet\": \"Past automation research has focused primarily on machine-related factors (e.g., automation reliability) and human-related factors (e.g., accountability). Other machine-related factors such as type of automation errors, misses or false alarms, have been noticeably overlooked. These two automation er...\"}, {\"id\": \"W2060144485\", \"title\": \"The Effect of Automation Reliability on User Automation Trust and Reliance in a Search-and-Rescue Scenario\", \"year\": 2008, \"venue\": \"Proceedings of the Human Factors and Ergonomics Society Annual Meeting\", \"snippet\": \"Advances in modern day technology are rapidly increasing the ability of engineers to automate ever more complicated tasks. Often these automated aids are paired with human operators who can supervise their work to ensure that it is free of errors and to even take control of the system if it malfunct...\"}, {\"id\": \"W4409676962\", \"title\": \"Introduction Matters: Manipulating Trust in Automation and Reliance in Automated Driving\", \"year\": 2017, \"venue\": \"PsyArXiv (OSF Preprints)\", \"snippet\": \"Trust in automation is a key determinant for the adoption of automated systems and their appropriate use. Therefore, it constitutes an essential research area for the introduction of automated vehicles to road traffic. In this study, we investigated the influence of trust promoting (Trust promoted g...\"}, {\"id\": \"W2600700815\", \"title\": \"Understanding algorithm aversion: When is advice from automation discounte",
+    "truncated": true,
+    "original_chars": 7357,
+    "paper_ids": [
+      "W4243342770",
+      "W2010158189",
+      "W7113586290",
+      "W3164041257",
+      "W2757799378",
+      "W2142135351",
+      "W2060144485",
+      "W4409676962",
+      "W2600700815",
+      "W4413292088",
+      "W4211002924",
+      "W3110817755",
+      "W4403205285",
+      "W4388792924",
+      "W4413354175"
+    ]
+  },
+  {
+    "type": "tool_call",
+    "ts": "2026-11-17T03:26:43.299+00:00",
+    "turn": 1,
+    "name": "search_papers",
+    "input": {
+      "query": "explainability transparency effects on trust in AI",
+      "limit": 15
+    },
+    "tool_use_id": "toolu_019taHdxKyQqafrNFHgNqDjk"
+  },
+  {
+    "type": "tool_result",
+    "ts": "2026-11-17T03:26:43.302+00:00",
+    "turn": 1,
+    "tool_use_id": "toolu_019taHdxKyQqafrNFHgNqDjk",
+    "is_error": false,
+    "content": "{\"query\": \"explainability transparency effects on trust in AI\", \"total_matches\": 119, \"results\": [{\"id\": \"W4213426744\", \"title\": \"How transparency modulates trust in artificial intelligence\", \"year\": 2022, \"venue\": \"Patterns\", \"snippet\": \"The study of human-machine systems is central to a variety of behavioral and engineering disciplines, including management science, human factors, robotics, and human-computer interaction. Recent advances in artificial intelligence (AI) and machine learning have brought the study of human-AI teams i...\"}, {\"id\": \"W3103422570\", \"title\": \"Algorithm Appreciation: Algorithmic Performance, Developmental Processes, and User Interactions\", \"year\": 2020, \"venue\": \"International Conference on Communications, Computing, Cybersecurity, and Informatics (CCCI)\", \"snippet\": \"In this research, we conduct an online experiment to better understand perceptions of algorithmic features (fairness, accountability, transparency, and explainability) This study identifies key factors of algorithm and conceptualizes such issues in relation to trust by testing how they affect user e...\"}, {\"id\": \"W4362610119\", \"title\": \"Artificial intelligence in farming: Challenges and opportunities for building trust\", \"year\": 2023, \"venue\": \"Agronomy Journal\", \"snippet\": \"Abstract Artificial intelligence (AI) represents technologies with human‐like cognitive abilities to learn, perform, and make decisions. AI in precision agriculture (PA) enables farmers and farm managers to deploy highly targeted and precise farming practices based on site‐specific agroclimatic fiel...\"}, {\"id\": \"W3013998503\", \"title\": \"Human Trust in Artificial Intelligence: Review of Empirical Research\", \"year\": 2020, \"venue\": \"Academy of Management Annals\", \"snippet\": \"Artificial intelligence (AI) characterizes a new generation of technologies capable of interacting with the environment and aiming to simulate human intelligence. The success of integrating AI into organizations critically depends on workers’ trust in AI technology. This review explains how AI diffe...\"}, {\"id\": \"W2898983491\", \"title\": \"Trusting Artificial Intelligence in Healthcare\", \"year\": 2018, \"venue\": \"Singapore Management University Institutional Knowledge (InK) (Singapore Management University)\", \"snippet\": \"Artificial Intelligence (AI) is able to perform at humans and even surpass human’s performances in some tasks. Recent cases about self-driving cars, cashier-free supermarket Amazon Go, and virtual assistants such as Apple’s Siri and Google Assistant have illustrated the current and future potential ...\"}, {\"id\": \"W3123555980\", \"title\": \"Good Explanation for Algorithmic Transparency\", \"year\": 2019, \"venue\": \"Proceedings of the AAAI/ACM Conference on AI Ethics and Society\", \"snippet\": \"Machine learning algorithms have gained widespread usage across a variety of domains, both in providing predictions to expert users and recommending decisions to everyday users. However, these AI systems are often black boxes, and end-users are rarely provided with an explanation. The critical need ...\"}, {\"id\": \"W7146978132\", \"title\": \"Intervention Study: The Impact of Algorithm Explainability on Algorithm Aversion\", \"year\": 2025, \"venue\": \"Open Science Framework\", \"snippet\": \"Previous large-scale surveys and laboratory experiments have consistently demonstrated that, compared to recommendations from another human consumer, people exhibit lower willingness to accept AI recommendations. Moreover, when accepting AI recommendations leads to the purchase of products with low ...\"}, {\"id\": \"W3189444386\", \"title\": \"The risk of algorithm transparency: How algorithm complexity drives the effects on the use of advice\", \"year\": 2022, \"venue\": \"Production and Operations Management\", \"snippet\": \"Although algorithmic decision support is omnipresent in many managerial tasks, a lack of algorithm transparency is often stated as a barrier to successful human–machine collaboration. In this paper, we analyze the effects of ",
+    "truncated": true,
+    "original_chars": 7429,
+    "paper_ids": [
+      "W4213426744",
+      "W3103422570",
+      "W4362610119",
+      "W3013998503",
+      "W2898983491",
+      "W3123555980",
+      "W7146978132",
+      "W3189444386",
+      "W3013872196",
+      "W4411330565",
+      "W4388792924",
+      "W4315880904",
+      "W3081297476",
+      "W4412926753",
+      "W3144406692"
+    ]
+  },
+  {
+    "type": "tool_call",
+    "ts": "2026-11-17T03:26:43.302+00:00",
+    "turn": 1,
+    "name": "search_papers",
+    "input": {
+      "query": "task type subjective objective human versus algorithm trust",
+      "limit": 15
+    },
+    "tool_use_id": "toolu_01YCxRMMZEvF8fNwRLc33dmA"
+  },
+  {
+    "type": "tool_result",
+    "ts": "2026-11-17T03:26:43.305+00:00",
+    "turn": 1,
+    "tool_use_id": "toolu_01YCxRMMZEvF8fNwRLc33dmA",
+    "is_error": false,
+    "content": "{\"query\": \"task type subjective objective human versus algorithm trust\", \"total_matches\": 209, \"results\": [{\"id\": \"W2142135351\", \"title\": \"Type of Automation Failure: The Effects on Trust and Reliance in Automation\", \"year\": 2004, \"venue\": \"Proceedings of the Human Factors and Ergonomics Society Annual Meeting\", \"snippet\": \"Past automation research has focused primarily on machine-related factors (e.g., automation reliability) and human-related factors (e.g., accountability). Other machine-related factors such as type of automation errors, misses or false alarms, have been noticeably overlooked. These two automation er...\"}, {\"id\": \"W3046553882\", \"title\": \"Algorithmic Appreciation in Creative Tasks\", \"year\": 2020, \"venue\": \"Journal of the Association for Information Systems\", \"snippet\": \"Algorithms have long outperformed humans in tasks with objective answers. In medicine, finance, chess, and other objective fields, AI have been shown to consistently outperform human cognition. However, algorithms currently underperform human cognition in creative tasks, such as writing fiction or b...\"}, {\"id\": \"W3128351871\", \"title\": \"When Algorithms Fail: Consumers’ Responses to Brand Harm Crises Caused by Algorithm Errors\", \"year\": 2021, \"venue\": \"Journal of Marketing\", \"snippet\": \"Algorithms, increasingly used by brands, sometimes fail to perform as expected or, even worse, cause harm, leading to brand harm crises. Algorithm failures are unfortunately increasing in frequency, yet little is known about consumers’ responses to brands following such crises. Extending development...\"}, {\"id\": \"W2792183666\", \"title\": \"Understanding perception of algorithmic decisions: Fairness, trust, and emotion in response to algorithmic management\", \"year\": 2018, \"venue\": \"Big Data & Society\", \"snippet\": \"Algorithms increasingly make managerial decisions that people used to make. Perceptions of algorithms, regardless of the algorithms' actual performance, can significantly influence their adoption, yet we do not fully understand how people perceive decisions made by algorithms as compared with decisi...\"}, {\"id\": \"W2168729696\", \"title\": \"Clinical versus mechanical prediction: A meta-analysis.\", \"year\": 2000, \"venue\": \"Psychological Assessment\", \"snippet\": \"The process of making judgments and decisions requires a method for combining data. To compare the accuracy of clinical and mechanical (formal, statistical) data-combination techniques, we performed a meta-analysis on studies of human health and behavior. On average, mechanical-prediction techniques...\"}, {\"id\": \"W3177900756\", \"title\": \"Thumbs Up or Down: Consumer Reactions to Decisions by Algorithms Versus Humans\", \"year\": 2021, \"venue\": \"Journal of Marketing Research\", \"snippet\": \"Although companies increasingly are adopting algorithms for consumer-facing tasks (e.g., application evaluations), little research has compared consumers’ reactions to favorable decisions (e.g., acceptances) versus unfavorable decisions (e.g., rejections) about themselves that are made by an algorit...\"}, {\"id\": \"W3110817755\", \"title\": \"Watch Me Improve—Algorithm Aversion and Demonstrating the Ability to Learn\", \"year\": 2020, \"venue\": \"Business & Information Systems Engineering\", \"snippet\": \"Abstract Owing to advancements in artificial intelligence (AI) and specifically in machine learning, information technology (IT) systems can support humans in an increasing number of tasks. Yet, previous research indicates that people often prefer human support to support by an IT system, even if th...\"}, {\"id\": \"W2102256472\", \"title\": \"Comparative efficiency of informal (subjective, impressionistic) and formal (mechanical, algorithmic) prediction procedures: The clinical-statistical controversy.\", \"year\": 1996, \"venue\": \"Psychology Public Policy and Law\", \"snippet\": \"Given a data set about an individual or group (e.g., interviewer ratings, life history or demographic facts, test results, self-descriptions), there are two modes of data com",
+    "truncated": true,
+    "original_chars": 7682,
+    "paper_ids": [
+      "W2142135351",
+      "W3046553882",
+      "W3128351871",
+      "W2792183666",
+      "W2168729696",
+      "W3177900756",
+      "W3110817755",
+      "W2102256472",
+      "W4386914147",
+      "W4281822284",
+      "W4292356785",
+      "W4360621268",
+      "W4377042687",
+      "W4411527458",
+      "W2060144485"
+    ]
+  },
+  {
+    "type": "tool_call",
+    "ts": "2026-11-17T03:26:43.306+00:00",
+    "turn": 1,
+    "name": "search_papers",
+    "input": {
+      "query": "algorithmic decision making fairness perceptions",
+      "limit": 15
+    },
+    "tool_use_id": "toolu_0158VYhrj563kxHVPPyEmWeE"
+  },
+  {
+    "type": "tool_result",
+    "ts": "2026-11-17T03:26:43.309+00:00",
+    "turn": 1,
+    "tool_use_id": "toolu_0158VYhrj563kxHVPPyEmWeE",
+    "is_error": false,
+    "content": "{\"query\": \"algorithmic decision making fairness perceptions\", \"total_matches\": 180, \"results\": [{\"id\": \"W3029022080\", \"title\": \"Factors Influencing Perceived Fairness in Algorithmic Decision-Making: Algorithm Outcomes, Development Procedures, and Individual Differences\", \"year\": 2020, \"venue\": \"CHI Conference on Human Factors in Computing Systems\", \"snippet\": \"Algorithmic decision-making systems are increasingly used throughout the public and private sectors to make important decisions or assist humans in making these decisions with real social consequences. While there has been substantial research in recent years to build fair decision-making algorithms...\"}, {\"id\": \"W4390916974\", \"title\": \"Perceived algorithmic fairness: An empirical study of transparency and anthropomorphism in algorithmic recruiting\", \"year\": 2024, \"venue\": \"Information Systems Journal\", \"snippet\": \"Abstract Despite constant efforts of organisations to ensure a fair and transparent personnel selection process, hiring is still characterised by systematic inequality. The potential of algorithms to produce fair and objective decision outcomes has attracted the attention of academic scholars and pr...\"}, {\"id\": \"W2792183666\", \"title\": \"Understanding perception of algorithmic decisions: Fairness, trust, and emotion in response to algorithmic management\", \"year\": 2018, \"venue\": \"Big Data & Society\", \"snippet\": \"Algorithms increasingly make managerial decisions that people used to make. Perceptions of algorithms, regardless of the algorithms' actual performance, can significantly influence their adoption, yet we do not fully understand how people perceive decisions made by algorithms as compared with decisi...\"}, {\"id\": \"W4407074920\", \"title\": \"Fairness in Algorithmic Management: Bringing Platform-Workers into the Fold\", \"year\": 2024, \"venue\": \"Hawaii International Conference on System Sciences (HICSS)\", \"snippet\": \"On digital labor platforms, algorithms execute a range of decisions including work assignments, performance evaluation, etc.Although algorithmic decision-making is a key feature of platform work, our understanding of how people perceive decisions made by algorithmsparticularly in terms of the fairne...\"}, {\"id\": \"W4296978576\", \"title\": \"'It's Reducing a Human Being to a Percentage': Perceptions of Justice in Algorithmic Decisions\", \"year\": 2018, \"venue\": \"CHI Conference on Human Factors in Computing Systems\", \"snippet\": \"Data-driven decision-making consequential to individuals raises important questions of accountability and justice. Indeed, European law provides individuals limited rights to 'meaningful information about the logic' behind significant, autonomous decisions such as loan approvals, insurance quotes, a...\"}, {\"id\": \"W4210390504\", \"title\": \"People Prefer Moral Discretion to Algorithms: Algorithm Aversion Beyond Intransparency\", \"year\": 2022, \"venue\": \"Philosophy & Technology\", \"snippet\": \"Abstract We explore aversion to the use of algorithms in moral decision-making. So far, this aversion has been explained mainly by the fear of opaque decisions that are potentially biased. Using incentivized experiments, we study which role the desire for human discretion in moral decision-making pl...\"}, {\"id\": \"W4225105901\", \"title\": \"“Look! It’s a Computer Program! It’s an Algorithm! It’s AI!”: Does Terminology Affect Human Perceptions and Evaluations of Algorithmic Decision-Making Systems?\", \"year\": 2022, \"venue\": \"CHI Conference on Human Factors in Computing Systems\", \"snippet\": \"In the media, in policy-making, but also in research articles, algorithmic decision-making (ADM) systems are referred to as algorithms, artificial intelligence, and computer programs, amongst other terms. We hypothesize that such terminological differences can affect people’s perceptions of properti...\"}, {\"id\": \"W4384572189\", \"title\": \"Algorithmic Fairness and Bias in Machine Learning Systems\", \"year\": 2023, \"venue\": \"E3S Web of Conferences\", \"snippet\": \"In recent years, ",
+    "truncated": true,
+    "original_chars": 7844,
+    "paper_ids": [
+      "W3029022080",
+      "W4390916974",
+      "W2792183666",
+      "W4407074920",
+      "W4296978576",
+      "W4210390504",
+      "W4225105901",
+      "W4384572189",
+      "W3092998473",
+      "W2085105383",
+      "W3103422570",
+      "W2766939712",
+      "W7111817753",
+      "W2150479185",
+      "W4283823343"
+    ]
+  },
+  {
+    "type": "usage",
+    "ts": "2026-11-17T03:26:46.803+00:00",
+    "role": "agent",
+    "turn": 1,
+    "model": "claude-sonnet-5-5",
+    "response_model": "claude-sonnet-5-5",
+    "request_id": "req_011Ch7nfUDVvPQR9TWocNjQV",
+    "stop_reason": "tool_use",
+    "input_tokens": 2,
+    "cache_read_input_tokens": 936,
+    "cache_creation_input_tokens": 16500,
+    "output_tokens": 528
+  },
+  {
+    "type": "tool_call",
+    "ts": "2026-11-17T03:26:46.803+00:00",
+    "turn": 1,
+    "name": "search_papers",
+    "input": {
+      "query": "resistance to medical artificial intelligence uniqueness neglect",
+      "limit": 8
+    },
+    "tool_use_id": "toolu_01NwpU55aTj8MFvuGC25PSeu"
+  },
+  {
+    "type": "tool_result",
+    "ts": "2026-11-17T03:26:46.804+00:00",
+    "turn": 1,
+    "tool_use_id": "toolu_01NwpU55aTj8MFvuGC25PSeu",
+    "is_error": false,
+    "content": "{\"query\": \"resistance to medical artificial intelligence uniqueness neglect\", \"total_matches\": 88, \"results\": [{\"id\": \"W2942858056\", \"title\": \"Resistance to Medical Artificial Intelligence\", \"year\": 2019, \"venue\": \"Journal of Consumer Research\", \"snippet\": \"Abstract Artificial intelligence (AI) is revolutionizing healthcare, but little is known about consumer receptivity to AI in medicine. Consumers are reluctant to utilize healthcare provided by AI in real and hypothetical choices, separate and joint evaluations. Consumers are less likely to utilize h...\"}, {\"id\": \"W4308730821\", \"title\": \"Artificial intelligence in medical education: a cross-sectional needs assessment\", \"year\": 2022, \"venue\": \"BMC Medical Education\", \"snippet\": \"BACKGROUND: As the information age wanes, enabling the prevalence of the artificial intelligence age; expectations, responsibilities, and job definitions need to be redefined for those who provide services in healthcare. This study examined the perceptions of future physicians on the possible influe...\"}, {\"id\": \"W4224326502\", \"title\": \"Adolescents’ Algorithmic Resistance to Short Video APP’s Recommendation: The Dual Mediating Role of Resistance Willingness and Resistance Intention\", \"year\": 2022, \"venue\": \"Frontiers in Psychology\", \"snippet\": \"Adolescents have gradually become a vital group of interacting with social media recommendation algorithms. Although numerous studies have been conducted to investigate negative reactions (both psychological and behavioral reactance) that the dark side of recommendation algorithms brings to social m...\"}, {\"id\": \"W3170495160\", \"title\": \"Intentional machines: A defence of trust in medical artificial intelligence\", \"year\": 2021, \"venue\": \"Bioethics\", \"snippet\": \"Trust constitutes a fundamental strategy to deal with risks and uncertainty in complex societies. In line with the vast literature stressing the importance of trust in doctor-patient relationships, trust is therefore regularly suggested as a way of dealing with the risks of medical artificial intell...\"}, {\"id\": \"W4220880629\", \"title\": \"A Study on Patient Compliance with Medical Artificial Intelligence: The Moderating Role of Physical Risks with Trust as a Mediating Role\", \"year\": 2022, \"venue\": \"Journal of Consumer Studies\", \"snippet\": \"최근 의료계에서 인공지능 기술의 도입 사례가 증가하고 있다. 많은 의료기관들이 의사의 경험과 지식에 의존해왔던 기존 의료서비스의 패러다임에서 벗어나 환자 모니터링, 임상사례 분석, 진단, 처방 및 수술에 인공지능 기술을 활용하고 있다. 그러나 의료소비자의 입장에서 인공지능이 제공하는 의료서비스에 대한 수용 의도를 조명한 연구는 극히 제한적이다. 이에 본 연구는 의료서비스 제공자 유형에 따른 환자 순응도 차이와 기저 원인을 탐색하기 위해 수행되었다. 구체적으로 의료서비스 제공자가 인공지능인 경우와 인간 의사인 경우로 구분하여, 환자 ...\"}, {\"id\": \"W4313046324\", \"title\": \"On Credibility of Medical Artificial Intelligence Technologies based on Physician-Patient Trust\", \"year\": 2020, \"venue\": \"JOURNAL OF ENGINEERING STUDIES\", \"snippet\": \"Since the 21st century, artificial intelligence (AI) technology has been widely used in the medical field, and has shown more accuracy and efficiency than human doctors for diagnosis. However, as the internal mechanisms are often unclear, an AI system is usually regarded as a \\\"black box.\\\" This \\\"blac...\"}, {\"id\": \"W3041672775\", \"title\": \"Artificial Intelligence and Medical Humanities\", \"year\": 2020, \"venue\": \"Journal of Medical Humanities\", \"snippet\": \"The use of artificial intelligence in healthcare has led to debates about the role of human clinicians in the increasingly technological contexts of medicine. Some researchers have argued that AI will augment the capacities of physicians and increase their availability to provide empathy and other u...\"}, {\"id\": \"W3013872196\", \"title\": \"Limits of trust in medical AI\", \"year\": 2020, \"venue\": \"Journal of Medical Ethics\", \"snippet\": \"Artificial intelligence (AI) is expected to revolutionise the practice of medicine. Recent advancements in the field of deep learning have demonstrated success in variety of clinical tasks: detecting diabetic retinopathy from images, predicting hospital readmissions, aiding in the discovery of new d",
+    "truncated": true,
+    "original_chars": 4007,
+    "paper_ids": [
+      "W2942858056",
+      "W4308730821",
+      "W4224326502",
+      "W3170495160",
+      "W4220880629",
+      "W4313046324",
+      "W3041672775",
+      "W3013872196"
+    ]
+  },
+  {
+    "type": "tool_call",
+    "ts": "2026-11-17T03:26:46.804+00:00",
+    "turn": 1,
+    "name": "search_papers",
+    "input": {
+      "query": "expertise and self-confidence in reliance on algorithmic advice",
+      "limit": 10
+    },
+    "tool_use_id": "toolu_01Ph2MafJptFDxwSRB9oj15D"
+  },
+  {
+    "type": "tool_result",
+    "ts": "2026-11-17T03:26:46.805+00:00",
+    "turn": 1,
+    "tool_use_id": "toolu_01Ph2MafJptFDxwSRB9oj15D",
+    "is_error": false,
+    "content": "{\"query\": \"expertise and self-confidence in reliance on algorithmic advice\", \"total_matches\": 164, \"results\": [{\"id\": \"W3199747482\", \"title\": \"Human confidence in artificial intelligence and in themselves: The evolution and impact of confidence on adoption of AI advice\", \"year\": 2021, \"venue\": \"Computers in Human Behavior\", \"snippet\": \"Artificial intelligence (AI) has shown its promise in assisting human decision-making. However, humans' inappropriate decision to accept or reject suggestions from AI can lead to severe consequences in high-stakes AI-assisted decision-making scenarios. This problem persists due to insufficient under...\"}, {\"id\": \"W4287092540\", \"title\": \"Humans and Algorithms Detecting Fake News: Effects of Individual and Contextual Confidence on Trust in Algorithmic Advice\", \"year\": 2022, \"venue\": \"International Journal of Human-Computer Interaction\", \"snippet\": \"Algorithms have become part of our daily lives and have taken over many decision-making processes. It has often been argued and shown that algorithmic judgment can be as accurate or even more accurate than human judgement. However, humans are reluctant to follow algorithmic advice, especially when t...\"}, {\"id\": \"W4410890093\", \"title\": \"Incentives, Framing, and Reliance on Algorithmic Advice: An Experimental Study\", \"year\": 2025, \"venue\": \"Management Science\", \"snippet\": \"Managerial decision makers are increasingly supported by advanced data analytics and other artificial intelligence (AI)-based technologies, but they are often found to be hesitant to follow the algorithmic advice. We examine how compensation contract design and framing of an AI algorithm influence d...\"}, {\"id\": \"W2800068874\", \"title\": \"Algorithm appreciation: People prefer algorithmic to human judgment\", \"year\": 2019, \"venue\": \"Organizational Behavior and Human Decision Processes\", \"snippet\": \"Even though computational algorithms often outperform human judgment, received wisdom suggests that people may be skeptical of relying on them (Dawes, 1979). Counter to this notion, results from six experiments show that lay people adhere more to advice when they think it comes from an algorithm tha...\"}, {\"id\": \"W4403205285\", \"title\": \"Dynamics of Reliance on Algorithmic Advice\", \"year\": 2024, \"venue\": \"Journal of Behavioral Decision Making\", \"snippet\": \"ABSTRACT This study examines the dynamics of human reliance on algorithmic advice in a situation with strategic interaction. Participants played the strategic game of Rock–Paper–Scissors (RPS) under various conditions, receiving algorithmic decision support while facing human or algorithmic opponent...\"}, {\"id\": \"W2171321543\", \"title\": \"Stubborn Reliance on Intuition and Subjectivity in Employee Selection\", \"year\": 2008, \"venue\": \"Industrial and Organizational Psychology\", \"snippet\": \"The focus of this article is on implicit beliefs that inhibit adoption of selection decision aids (e.g., paper-and-pencil tests, structured interviews, mechanical combination of predictors). Understanding these beliefs is just as important as understanding organizational constraints to the adoption ...\"}, {\"id\": \"W7105648595\", \"title\": \"Point versus Interval Advice: Differences in Advice Taking\", \"year\": 2025, \"venue\": null, \"snippet\": \"This is an experimental study that aims to investigate how the expression of confidence (interval versus point advice) affects advice taking in a judge-advisor-system (JAS). To do this, an experiment is designed where participants are asked to estimate other students’ preferences and characteristics...\"}, {\"id\": \"W2985126436\", \"title\": \"Following the Robot? Investigating Users’ Utilization of Advice from Robo-Advisors\", \"year\": 2019, \"venue\": \"TUbilio (Technical University of Darmstadt)\", \"snippet\": \"Companies are gradually creating new services such as robo-advisors (RA). However, little is known if users actually follow RA advice, how much the fit of RA to task requirements influences the utilization, how users perceive RA charac",
+    "truncated": true,
+    "original_chars": 4983,
+    "paper_ids": [
+      "W3199747482",
+      "W4287092540",
+      "W4410890093",
+      "W2800068874",
+      "W4403205285",
+      "W2171321543",
+      "W7105648595",
+      "W2985126436",
+      "W2886363025",
+      "W4293090552"
+    ]
+  },
+  {
+    "type": "tool_call",
+    "ts": "2026-11-17T03:26:46.805+00:00",
+    "turn": 1,
+    "name": "search_papers",
+    "input": {
+      "query": "automation bias overreliance on decision aids",
+      "limit": 10
+    },
+    "tool_use_id": "toolu_01KsAgFhc5xyND1ttH1KwCgW"
+  },
+  {
+    "type": "tool_result",
+    "ts": "2026-11-17T03:26:46.807+00:00",
+    "turn": 1,
+    "tool_use_id": "toolu_01KsAgFhc5xyND1ttH1KwCgW",
+    "is_error": false,
+    "content": "{\"query\": \"automation bias overreliance on decision aids\", \"total_matches\": 138, \"results\": [{\"id\": \"W4211002924\", \"title\": \"Human–AI Interactions in Public Sector Decision Making: “Automation Bias” and “Selective Adherence” to Algorithmic Advice\", \"year\": 2020, \"venue\": \"Journal of Public Administration Research and Theory\", \"snippet\": \"Abstract Artificial intelligence algorithms are increasingly adopted as decisional aides by public bodies, with the promise of overcoming biases of human decision-makers. At the same time, they may introduce new biases in the human–algorithm interaction. Drawing on psychology and public administrati...\"}, {\"id\": \"W2171321543\", \"title\": \"Stubborn Reliance on Intuition and Subjectivity in Employee Selection\", \"year\": 2008, \"venue\": \"Industrial and Organizational Psychology\", \"snippet\": \"The focus of this article is on implicit beliefs that inhibit adoption of selection decision aids (e.g., paper-and-pencil tests, structured interviews, mechanical combination of predictors). Understanding these beliefs is just as important as understanding organizational constraints to the adoption ...\"}, {\"id\": \"W7113586290\", \"title\": \"THE EFFECT OF INTERMEDIATE TRUST RATINGS ON AUTOMATION RELIANCE\", \"year\": 2023, \"venue\": \"Calhoun: The Naval Postgraduate School Institutional Archive (Naval Postgraduate School)\", \"snippet\": \"As automated systems are increasingly capable of augmenting human decision-makers, appropriate reliance on automation has the potential to increase safety and efficiency in several high-stake domains. To that end, a solid understanding of how and under what conditions people rely on automation is ne...\"}, {\"id\": \"W2060144485\", \"title\": \"The Effect of Automation Reliability on User Automation Trust and Reliance in a Search-and-Rescue Scenario\", \"year\": 2008, \"venue\": \"Proceedings of the Human Factors and Ergonomics Society Annual Meeting\", \"snippet\": \"Advances in modern day technology are rapidly increasing the ability of engineers to automate ever more complicated tasks. Often these automated aids are paired with human operators who can supervise their work to ensure that it is free of errors and to even take control of the system if it malfunct...\"}, {\"id\": \"W1522638407\", \"title\": \"Lay Perceptions of Selection Decision Aids in US and Non-US Samples\", \"year\": 2011, \"venue\": \"International Journal of Selection and Assessment\", \"snippet\": \"Understanding why decision makers resist using standardized approaches to employee selection requires understanding basic feelings and beliefs about different approaches for collecting and combining assessment information. This study examines lay perceptions of selection decision aids, using a sampl...\"}, {\"id\": \"W2600700815\", \"title\": \"Understanding algorithm aversion: When is advice from automation discounted?\", \"year\": 2017, \"venue\": \"Journal of Forecasting\", \"snippet\": \"Abstract Forecasting advice from human advisors is often utilized more than advice from automation. There is little understanding of why “algorithm aversion” occurs, or specific conditions that may exaggerate it. This paper first reviews literature from two fields—interpersonal advice and human–auto...\"}, {\"id\": \"W4243342770\", \"title\": \"Trust in Automation: Designing for Appropriate Reliance\", \"year\": 2004, \"venue\": \"Human Factors The Journal of the Human Factors and Ergonomics Society\", \"snippet\": \"Automation is often problematic because people fail to rely upon it appropriately. Because people respond to technology socially, trust influences reliance on automation. In particular, trust guides reliance when complexity and unanticipated situations make a complete understanding of the automation...\"}, {\"id\": \"W2981686111\", \"title\": \"A systematic review of algorithm aversion in augmented decision making\", \"year\": 2019, \"venue\": \"Journal of Behavioral Decision Making\", \"snippet\": \"Abstract Despite abundant literature theorizing societal implications of algorithmic decision making, relatively",
+    "truncated": true,
+    "original_chars": 5256,
+    "paper_ids": [
+      "W4211002924",
+      "W2171321543",
+      "W7113586290",
+      "W2060144485",
+      "W1522638407",
+      "W2600700815",
+      "W4243342770",
+      "W2981686111",
+      "W4283643667",
+      "W2142135351"
+    ]
+  },
+  {
+    "type": "tool_call",
+    "ts": "2026-11-17T03:26:46.807+00:00",
+    "turn": 1,
+    "name": "get_paper",
+    "input": {
+      "id": "W4400803056"
+    },
+    "tool_use_id": "toolu_01NUDR8fSx1qR5NKcmQZfdAH"
+  },
+  {
+    "type": "tool_result",
+    "ts": "2026-11-17T03:26:46.807+00:00",
+    "turn": 1,
+    "tool_use_id": "toolu_01NUDR8fSx1qR5NKcmQZfdAH",
+    "is_error": false,
+    "content": "{\"id\": \"W4400803056\", \"doi\": \"10.25300/misq/2024/18512\", \"title\": \"An Integrative Perspective on Algorithm Aversion and Appreciation in Decision-Making\", \"abstract\": \"People have conflicting responses for support from algorithms or humans in decision-making. On the one hand, they fail to benefit from algorithms due to algorithm aversion, as they reject decisions provided by algorithms more frequently than those made by humans. On the other hand, many prefer algorithmic over human advice, an effect of algorithm appreciation. However, currently, we lack a shared understanding of these constructs’ meaning and measurements, resulting in a lack of theoretical integration of empirical findings. Thus, in this research note, we conceptualize algorithm aversion as the preference for humans over algorithms in decision-making and analyze approaches in current research to measure this preference. First, we outline the implications of focusing on a specific understanding of algorithms as computational procedures or as embedded in material or nonmaterial objects. Then, we classify four decision configurations that distinguish individuals’ evaluations of algorithms, human advisors, their own judgments, or combinations of these. Consequently, we develop a classification scheme that provides guidance for future research to develop more specific hypotheses on the direction of preferences (aversion vs. appreciation) and the effect of moderators.\", \"year\": 2024, \"date\": \"2024-07-19\", \"venue\": \"MIS Quarterly\", \"authors\": [\"Ekaterina Jussupow\", \"Izak Benbasat\", \"Armin Heinzl\"], \"source\": \"openalex\", \"passages\": [{\"pid\": \"W4400803056#p1\", \"section\": \"Abstract\", \"text\": \"People have conflicting responses for support from algorithms or humans in decision-making. On the one hand, they fail to benefit from algorithms due to algorithm aversion, as they reject decisions provided by algorithms more frequently than those made by humans. On the other hand, many prefer algorithmic over human advice, an effect of algorithm appreciation. However, currently, we lack a shared understanding of these constructs’ meaning and measurements, resulting in a lack of theoretical integration of empirical findings.\"}, {\"pid\": \"W4400803056#p2\", \"section\": \"Abstract\", \"text\": \"Thus, in this research note, we conceptualize algorithm aversion as the preference for humans over algorithms in decision-making and analyze approaches in current research to measure this preference. First, we outline the implications of focusing on a specific understanding of algorithms as computational procedures or as embedded in material or nonmaterial objects. Then, we classify four decision configurations that distinguish individuals’ evaluations of algorithms, human advisors, their own judgments, or combinations of these. Consequently, we develop a classification scheme that provides guidance for future research to develop more specific hypotheses on the direction of preferences (aversion vs. appreciation) and the effect of moderators.\"}], \"n_references\": 17, \"n_citations\": 0, \"note\": \"Use get_references / get_citations to list linked papers.\"}",
+    "truncated": false,
+    "original_chars": 3131,
+    "paper_ids": [
+      "W4400803056"
+    ]
+  },
+  {
+    "type": "tool_call",
+    "ts": "2026-11-17T03:26:46.807+00:00",
+    "turn": 1,
+    "name": "get_paper",
+    "input": {
+      "id": "W3206874785"
+    },
+    "tool_use_id": "toolu_015a2Pq2mJFH88Zup7oVyyoh"
+  },
+  {
+    "type": "tool_result",
+    "ts": "2026-11-17T03:26:46.808+00:00",
+    "turn": 1,
+    "tool_use_id": "toolu_015a2Pq2mJFH88Zup7oVyyoh",
+    "is_error": false,
+    "content": "{\"id\": \"W3206874785\", \"doi\": \"10.1145/3479864\", \"title\": \"Who is the Expert? Reconciling Algorithm Aversion and Algorithm Appreciation in AI-Supported Decision Making\", \"abstract\": \"The increased use of algorithms to support decision making raises questions about whether people prefer algorithmic or human input when making decisions. Two streams of research on algorithm aversion and algorithm appreciation have yielded contradicting results. Our work attempts to reconcile these contradictory findings by focusing on the framings of humans and algorithms as a mechanism. In three decision making experiments, we created an algorithm appreciation result (Experiment 1) as well as an algorithm aversion result (Experiment 2) by manipulating only the description of the human agent and the algorithmic agent, and we demonstrated how different choices of framings can lead to inconsistent outcomes in previous studies (Experiment 3). We also showed that these results were mediated by the agent's perceived competence, i.e., expert power. The results provide insights into the divergence of the algorithm aversion and algorithm appreciation literature. We hope to shift the attention from these two contradicting phenomena to how we can better design the framing of algorithms. We also call the attention of the community to the theory of power sources, as it is a systemic framework that can open up new possibilities for designing algorithmic decision support systems.\", \"year\": 2021, \"date\": \"2021-10-13\", \"venue\": \"Proceedings of the ACM on Human-Computer Interaction\", \"authors\": [\"Yoyo Tsung-Yu Hou\", \"Malte Friedrich Jung\"], \"source\": \"openalex\", \"passages\": [{\"pid\": \"W3206874785#p1\", \"section\": \"Abstract\", \"text\": \"The increased use of algorithms to support decision making raises questions about whether people prefer algorithmic or human input when making decisions. Two streams of research on algorithm aversion and algorithm appreciation have yielded contradicting results. Our work attempts to reconcile these contradictory findings by focusing on the framings of humans and algorithms as a mechanism. In three decision making experiments, we created an algorithm appreciation result (Experiment 1) as well as an algorithm aversion result (Experiment 2) by manipulating only the description of the human agent and the algorithmic agent, and we demonstrated how different choices of framings can lead to inconsistent outcomes in previous studies (Experiment 3).\"}, {\"pid\": \"W3206874785#p2\", \"section\": \"Abstract\", \"text\": \"We also showed that these results were mediated by the agent's perceived competence, i.e., expert power. The results provide insights into the divergence of the algorithm aversion and algorithm appreciation literature. We hope to shift the attention from these two contradicting phenomena to how we can better design the framing of algorithms. We also call the attention of the community to the theory of power sources, as it is a systemic framework that can open up new possibilities for designing algorithmic decision support systems.\"}], \"n_references\": 15, \"n_citations\": 5, \"note\": \"Use get_references / get_citations to list linked papers.\"}",
+    "truncated": false,
+    "original_chars": 3183,
+    "paper_ids": [
+      "W3206874785"
+    ]
+  },
+  {
+    "type": "tool_call",
+    "ts": "2026-11-17T03:26:46.808+00:00",
+    "turn": 1,
+    "name": "get_paper",
+    "input": {
+      "id": "W2981686111"
+    },
+    "tool_use_id": "toolu_01YT1f3jBBnST1ko7LJcBg5W"
+  },
+  {
+    "type": "tool_result",
+    "ts": "2026-11-17T03:26:46.809+00:00",
+    "turn": 1,
+    "tool_use_id": "toolu_01YT1f3jBBnST1ko7LJcBg5W",
+    "is_error": false,
+    "content": "{\"id\": \"W2981686111\", \"doi\": \"10.1002/bdm.2155\", \"title\": \"A systematic review of algorithm aversion in augmented decision making\", \"abstract\": \"Abstract Despite abundant literature theorizing societal implications of algorithmic decision making, relatively little is known about the conditions that lead to the acceptance or rejection of algorithmically generated insights by individual users of decision aids. More specifically, recent findings of algorithm aversion—the reluctance of human forecasters to use superior but imperfect algorithms—raise questions about whether joint human‐algorithm decision making is feasible in practice. In this paper, we systematically review the topic of algorithm aversion as it appears in 61 peer‐reviewed articles between 1950 and 2018 and follow its conceptual trail across disciplines. We categorize and report on the proposed causes and solutions of algorithm aversion in five themes: expectations and expertise, decision autonomy, incentivization, cognitive compatibility, and divergent rationalities. Although each of the presented themes addresses distinct features of an algorithmic decision aid, human users of the decision aid, and/or the decision making environment, apparent interdependencies are highlighted. We conclude that resolving algorithm aversion requires an updated research program with an emphasis on theory integration. We provide a number of empirical questions that can be immediately carried forth by the behavioral decision making community.\", \"year\": 2019, \"date\": \"2019-10-23\", \"venue\": \"Journal of Behavioral Decision Making\", \"authors\": [\"Jason W. Burton\", \"Mari‐Klara Stein\", \"Tina Blegind Jensen\"], \"source\": \"openalex\", \"passages\": [{\"pid\": \"W2981686111#p1\", \"section\": \"Abstract\", \"text\": \"Abstract Despite abundant literature theorizing societal implications of algorithmic decision making, relatively little is known about the conditions that lead to the acceptance or rejection of algorithmically generated insights by individual users of decision aids. More specifically, recent findings of algorithm aversion—the reluctance of human forecasters to use superior but imperfect algorithms—raise questions about whether joint human‐algorithm decision making is feasible in practice. In this paper, we systematically review the topic of algorithm aversion as it appears in 61 peer‐reviewed articles between 1950 and 2018 and follow its conceptual trail across disciplines. We categorize and report on the proposed causes and solutions of algorithm aversion in five themes: expectations and expertise, decision autonomy, incentivization, cognitive compatibility, and divergent rationalities.\"}, {\"pid\": \"W2981686111#p2\", \"section\": \"Abstract\", \"text\": \"Although each of the presented themes addresses distinct features of an algorithmic decision aid, human users of the decision aid, and/or the decision making environment, apparent interdependencies are highlighted. We conclude that resolving algorithm aversion requires an updated research program with an emphasis on theory integration. We provide a number of empirical questions that can be immediately carried forth by the behavioral decision making community.\"}], \"n_references\": 10, \"n_citations\": 36, \"note\": \"Use get_references / get_citations to list linked papers.\"}",
+    "truncated": false,
+    "original_chars": 3303,
+    "paper_ids": [
+      "W2981686111"
+    ]
+  },
+  {
+    "type": "usage",
+    "ts": "2026-11-17T03:27:11.839+00:00",
+    "role": "agent",
+    "turn": 1,
+    "model": "claude-sonnet-5-5",
+    "response_model": "claude-sonnet-5-5",
+    "request_id": "req_011Ch7nfjGMxSJEQ9Ypqp6JQ",
+    "stop_reason": "end_turn",
+    "input_tokens": 2,
+    "cache_read_input_tokens": 17436,
+    "cache_creation_input_tokens": 8914,
+    "output_tokens": 3522
+  },
+  {
+    "type": "agent_message",
+    "ts": "2026-11-17T03:27:11.839+00:00",
+    "turn": 1,
+    "text": "# Related Work: Why People Sometimes Trust Algorithms and Sometimes Don't\n\nThis draft is built from the papers I retrieved. Most of what I say about each paper comes from its abstract or snippet, not the full text, so please check the details before submitting. Caveats and gaps are at the end.\n\n---\n\n## 2. Related Work\n\n### 2.1 Foundations: statistical versus clinical judgment and trust in automation\n\nTwo older literatures underpin current work on algorithm trust. The first is the clinical-versus-statistical prediction debate. Meta-analytic evidence shows that mechanical (formal, statistical) prediction is on average at least as accurate as clinical judgment [W2168729696], and the same controversy has been reviewed in terms of comparative efficiency [W2102256472]. Despite this evidence, practitioners often resist formal decision aids. Work on employee selection documents \"stubborn\" reliance on intuition and subjectivity [W2171321543] and lay discomfort with standardized selection aids [W1522638407]. Related studies examine attitudes toward clinical versus actuarial decision strategies [W2150479185] and why patients derogate physicians who use computer-based diagnostic support [W2085105383].\n\nThe second literature is human-factors research on trust in automation. Lee and See argue that trust guides reliance when complexity and unanticipated situations prevent a full understanding of the automation, and that the design goal is *appropriate* reliance [W4243342770]. Related work examines how reliability affects trust and reliance [W2060144485], how the type of failure (misses versus false alarms) matters [W2142135351], and how trust is calibrated over time [W3164041257]. A review of empirical research on human trust in AI extends these ideas to organizational settings [W3013998503].\n\n### 2.2 Algorithm aversion\n\nThe central finding on distrust is algorithm aversion. Dietvorst and colleagues showed that people often avoid algorithms after seeing them err, even when algorithms forecast better than humans [W3125633690]. The phenomenon has since been documented in many domains, including delegated investing [W4309634305], robo-investment decisions [W3087513280], and consumer reactions to algorithm-caused brand harm [W3128351871]. It has also been shown for moral decisions. People are averse to machines making moral decisions, partly because machines are seen as lacking a complete mind [W2886363025], and they prefer human moral discretion even when opacity is not the concern [W4210390504]. In health, consumers resist AI-provided care [W2942858056].\n\nSeveral reviews synthesize this work [W2981686111; W3024435124; W4200546216; W3042817621]. Burton et al. organize the proposed causes into five themes: expectations and expertise, decision autonomy, incentivization, cognitive compatibility, and divergent rationalities. They call for theory integration [W2981686111]. Work on measurement is also emerging, including a scale-development study of the construct's dimensions [W4404528809].\n\n### 2.3 Algorithm appreciation and the apparent contradiction\n\nOther studies find the opposite pattern. Logg et al. report that lay people adhere more to advice they believe comes from an algorithm than to identical advice attributed to a human [W2800068874]. Further evidence of appreciation comes from creative tasks [W3046553882] and from settings where algorithmic advice is accompanied by prediction-performance information [W4281822284].\n\nRecent work argues that the two literatures are not truly contradictory. Hou and Jung produced both appreciation and aversion by changing only how the human and algorithmic agents were described, with the effect mediated by perceived competence [W3206874785]. Jussupow et al. argue that the field lacks a shared definition and measurement of the constructs. They propose a classification of decision configurations (evaluations of algorithms, human advisors, one's own judgment, or combinations) to guide hypotheses about direction and moderators [W4400803056]. Earlier work likewise found that advice from automation is discounted under specific conditions [W2600700815].\n\n### 2.4 Moderators of trust in algorithms\n\n*Task characteristics.* Trust varies with the task. Examples include the gravity of the decision [W4321440879], whether the task is structured or unstructured [W4415545653], and whether it is moral [W2886363025; W4210390504] or creative [W3046553882]. Task–procedure fit has also been proposed as a way to overcome aversion [W4283823343]. Uncertainty moderates whether people show appreciation or aversion [W4366599035].\n\n*Performance, errors and learning.* Advice accuracy shapes cognitive trust in algorithmic advice [W4229044793]. Familiarity with the algorithm, the task, and algorithm performance all affect appreciation [W4390512254]. Responses to errors can be shaped by demonstrating the algorithm's ability to learn [W3110817755], by framing mistakes as learning opportunities [W4283162852], and by the terminology used to describe the system [W4386914147]. Reliance also changes dynamically over repeated interaction [W4403205285].\n\n*User characteristics.* Individual confidence in oneself and in the AI evolves over time and affects adoption of AI advice [W3199747482]. Confidence also affects trust in algorithmic advice for fake-news detection [W4287092540]. Personality and locus of control relate to trust in humans versus AI [W3081297476], and gender and knowledge relate to trust in AI in a classroom experiment [W4416410027].\n\n*Framing and incentives.* Compensation design and the framing of an AI algorithm affect managers' reliance on algorithmic advice [W4410890093]. Calling a system an \"algorithm,\" \"AI,\" or a \"computer program\" can change how it is perceived [W4225105901].\n\n### 2.5 Interventions: control, transparency and explanation\n\nOne prominent strategy is user control. Giving people the ability to modify an imperfect algorithm, even slightly, reduces aversion [W3121705224]. Greater user control and positive implicit attitudes relate to greater adherence [W4360621268]. A comparison of process control with outcome control extends this line [W4366547314].\n\nFindings on transparency are mixed. Transparency can modulate trust in AI [W4213426744], and presenting prediction performance can affect appreciation [W4281822284]. Algorithm complexity, however, can turn transparency into a risk for the use of advice [W3189444386]. Explanation type interacts with perceived risk in healthcare decisions [W7111817753], and explainability interventions against aversion are under study [W7146978132]. Experiments on perceived features such as fairness, accountability, transparency, and explainability relate them to trust [W3103422570].\n\n### 2.6 Fairness, justice and perceived legitimacy\n\nA parallel stream asks how people judge algorithmic decisions. Perceptions of fairness, trust, and emotion differ between algorithmic and human managerial decisions, and these perceptions can influence adoption regardless of actual performance [W2792183666]. Perceived fairness depends on outcomes, development procedures, and individual differences [W3029022080]. Transparency and anthropomorphism matter in algorithmic recruiting [W4390916974]. Qualitative work finds that people see algorithmic decisions as \"reducing a human being to a percentage\" [W4296978576]. Consumer reactions also depend on whether the decision is favorable or unfavorable to the person [W3177900756]. Trust processes differ between human and automated trustees when unfair bias is present [W4283643667].\n\n### 2.7 The other side: overreliance and calibration\n\nDistrust is only half of the picture. Public-sector studies find automation bias and selective adherence to algorithmic advice [W4211002924]. The trust-in-automation tradition frames the goal as calibrated trust rather than more trust [W4243342770; W3164041257]. The same framing appears in medical AI debates about when trust is warranted [W3013872196; W4388792924]. Findings on how much people weigh advice generally are synthesized in a meta-analysis of the weight of advice [W4292356785].\n\n### 2.8 Positioning\n\n*(Please adapt this paragraph to your contribution.)* The literature has documented both aversion and appreciation, and a growing body of work attributes the discrepancy to moderators such as task, framing, perceived competence, error experience, and user confidence. Reviews, however, repeatedly call for theoretical integration [W2981686111; W4400803056]. Our paper addresses this gap by [your contribution].\n\n---\n\n## Notes and caveats\n\n- **Source depth:** I read full abstracts only for W4400803056, W3206874785, and W2981686111. Everything else rests on search snippets, which are truncated. Verify each claim, especially the findings I describe for the transparency, fairness, and individual-difference papers.\n- **Possible gaps:** Some well-known papers did not appear in my searches, so I did not cite them. Examples are work on task-dependent aversion (objective versus subjective tasks), the \"uniqueness neglect\" account, and algorithm-aversion papers outside the retrieved set. I can search for them specifically if you want.\n- **Quality:** A few retrieved items are a student thesis, a preprint, and an OSF repository (W7113586290, W7146978132, W7111817753). I would not cite these as evidence without checking their status.\n- **Duplicate:** Logg et al. also appears as an SSRN version (10.2139/ssrn.2941774). I cited the journal version.\n\nWould you like me to tailor the section to your theoretical framing (for example, a trust-theory or task-fit angle), shorten it, or run searches to fill the gaps above?"
+  },
+  {
+    "type": "user_message",
+    "ts": "2026-11-17T03:29:31.856+00:00",
+    "turn": 2,
+    "source": "human",
+    "text": "My study is an online experiment where people choose between advise from an algorithm and from a human expert, on tasks from forecasting to predicting which jokes or movies someone will like. So please cover both algorithm aversion and appreciation, what makes people more or less willing to rely on algorithms,a nd where this debate started, before anyone called it algorithm aversion."
+  },
+  {
+    "type": "usage",
+    "ts": "2026-11-17T03:29:38.165+00:00",
+    "role": "agent",
+    "turn": 2,
+    "model": "claude-sonnet-5-5",
+    "response_model": "claude-sonnet-5-5",
+    "request_id": "req_011Ch7nsu4ZRZyKxkHYUfnDN",
+    "stop_reason": "tool_use",
+    "input_tokens": 4,
+    "cache_read_input_tokens": 26350,
+    "cache_creation_input_tokens": 3636,
+    "output_tokens": 790
+  },
+  {
+    "type": "agent_interim_text",
+    "ts": "2026-11-17T03:29:38.165+00:00",
+    "turn": 2,
+    "text": "I'll dig into the historical roots and the task types your study uses (forecasting, jokes, movies)."
+  },
+  {
+    "type": "tool_call",
+    "ts": "2026-11-17T03:29:38.165+00:00",
+    "turn": 2,
+    "name": "search_papers",
+    "input": {
+      "query": "Meehl clinical versus statistical prediction",
+      "limit": 10
+    },
+    "tool_use_id": "toolu_01CDQtxEhZgWGraj2XBcLnbc"
+  },
+  {
+    "type": "tool_result",
+    "ts": "2026-11-17T03:29:38.167+00:00",
+    "turn": 2,
+    "tool_use_id": "toolu_01CDQtxEhZgWGraj2XBcLnbc",
+    "is_error": false,
+    "content": "{\"query\": \"Meehl clinical versus statistical prediction\", \"total_matches\": 68, \"results\": [{\"id\": \"W2129871510\", \"title\": \"Actuarial versus Clinical Prediction in Psychopathology\", \"year\": 1970, \"venue\": \"The British Journal of Psychiatry\", \"snippet\": \"The question at issue now, as it was in 1954 when Meehl's book Clinical versus Statistical Prediction was published, is how may we best, most accurately and most efficiently predict the socially, clinically, and theoretically significant characteristics and behaviours of our patients. In the introdu...\"}, {\"id\": \"W2168729696\", \"title\": \"Clinical versus mechanical prediction: A meta-analysis.\", \"year\": 2000, \"venue\": \"Psychological Assessment\", \"snippet\": \"The process of making judgments and decisions requires a method for combining data. To compare the accuracy of clinical and mechanical (formal, statistical) data-combination techniques, we performed a meta-analysis on studies of human health and behavior. On average, mechanical-prediction techniques...\"}, {\"id\": \"W1987352340\", \"title\": \"The ethical implications of Paul Meehl's work on comparing clinical versus actuarial prediction methods\", \"year\": 2005, \"venue\": \"Journal of Clinical Psychology\", \"snippet\": \"Paul E. Meehl's work comparing statistical versus actuarial prediction-and the large body of research that followed by others on the same topic-was mainly theoretical and empirical. Meehl also suggested that this work led to a \\\"practical\\\" conclusion, which was quite strong. The author argues that, i...\"}, {\"id\": \"W2056418346\", \"title\": \"The robust beauty of improper linear models in decision making.\", \"year\": 1979, \"venue\": \"American Psychologist\", \"snippet\": \"ABSTRACT: Proper linear models are those in which predictor variables are given weights in such a way that the resulting linear composite optimally predicts some criterion of interest; examples of proper linear models are standard regression analysis, discriminant function analysis, and ridge regres...\"}, {\"id\": \"W2166605778\", \"title\": \"Sixty-Six Years of Research on the Clinical Versus Actuarial Prediction of Violence\", \"year\": 2006, \"venue\": \"The Counseling Psychologist\", \"snippet\": \"In their meta-analysis of clinical versus statistical prediction models, Ægisdóttir et al. (this issue) extended previous findings of statistical-method superiority across such variables as clinicians’ experience and familiarity with data. In this reaction, the authors are particularly interested in...\"}, {\"id\": \"W2102256472\", \"title\": \"Comparative efficiency of informal (subjective, impressionistic) and formal (mechanical, algorithmic) prediction procedures: The clinical-statistical controversy.\", \"year\": 1996, \"venue\": \"Psychology Public Policy and Law\", \"snippet\": \"Given a data set about an individual or group (e.g., interviewer ratings, life history or demographic facts, test results, self-descriptions), there are two modes of data combination for a predictive or diagnostic purpose. The clinical method relies on human judgment that is based on informal contem...\"}, {\"id\": \"W2020239630\", \"title\": \"Clinical versus actuarial predictions of violence in patients with mental illnesses.\", \"year\": 1996, \"venue\": \"Journal of Consulting and Clinical Psychology\", \"snippet\": \"This study compared the accuracy of an actuarial procedure for the prediction of community violence by patients with mental illness with the accuracy of clinicians' ratings of concern about patients' violence. Data came from a study in which patients were followed in the community for 6 months after...\"}, {\"id\": \"W1001721205\", \"title\": \"Predicting Youth Treatment Failure: An Investigation of Clinical Versus Actuarial Judgment\", \"year\": 2014, \"venue\": \"ScholarsArchive  (Brigham Young University)\", \"snippet\": \"Research investigating clinical versus actuarial prediction and judgment has consistently demonstrated the superiority of actuarial (statistical) methods. Little research to date has directly compared clinical and ac",
+    "truncated": true,
+    "original_chars": 5059,
+    "paper_ids": [
+      "W2129871510",
+      "W2168729696",
+      "W1987352340",
+      "W2056418346",
+      "W2166605778",
+      "W2102256472",
+      "W2020239630",
+      "W1001721205",
+      "W207333959",
+      "W2158570360"
+    ]
+  },
+  {
+    "type": "tool_call",
+    "ts": "2026-11-17T03:29:38.167+00:00",
+    "turn": 2,
+    "name": "search_papers",
+    "input": {
+      "query": "robust beauty of improper linear models in decision making",
+      "limit": 8
+    },
+    "tool_use_id": "toolu_015QUmkx283epCEwHHX8PBSk"
+  },
+  {
+    "type": "tool_result",
+    "ts": "2026-11-17T03:29:38.168+00:00",
+    "turn": 2,
+    "tool_use_id": "toolu_015QUmkx283epCEwHHX8PBSk",
+    "is_error": false,
+    "content": "{\"query\": \"robust beauty of improper linear models in decision making\", \"total_matches\": 147, \"results\": [{\"id\": \"W2056418346\", \"title\": \"The robust beauty of improper linear models in decision making.\", \"year\": 1979, \"venue\": \"American Psychologist\", \"snippet\": \"ABSTRACT: Proper linear models are those in which predictor variables are given weights in such a way that the resulting linear composite optimally predicts some criterion of interest; examples of proper linear models are standard regression analysis, discriminant function analysis, and ridge regres...\"}, {\"id\": \"W207333959\", \"title\": \"Clinical versus actuarial prediction: a review of the literature.\", \"year\": 1992, \"venue\": \"PubMed\", \"snippet\": \"Decisions made by psychologists can have considerable consequences on people's lives. Their decisions could be based on clinical judgment or empirically derived formulas. These two alternatives created a controversy concerning clinical and actuarial prediction. This controversy has been in existence...\"}, {\"id\": \"W2330414371\", \"title\": \"Connecting clinical and actuarial prediction with rule-based methods.\", \"year\": 2015, \"venue\": \"Psychological Assessment\", \"snippet\": \"Meta-analyses comparing the accuracy of clinical versus actuarial prediction have shown actuarial methods to outperform clinical methods, on average. However, actuarial methods are still not widely used in clinical practice, and there has been a call for the development of actuarial prediction metho...\"}, {\"id\": \"W2122469309\", \"title\": \"Long‐Term Post‐CABG Survival: Performance of Clinical Risk Models Versus Actuarial Predictions\", \"year\": 2015, \"venue\": \"Journal of Cardiac Surgery\", \"snippet\": \"BACKGROUND/AIM: Clinical risk models are commonly used to predict short-term coronary artery bypass grafting (CABG) mortality but are less commonly used to predict long-term mortality. The added value of long-term mortality clinical risk models over traditional actuarial models has not been evaluate...\"}, {\"id\": \"W2022480405\", \"title\": \"Applied Regression Analysis (2nd ed).\", \"year\": 1981, \"venue\": \"Journal of the American Statistical Association\", \"snippet\": \"This book brings together a number of procedures developed for regression problems in current use. Since the emphasis is on practical application theoretical results are stated without proofs in many cases. This book provides a standard basic course in multiple linear regression but it also includes...\"}, {\"id\": \"W4366599035\", \"title\": \"Algorithmic appreciation or aversion? The moderating effects of uncertainty on algorithmic decision making\", \"year\": 2023, \"venue\": \"CHI Conference Extended Abstracts on Human Factors in Computing Systems (CHI EA)\", \"snippet\": \"Humans are increasingly making decisions with the aid of algorithms. In some cases, people have exhibited algorithmic aversion, or a tendency to disregard potentially accurate advice from an algorithm. In other cases, the reverse is true, and humans display algorithmic appreciation. Prior work has f...\"}, {\"id\": \"W2104546629\", \"title\": \"Database Models and Managerial Intuition: 50% Model + 50% Manager\", \"year\": 1990, \"venue\": \"Management Science\", \"snippet\": \"We focus on ways of combining simple database models with managerial intuition. We present a model and method for isolating managerial intuition. For five different business forecasting situations, our results indicate that a combination of model and manager always outperforms either of these decisi...\"}, {\"id\": \"W2159071801\", \"title\": \"Reasoning the fast and frugal way: Models of bounded rationality.\", \"year\": 1996, \"venue\": \"Psychological Review\", \"snippet\": \"Humans and animals make inferences about the world under limited time and knowledge. In contrast, many models of rational inference treat the mind as a Laplacean Demon, equipped with unlimited time, knowledge, and computational might. Following H. Simon's notion of satisfying, the authors have propo...\"}]}",
+    "truncated": false,
+    "original_chars": 3959,
+    "paper_ids": [
+      "W2056418346",
+      "W207333959",
+      "W2330414371",
+      "W2122469309",
+      "W2022480405",
+      "W4366599035",
+      "W2104546629",
+      "W2159071801"
+    ]
+  },
+  {
+    "type": "tool_call",
+    "ts": "2026-11-17T03:29:38.168+00:00",
+    "turn": 2,
+    "name": "search_papers",
+    "input": {
+      "query": "Making sense of recommendations jokes recommender system human",
+      "limit": 10
+    },
+    "tool_use_id": "toolu_01F8tsC9kuTjLxghmJXyYXWc"
+  },
+  {
+    "type": "tool_result",
+    "ts": "2026-11-17T03:29:38.170+00:00",
+    "turn": 2,
+    "tool_use_id": "toolu_01F8tsC9kuTjLxghmJXyYXWc",
+    "is_error": false,
+    "content": "{\"query\": \"Making sense of recommendations jokes recommender system human\", \"total_matches\": 182, \"results\": [{\"id\": \"W2913854599\", \"title\": \"Making sense of recommendations\", \"year\": 2019, \"venue\": \"Journal of Behavioral Decision Making\", \"snippet\": \"Abstract Computer algorithms are increasingly being used to predict people's preferences and make recommendations. Although people frequently encounter these algorithms because they are cheap to scale, we do not know how they compare to human judgment. Here, we compare computer recommender systems t...\"}, {\"id\": \"W2075329139\", \"title\": \"Who predicts better? results from an online study comparing humans and an online recommender system\", \"year\": 2008, \"venue\": \"ACM Conference on Recommender Systems (RecSys)\", \"snippet\": \"Algorithmic recommender systems attempt to predict which items a target user will like based on information about the user's prior preferences and the preferences of a larger community. After more than a decade of widespread use, researchers and system users still debate whether such \\\"impersonal\\\" re...\"}, {\"id\": \"W2042281163\", \"title\": \"Item-based collaborative filtering recommendation algorithms\", \"year\": 2001, \"venue\": \"International World Wide Web Conference (WWW)\", \"snippet\": \"Recommender systems apply knowledge discovery techniques to the problem of making personalized recommendations for information, products or services during a liveinteraction. These systems, especially the k-nearest neighbor collaborative ltering based ones, are achieving widespread success on the We...\"}, {\"id\": \"W2784472442\", \"title\": \"Trust aware recommender system with distrust in different views of trusted users\", \"year\": 2018, \"venue\": \"Journal of Fundamental and Applied Sciences\", \"snippet\": \"A recommender system aims to provide users with personalized online product or service recommendations to handle the online information overload problem that keep rapidly increasing.The main problems in order to resolve the problems, one of the current trust aware mechanism that includes rating for ...\"}, {\"id\": \"W4400106250\", \"title\": \"Navigating Serendipity - An Experimental User Study On The Interplay of Trust and Serendipity In Recommender Systems\", \"year\": 2024, \"venue\": \"ACM Conference on User Modeling, Adaptation and Personalization (UMAP)\", \"snippet\": \"Recommender systems play a crucial role in our daily lives, constantly evolving to meet the diverse needs of users. As the pursuit of improved user experiences continues, metrics such as serendipity have emerged within the realm of beyond-accuracy paradigms. However, integrating serendipitous recomm...\"}, {\"id\": \"W4248125493\", \"title\": \"Algorithm Overdependence: How the Use of Algorithmic Recommendation Systems Can Increase Risks to Consumer Well-Being\", \"year\": 2019, \"venue\": \"Journal of Public Policy & Marketing\", \"snippet\": \"Consumers increasingly encounter recommender systems when making consumption decisions of all kinds. While numerous efforts have aimed to improve the quality of algorithm-generated recommendations, evidence has indicated that people often remain averse to superior algorithmic sources of information ...\"}, {\"id\": \"W4294963575\", \"title\": \"Recommender Systems and Algorithmic Hate\", \"year\": 2022, \"venue\": \"ACM Conference on Recommender Systems (RecSys)\", \"snippet\": \"Despite increasing reliance on personalization in digital platforms, many algorithms that curate content or information for users have been met with resistance. When users feel dissatisfied or harmed by recommendations, this can lead users to hate, or feel negatively towards these personalized syste...\"}, {\"id\": \"W2098593402\", \"title\": \"On the stability of recommendation algorithms\", \"year\": 2010, \"venue\": \"ACM Conference on Recommender Systems (RecSys)\", \"snippet\": \"The paper introduces stability as a new measure of the recommender systems performance. In general, we define a recommendation algorithm to be \\\"stable\\\" if its predictions for the same item",
+    "truncated": true,
+    "original_chars": 5150,
+    "paper_ids": [
+      "W2913854599",
+      "W2075329139",
+      "W2042281163",
+      "W2784472442",
+      "W4400106250",
+      "W4248125493",
+      "W4294963575",
+      "W2098593402",
+      "W2592141406",
+      "W4220936192"
+    ]
+  },
+  {
+    "type": "tool_call",
+    "ts": "2026-11-17T03:29:38.170+00:00",
+    "turn": 2,
+    "name": "search_papers",
+    "input": {
+      "query": "task-dependent algorithm aversion",
+      "limit": 10
+    },
+    "tool_use_id": "toolu_01LA2K8nUz3MNeWV7d5pLazG"
+  },
+  {
+    "type": "tool_result",
+    "ts": "2026-11-17T03:29:38.171+00:00",
+    "turn": 2,
+    "tool_use_id": "toolu_01LA2K8nUz3MNeWV7d5pLazG",
+    "is_error": false,
+    "content": "{\"query\": \"task-dependent algorithm aversion\", \"total_matches\": 143, \"results\": [{\"id\": \"W4200546216\", \"title\": \"What influences algorithmic decision-making? A systematic literature review on algorithm aversion\", \"year\": 2021, \"venue\": \"Technological Forecasting and Social Change\", \"snippet\": \"With the continuing application of artificial intelligence (AI) technologies in decision-making, algorithmic decision-making is becoming more efficient, often even outperforming humans. Despite this superior performance, people often consciously or unconsciously display reluctance to rely on algorit...\"}, {\"id\": \"W4385299043\", \"title\": \"Task-specific algorithm advice acceptance: A review and directions for future research\", \"year\": 2023, \"venue\": \"Data and Information Management\", \"snippet\": \"Due to digitalization resulting in artificial intelligence advice, there are increasing studies on advice taking, exploring individual and task-relevant factors associated with the acceptance of algorithm advice. However, to our notice, there are no reviews of studies on the acceptance of algorithm ...\"}, {\"id\": \"W2536062718\", \"title\": \"When do people rely on algorithms\", \"year\": 2016, \"venue\": \"eScholarship (California Digital Library)\", \"snippet\": \"Algorithms, scripts for sequences of mathematical calculations or procedural steps, are powerful. Even though algorithms often outperform human judgment, people appear resistant to allowing a numerical formula to make decisions for them (Dawes, 1979). Nevertheless, people are increasingly dependent ...\"}, {\"id\": \"W3110817755\", \"title\": \"Watch Me Improve—Algorithm Aversion and Demonstrating the Ability to Learn\", \"year\": 2020, \"venue\": \"Business & Information Systems Engineering\", \"snippet\": \"Abstract Owing to advancements in artificial intelligence (AI) and specifically in machine learning, information technology (IT) systems can support humans in an increasing number of tasks. Yet, previous research indicates that people often prefer human support to support by an IT system, even if th...\"}, {\"id\": \"W4283823343\", \"title\": \"Overcoming Algorithm Aversion: The Power of Task-Procedure-Fit\", \"year\": 2022, \"venue\": \"Academy of Management Proceedings\", \"snippet\": \"Decision-making by Artificial Intelligence (AI)-enabled agents challenges some of the fundamental believes of technology acceptance, both from a decision-maker and a decision-affected perspective. Despite the immense technological potential and rapid developments, finding effective roles for the tec...\"}, {\"id\": \"W4391904381\", \"title\": \"Do People Recover from Algorithm Aversion? An Experimental Study of Algorithm Aversion over Time\", \"year\": 2023, \"venue\": \"Hawaii International Conference on System Sciences (HICSS)\", \"snippet\": \"Optimal decision making requires appropriate evaluation of advice. Recent literature reports that algorithm aversion reduces the effectiveness of predictive algorithms. However, it remains unclear how people recover from bad advice given by an otherwise good advisor. Previous work has focused on alg...\"}, {\"id\": \"W4404139911\", \"title\": \"Psychological Distance and Algorithm Aversion: Congruency and Advisor Confidence\", \"year\": 2024, \"venue\": \"Service Science\", \"snippet\": \"Employees and consumers have varying preferences between human and algorithmic advisors. Drawing on construal level theory, I hypothesize that individual differences in algorithm aversion can be explained by the perception that algorithms are psychologically farther away than human advisors. The fir...\"}, {\"id\": \"W4386715724\", \"title\": \"A Cogitation on the ChatGPT Craze from the Perspective of Psychological Algorithm Aversion and Appreciation\", \"year\": 2023, \"venue\": \"Psychology Research and Behavior Management\", \"snippet\": \"In recent times, ChatGPT has garnered significant interest from the public, sparking a range of reactions that encompass both aversion and appreciation. This paper delves into the paradoxical attitudes of individuals towards ChatGPT, hig",
+    "truncated": true,
+    "original_chars": 5146,
+    "paper_ids": [
+      "W4200546216",
+      "W4385299043",
+      "W2536062718",
+      "W3110817755",
+      "W4283823343",
+      "W4391904381",
+      "W4404139911",
+      "W4386715724",
+      "W4366599035",
+      "W3024435124"
+    ]
+  },
+  {
+    "type": "tool_call",
+    "ts": "2026-11-17T03:29:38.171+00:00",
+    "turn": 2,
+    "name": "search_papers",
+    "input": {
+      "query": "forecasting advice statistical versus human source credibility",
+      "limit": 10
+    },
+    "tool_use_id": "toolu_01PaW8K91hvi3xNUGVwU2kKv"
+  },
+  {
+    "type": "tool_result",
+    "ts": "2026-11-17T03:29:38.173+00:00",
+    "turn": 2,
+    "tool_use_id": "toolu_01PaW8K91hvi3xNUGVwU2kKv",
+    "is_error": false,
+    "content": "{\"query\": \"forecasting advice statistical versus human source credibility\", \"total_matches\": 168, \"results\": [{\"id\": \"W2158570360\", \"title\": \"The relative influence of advice from human experts and statistical methods on forecast adjustments\", \"year\": 2009, \"venue\": \"Journal of Behavioral Decision Making\", \"snippet\": \"Abstract Decision makers and forecasters often receive advice from different sources including human experts and statistical methods. This research examines, in the context of stock price forecasting, how the apparent source of the advice affects the attention that is paid to it when the mode of del...\"}, {\"id\": \"W4281822284\", \"title\": \"Algorithmic versus Human Advice: Does Presenting Prediction Performance Matter for Algorithm Appreciation?\", \"year\": 2022, \"venue\": \"Journal of Management Information Systems\", \"snippet\": \"We propose a theoretical model based on the judge-advisor system (JAS) and empirically examine how algorithmic advice, compared to identical advice from humans, influences human judgment. This effect is contingent on the level of transparency, which varies with whether and how the prediction perform...\"}, {\"id\": \"W2800068874\", \"title\": \"Algorithm appreciation: People prefer algorithmic to human judgment\", \"year\": 2019, \"venue\": \"Organizational Behavior and Human Decision Processes\", \"snippet\": \"Even though computational algorithms often outperform human judgment, received wisdom suggests that people may be skeptical of relying on them (Dawes, 1979). Counter to this notion, results from six experiments show that lay people adhere more to advice when they think it comes from an algorithm tha...\"}, {\"id\": \"W2600700815\", \"title\": \"Understanding algorithm aversion: When is advice from automation discounted?\", \"year\": 2017, \"venue\": \"Journal of Forecasting\", \"snippet\": \"Abstract Forecasting advice from human advisors is often utilized more than advice from automation. There is little understanding of why “algorithm aversion” occurs, or specific conditions that may exaggerate it. This paper first reviews literature from two fields—interpersonal advice and human–auto...\"}, {\"id\": \"W4404663548\", \"title\": \"Do We Use Relatively Bad (Algorithmic) Advice? The Effects of Performance Feedback and Advice Representation on Advice Usage\", \"year\": 2024, \"venue\": \"Journal of Behavioral Decision Making\", \"snippet\": \"ABSTRACT Algorithms are capable of advising human decision‐makers in an increasing number of management accounting tasks such as business forecasts. Due to expected potential of these (intelligent) algorithms, there are growing research efforts to explore ways how to boost algorithmic advice usage i...\"}, {\"id\": \"W2131472525\", \"title\": \"Psychological Strategies for Winning a Geopolitical Forecasting Tournament\", \"year\": 2014, \"venue\": \"Psychological Science\", \"snippet\": \"Five university-based research groups competed to recruit forecasters, elicit their predictions, and aggregate those predictions to assign the most accurate probabilities to events in a 2-year geopolitical forecasting tournament. Our group tested and found support for three psychological drivers of ...\"}, {\"id\": \"W2168729696\", \"title\": \"Clinical versus mechanical prediction: A meta-analysis.\", \"year\": 2000, \"venue\": \"Psychological Assessment\", \"snippet\": \"The process of making judgments and decisions requires a method for combining data. To compare the accuracy of clinical and mechanical (formal, statistical) data-combination techniques, we performed a meta-analysis on studies of human health and behavior. On average, mechanical-prediction techniques...\"}, {\"id\": \"W2166605778\", \"title\": \"Sixty-Six Years of Research on the Clinical Versus Actuarial Prediction of Violence\", \"year\": 2006, \"venue\": \"The Counseling Psychologist\", \"snippet\": \"In their meta-analysis of clinical versus statistical prediction models, Ægisdóttir et al. (this issue) extended previous findings of statistical-method superiority across such variables as clinicians’ ex",
+    "truncated": true,
+    "original_chars": 5064,
+    "paper_ids": [
+      "W2158570360",
+      "W4281822284",
+      "W2800068874",
+      "W2600700815",
+      "W4404663548",
+      "W2131472525",
+      "W2168729696",
+      "W2166605778",
+      "W4229044793",
+      "10.2139/ssrn.2941774"
+    ]
+  },
+  {
+    "type": "tool_call",
+    "ts": "2026-11-17T03:29:38.173+00:00",
+    "turn": 2,
+    "name": "search_papers",
+    "input": {
+      "query": "do people trust computers decision aid physicians patients preference human versus computer",
+      "limit": 10
+    },
+    "tool_use_id": "toolu_01V5VSesPxZMJRM5acBuPpNL"
+  },
+  {
+    "type": "tool_result",
+    "ts": "2026-11-17T03:29:38.175+00:00",
+    "turn": 2,
+    "tool_use_id": "toolu_01V5VSesPxZMJRM5acBuPpNL",
+    "is_error": false,
+    "content": "{\"query\": \"do people trust computers decision aid physicians patients preference human versus computer\", \"total_matches\": 218, \"results\": [{\"id\": \"W2070125214\", \"title\": \"Do patients trust computers?\", \"year\": 2006, \"venue\": \"Journal of Behavioral Decision Making\", \"snippet\": \"Abstract In two studies, we inquired whether patients accept medical recommendations that come from a computer program rather than from a physician. In study 1, we found that subjects, when deciding whether to have an operation or not in different medical scenarios, were more likely to follow a reco...\"}, {\"id\": \"W2085105383\", \"title\": \"Why Do Patients Derogate Physicians Who Use a Computer-Based Diagnostic Support System?\", \"year\": 2012, \"venue\": \"Medical Decision Making\", \"snippet\": \"OBJECTIVE: To better understand 1) why patients have a negative perception of the use of computerized clinical decision support systems (CDSSs) and 2) what contributes to the documented heterogeneity in the evaluations of physicians who use a CDSS. METHODS: Three vignette-based studies examined whet...\"}, {\"id\": \"W2082409438\", \"title\": \"Physicians' Diagnoses Compared with Aiaorithmic Differentiation of Causes of Jaundice\", \"year\": 1988, \"venue\": \"Medical Decision Making\", \"snippet\": \"Clinical data were collected in 194 cases of jaundiced patients treated at the \\\"Adolfo Lopez Mateos\\\" ISSSTE Hospital in Mexico City from July 1985 to July 1986. A copy of the clinical history of each patient was given to each of four physicians--one recently graduated from medical school, another in...\"}, {\"id\": \"W2913854599\", \"title\": \"Making sense of recommendations\", \"year\": 2019, \"venue\": \"Journal of Behavioral Decision Making\", \"snippet\": \"Abstract Computer algorithms are increasingly being used to predict people's preferences and make recommendations. Although people frequently encounter these algorithms because they are cheap to scale, we do not know how they compare to human judgment. Here, we compare computer recommender systems t...\"}, {\"id\": \"W2792183666\", \"title\": \"Understanding perception of algorithmic decisions: Fairness, trust, and emotion in response to algorithmic management\", \"year\": 2018, \"venue\": \"Big Data & Society\", \"snippet\": \"Algorithms increasingly make managerial decisions that people used to make. Perceptions of algorithms, regardless of the algorithms' actual performance, can significantly influence their adoption, yet we do not fully understand how people perceive decisions made by algorithms as compared with decisi...\"}, {\"id\": \"W2555250062\", \"title\": \"Examining Factors Influencing Use of a Decision Aid in Personnel Selection\", \"year\": 2019, \"venue\": \"Personnel Assessment and Decisions\", \"snippet\": \"In this research, two studies were conducted to examine factors influencing reliance on a decision aid in personnel selection. Specifically, this study examined the effect of feedback, validity of selection predictors, and presence of a decision aid on the use of the aid in personnel selection. The ...\"}, {\"id\": \"W2913832730\", \"title\": \"The Emergence of the Robo-Advisor\", \"year\": 2019, \"venue\": \"Oxford University Press eBooks\", \"snippet\": \"Abstract Robo-advisors are online services that use computer algorithms to provide financial advice and manage customers’ investment portfolios. This chapter describes the development of the robo-advisor industry and compares robo-advisors to traditional human financial advisors. Robo-advisors emerg...\"}, {\"id\": \"W2033943395\", \"title\": \"User Acceptance of Computer Technology: A Comparison of Two Theoretical Models\", \"year\": 1989, \"venue\": \"Management Science\", \"snippet\": \"Computer systems cannot improve organizational performance if they aren't used. Unfortunately, resistance to end-user systems by managers and professionals is a widespread problem. To better predict, explain, and increase user acceptance, we need to better understand why people accept or reject comp...\"}, {\"id\": \"W2974452734\", \"title\": \"People Reject Algorithms i",
+    "truncated": true,
+    "original_chars": 4967,
+    "paper_ids": [
+      "W2070125214",
+      "W2085105383",
+      "W2082409438",
+      "W2913854599",
+      "W2792183666",
+      "W2555250062",
+      "W2913832730",
+      "W2033943395",
+      "W2974452734",
+      "W3121705224"
+    ]
+  },
+  {
+    "type": "tool_call",
+    "ts": "2026-11-17T03:29:38.175+00:00",
+    "turn": 2,
+    "name": "search_papers",
+    "input": {
+      "query": "factors influencing use of a decision rule Arkes",
+      "limit": 8
+    },
+    "tool_use_id": "toolu_01RzQLZ9QqfeuHCigBczWvFp"
+  },
+  {
+    "type": "tool_result",
+    "ts": "2026-11-17T03:29:38.177+00:00",
+    "turn": 2,
+    "tool_use_id": "toolu_01RzQLZ9QqfeuHCigBczWvFp",
+    "is_error": false,
+    "content": "{\"query\": \"factors influencing use of a decision rule Arkes\", \"total_matches\": 175, \"results\": [{\"id\": \"W2555250062\", \"title\": \"Examining Factors Influencing Use of a Decision Aid in Personnel Selection\", \"year\": 2019, \"venue\": \"Personnel Assessment and Decisions\", \"snippet\": \"In this research, two studies were conducted to examine factors influencing reliance on a decision aid in personnel selection. Specifically, this study examined the effect of feedback, validity of selection predictors, and presence of a decision aid on the use of the aid in personnel selection. The ...\"}, {\"id\": \"W4200546216\", \"title\": \"What influences algorithmic decision-making? A systematic literature review on algorithm aversion\", \"year\": 2021, \"venue\": \"Technological Forecasting and Social Change\", \"snippet\": \"With the continuing application of artificial intelligence (AI) technologies in decision-making, algorithmic decision-making is becoming more efficient, often even outperforming humans. Despite this superior performance, people often consciously or unconsciously display reluctance to rely on algorit...\"}, {\"id\": \"W3029022080\", \"title\": \"Factors Influencing Perceived Fairness in Algorithmic Decision-Making: Algorithm Outcomes, Development Procedures, and Individual Differences\", \"year\": 2020, \"venue\": \"CHI Conference on Human Factors in Computing Systems\", \"snippet\": \"Algorithmic decision-making systems are increasingly used throughout the public and private sectors to make important decisions or assist humans in making these decisions with real social consequences. While there has been substantial research in recent years to build fair decision-making algorithms...\"}, {\"id\": \"W2359880483\", \"title\": \"Advice Taking and Judgment in Decision Making\", \"year\": 2009, \"venue\": \"Yingyong xinlixue\", \"snippet\": \"This paper reviews the advice-taking literature within decades.The Judge-Advisor systems and the general types of decision-task are introduced as typical experimental paradigm for advice taking.It also highlights influencing factors in advice-taking(e.g.confi- dence,the number of advisors,emotions,e...\"}, {\"id\": \"W2330414371\", \"title\": \"Connecting clinical and actuarial prediction with rule-based methods.\", \"year\": 2015, \"venue\": \"Psychological Assessment\", \"snippet\": \"Meta-analyses comparing the accuracy of clinical versus actuarial prediction have shown actuarial methods to outperform clinical methods, on average. However, actuarial methods are still not widely used in clinical practice, and there has been a call for the development of actuarial prediction metho...\"}, {\"id\": \"W4391114267\", \"title\": \"Prejudiced against the Machine? Implicit Associations and the Transience of Algorithm Aversion\", \"year\": 2023, \"venue\": \"MIS Quarterly\", \"snippet\": \"Algorithm aversion is an important and persistent issue that prevents harvesting the benefits of advancements in artificial intelligence. The literature thus far has provided explanations that primarily focus on conscious reflective processes. Here, we supplement this view by taking an unconscious p...\"}, {\"id\": \"W4366547314\", \"title\": \"Overcoming Algorithm Aversion: A Comparison between Process and Outcome Control\", \"year\": 2023, \"venue\": \"CHI Conference on Human Factors in Computing Systems\", \"snippet\": \"Algorithm aversion occurs when humans are reluctant to use algorithms despite their superior performance. Studies show that giving users outcome control by providing agency over how models’ predictions are incorporated into decision-making mitigates algorithm aversion. We study whether algorithm ave...\"}, {\"id\": \"W2108700941\", \"title\": \"Analysis of Watson's Strategies for Playing Jeopardy!\", \"year\": 2013, \"venue\": \"Journal of Artificial Intelligence Research\", \"snippet\": \"Major advances in Question Answering technology were needed for IBM Watson to play Jeopardy! at championship level -- the show requires rapid-fire answers to challenging natural language questions, broad general knowledge, high preci",
+    "truncated": true,
+    "original_chars": 4074,
+    "paper_ids": [
+      "W2555250062",
+      "W4200546216",
+      "W3029022080",
+      "W2359880483",
+      "W2330414371",
+      "W4391114267",
+      "W4366547314",
+      "W2108700941"
+    ]
+  },
+  {
+    "type": "usage",
+    "ts": "2026-11-17T03:29:42.262+00:00",
+    "role": "agent",
+    "turn": 2,
+    "model": "claude-sonnet-5-5",
+    "response_model": "claude-sonnet-5-5",
+    "request_id": "req_011Ch7ntMpeHucNYJG5TKyW7",
+    "stop_reason": "tool_use",
+    "input_tokens": 2,
+    "cache_read_input_tokens": 29986,
+    "cache_creation_input_tokens": 12360,
+    "output_tokens": 574
+  },
+  {
+    "type": "tool_call",
+    "ts": "2026-11-17T03:29:42.262+00:00",
+    "turn": 2,
+    "name": "get_paper",
+    "input": {
+      "id": "W2913854599"
+    },
+    "tool_use_id": "toolu_018NT78gdLNH9ekLpR8BowoC"
+  },
+  {
+    "type": "tool_result",
+    "ts": "2026-11-17T03:29:42.262+00:00",
+    "turn": 2,
+    "tool_use_id": "toolu_018NT78gdLNH9ekLpR8BowoC",
+    "is_error": false,
+    "content": "{\"id\": \"W2913854599\", \"doi\": \"10.1002/bdm.2118\", \"title\": \"Making sense of recommendations\", \"abstract\": \"Abstract Computer algorithms are increasingly being used to predict people's preferences and make recommendations. Although people frequently encounter these algorithms because they are cheap to scale, we do not know how they compare to human judgment. Here, we compare computer recommender systems to human recommenders in a domain that affords humans many advantages: predicting which jokes people will find funny. We find that recommender systems outperform humans, whether strangers, friends, or family. Yet people are averse to relying on these recommender systems. This aversion partly stems from the fact that people believe the human recommendation process is easier to understand. It is not enough for recommender systems to be accurate, they must also be understood.\", \"year\": 2019, \"date\": \"2019-02-14\", \"venue\": \"Journal of Behavioral Decision Making\", \"authors\": [\"Michael Yeomans\", \"Anuj Shah\", \"Sendhil Mullainathan\", \"Jon Michael Kleinberg\"], \"source\": \"openalex\", \"passages\": [{\"pid\": \"W2913854599#p1\", \"section\": \"Abstract\", \"text\": \"Abstract Computer algorithms are increasingly being used to predict people's preferences and make recommendations. Although people frequently encounter these algorithms because they are cheap to scale, we do not know how they compare to human judgment. Here, we compare computer recommender systems to human recommenders in a domain that affords humans many advantages: predicting which jokes people will find funny. We find that recommender systems outperform humans, whether strangers, friends, or family.\"}, {\"pid\": \"W2913854599#p2\", \"section\": \"Abstract\", \"text\": \"Yet people are averse to relying on these recommender systems. This aversion partly stems from the fact that people believe the human recommendation process is easier to understand. It is not enough for recommender systems to be accurate, they must also be understood.\"}], \"n_references\": 9, \"n_citations\": 34, \"note\": \"Use get_references / get_citations to list linked papers.\"}",
+    "truncated": false,
+    "original_chars": 2106,
+    "paper_ids": [
+      "W2913854599"
+    ]
+  },
+  {
+    "type": "tool_call",
+    "ts": "2026-11-17T03:29:42.262+00:00",
+    "turn": 2,
+    "name": "get_paper",
+    "input": {
+      "id": "W2158570360"
+    },
+    "tool_use_id": "toolu_01Jcy9UoDJwzs7VhrekyhVm2"
+  },
+  {
+    "type": "tool_result",
+    "ts": "2026-11-17T03:29:42.263+00:00",
+    "turn": 2,
+    "tool_use_id": "toolu_01Jcy9UoDJwzs7VhrekyhVm2",
+    "is_error": false,
+    "content": "{\"id\": \"W2158570360\", \"doi\": \"10.1002/bdm.637\", \"title\": \"The relative influence of advice from human experts and statistical methods on forecast adjustments\", \"abstract\": \"Abstract Decision makers and forecasters often receive advice from different sources including human experts and statistical methods. This research examines, in the context of stock price forecasting, how the apparent source of the advice affects the attention that is paid to it when the mode of delivery of the advice is identical for both sources. In Study 1, two groups of participants were given the same advised point and interval forecasts. One group was told that these were the advice of a human expert and the other that they were generated by a statistical forecasting method. The participants were then asked to adjust forecasts they had previously made in light of this advice. While in both cases the advice led to improved point forecast accuracy and better calibration of the prediction intervals, the advice which apparently emanated from a statistical method was discounted much more severely. In Study 2, participants were provided with advice from two sources. When the participants were told that both sources were either human experts or both were statistical methods, the apparent statistical‐based advice had the same influence on the adjusted estimates as the advice that appeared to come from a human expert. However when the apparent sources of advice were different, much greater attention was paid to the advice that apparently came from a human expert. Theories of advice utilization are used to identify why the advice of a human expert is likely to be preferred to advice from a statistical method. Copyright © 2009 John Wiley & Sons, Ltd.\", \"year\": 2009, \"date\": \"2009-02-09\", \"venue\": \"Journal of Behavioral Decision Making\", \"authors\": [\"Dilek Önkal\", \"Paul B. Goodwin\", \"Mary E. Thomson\", \"Mustafa  Sinan Gonul\", \"Andrew C. Pollock\"], \"source\": \"openalex\", \"passages\": [{\"pid\": \"W2158570360#p1\", \"section\": \"Abstract\", \"text\": \"Abstract Decision makers and forecasters often receive advice from different sources including human experts and statistical methods. This research examines, in the context of stock price forecasting, how the apparent source of the advice affects the attention that is paid to it when the mode of delivery of the advice is identical for both sources. In Study 1, two groups of participants were given the same advised point and interval forecasts. One group was told that these were the advice of a human expert and the other that they were generated by a statistical forecasting method.\"}, {\"pid\": \"W2158570360#p2\", \"section\": \"Abstract\", \"text\": \"The participants were then asked to adjust forecasts they had previously made in light of this advice. While in both cases the advice led to improved point forecast accuracy and better calibration of the prediction intervals, the advice which apparently emanated from a statistical method was discounted much more severely. In Study 2, participants were provided with advice from two sources. When the participants were told that both sources were either human experts or both were statistical methods, the apparent statistical‐based advice had the same influence on the adjusted estimates as the advice that appeared to come from a human expert.\"}, {\"pid\": \"W2158570360#p3\", \"section\": \"Abstract\", \"text\": \"However when the apparent sources of advice were different, much greater attention was paid to the advice that apparently came from a human expert. Theories of advice utilization are used to identify why the advice of a human expert is likely to be preferred to advice from a statistical method. Copyright © 2009 John Wiley & Sons, Ltd.\"}], \"n_references\": 5, \"n_citations\": 34, \"note\": \"Use get_references / get_citations to list linked papers.\"}",
+    "truncated": false,
+    "original_chars": 3841,
+    "paper_ids": [
+      "W2158570360"
+    ]
+  },
+  {
+    "type": "tool_call",
+    "ts": "2026-11-17T03:29:42.263+00:00",
+    "turn": 2,
+    "name": "get_paper",
+    "input": {
+      "id": "W2070125214"
+    },
+    "tool_use_id": "toolu_01X5koNAyTrFriqAHzmRmxVm"
+  },
+  {
+    "type": "tool_result",
+    "ts": "2026-11-17T03:29:42.264+00:00",
+    "turn": 2,
+    "tool_use_id": "toolu_01X5koNAyTrFriqAHzmRmxVm",
+    "is_error": false,
+    "content": "{\"id\": \"W2070125214\", \"doi\": \"10.1002/bdm.542\", \"title\": \"Do patients trust computers?\", \"abstract\": \"Abstract In two studies, we inquired whether patients accept medical recommendations that come from a computer program rather than from a physician. In study 1, we found that subjects, when deciding whether to have an operation or not in different medical scenarios, were more likely to follow a recommendation that came from a physician than one that came from a computer program. Subjects stated that they would feel less responsible when following a recommendation than when deciding against it. Following a physician's recommendation reduced the feeling of responsibility more than following that of a computer program. The difference in feeling of responsibility when following versus when not following a recommendation partly mediated subjects' inclination to follow the physician more. In our second study, we found that subjects were more decision seeking when they received a recommendation or decision from a computer program, and they were more decision seeking when they had to accept a decision than when they received a recommendation. Subjects also trusted the physician more than the computer program to make a good recommendation or decision. Copyright © 2006 John Wiley & Sons, Ltd.\", \"year\": 2006, \"date\": \"2006-11-24\", \"venue\": \"Journal of Behavioral Decision Making\", \"authors\": [\"Marianne Promberger\", \"Jonathan Baron\"], \"source\": \"openalex\", \"passages\": [{\"pid\": \"W2070125214#p1\", \"section\": \"Abstract\", \"text\": \"Abstract In two studies, we inquired whether patients accept medical recommendations that come from a computer program rather than from a physician. In study 1, we found that subjects, when deciding whether to have an operation or not in different medical scenarios, were more likely to follow a recommendation that came from a physician than one that came from a computer program. Subjects stated that they would feel less responsible when following a recommendation than when deciding against it. Following a physician's recommendation reduced the feeling of responsibility more than following that of a computer program.\"}, {\"pid\": \"W2070125214#p2\", \"section\": \"Abstract\", \"text\": \"The difference in feeling of responsibility when following versus when not following a recommendation partly mediated subjects' inclination to follow the physician more. In our second study, we found that subjects were more decision seeking when they received a recommendation or decision from a computer program, and they were more decision seeking when they had to accept a decision than when they received a recommendation. Subjects also trusted the physician more than the computer program to make a good recommendation or decision. Copyright © 2006 John Wiley & Sons, Ltd.\"}], \"n_references\": 1, \"n_citations\": 27, \"note\": \"Use get_references / get_citations to list linked papers.\"}",
+    "truncated": false,
+    "original_chars": 2912,
+    "paper_ids": [
+      "W2070125214"
+    ]
+  },
+  {
+    "type": "tool_call",
+    "ts": "2026-11-17T03:29:42.264+00:00",
+    "turn": 2,
+    "name": "get_paper",
+    "input": {
+      "id": "W2056418346"
+    },
+    "tool_use_id": "toolu_0146xfHjX1z4xn5t4CZRbHf6"
+  },
+  {
+    "type": "tool_result",
+    "ts": "2026-11-17T03:29:42.265+00:00",
+    "turn": 2,
+    "tool_use_id": "toolu_0146xfHjX1z4xn5t4CZRbHf6",
+    "is_error": false,
+    "content": "{\"id\": \"W2056418346\", \"doi\": \"10.1037/0003-066x.34.7.571\", \"title\": \"The robust beauty of improper linear models in decision making.\", \"abstract\": \"ABSTRACT: Proper linear models are those in which predictor variables are given weights in such a way that the resulting linear composite optimally predicts some criterion of interest; examples of proper linear models are standard regression analysis, discriminant function analysis, and ridge regression analysis. Research summarized in Paul Meehl's book on clinical versus statistical prediction—and a plethora of research stimulated in part by that book—all indicates that when a numerical criterion variable (e.g., graduate grade point average) is to be predicted from numerical predictor variables, proper linear models outperform clinical intuition. Improper linear models are those in which the weights of the predictor variables are obtained by some nonoptimal method; for example, they may be obtained on the basis of intuition, derived from simulating a clinical judge's predictions, or set to be equal. This article presents evidence that even such improper linear models are superior to clinical intuition when predicting a numerical criterion from numerical predictors. In fact, unit (i.e., equal) weighting is quite robust for making such predictions. The article discusses, in some detail, the application of unit weights to decide what bullet the Denver Police Department should use. Finally, the article considers commonly raised technical, psychological, and ethical resistances to using linear models to make important social decisions and presents arguments that could weaken these resistances.\", \"year\": 1979, \"date\": \"1979-01-01\", \"venue\": \"American Psychologist\", \"authors\": [\"Robyn M. Dawes\"], \"source\": \"openalex\", \"passages\": [{\"pid\": \"W2056418346#p1\", \"section\": \"Abstract\", \"text\": \"ABSTRACT: Proper linear models are those in which predictor variables are given weights in such a way that the resulting linear composite optimally predicts some criterion of interest; examples of proper linear models are standard regression analysis, discriminant function analysis, and ridge regression analysis. Research summarized in Paul Meehl's book on clinical versus statistical prediction—and a plethora of research stimulated in part by that book—all indicates that when a numerical criterion variable (e.g., graduate grade point average) is to be predicted from numerical predictor variables, proper linear models outperform clinical intuition. Improper linear models are those in which the weights of the predictor variables are obtained by some nonoptimal method; for example, they may be obtained on the basis of intuition, derived from simulating a clinical judge's predictions, or set to be equal. This article presents evidence that even such improper linear models are superior to clinical intuition when predicting a numerical criterion from numerical predictors.\"}, {\"pid\": \"W2056418346#p2\", \"section\": \"Abstract\", \"text\": \"In fact, unit (i.e., equal) weighting is quite robust for making such predictions. The article discusses, in some detail, the application of unit weights to decide what bullet the Denver Police Department should use. Finally, the article considers commonly raised technical, psychological, and ethical resistances to using linear models to make important social decisions and presents arguments that could weaken these resistances.\"}], \"n_references\": 0, \"n_citations\": 34, \"note\": \"Use get_references / get_citations to list linked papers.\"}",
+    "truncated": false,
+    "original_chars": 3545,
+    "paper_ids": [
+      "W2056418346"
+    ]
+  },
+  {
+    "type": "tool_call",
+    "ts": "2026-11-17T03:29:42.265+00:00",
+    "turn": 2,
+    "name": "get_paper",
+    "input": {
+      "id": "W2075329139"
+    },
+    "tool_use_id": "toolu_018hzv4sGWpYTsVRxi8352dq"
+  },
+  {
+    "type": "tool_result",
+    "ts": "2026-11-17T03:29:42.265+00:00",
+    "turn": 2,
+    "tool_use_id": "toolu_018hzv4sGWpYTsVRxi8352dq",
+    "is_error": false,
+    "content": "{\"id\": \"W2075329139\", \"doi\": \"10.1145/1454008.1454042\", \"title\": \"Who predicts better? results from an online study comparing humans and an online recommender system\", \"abstract\": \"Algorithmic recommender systems attempt to predict which items a target user will like based on information about the user's prior preferences and the preferences of a larger community. After more than a decade of widespread use, researchers and system users still debate whether such \\\"impersonal\\\" recommender systems actually perform as well as human recommenders. We compare the performance of MovieLens algorithmic predictions with the recommendations made, based on the same user profiles, by active MovieLens users. We found that algorithmic collaborative filtering outperformed humans on average, though some individuals outperformed the system substantially and humans on average outperformed the system on certain prediction tasks.\", \"year\": 2008, \"date\": \"2008-10-23\", \"venue\": \"ACM Conference on Recommender Systems (RecSys)\", \"authors\": [\"Vinod Krishnan\", \"Pradeep Kumar Narayanashetty\", \"Mukesh Nathan\", \"Richard T. Davies\", \"Joseph A. Konstan\"], \"source\": \"openalex\", \"passages\": [{\"pid\": \"W2075329139#p1\", \"section\": \"Abstract\", \"text\": \"Algorithmic recommender systems attempt to predict which items a target user will like based on information about the user's prior preferences and the preferences of a larger community. After more than a decade of widespread use, researchers and system users still debate whether such \\\"impersonal\\\" recommender systems actually perform as well as human recommenders.\"}, {\"pid\": \"W2075329139#p2\", \"section\": \"Abstract\", \"text\": \"We compare the performance of MovieLens algorithmic predictions with the recommendations made, based on the same user profiles, by active MovieLens users. We found that algorithmic collaborative filtering outperformed humans on average, though some individuals outperformed the system substantially and humans on average outperformed the system on certain prediction tasks.\"}], \"n_references\": 1, \"n_citations\": 2, \"note\": \"Use get_references / get_citations to list linked papers.\"}",
+    "truncated": false,
+    "original_chars": 2147,
+    "paper_ids": [
+      "W2075329139"
+    ]
+  },
+  {
+    "type": "tool_call",
+    "ts": "2026-11-17T03:29:42.265+00:00",
+    "turn": 2,
+    "name": "get_paper",
+    "input": {
+      "id": "W2974452734"
+    },
+    "tool_use_id": "toolu_01SHfjm8EaG6pa1T6rT9mUHj"
+  },
+  {
+    "type": "tool_result",
+    "ts": "2026-11-17T03:29:42.266+00:00",
+    "turn": 2,
+    "tool_use_id": "toolu_01SHfjm8EaG6pa1T6rT9mUHj",
+    "is_error": false,
+    "content": "{\"id\": \"W2974452734\", \"doi\": \"10.1177/0956797620948841\", \"title\": \"People Reject Algorithms in Uncertain Decision Domains Because They Have Diminishing Sensitivity to Forecasting Error\", \"abstract\": \"Will people use self-driving cars, virtual doctors, and other algorithmic decision-makers if they outperform humans? The answer depends on the uncertainty inherent in the decision domain. We propose that people have diminishing sensitivity to forecasting error and that this preference results in people favoring riskier (and often worse-performing) decision-making methods, such as human judgment, in inherently uncertain domains. In nine studies (N = 4,820), we found that (a) people have diminishing sensitivity to each marginal unit of error that a forecast produces, (b) people are less likely to use the best possible algorithm in decision domains that are more unpredictable, (c) people choose between decision-making methods on the basis of the perceived likelihood of those methods producing a near-perfect answer, and (d) people prefer methods that exhibit higher variance in performance (all else being equal). To the extent that investing, medical decision-making, and other domains are inherently uncertain, people may be unwilling to use even the best possible algorithm in those domains.\", \"year\": 2020, \"date\": \"2020-09-11\", \"venue\": \"Psychological Science\", \"authors\": [\"Berkeley J. Dietvorst\", \"Soaham Bharti\"], \"source\": \"pubmed\", \"passages\": [{\"pid\": \"W2974452734#p1\", \"section\": \"Abstract\", \"text\": \"Will people use self-driving cars, virtual doctors, and other algorithmic decision-makers if they outperform humans? The answer depends on the uncertainty inherent in the decision domain. We propose that people have diminishing sensitivity to forecasting error and that this preference results in people favoring riskier (and often worse-performing) decision-making methods, such as human judgment, in inherently uncertain domains.\"}, {\"pid\": \"W2974452734#p2\", \"section\": \"Abstract\", \"text\": \"In nine studies (N = 4,820), we found that (a) people have diminishing sensitivity to each marginal unit of error that a forecast produces, (b) people are less likely to use the best possible algorithm in decision domains that are more unpredictable, (c) people choose between decision-making methods on the basis of the perceived likelihood of those methods producing a near-perfect answer, and (d) people prefer methods that exhibit higher variance in performance (all else being equal). To the extent that investing, medical decision-making, and other domains are inherently uncertain, people may be unwilling to use even the best possible algorithm in those domains.\"}], \"n_references\": 5, \"n_citations\": 27, \"note\": \"Use get_references / get_citations to list linked papers.\"}",
+    "truncated": false,
+    "original_chars": 2795,
+    "paper_ids": [
+      "W2974452734"
+    ]
+  },
+  {
+    "type": "tool_call",
+    "ts": "2026-11-17T03:29:42.266+00:00",
+    "turn": 2,
+    "name": "get_paper",
+    "input": {
+      "id": "W2800068874"
+    },
+    "tool_use_id": "toolu_01Vz3aJGffLRzgyCxeHyRbGk"
+  },
+  {
+    "type": "tool_result",
+    "ts": "2026-11-17T03:29:42.266+00:00",
+    "turn": 2,
+    "tool_use_id": "toolu_01Vz3aJGffLRzgyCxeHyRbGk",
+    "is_error": false,
+    "content": "{\"id\": \"W2800068874\", \"doi\": \"10.1016/j.obhdp.2018.12.005\", \"title\": \"Algorithm appreciation: People prefer algorithmic to human judgment\", \"abstract\": \"Even though computational algorithms often outperform human judgment, received wisdom suggests that people may be skeptical of relying on them (Dawes, 1979). Counter to this notion, results from six experiments show that lay people adhere more to advice when they think it comes from an algorithm than from a person. People showed this effect, what we call algorithm appreciation, when making numeric estimates about a visual stimulus (Experiment 1A) and forecasts about the popularity of songs and romantic attraction (Experiments 1B and 1C). Yet, researchers predicted the opposite result (Experiment 1D). Algorithm appreciation persisted when advice appeared jointly or separately (Experiment 2). However, algorithm appreciation waned when: people chose between an algorithm’s estimate and their own (versus an external advisor’s; Experiment 3) and they had expertise in forecasting (Experiment 4). Paradoxically, experienced professionals, who make forecasts on a regular basis, relied less on algorithmic advice than lay people did, which hurt their accuracy. These results shed light on the important question of when people rely on algorithmic advice over advice from people and have implications for the use of “big data” and algorithmic advice it generates.\", \"year\": 2019, \"date\": \"2019-02-05\", \"venue\": \"Organizational Behavior and Human Decision Processes\", \"authors\": [\"Jennifer Marie Logg\", \"Julia Alexandra Minson\", \"Don A. Moore\"], \"source\": \"openalex\", \"passages\": [{\"pid\": \"W2800068874#p1\", \"section\": \"Abstract\", \"text\": \"Even though computational algorithms often outperform human judgment, received wisdom suggests that people may be skeptical of relying on them (Dawes, 1979). Counter to this notion, results from six experiments show that lay people adhere more to advice when they think it comes from an algorithm than from a person. People showed this effect, what we call algorithm appreciation, when making numeric estimates about a visual stimulus (Experiment 1A) and forecasts about the popularity of songs and romantic attraction (Experiments 1B and 1C). Yet, researchers predicted the opposite result (Experiment 1D).\"}, {\"pid\": \"W2800068874#p2\", \"section\": \"Abstract\", \"text\": \"Algorithm appreciation persisted when advice appeared jointly or separately (Experiment 2). However, algorithm appreciation waned when: people chose between an algorithm’s estimate and their own (versus an external advisor’s; Experiment 3) and they had expertise in forecasting (Experiment 4). Paradoxically, experienced professionals, who make forecasts on a regular basis, relied less on algorithmic advice than lay people did, which hurt their accuracy. These results shed light on the important question of when people rely on algorithmic advice over advice from people and have implications for the use of “big data” and algorithmic advice it generates.\"}], \"n_references\": 13, \"n_citations\": 63, \"note\": \"Use get_references / get_citations to list linked papers.\"}",
+    "truncated": false,
+    "original_chars": 3133,
+    "paper_ids": [
+      "W2800068874"
+    ]
+  },
+  {
+    "type": "tool_call",
+    "ts": "2026-11-17T03:29:42.266+00:00",
+    "turn": 2,
+    "name": "get_paper",
+    "input": {
+      "id": "W2129871510"
+    },
+    "tool_use_id": "toolu_01JZRXuBQ51ADjdPCogiqh8V"
+  },
+  {
+    "type": "tool_result",
+    "ts": "2026-11-17T03:29:42.267+00:00",
+    "turn": 2,
+    "tool_use_id": "toolu_01JZRXuBQ51ADjdPCogiqh8V",
+    "is_error": false,
+    "content": "{\"id\": \"W2129871510\", \"doi\": \"10.1192/bjp.116.531.129\", \"title\": \"Actuarial versus Clinical Prediction in Psychopathology\", \"abstract\": \"The question at issue now, as it was in 1954 when Meehl's book Clinical versus Statistical Prediction was published, is how may we best, most accurately and most efficiently predict the socially, clinically, and theoretically significant characteristics and behaviours of our patients. In the introduction to his book Meehl said ‘My thesis in a nutshell: there is no convincing reason to assume that explicitly formalized mathematical rules and the clinician's creativity are equally suited for any given kind of task, or that their comparative effectiveness is the san*e for different tasks. Current clinical practice should be much more critically examined with this in mind than it has been.’\", \"year\": 1970, \"date\": \"1970-02-01\", \"venue\": \"The British Journal of Psychiatry\", \"authors\": [\"Jacob O. Sines\"], \"source\": \"openalex\", \"passages\": [{\"pid\": \"W2129871510#p1\", \"section\": \"Abstract\", \"text\": \"The question at issue now, as it was in 1954 when Meehl's book Clinical versus Statistical Prediction was published, is how may we best, most accurately and most efficiently predict the socially, clinically, and theoretically significant characteristics and behaviours of our patients. In the introduction to his book Meehl said ‘My thesis in a nutshell: there is no convincing reason to assume that explicitly formalized mathematical rules and the clinician's creativity are equally suited for any given kind of task, or that their comparative effectiveness is the san*e for different tasks.\"}, {\"pid\": \"W2129871510#p2\", \"section\": \"Abstract\", \"text\": \"Current clinical practice should be much more critically examined with this in mind than it has been.’\"}], \"n_references\": 0, \"n_citations\": 2, \"note\": \"Use get_references / get_citations to list linked papers.\"}",
+    "truncated": false,
+    "original_chars": 1907,
+    "paper_ids": [
+      "W2129871510"
+    ]
+  },
+  {
+    "type": "usage",
+    "ts": "2026-11-17T03:30:16.280+00:00",
+    "role": "agent",
+    "turn": 2,
+    "model": "claude-sonnet-5-5",
+    "response_model": "claude-sonnet-5-5",
+    "request_id": "req_011Ch7ntfNKjFvgZrvBetCD3",
+    "stop_reason": "end_turn",
+    "input_tokens": 2,
+    "cache_read_input_tokens": 42346,
+    "cache_creation_input_tokens": 7914,
+    "output_tokens": 4624
+  },
+  {
+    "type": "agent_message",
+    "ts": "2026-11-17T03:30:16.280+00:00",
+    "turn": 2,
+    "text": "# Related Work (revised for your design)\n\nI read the full abstracts of the key historical and task-specific papers: Dawes, Sines, Promberger & Baron, Önkal et al., Logg et al., Yeomans et al., Krishnan et al., and Dietvorst & Bharti. I haven't read the full text of any paper, so check details such as study designs before relying on them. Meehl's 1954 book is not in the database. I cite it only through papers that describe it [W2129871510; W2056418346].\n\n---\n\n## 2. Related Work\n\n### 2.1 Origins: the clinical–statistical debate (1950s–1990s)\n\nThe question of whether people will rely on algorithms predates the term \"algorithm aversion\" by about 60 years. It began as the clinical-versus-statistical prediction debate, which Meehl launched with his 1954 book. Meehl's thesis, as quoted in a later review, was that there is \"no convincing reason to assume that explicitly formalized mathematical rules and the clinician's creativity are equally suited for any given kind of task.\" He argued that current practice should be examined much more critically [W2129871510]. Two points in that framing matter for your study. Meehl treated the comparison as task-dependent from the start. And the controversy concerned both accuracy and what practitioners should do.\n\nThe empirical record on accuracy accumulated in later decades:\n\n- Dawes showed that even *improper* linear models, such as unit-weighted predictors, outperform clinical intuition when a numerical criterion is predicted from numerical predictors. He also addressed the \"technical, psychological, and ethical resistances\" to using such models for important decisions [W2056418346]. This is probably the earliest explicit treatment of the resistance puzzle you study. Logg et al. later cite it as the \"received wisdom\" that people are skeptical of algorithms [W2800068874].\n- Blattberg and Hoch found that combining a database model with managerial intuition (50% model + 50% manager) outperformed either alone in five business forecasting settings [W2104546629].\n- Later reviews and a meta-analysis found mechanical prediction superior on average [W207333959; W2102256472; W2168729696]. This held in violence prediction [W2020239630; W2166605778], psychotherapy outcomes [W1001721205], and other domains.\n\nThe same literature recorded that practitioners did not adopt these methods. Actuarial methods remained rarely used in clinical practice [W2330414371]. Employee-selection research attributed this to \"implicit beliefs\" that inhibit adoption of decision aids, including \"stubborn reliance on intuition and subjectivity\" [W2171321543]. It also showed lay discomfort with standardized selection aids [W1522638407]. Attitude studies compared clinical and actuarial strategies in medical and legal scenarios [W2150479185]. Work in personnel selection examined how feedback, predictor validity, and the presence of a decision aid affect reliance [W2555250062].\n\nA related thread comes from human-factors research on automation. Lee and See framed the problem as trust and *appropriate* reliance [W4243342770].\n\n### 2.2 Early behavioral evidence on source preference (2000s)\n\nBefore the label existed, several experiments compared human and computer or statistical advice directly:\n\n- **Medicine.** Promberger and Baron found that people were more likely to follow a recommendation from a physician than one from a computer program, and that they trusted the physician more. Following a physician's advice reduced felt responsibility more than following the computer's [W2070125214]. Patients also derogate physicians who use computerized diagnostic support [W2085105383].\n- **Forecasting.** Önkal et al. gave participants identical stock-price forecast advice. When it was labelled as coming from a statistical method, it was \"discounted much more severely\" than when labelled as from a human expert. In a second study, when two sources were labelled differently, the human expert received much greater attention [W2158570360]. This is close to the paradigm you are using.\n- **Recommenders.** Krishnan et al. compared MovieLens algorithmic predictions with human recommenders. The algorithm was better on average, though some individuals outperformed it, and humans did better on certain prediction tasks [W2075329139]. This matters for your tasks because it suggests the \"algorithms are better\" premise is not uniform across tasks.\n\n### 2.3 Algorithm aversion\n\nDietvorst et al. named the phenomenon. People erroneously avoid algorithms after seeing them err, even though algorithms forecast better than humans [W3125633690]. Aversion has been replicated across domains such as delegated investing [W4309634305] and robo-investing [W3087513280]. In the moral domain, people reject machine moral decisions [W2886363025; W4210390504], and in medicine they resist AI care [W2942858056]. Reviews synthesize the causes and remedies [W2981686111; W4200546216; W3024435124; W3042817621]. Burton et al. group them into expectations and expertise, decision autonomy, incentivization, cognitive compatibility, and divergent rationalities [W2981686111].\n\nAversion also occurs in the *taste and preference* tasks in your study. Yeomans et al. compared recommender systems with human recommenders, including strangers, friends, and family, at predicting which jokes people find funny. They did so because it is a domain that \"affords humans many advantages.\" Recommenders outperformed humans, yet people were averse to relying on them, partly because the human recommendation process seemed easier to understand. They conclude that accuracy is not enough: recommender systems must also be understood [W2913854599].\n\n### 2.4 Algorithm appreciation\n\nLogg et al. report the opposite pattern. In six experiments, lay people adhered more to advice they believed came from an algorithm than from a person. This held for numeric estimates about a visual stimulus and for forecasts of song popularity and romantic attraction [W2800068874]. Their paper also contains two boundary conditions. Appreciation waned (a) when people *chose between an algorithm's estimate and their own* and (b) when people had forecasting expertise. Experienced professionals relied less on algorithmic advice than lay people did, which hurt their accuracy. The authors also report that researchers predicted the opposite result when asked to forecast the findings, which echoes the \"received wisdom\" of aversion.\n\nFurther evidence of appreciation comes from creative tasks [W3046553882] and from advice accompanied by prediction-performance information [W4281822284].\n\n### 2.5 Reconciling the two: what makes people more or less willing to rely on algorithms\n\nRecent work argues that the two literatures differ because of moderators and measurement, not because one is wrong.\n\n**Conceptual and framing explanations.**\n- Jussupow et al. argue that \"algorithm aversion\" has been defined and measured inconsistently. They classify decision configurations by what is being compared (algorithm, human advisor, one's own judgment, or combinations) [W4400803056].\n- Hou and Jung produced both appreciation and aversion just by changing how the human and algorithmic agents were described, mediated by perceived competence [W3206874785].\n- Terminology (\"algorithm,\" \"AI,\" \"computer program\") can change perceptions [W4225105901].\n\n**Task and uncertainty.**\n- Dietvorst and Bharti proposed that people have diminishing sensitivity to forecasting error. As a result, people prefer riskier, higher-variance methods such as human judgment in inherently uncertain domains. They choose between methods based on the perceived likelihood of a near-perfect answer [W2974452734]. This is a candidate explanation for why forecasting tasks and tasks like jokes (a domain with high inherent unpredictability) could produce different results.\n- Other task moderators include decision gravity [W4321440879], structured versus unstructured tasks [W4415545653], and uncertainty [W4366599035]. A review covers task-specific advice acceptance [W4385299043].\n\n**Understanding and transparency.**\n- Yeomans et al. show that perceived understandability drives aversion [W2913854599]. Transparency can also backfire when algorithms are complex [W3189444386].\n\n**Performance information, errors, and learning.**\n- Perceived accuracy shapes cognitive trust [W4229044793]. Seeing errors, demonstrating the ability to learn, and recovery over time all affect reliance [W3110817755; W4283162852; W4391904381]. Performance feedback and advice representation also matter [W4404663548].\n\n**Control.**\n- Allowing users to modify algorithms reduces aversion [W3121705224]. Process control is a further variant [W4366547314].\n\n**Individual differences.**\n- These include expertise [W2800068874], confidence in oneself and in the AI [W3199747482; W4287092540], implicit attitudes [W4391114267; W4360621268], and psychological distance [W4404139911].\n\n### 2.6 Overreliance and calibration\n\nAlgorithms can also be over-trusted. Algorithm overdependence can harm consumers when relying on recommendation systems [W4248125493], and automation bias and selective adherence appear in public-sector decisions [W4211002924]. Trust in automation research therefore aims for calibration rather than maximal reliance [W4243342770].\n\n### 2.7 Positioning\n\n*(Adapt to your contribution.)* The debate began as a question about whether formal methods outperform clinical judgment [W2129871510; W2056418346; W2168729696]. It then became a question about why people resist them even when they do [W2070125214; W2158570360; W3125633690]. Later work found that people sometimes prefer algorithms [W2800068874]. In this literature, results seem to vary with task, framing, and elicitation mode. Your study varies the task (forecasting through jokes and movies) in a choice between an algorithm and a human expert. This lets you test [your hypothesis].\n\n---\n\n## Notes for you\n\n1. **Elicitation mode may explain the aversion/appreciation split.** Logg's appreciation results come mostly from weighting advice (the weight-of-advice measure). Their own Experiment 3 shows appreciation waned when people *chose* between an algorithm and their own estimate [W2800068874]. Aversion findings often involve choosing between sources [W3125633690; W2913854599]. This is my inference from abstracts, not a confirmed finding. Your design is a forced choice between two advisors, so you should state clearly how it differs from both Logg's and Yeomans's designs, which I haven't read in full.\n2. **Your task range lines up with existing evidence.** Forecasting maps onto Önkal [W2158570360] and Dietvorst [W2974452734]. Jokes map onto Yeomans [W2913854599]. Movies map onto Krishnan [W2075329139]. Songs and romantic attraction appear in Logg [W2800068874].\n3. **Gaps.** I could not retrieve Meehl (1954) itself, or Dietvorst's 2018 \"overcoming aversion\" paper's details beyond the abstract. \"Task-dependent algorithm aversion\" (objective versus subjective tasks) did not surface as a primary paper, only reviews [W4385299043]. If it is central to your framing, we should look for it by other means.\n4. **Lower-quality sources.** I would not rely on W4386715724 (a ChatGPT commentary) or W7146978132 (an OSF preprint) as evidence.\n\nWould you like me to tighten this to a specific length, draft a hypotheses paragraph that follows from it, or look further into the elicitation-mode and task-type literatures?"
+  },
+  {
+    "type": "user_message",
+    "ts": "2026-11-17T03:31:37.789+00:00",
+    "turn": 3,
+    "source": "human",
+    "text": "My design builds on Dietvorst et al. and Logg et al. can you say exactly which study found and how they differ?"
+  },
+  {
+    "type": "usage",
+    "ts": "2026-11-17T03:31:40.131+00:00",
+    "role": "agent",
+    "turn": 3,
+    "model": "claude-sonnet-5-5",
+    "response_model": "claude-sonnet-5-5",
+    "request_id": "req_011Ch7o3BN5xUZtxwWpyj4f9",
+    "stop_reason": "tool_use",
+    "input_tokens": 4,
+    "cache_read_input_tokens": 50260,
+    "cache_creation_input_tokens": 4662,
+    "output_tokens": 263
+  },
+  {
+    "type": "agent_interim_text",
+    "ts": "2026-11-17T03:31:40.131+00:00",
+    "turn": 3,
+    "text": "I'll pull the full records for both papers so I can answer from their text, not from memory."
+  },
+  {
+    "type": "tool_call",
+    "ts": "2026-11-17T03:31:40.131+00:00",
+    "turn": 3,
+    "name": "get_paper",
+    "input": {
+      "id": "W3125633690"
+    },
+    "tool_use_id": "toolu_01CLaWpkAfBMwBka3oc6bRWA"
+  },
+  {
+    "type": "tool_result",
+    "ts": "2026-11-17T03:31:40.131+00:00",
+    "turn": 3,
+    "tool_use_id": "toolu_01CLaWpkAfBMwBka3oc6bRWA",
+    "is_error": false,
+    "content": "{\"id\": \"W3125633690\", \"doi\": \"10.1037/xge0000033\", \"title\": \"Algorithm Aversion: People Erroneously Avoid Algorithms after Seeing Them Err\", \"abstract\": \"Research shows that evidence-based algorithms more accurately predict the future than do human forecasters. Yet when forecasters are deciding whether to use a human forecaster or a statistical algorithm, they often choose the human forecaster. This phenomenon, which we call algorithm aversion, is costly, and it is important to understand its causes. We show that people are especially averse to algorithmic forecasters after seeing them perform, even when they see them outperform a human forecaster. This is because people more quickly lose confidence in algorithmic than human forecasters after seeing them make the same mistake. In 5 studies, participants either saw an algorithm make forecasts, a human make forecasts, both, or neither. They then decided whether to tie their incentives to the future predictions of the algorithm or the human. Participants who saw the algorithm perform were less confident in it, and less likely to choose it over an inferior human forecaster. This was true even among those who saw the algorithm outperform the human.\", \"year\": 2014, \"date\": \"2014-01-01\", \"venue\": \"Journal of Experimental Psychology General\", \"authors\": [\"Berkeley J. Dietvorst\", \"Joseph P. Simmons\", \"Cade Massey\"], \"source\": \"pubmed\", \"passages\": [{\"pid\": \"W3125633690#p1\", \"section\": \"Abstract\", \"text\": \"Research shows that evidence-based algorithms more accurately predict the future than do human forecasters. Yet when forecasters are deciding whether to use a human forecaster or a statistical algorithm, they often choose the human forecaster. This phenomenon, which we call algorithm aversion, is costly, and it is important to understand its causes.\"}, {\"pid\": \"W3125633690#p2\", \"section\": \"Abstract\", \"text\": \"We show that people are especially averse to algorithmic forecasters after seeing them perform, even when they see them outperform a human forecaster. This is because people more quickly lose confidence in algorithmic than human forecasters after seeing them make the same mistake. In 5 studies, participants either saw an algorithm make forecasts, a human make forecasts, both, or neither.\"}, {\"pid\": \"W3125633690#p3\", \"section\": \"Abstract\", \"text\": \"They then decided whether to tie their incentives to the future predictions of the algorithm or the human. Participants who saw the algorithm perform were less confident in it, and less likely to choose it over an inferior human forecaster. This was true even among those who saw the algorithm outperform the human.\"}], \"n_references\": 10, \"n_citations\": 89, \"note\": \"Use get_references / get_citations to list linked papers.\"}",
+    "truncated": false,
+    "original_chars": 2763,
+    "paper_ids": [
+      "W3125633690"
+    ]
+  },
+  {
+    "type": "tool_call",
+    "ts": "2026-11-17T03:31:40.131+00:00",
+    "turn": 3,
+    "name": "get_paper",
+    "input": {
+      "id": "W3121705224"
+    },
+    "tool_use_id": "toolu_016tji1TtGQ411QXmvTGq8yS"
+  },
+  {
+    "type": "tool_result",
+    "ts": "2026-11-17T03:31:40.132+00:00",
+    "turn": 3,
+    "tool_use_id": "toolu_016tji1TtGQ411QXmvTGq8yS",
+    "is_error": false,
+    "content": "{\"id\": \"W3121705224\", \"doi\": \"10.1287/mnsc.2016.2643\", \"title\": \"Overcoming Algorithm Aversion: People Will Use Imperfect Algorithms If They Can (Even Slightly) Modify Them\", \"abstract\": \"Although evidence-based algorithms consistently outperform human forecasters, people often fail to use them after learning that they are imperfect, a phenomenon known as algorithm aversion. In this paper, we present three studies investigating how to reduce algorithm aversion. In incentivized forecasting tasks, participants chose between using their own forecasts or those of an algorithm that was built by experts. Participants were considerably more likely to choose to use an imperfect algorithm when they could modify its forecasts, and they performed better as a result. Notably, the preference for modifiable algorithms held even when participants were severely restricted in the modifications they could make (Studies 1–3). In fact, our results suggest that participants’ preference for modifiable algorithms was indicative of a desire for some control over the forecasting outcome, and not for a desire for greater control over the forecasting outcome, as participants’ preference for modifiable algorithms was relatively insensitive to the magnitude of the modifications they were able to make (Study 2). Additionally, we found that giving participants the freedom to modify an imperfect algorithm made them feel more satisfied with the forecasting process, more likely to believe that the algorithm was superior, and more likely to choose to use an algorithm to make subsequent forecasts (Study 3). This research suggests that one can reduce algorithm aversion by giving people some control—even a slight amount—over an imperfect algorithm’s forecast. Data, as supplemental material, are available at https://doi.org/10.1287/mnsc.2016.2643 . This paper was accepted by Yuval Rottenstreich, judgment and decision making.\", \"year\": 2016, \"date\": \"2016-11-04\", \"venue\": \"Management Science\", \"authors\": [\"Berkeley J. Dietvorst\", \"Joseph P. Simmons\", \"Cade Massey\"], \"source\": \"openalex\", \"passages\": [{\"pid\": \"W3121705224#p1\", \"section\": \"Abstract\", \"text\": \"Although evidence-based algorithms consistently outperform human forecasters, people often fail to use them after learning that they are imperfect, a phenomenon known as algorithm aversion. In this paper, we present three studies investigating how to reduce algorithm aversion. In incentivized forecasting tasks, participants chose between using their own forecasts or those of an algorithm that was built by experts. Participants were considerably more likely to choose to use an imperfect algorithm when they could modify its forecasts, and they performed better as a result.\"}, {\"pid\": \"W3121705224#p2\", \"section\": \"Abstract\", \"text\": \"Notably, the preference for modifiable algorithms held even when participants were severely restricted in the modifications they could make (Studies 1–3). In fact, our results suggest that participants’ preference for modifiable algorithms was indicative of a desire for some control over the forecasting outcome, and not for a desire for greater control over the forecasting outcome, as participants’ preference for modifiable algorithms was relatively insensitive to the magnitude of the modifications they were able to make (Study 2). Additionally, we found that giving participants the freedom to modify an imperfect algorithm made them feel more satisfied with the forecasting process, more likely to believe that the algorithm was superior, and more likely to choose to use an algorithm to make subsequent forecasts (Study 3). This research suggests that one can reduce algorithm aversion by giving people some control—even a slight amount—over an imperfect algorithm’s forecast.\"}, {\"pid\": \"W3121705224#p3\", \"section\": \"Abstract\", \"text\": \"Data, as supplemental material, are available at https://doi.org/10.1287/mnsc.2016.2643 . This paper was accepted by Yuval Rottenstreich, judgment and decisio",
+    "truncated": true,
+    "original_chars": 4120,
+    "paper_ids": [
+      "W3121705224"
+    ]
+  },
+  {
+    "type": "tool_call",
+    "ts": "2026-11-17T03:31:40.132+00:00",
+    "turn": 3,
+    "name": "get_paper",
+    "input": {
+      "id": "W2536062718"
+    },
+    "tool_use_id": "toolu_019TyQ3DkfZLEDvwnKPgFGbY"
+  },
+  {
+    "type": "tool_result",
+    "ts": "2026-11-17T03:31:40.133+00:00",
+    "turn": 3,
+    "tool_use_id": "toolu_019TyQ3DkfZLEDvwnKPgFGbY",
+    "is_error": false,
+    "content": "{\"id\": \"W2536062718\", \"doi\": null, \"title\": \"When do people rely on algorithms\", \"abstract\": \"Algorithms, scripts for sequences of mathematical calculations or procedural steps, are powerful. Even though algorithms often outperform human judgment, people appear resistant to allowing a numerical formula to make decisions for them (Dawes, 1979). Nevertheless, people are increasingly dependent on algorithms to inform their decisions on a day-to-day basis. In eight experiments, I tested whether aversion to algorithms is as straightforward a story as past work suggests. The results shed light on the important questions of when people rely on algorithmic advice over advice from people and have implications for the use of algorithms within organizations.\", \"year\": 2016, \"date\": \"2016-01-01\", \"venue\": \"eScholarship (California Digital Library)\", \"authors\": [\"Jennifer Marie Logg\"], \"source\": \"openalex\", \"passages\": [{\"pid\": \"W2536062718#p1\", \"section\": \"Abstract\", \"text\": \"Algorithms, scripts for sequences of mathematical calculations or procedural steps, are powerful. Even though algorithms often outperform human judgment, people appear resistant to allowing a numerical formula to make decisions for them (Dawes, 1979). Nevertheless, people are increasingly dependent on algorithms to inform their decisions on a day-to-day basis.\"}, {\"pid\": \"W2536062718#p2\", \"section\": \"Abstract\", \"text\": \"In eight experiments, I tested whether aversion to algorithms is as straightforward a story as past work suggests. The results shed light on the important questions of when people rely on algorithmic advice over advice from people and have implications for the use of algorithms within organizations.\"}], \"n_references\": 9, \"n_citations\": 0, \"note\": \"Use get_references / get_citations to list linked papers.\"}",
+    "truncated": false,
+    "original_chars": 1813,
+    "paper_ids": [
+      "W2536062718"
+    ]
+  },
+  {
+    "type": "usage",
+    "ts": "2026-11-17T03:32:04.192+00:00",
+    "role": "agent",
+    "turn": 3,
+    "model": "claude-sonnet-5-5",
+    "response_model": "claude-sonnet-5-5",
+    "request_id": "req_011Ch7o3MGeQ353hs7ctzkPL",
+    "stop_reason": "end_turn",
+    "input_tokens": 2,
+    "cache_read_input_tokens": 54922,
+    "cache_creation_input_tokens": 3226,
+    "output_tokens": 3221
+  },
+  {
+    "type": "agent_message",
+    "ts": "2026-11-17T03:32:04.192+00:00",
+    "turn": 3,
+    "text": "The database gave me full abstracts for both papers, but not their methods sections. The table separates what the abstracts support from what I would need the full texts to confirm.\n\n## Dietvorst, Simmons & Massey, \"Algorithm Aversion\" [W3125633690]\n\nThe database lists it as 2014, the online date. It is usually cited as 2015.\n\n- **Design:** There were 5 studies. Participants saw an algorithm make forecasts, a human make forecasts, both, or neither. They then decided whether to tie their incentives to the future predictions of the algorithm or the human.\n- **Finding:**\n  - Participants who saw the algorithm perform were less confident in it and less likely to choose it over an inferior human forecaster.\n  - This held even for those who saw the algorithm outperform the human.\n- **Mechanism:** People lose confidence in an algorithm more quickly than in a human after seeing it make the same mistake.\n- **Dependent variable:** An incentivized *choice* between two forecasters.\n\n## Logg, Minson & Moore, \"Algorithm appreciation\" [W2800068874]\n\n- **Design:** There were six experiments, and the 2016 dissertation version reports eight [W2536062718].\n  - Exp. 1A: numeric estimates about a visual stimulus.\n  - Exp. 1B–1C: forecasts about song popularity and romantic attraction.\n  - Exp. 1D: researchers predicted the result, and predicted the opposite.\n  - Exp. 2: advice shown jointly versus separately.\n  - Exp. 3: choosing between an algorithm's estimate and one's own, versus an external advisor's.\n  - Exp. 4: forecasting expertise.\n- **Finding:** Lay people adhered more to advice when they thought it came from an algorithm than from a person.\n  - Appreciation persisted when the advice appeared jointly or separately.\n  - It waned when people chose between the algorithm and their own estimate, and when they had forecasting expertise.\n  - Experienced professionals relied less on algorithmic advice than lay people, which hurt their accuracy.\n- **Dependent variable:** Adherence to advice. The abstract does not name the measure.\n\n## How they differ\n\n| Dimension | Dietvorst et al. | Logg et al. |\n|---|---|---|\n| Outcome | Choice of which forecaster to tie incentives to | Adherence to advice received |\n| Prior exposure to performance | Central manipulation: participants saw the algorithm perform or err | Not mentioned in the abstract |\n| Stated mechanism | Faster loss of confidence in algorithms after errors | Not a single mechanism. Appreciation is shown, with boundary conditions (self-comparison, expertise) |\n| Tasks | Forecasting (the abstract gives no specific tasks) | Visual estimation, song popularity, romantic attraction |\n| Comparison agent | \"The human forecaster\" | A \"person\" or \"external advisor\". Exp. 3 compares with one's own estimate |\n| Incentives | Explicit | Not mentioned in the abstract |\n\n- **The main source of disagreement is probably exposure to errors.** Dietvorst's aversion arises after participants watch the algorithm err. The Logg abstract does not describe that kind of exposure. This is my reading of the abstracts, not a claim either paper makes.\n- **The two papers do not fully contradict each other.** Logg's Exp. 3 found that appreciation waned when people chose between an algorithm and their own estimate. That is consistent with Dietvorst's finding of aversion in a choice setting, but the two comparisons are not identical.\n- **Dietvorst's follow-up changes the comparator to the participant's own forecast.** In [W3121705224], participants chose between their own forecasts and those of an algorithm built by experts. Aversion was reduced when they could modify the algorithm's forecasts. The database lists this as 2016, the online date. It is usually cited as 2018 (Management Science, vol. 64).\n\n## What I could not verify\n\nI did not see the methods sections, so check these in the full texts:\n\n1. **Who the \"human\" was in Dietvorst 2015** (the participant, another participant, or an expert).\n2. **Logg's exact adherence measure.** I believe it is a weight-of-advice measure, but that is from my background knowledge, not from the database.\n3. **Whether Logg's participants saw the advisor's track record.**\n4. **Which forecasting tasks Dietvorst used.**\n5. **Incentive structures in Logg.**\n\n## For your design\n\nYour participants choose between an algorithm and a human *expert*. That sits between the two papers. Dietvorst has a choice, but the comparator is a forecaster or the self. Logg has an external advisor, but the outcome is adherence. Your related-work section should say which of the following you keep from each paper:\n\n- the forced choice from Dietvorst;\n- the lay-versus-expert contrast from Logg;\n- whether participants see performance before choosing.\n\nI can fill in the table above once you've checked the full texts, and I can adapt the paragraph to your hypotheses."
+  },
+  {
+    "type": "user_message",
+    "ts": "2026-11-17T03:33:15.888+00:00",
+    "turn": 4,
+    "source": "human",
+    "text": "Which paper do you   cite for where the debate started? Is it a paper from the database?"
+  },
+  {
+    "type": "usage",
+    "ts": "2026-11-17T03:33:26.734+00:00",
+    "role": "agent",
+    "turn": 4,
+    "model": "claude-sonnet-5-5",
+    "response_model": "claude-sonnet-5-5",
+    "request_id": "req_011Ch7oAQs8ko7zDJJeQhtEE",
+    "stop_reason": "end_turn",
+    "input_tokens": 4,
+    "cache_read_input_tokens": 58148,
+    "cache_creation_input_tokens": 3249,
+    "output_tokens": 1332
+  },
+  {
+    "type": "agent_message",
+    "ts": "2026-11-17T03:33:26.734+00:00",
+    "turn": 4,
+    "text": "The primary source for where the debate started is Meehl's 1954 book, *Clinical versus Statistical Prediction*. It is not in the database, so I never retrieved it. I cited it only through two papers that are in the database.\n\n- **Sines (1970), \"Actuarial versus Clinical Prediction in Psychopathology\" [W2129871510].** Its abstract says \"as it was in 1954 when Meehl's book Clinical versus Statistical Prediction was published\". It also quotes Meehl's \"thesis in a nutshell\". My quotation of Meehl's thesis comes from this secondary source, not from the book.\n- **Dawes (1979) [W2056418346].** Its abstract refers to \"research summarized in Paul Meehl's book on clinical versus statistical prediction—and a plethora of research stimulated in part by that book\". It also discusses the \"psychological, and ethical resistances\" to using linear models. Logg et al. cite Dawes (1979) as the source of the \"received wisdom\" that people distrust algorithms [W2800068874].\n\nI overstated two things in the last draft:\n\n1. **\"Launched\" the debate.** The abstracts show that Meehl's book was a major stimulus. They don't show it was the first work on the question. I haven't checked for earlier work, so I'd write \"a landmark\" or \"a central early statement\", not \"the origin\".\n2. **\"Probably the earliest explicit treatment of the resistance puzzle.\"** I said this about Dawes. Nothing I retrieved supports it, so please drop it. Dawes shows that the resistance question was already being discussed in 1979. I can't say it was the first discussion.\n\nTo fix this in your paper, I'd cite Meehl's book directly (Meehl, 1954, University of Minnesota Press). That reference comes from my background knowledge, not from the database, so check it against the original. I'd cite Dawes [W2056418346] for the resistance point. The Sines paper is a secondary source, and I'd use it only if you want to quote Meehl's thesis and can't get the book.\n\nOther historical papers in the database include Grove et al. (2000) [W2168729696], Grove and Meehl (1996) [W2102256472], and Blattberg and Hoch (1990) [W2104546629]. They show how the literature developed after Meehl, but they don't show where it began.\n\nI can search the database for earlier or alternative starting points, such as pre-1954 work or other lines of research. I wouldn't expect much there, since the database seems thin on very old literature."
+  },
+  {
+    "type": "user_done",
+    "ts": "2026-11-17T03:34:16.065+00:00",
+    "after_turn": 4
+  },
+  {
+    "type": "run_end",
+    "ts": "2026-11-17T03:34:16.065+00:00",
+    "ok": true,
+    "ended_at": "2026-11-17T03:34:16.065+00:00"
+  }
+]
