@@ -1,0 +1,53 @@
+{
+  "case": "case2_related_work",
+  "mode": "sim",
+  "agent": "proposed",
+  "agent_model": "claude-sonnet-5-5",
+  "sim_user_model": "claude-sonnet-5-5",
+  "judge_model": "claude-sonnet-5-5",
+  "temperature": 1.0,
+  "temperature_note": "API default; not sent (API version 2026-10-21 rejects sampling params).",
+  "baseline_prompt_sha256": "60c363bd49aa472ac44a05200d2a42f5ed93c7238c0953141e50d7eeaa0be06a",
+  "corpus_sha256": "55b605c6db6da940a0a0d8705e468b2154940e09da40a6821988592c0d8cc052",
+  "search_ranking": "bm25_citations",
+  "case_yaml_sha256": "fc43ec6a09f593475b58245177632fd27076adeafb3b2352e932f1402e85ed94",
+  "git_commit": "da35c7fd2a1a6df021d3e8cc7e8804e3a2772f99",
+  "anthropic_sdk_version": "2.8.0",
+  "provider": "anthropic",
+  "effort": "api_default",
+  "screen_effort": {
+    "A": null,
+    "B": "medium",
+    "C": "medium"
+  },
+  "thinking_level": null,
+  "sim_gate_rules_sha256": "73e4bcce1e5a47864a4d52b0c60ab02b180b197e99807207799235cf180ec625",
+  "proposed_prompts_sha256": "e53251e4e0b3aeedc2d69c92b9d05becd2a8d538e1eb1f063e57333ef9f5db32",
+  "langgraph_version": "1.2.25",
+  "budget_plan": {
+    "cap": 40,
+    "reserve": 4,
+    "split": {
+      "search": 10,
+      "chase": 5,
+      "full_record": 19,
+      "status": 2
+    },
+    "chase": {
+      "max_seeds": 4,
+      "citations_for_top": 1,
+      "expected_paper_min_citers": 2
+    },
+    "status": {
+      "notice_sweep_queries": 2,
+      "check_preprints": true
+    }
+  },
+  "freeze_tag": "freeze-v1",
+  "max_cost_usd": 7.0,
+  "stopped_by_cost": false,
+  "max_tool_calls": 40,
+  "max_user_turns": 6,
+  "started_at": "2026-12-13T18:30:12+00:00",
+  "run_index": 1
+}
