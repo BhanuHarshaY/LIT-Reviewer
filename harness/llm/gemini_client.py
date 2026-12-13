@@ -67,7 +67,7 @@ class GeminiClient(LLMClient):
         return [types.Content(role="model" if m["role"] == "assistant" else "user",
                               parts=[types.Part(text=m["content"])]) for m in messages]
 
-    def _call(self, node, system, messages, schema):
+    def _call(self, node, system, messages, schema, screener=None):     # screener: unused (no effort on Gemini)
         from google.genai import errors
         try:
             response = self.client.models.generate_content(

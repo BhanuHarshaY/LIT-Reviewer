@@ -1360,6 +1360,7 @@ to an old one. Until Dec 2, owners may adjust their "owner default" decisions
 | 12 Dec 2026 | OD7 amended (below): the screeners' calls (A, B and C, node `screen`) send `output_config.effort: medium`, set by `screen_effort` in `config/models.yaml` and sent on anthropic only. Every other call, `resolve` included, still sends no effort parameter, so it runs at the API default. `config.json` gains `screen_effort`. The OD7 row and §6 are unchanged | Calibration run 1: a full dev1 run costs about $5–7, not the ~$1.80 §9 planned, so 15 final runs would cost more than the whole $55 budget. Screening is 93% of it, mostly thinking output at the API-default effort | Pending team sign-off before freeze-v1 |
 | 12 Dec 2026 | OD5 and OD6 amended (below): C screens only the papers A and B split on. Where A and B agree, B's verdict is the decision. A split is two different verdicts, or an include or unsure that only one of them files under an out-of-scope category. Only B's disagreement on a sampled exclude sends A's other excludes in the batch to B, and on to C if they split. `resolve` also takes an unsure A and B agree on. The OD5 and OD6 rows and §4.2 are unchanged | Same calibration finding: C screened nearly every paper B screened, repeating A's prompt | Pending team sign-off before freeze-v1 |
 | 12 Dec 2026 | Pre-freeze fixes (below): only a temporary API error on a sim user gate call becomes a `sim_gate_fallback` (`api_error`). Any other 4xx is raised, so the turn ends as an `agent_error`. `extra_metrics` gains `gate_fallbacks`, and `run.py` prints the fallbacks by reason at the end of each run. `.gitattributes` keeps line endings LF in every checkout. This amends the 11 Dec sim user entry, which is unchanged | Bhanu's pre-freeze review: a 4xx means our request is wrong, and approving the gate would hide it in a run that looks normal. `freeze.py` hashes file bytes, so a checkout with CRLF line endings would fail every hash | Pending team sign-off before freeze-v1 |
+| 13 Dec 2026 | OD7 amended again (below): screener A goes back to the API default and sends no effort parameter; B and C keep `medium`. `screen_effort` in `config/models.yaml` becomes per screener (`{A: null, B: medium, C: medium}`; one level still means all three), and `config.json` records the mapping. `resolve` and every other node are unchanged | Calibration run 2 (dev1, all three screeners at medium) met the cost target ($2.81 a run) and the burden check, but missed both recall checks by one paper: 23 of 28 gold included at turn 2 (bar 24) and 17 of 21 expected at turn 4 (bar 18). A was the holdout on 4 of the 5 gold papers not included | Chosen by the team, 13 Dec (option A, over keeping all three at medium); pending sign-off before freeze-v1 |
 
 ### 2 Dec 2026: Contracts v1 clarifications
 
@@ -2318,6 +2319,9 @@ this difference alongside the cost results.
   - at least 24 of 28 gold papers at turn 2;
   - at least 18 of 21 expected papers at turn 4;
   - G2's "needs your call" items no more than double run 1's.
+- **Result (13 Dec):** the run met the cost target and the burden check but
+  missed both recall checks by one paper. See "13 Dec 2026: OD7 amended
+  again" below.
 
 ### 12 Dec 2026: OD5 and OD6 amended: C as the tie-breaker
 
@@ -2363,7 +2367,9 @@ B's.
 
 **What it gives up.** C on its own can no longer send a paper that A and B
 agree on to `resolve`. The confirming calibration run checks that recall holds,
-against the bar in the entry above.
+against the bar in the entry above. (Result, 13 Dec: one paper short on both
+recall checks, with A, not C, the holdout. See "13 Dec 2026: OD7 amended
+again" below.)
 
 **Checked.** Unit tests on the fake provider:
 - When A and B agree, C isn't called, and B's verdict decides.
@@ -2417,3 +2423,81 @@ are unchanged too.
      in the freeze check.
    - **Effect on the repo:** every committed file is already LF, so
      renormalizing changes none of them.
+
+### 13 Dec 2026: OD7 amended again: screener A back to the API default
+
+**Status: chosen by the team on 13 Dec; pending sign-off**
+(`feat/screener-a-full-effort`). It amends the 12 Dec OD7 entry for screener A
+only. The team chose it (option A in the 13 Dec team chat) over keeping all
+three screeners at medium as a documented override (option B).
+
+**Why: calibration run 2.** Dev1, `20261213T015714Z_1`, with the 12 Dec
+settings (A, B and C at medium, C as the tie-breaker):
+- **Cost:** $2.81 for all 6 turns (agent $2.44, sim user $0.37), 16 minutes,
+  no agent errors, no cost stop.
+  - Screening fell to 44% of the cost: 56 calls at about $0.022 each,
+    against $0.051 in run 1.
+  - C screened 99 papers, against B's 246.
+- **Recall at turn 2:** 23 of 28 gold papers included, against a bar of 24.
+  The other 5 were left as "needs your call", and none were excluded. Run 1's
+  26 counted included papers only, so the bar does too.
+- **Recall at turn 4:** 17 of 21 expected papers included, against a bar of
+  18. The other 4 were left as "needs your call", and none were excluded.
+- **Burden:** 23 "needs your call" at turn 2's G2. The check passes.
+  - **Run 1's comparison number:** run 1 never reached a G2 card. Turn 1
+    ended on a connection error, and turn 2 hit the cost guard after
+    `resolve`. So the comparison is the 37 papers run 1 left undecided after
+    turn 2's `resolve`: 29 because the budget ran out, and 8 judged unsure.
+  - **Turn 1:** nothing in run 1 compares. Run 2 left 70 there; the Gemini
+    runs left 15–25.
+- **Why the gold papers were left undecided:** A was the holdout on 4 of the
+  5. It said unsure or exclude where B included.
+  - **Most splits:** A caused most splits across the run. At turn 1, 58 of
+    the 75 were A excluding or marking unsure a paper B included.
+  - **The tool budget:** each split goes to `resolve`, which opens the full
+    record, and the turn's tool budget runs out first. 64 of the 70 papers
+    left undecided at turn 1 were never opened. The same held for 15 of 23
+    at turn 2 and 22 of 31 at turn 4.
+- **"Needs your call" counts as not included:** the simulated user can't move
+  papers in, so in the final runs these papers stay out of the report.
+
+**The change.**
+- **The setting:** `screen_effort` in `config/models.yaml` is now per screener:
+  `{A: null, B: medium, C: medium}`. null keeps a screener at the API
+  default. A single level, as on 12 Dec, still applies to all three.
+- **How it's sent:** the agent names the screener on each screening call
+  (`complete(..., screener=...)`). The anthropic client sends that
+  screener's effort on node `screen` only.
+- **Unchanged:**
+  - `resolve` reuses the screener code as A under its own node, so it still
+    sends no effort.
+  - `check_no_forbidden_fields` still runs first on every request.
+  - Gemini and fake ignore the screener.
+- **Recorded:** `config.json`'s `screen_effort` is the mapping on anthropic,
+  else `null`.
+
+**Cost.** About $3.30 a run:
+- **Where it comes from:** A's calls are the largest share of screening, and
+  at the default effort they cost about twice as much.
+- **Runs per case:** $3.30 is just under the $3.35 line for 3 runs per case,
+  but 3 runs per case needs about $5 more than the budget has. Otherwise it's
+  2 runs per case.
+- **Cost guard:** the final runs use it (`--max-cost-usd`).
+
+**What is not measured.** A at the default effort is run 1's known setting,
+but this mix has not been run: A at the default, B and C at medium, C as
+the tie-breaker. There is no third calibration run, so the final runs are the
+first runs of it.
+
+**What the alternative gives up.** Keeping A at medium saves about $0.50 a
+run and keeps 3 runs per case within the budget. But it overrides a check
+agreed before the run, on recall, the baseline's strongest metric.
+
+**Checked.** Unit tests on the fake provider and the request builder, with no
+network:
+- **Effort:** B's and C's screening requests carry `effort: medium`. A's,
+  `resolve`'s and every other node's carry none.
+- **Screener names:** every screening call names its screener. Resolve's
+  names A under node `resolve`.
+- **Config:** one level still applies to all three screeners. An unknown
+  screener or level is refused.

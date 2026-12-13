@@ -306,37 +306,53 @@ class TestAnthropicClient(unittest.TestCase):
                 check_no_forbidden_fields({"model": "m", **bad})
         check_no_forbidden_fields({"output_config": {"format": {"schema": {"properties": {"seed": {}}}}}})
 
-    def test_screen_effort_goes_on_the_screeners_calls_only(self):
-        """OD7 as amended 12 Dec: node_effort puts output_config.effort on the screen node's requests (A, B and
-        C) and nowhere else; resolve, drafting and claim checking keep the API default."""
+    def test_screen_effort_goes_on_the_named_screeners_calls_only(self):
+        """OD7 as amended 12 and 13 Dec: screener_effort puts output_config.effort on the screen node's requests
+        for the screeners it names (B and C) and nowhere else. A keeps the API default, and so do resolve (which
+        reuses the screener code as A), drafting and claim checking."""
         stub = SimpleNamespace(messages=StubMessages([claude_reply(json.dumps(sample("screening_output.json")))]))
-        c = AnthropicClient("claude-sonnet-5-5", client=stub, node_effort={"screen": "medium"}, **NO_SLEEP)
-        req = c.request("sys", MSG, ScreeningOutput, node="screen")
+        c = AnthropicClient("claude-sonnet-5-5", client=stub, screener_effort={"B": "medium", "C": "medium"},
+                            **NO_SLEEP)
+        req = c.request("sys", MSG, ScreeningOutput, node="screen", screener="B")
         self.assertEqual(req["output_config"]["effort"], "medium")
         self.assertEqual(set(req["output_config"]), {"format", "effort"})
         self.assertEqual(req["output_config"]["format"]["type"], "json_schema")
-        self.assertEqual(c.request("sys", MSG, node="screen")["output_config"], {"effort": "medium"})
-        for node in ("resolve", "draft", "claim_check", "respond", None):
-            with self.subTest(node=node):
-                self.assertNotIn("effort", c.request("sys", MSG, ScreeningOutput, node=node)["output_config"])
-        c.complete("screen", "sys", MSG, ScreeningOutput)
+        self.assertEqual(c.request("sys", MSG, node="screen", screener="C")["output_config"], {"effort": "medium"})
+        for node, who in (("screen", "A"), ("screen", None), ("resolve", "A"), ("resolve", "B"), ("draft", None),
+                          ("claim_check", None), ("respond", None), (None, None)):
+            with self.subTest(node=node, screener=who):
+                req = c.request("sys", MSG, ScreeningOutput, node=node, screener=who)
+                self.assertNotIn("effort", req["output_config"])
+        c.complete("screen", "sys", MSG, ScreeningOutput, screener="B")
         self.assertEqual(stub.messages.requests[0]["output_config"]["effort"], "medium")
 
-    def test_node_effort_takes_the_screen_node_and_the_apis_levels_only(self):
-        for bad in ({"resolve": "medium"}, {"screen": "minimal"}, {"screen": "none"}):
+    def test_screener_effort_takes_the_screeners_and_the_apis_levels_only(self):
+        for bad in ({"screen": "medium"}, {"D": "medium"}, {"B": "minimal"}, {"B": None}):
             with self.subTest(bad), self.assertRaises(ValueError):
-                AnthropicClient("claude-sonnet-5-5", client=SimpleNamespace(), node_effort=bad, **NO_SLEEP)
+                AnthropicClient("claude-sonnet-5-5", client=SimpleNamespace(), screener_effort=bad, **NO_SLEEP)
 
     def test_make_client_gives_screen_effort_to_the_agent_on_anthropic_only(self):
         models = resolve_models(load_models())
-        self.assertEqual(models["screen_effort"], "medium")                # config/models.yaml
+        self.assertEqual(models["screen_effort"], {"A": None, "B": "medium", "C": "medium"})   # config/models.yaml
         with mock.patch("anthropic.Anthropic"):
             agent, sim, judge = (make_client(r, models) for r in ("agent", "sim_user", "judge"))
-        self.assertEqual((agent.node_effort, sim.node_effort, judge.node_effort), ({"screen": "medium"}, {}, {}))
+        self.assertEqual((agent.screener_effort, sim.screener_effort, judge.screener_effort),
+                         ({"B": "medium", "C": "medium"}, {}, {}))
         self.assertIsNone(resolve_models(dict(CFG, provider="gemini"))["screen_effort"])
         self.assertIsNone(resolve_models(dict(CFG, provider="fake"))["screen_effort"])
-        with self.assertRaises(ValueError):
-            resolve_models(dict(load_models(), screen_effort="minimal"))
+        for bad in ("minimal", {"D": "medium"}, {"A": "minimal"}, ["medium"]):
+            with self.subTest(bad), self.assertRaises(ValueError):
+                resolve_models(dict(load_models(), screen_effort=bad))
+
+    def test_screen_effort_as_one_level_applies_to_every_screener(self):
+        """The 12 Dec form (one level) still means A, B and C; a screener a mapping leaves out keeps the default."""
+        resolved = lambda value: resolve_models(dict(load_models(), screen_effort=value))["screen_effort"]
+        self.assertEqual(resolved("medium"), {"A": "medium", "B": "medium", "C": "medium"})
+        self.assertEqual(resolved({"B": "low"}), {"A": None, "B": "low", "C": None})
+        self.assertIsNone(resolved(None))
+        with mock.patch("anthropic.Anthropic"):
+            self.assertEqual(make_client("agent", resolve_models(dict(load_models(), screen_effort={"A": None})))
+                             .screener_effort, {})
 
 
 # ---------- request settings: gemini ----------
@@ -549,8 +565,8 @@ class TestRunConfig(unittest.TestCase):
     def test_config_fields(self):
         from harness.run import provider_config
         self.assertEqual(provider_config(resolve_models(load_models())),
-                         {"provider": "anthropic", "effort": "api_default", "screen_effort": "medium",
-                          "thinking_level": None})
+                         {"provider": "anthropic", "effort": "api_default",
+                          "screen_effort": {"A": None, "B": "medium", "C": "medium"}, "thinking_level": None})
         g = provider_config(resolve_models(dict(CFG, provider="gemini")))
         self.assertEqual((g["provider"], g["thinking_level"], g["screen_effort"]), ("gemini", "low", None))
         self.assertIn("google_genai_version", g)

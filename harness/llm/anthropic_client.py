@@ -14,10 +14,12 @@ Sonnet 5.5), tool_choice, fallbacks. There is no thinking_level for this
 provider. By default the SDK's own retries are off (max_retries=0) so that
 every retry goes through RetryPolicy and is reported.
 
-The one exception (OD7 as amended 12 Dec): node_effort maps a node to an
-effort level, sent as output_config.effort on that node's calls only.
-make_client sets it for the proposed agent's screeners (node "screen", from
-screen_effort in config/models.yaml). It is added after the check for
+The one exception (OD7 as amended 12 and 13 Dec): screener_effort maps a
+screener (A, B or C) to an effort level, sent as output_config.effort on that
+screener's calls to the screen node only. make_client sets it for the proposed
+agent from screen_effort in config/models.yaml. A screener it leaves out (A
+since 13 Dec) keeps the API default, and so does resolve, which reuses the
+screener code under its own node. The effort is added after the check for
 forbidden fields, which still covers everything else in the request.
 
 Two options let an existing caller keep its exact requests: cache=False
@@ -36,7 +38,7 @@ from __future__ import annotations
 
 import anthropic
 
-from ..config import AGENT_MAX_TOKENS, EFFORT_LEVELS, EFFORT_NODES
+from ..config import AGENT_MAX_TOKENS, EFFORT_LEVELS, EFFORT_NODES, SCREENERS
 from .base import (
     LLMClient, Reply, RetryableError, Usage, check_no_forbidden_fields,
 )
@@ -51,18 +53,19 @@ class AnthropicClient(LLMClient):
     provider = "anthropic"
 
     def __init__(self, model: str, max_tokens: int = AGENT_MAX_TOKENS, client=None, cache: bool | str = True,
-                 sdk_max_retries: int = 0, node_effort: dict[str, str] | None = None, **kw):
+                 sdk_max_retries: int = 0, screener_effort: dict[str, str] | None = None, **kw):
         if "thinking_level" in kw:
             raise TypeError("thinking_level is never applied to anthropic")
-        bad = {n: e for n, e in (node_effort or {}).items() if n not in EFFORT_NODES or e not in EFFORT_LEVELS}
+        bad = {w: e for w, e in (screener_effort or {}).items() if w not in SCREENERS or e not in EFFORT_LEVELS}
         if bad:
-            raise ValueError(f"node_effort takes nodes {EFFORT_NODES} and levels {EFFORT_LEVELS}, got {bad}")
+            raise ValueError(f"screener_effort takes screeners {SCREENERS} and levels {EFFORT_LEVELS}, got {bad}")
         super().__init__(model, max_tokens, **kw)
         self.cache = cache
-        self.node_effort = dict(node_effort or {})
+        self.screener_effort = dict(screener_effort or {})
         self.client = client or anthropic.Anthropic(max_retries=sdk_max_retries)
 
-    def request(self, system: str, messages: list[dict], schema=None, node: str | None = None) -> dict:
+    def request(self, system: str, messages: list[dict], schema=None, node: str | None = None,
+                screener: str | None = None) -> dict:
         msgs = [{"role": m["role"], "content": m["content"]} for m in messages]    # no marker keys to the API
         req = dict(
             model=self.model,
@@ -86,12 +89,13 @@ class AnthropicClient(LLMClient):
             req["output_config"] = {"format": {"type": "json_schema",
                                                "schema": anthropic.transform_schema(schema)}}
         check_no_forbidden_fields(req)
-        if node in self.node_effort:                  # the one sanctioned setting, after the check (OD7, 12 Dec)
-            req["output_config"] = {**req.get("output_config", {}), "effort": self.node_effort[node]}
+        if node in EFFORT_NODES and screener in self.screener_effort:   # the one sanctioned setting, after the
+            req["output_config"] = {**req.get("output_config", {}),       # check (OD7, 12 and 13 Dec)
+                                    "effort": self.screener_effort[screener]}
         return req
 
-    def _call(self, node, system, messages, schema):
-        req = self.request(system, messages, schema, node=node)
+    def _call(self, node, system, messages, schema, screener=None):
+        req = self.request(system, messages, schema, node=node, screener=screener)
         try:
             response = self.client.messages.create(**req)
         except anthropic.APIStatusError as e:
