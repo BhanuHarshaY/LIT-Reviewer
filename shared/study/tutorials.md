@@ -8,8 +8,8 @@ difference is the approval cards.
 ## Common part (both systems, about 45 seconds)
 
 > This is the chat with the assistant. Your first message is fixed and is sent for you when the session
-> starts. After that, type in the box at the bottom. You can send up to six messages. The counter at the top
-> shows how many you've used. When you are happy with the review, type **/done**, or press **End session now**
+> starts. After that, type in the box at the bottom. You can send five more messages. The counter in the
+> sidebar counts the first one too. When you are happy with the review, type **/done**, or press **End session now**
 > if you need to stop. You have about 20 minutes, and I'll tell you when 5 are left. Please think aloud if you
 > can. I won't help with the task itself, but I can answer questions about the screen.
 

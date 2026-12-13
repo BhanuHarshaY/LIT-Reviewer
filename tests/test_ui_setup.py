@@ -128,9 +128,25 @@ class TestFreezeOnSetup(_PageTest):
                       "the tree isn't clean: ?? notes.txt", msg)
 
     def test_fake_provider_on_a_test_case_is_refused(self):
-        at = AppTest.from_function(page, args=(None, "case2_related_work", "proposed", "fake")).run(timeout=30)
+        # a valid freeze otherwise (mocked, so the result doesn't depend on this machine's git)
+        with mock.patch("harness.freeze.problems", return_value=("freeze-v1", [])):
+            at = AppTest.from_function(page, args=(None, "case2_related_work", "proposed", "fake")).run(timeout=30)
         self.assertFalse([b for b in at.button if b.label == "Start session"])
         self.assertIn("provider is fake", at.error[0].value)
+
+    def test_a_failing_freeze_check_is_shown_not_raised(self):
+        with mock.patch("harness.freeze.problems", side_effect=FileNotFoundError("git")):
+            at = AppTest.from_function(page, args=(None, "case1_systematic_review", "proposed", "anthropic"))
+            at.run(timeout=30)
+        self.assertFalse(at.exception)
+        self.assertFalse([b for b in at.button if b.label == "Start session"])
+        self.assertIn("The freeze check itself failed (FileNotFoundError", at.error[0].value)
+
+    def test_refusal_text(self):
+        from harness.ui.chat import refusal_text
+        self.assertEqual(refusal_text("needs the freeze:\n  a\n\n  b"), "Needs the freeze: a; b")
+        self.assertEqual(refusal_text("git rev-parse HEAD failed: not a repo"), "Git rev-parse HEAD failed: not a repo")
+        self.assertEqual(refusal_text("needs the freeze:\n"), "Needs the freeze")
 
     def test_frozen_checkout_baseline_and_dev_case_can_start(self):
         with mock.patch("harness.freeze.require", return_value="freeze-v1") as req:
@@ -139,7 +155,8 @@ class TestFreezeOnSetup(_PageTest):
             self.assertTrue(req.called)
         self.assertFalse(at.error)
         self.assertTrue([b for b in at.button if b.label == "Start session"])
-        with mock.patch("harness.freeze.require", side_effect=AssertionError("not checked")):
+        with mock.patch("harness.freeze.require", side_effect=AssertionError("not checked")), \
+                mock.patch("harness.freeze.current_tag", return_value=None):
             for args in ((None, "case1_systematic_review", "baseline", "anthropic"), (None, "_toy", "proposed", "fake")):
                 at = AppTest.from_function(page, args=args).run(timeout=30)
                 self.assertFalse(at.exception)

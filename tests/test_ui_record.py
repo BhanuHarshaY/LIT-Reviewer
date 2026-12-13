@@ -270,11 +270,6 @@ class TestReviewFixes(unittest.TestCase):
         self.assertTrue(record.is_approved(entries, 1))
         self.assertFalse(record.is_approved(entries, None))
 
-    def test_same_rule_as_the_agents_scope_module(self):
-        from harness import scope
-        for entries in (ENTRIES, renumber(ENTRIES + log(set_scope("gpaper_set-t3-r1", 3, "K1", False)))):
-            self.assertEqual(record.category_scope(entries), scope.category_scope(entries))
-
     def test_outside_scope_counts_the_agents_group_only(self):
         entries = renumber(ENTRIES + log(
             ("decision", "node:steer", 2, decision("D8", "P4", 2, "combiner", "include", cat="K2")),

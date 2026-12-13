@@ -17,7 +17,7 @@ import threading
 
 import streamlit as st
 
-from harness.config import (CASES_DIR, MAX_TOOL_CALLS, MAX_USER_TURNS, PROVIDERS, TEST_CASES, load_models,
+from harness.config import (CASES_DIR, MAX_TOOL_CALLS, MAX_USER_TURNS, PROVIDERS, load_models,
                             resolve_models)
 from harness.survey import addendum as study_addendum
 from harness.survey.survey import LIKERT, LIKERT_MAX, LIKERT_MIN, NASA_TLX
@@ -70,18 +70,26 @@ def _index(options: list, value, fallback: int = 0) -> int:
 # ---------- setup ----------
 @st.cache_data(ttl=15, show_spinner=False)
 def _freeze_refusal(case: str, agent: str, provider: str) -> str | None:
-    """Why run_session would refuse this session (the freeze check, DESIGN.md §6), or None. Only a
-    proposed session on a test case is checked; cached briefly, since hashing the frozen files takes
-    a moment and the setup page reruns on every click."""
-    if agent != "proposed" or case not in TEST_CASES:
-        return None
+    """Why run_session would refuse this session (run.check_freeze, DESIGN.md §6), or None. The rule
+    itself is run.check_freeze's, so the page can't drift from what run_session refuses. Cached
+    briefly, since hashing the frozen files takes a moment and the setup page reruns on every click."""
     from harness import freeze
+    from harness.run import check_freeze
     try:
-        freeze.require(provider)
+        check_freeze(case, agent, {"provider": provider})
     except freeze.FreezeError as e:
-        head, _, reasons = str(e).partition(":\n")
-        return head[:1].upper() + head[1:] + ": " + "; ".join(r.strip() for r in reasons.splitlines() if r.strip())
+        return refusal_text(str(e))
+    except Exception as e:  # git missing or timing out: shown, not raised, like the checks above
+        return f"The freeze check itself failed ({type(e).__name__}: {e})"
     return None
+
+
+def refusal_text(message: str) -> str:
+    """A FreezeError message ("head:\n  reason\n  reason") as one line; a message without reasons as is."""
+    head, sep, reasons = message.partition(":\n")
+    reasons = [r.strip() for r in reasons.splitlines() if r.strip()]
+    text = head[:1].upper() + head[1:]
+    return text + ": " + "; ".join(reasons) if sep and reasons else text
 
 
 def _setup(defaults: dict) -> None:
@@ -115,8 +123,9 @@ def _setup(defaults: dict) -> None:
     if refused:  # run_session would refuse it after Start, with the participant already seated
         st.error("This session can't start here. " + refused)
         st.caption("A proposed session on a test case runs only from the frozen checkout on Anthropic "
-                   "(DESIGN.md §6). Check out the freeze tag with nothing else changed, then reload. "
-                   "The baseline and the dev case aren't restricted.")
+                   "(DESIGN.md §6). Stop the app, check out the freeze tag with nothing else changed, and "
+                   "start the app again: a page reload keeps the code already loaded. The baseline and the "
+                   "dev case aren't restricted.")
         return
 
     with st.container(border=True):
