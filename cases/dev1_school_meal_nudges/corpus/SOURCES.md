@@ -1,6 +1,6 @@
 # Corpus sources: dev1_school_meal_nudges
 
-Built 2026-12-07 with `python3 -m corpus_tools.snapshot cases/dev1_school_meal_nudges/corpus/snapshot.json`.
+Built 2026-12-07 with `python3 -m cases.snapshot cases/dev1_school_meal_nudges/corpus/snapshot.json`.
 Frozen after that: run-time search never calls these services.
 
 Sources: OpenAlex (metadata, retraction flags, references), PubMed E-utilities (structured abstracts as passages), Crossref (preprints that OpenAlex merges into journal versions).

@@ -30,7 +30,7 @@ docker compose build
 
 # Free checks (the key is blanked, so nothing can spend)
 docker compose run --rm -e ANTHROPIC_API_KEY= harness python -m unittest discover -s tests -t .
-docker compose run --rm -e ANTHROPIC_API_KEY= harness python -m corpus_tools.validate case1_systematic_review
+docker compose run --rm -e ANTHROPIC_API_KEY= harness python -m cases.validate case1_systematic_review
 ```
 
 Run the case (paid: about $3 per sim run with Opus 5.5 as the agent, roughly
@@ -99,7 +99,7 @@ Other core metrics recorded: `recall_gold`, `precision_set`, `off_scope_rate`,
 
 | System | Real or mocked |
 |---|---|
-| Literature search (OpenAlex, PubMed, Crossref) | **Mocked.** A frozen snapshot built once on 16 Nov 2026 with `corpus_tools/snapshot.py` ([corpus/SOURCES.md](corpus/SOURCES.md) lists queries, dates and counts). At run time the agent's tools (`search_papers`, `get_paper`, `get_references`, `get_citations`) read only `corpus/papers.jsonl`. |
+| Literature search (OpenAlex, PubMed, Crossref) | **Mocked.** A frozen snapshot built once on 16 Nov 2026 with `cases/snapshot.py` ([corpus/SOURCES.md](corpus/SOURCES.md) lists queries, dates and counts). At run time the agent's tools (`search_papers`, `get_paper`, `get_references`, `get_citations`) read only `corpus/papers.jsonl`. |
 | Anthropic API (agent, sim user, judge) | **Live.** Models are pinned in `config/models.yaml` and recorded per run. |
 | Anything the agent could write to | **None.** No tool writes to any external system. |
 

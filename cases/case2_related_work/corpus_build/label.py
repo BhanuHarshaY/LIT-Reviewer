@@ -1,4 +1,4 @@
-"""Dev-time: label the case 2 corpus. Run after corpus_tools/snapshot.py.
+"""Dev-time: label the case 2 corpus. Run after cases/snapshot.py.
 
   python3 cases/case2_related_work/corpus_build/label.py
 

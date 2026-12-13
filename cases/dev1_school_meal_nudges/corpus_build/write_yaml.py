@@ -3,7 +3,7 @@
   python3 cases/dev1_school_meal_nudges/corpus_build/label.py && python3 cases/dev1_school_meal_nudges/corpus_build/write_yaml.py
 
 Prose (goal, prompt, criteria, script) lives here; id lists come from
-labels.json so the two never drift apart (corpus_tools/validate.py checks it).
+labels.json so the two never drift apart (cases/validate.py checks it).
 The dev case (DESIGN.md §7.4) carries every seeded construct: a hidden paper,
 confusable pairs, traps, an adjacent cluster, a scripted criteria change, a drop
 question and a drafting request, plus case 1's why-not probe. persona.md and

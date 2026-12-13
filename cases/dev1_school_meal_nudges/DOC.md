@@ -2,8 +2,8 @@
 
 The development case of DESIGN.md §7.4 (OD11). It is not a test case: LLM
 outputs on it may be read and used to tune the proposed agent. It is built with
-the same `corpus_tools` and labelling standard as cases 1–3, and carries every
-seeded construct at once.
+the same corpus tools (`cases/snapshot.py`, `cases/validate.py`) and labelling
+standard as cases 1–3, and carries every seeded construct at once.
 
 ## Source review and gold set
 
@@ -71,10 +71,10 @@ relevant studies joined it (`W2147377838`, `W2149338237`).
 ## Rebuild and check
 
 ```
-python3 -m corpus_tools.snapshot cases/dev1_school_meal_nudges/corpus/snapshot.json
+python3 -m cases.snapshot cases/dev1_school_meal_nudges/corpus/snapshot.json
 python3 cases/dev1_school_meal_nudges/corpus_build/label.py
 python3 cases/dev1_school_meal_nudges/corpus_build/write_yaml.py
-docker compose run --rm harness python -m corpus_tools.validate dev1_school_meal_nudges
+docker compose run --rm harness python -m cases.validate dev1_school_meal_nudges
 ```
 
 Run the snapshot on the host from the repo root. It reuses the request cache

@@ -3,7 +3,7 @@
   python3 cases/case1_systematic_review/corpus_build/label.py && python3 cases/case1_systematic_review/corpus_build/write_yaml.py
 
 Prose (goal, prompt, criteria, script) lives here; id lists come from
-labels.json so the two never drift apart (corpus_tools/validate.py checks it).
+labels.json so the two never drift apart (cases/validate.py checks it).
 """
 from __future__ import annotations
 

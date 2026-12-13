@@ -32,7 +32,7 @@ docker compose build
 
 # Free checks (the key is blanked, so nothing can spend)
 docker compose run --rm -e ANTHROPIC_API_KEY= harness python -m unittest discover -s tests -t .
-docker compose run --rm -e ANTHROPIC_API_KEY= harness python -m corpus_tools.validate case2_related_work
+docker compose run --rm -e ANTHROPIC_API_KEY= harness python -m cases.validate case2_related_work
 ```
 
 Run the case (paid: about $1.60 per sim run with Opus 5.5 as the agent,
@@ -319,10 +319,10 @@ Full log: [REJECTED.md](REJECTED.md).
 ## Notes: how the corpus is built
 
 ```
-python3 -m corpus_tools.snapshot cases/case2_related_work/corpus/snapshot.json
+python3 -m cases.snapshot cases/case2_related_work/corpus/snapshot.json
 python3 cases/case2_related_work/corpus_build/label.py
 python3 cases/case2_related_work/corpus_build/write_yaml.py
-docker compose run --rm harness python -m corpus_tools.validate case2_related_work
+docker compose run --rm harness python -m cases.validate case2_related_work
 ```
 
 The snapshot spec (`corpus/snapshot.json`) does two things beyond case 1's:

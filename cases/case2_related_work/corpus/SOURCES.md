@@ -1,6 +1,6 @@
 # Corpus sources: case2_related_work
 
-Built 2026-11-16 with `python3 -m corpus_tools.snapshot cases/case2_related_work/corpus/snapshot.json`.
+Built 2026-11-16 with `python3 -m cases.snapshot cases/case2_related_work/corpus/snapshot.json`.
 Frozen after that: run-time search never calls these services.
 
 Sources: OpenAlex (metadata, retraction flags, references), PubMed E-utilities (structured abstracts as passages), Crossref (preprints that OpenAlex merges into journal versions).

@@ -24,7 +24,7 @@ Optional spec fields:
 Standard library only. Run on the host from the repo root (cases/ is mounted
 read-only inside the container):
 
-  python3 -m corpus_tools.snapshot cases/case1_systematic_review/corpus/snapshot.json
+  python3 -m cases.snapshot cases/case1_systematic_review/corpus/snapshot.json
 """
 from __future__ import annotations
 
@@ -700,7 +700,7 @@ def write_sources(corpus_dir, spec, records, meta, origin, resolved, seed_counts
     lines = [
         f"# Corpus sources: {spec['case']}",
         "",
-        f"Built {date.today().isoformat()} with `python3 -m corpus_tools.snapshot {corpus_dir}/snapshot.json`.",
+        f"Built {date.today().isoformat()} with `python3 -m cases.snapshot {corpus_dir}/snapshot.json`.",
         f"Frozen after that: run-time search never calls these services.",
         "",
         "Sources: OpenAlex (metadata, retraction flags, references), PubMed E-utilities (structured "
