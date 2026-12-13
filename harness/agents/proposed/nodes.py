@@ -328,11 +328,12 @@ class Pipeline:
         self.L(s, "error", f"node:{node}", ErrorInfo(message=msg, node=node))
         self.recorder.event("llm_fallback", turn=s["turn"], node=node, errors=errors[:5])
 
-    def _complete(self, s, node, messages, schema, prompt: str | None = None):
+    def _complete(self, s, node, messages, schema, prompt: str | None = None, screener: str | None = None):
         """One LLM call: (parsed or None, reply text, errors). Usage is always recorded. The system prompt is
-        PROMPTS[prompt or node]: screener B keeps the node name screen but has its own prompt."""
+        PROMPTS[prompt or node]: screener B keeps the node name screen but has its own prompt. screener (A, B or
+        C) goes to the client, which sends that screener's effort on anthropic (OD7 as amended 13 Dec)."""
         try:
-            res = self.llm.complete(node, PROMPTS[prompt or node], messages, schema)
+            res = self.llm.complete(node, PROMPTS[prompt or node], messages, schema, screener=screener)
         except (LLMSchemaError, LLMStopped) as e:
             result = getattr(e, "result", None)
             if result is not None:
@@ -970,7 +971,7 @@ class Pipeline:
         schema is parsed as plain JSON and each verdict validated on its own, after trimming a quote over 40 words
         and a rationale over 25 to their first words (a prefix of a verbatim quote is still verbatim, so the quote
         check still applies). Each trim is logged as a screener_fix event."""
-        parsed, text, errors = self._complete(s, node, messages, ScreeningOutput, prompt)
+        parsed, text, errors = self._complete(s, node, messages, ScreeningOutput, prompt, screener=who)
         if parsed is not None and not errors:
             batch = {} if (parsed.batch_id, parsed.screener) == (batch_id, who) else {"*": "wrong batch_id or screener"}
             return list(parsed.decisions), text, batch

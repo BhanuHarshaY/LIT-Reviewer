@@ -46,8 +46,8 @@ class FakeClient(LLMClient):
         self.calls: list[dict] = []          # every attempt, for tests
         self._served: dict[str, int] = {}
 
-    def _call(self, node, system, messages, schema):
-        req = {"node": node, "system": system, "messages": messages,
+    def _call(self, node, system, messages, schema, screener=None):
+        req = {"node": node, "screener": screener, "system": system, "messages": messages,
                "schema": schema.__name__ if schema else None,
                "request_hash": request_hash(system, messages, schema)}
         self.calls.append(req)

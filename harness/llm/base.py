@@ -6,8 +6,8 @@ a validated object (or text) plus token usage out. No tool calling.
 No client ever sends sampling parameters (temperature, top_p, top_k, seed) or
 an effort parameter (OD7: every call runs at the API default), with one
 exception since 12 Dec: on anthropic, the proposed agent's screener calls
-carry screen_effort (anthropic_client.py, node_effort), added after the check
-below. Gemini may get a development-only thinking_level; anthropic never does.
+carry each screener's screen_effort (anthropic_client.py, screener_effort),
+added after the check below. Gemini may get a development-only thinking_level; anthropic never does.
 """
 from __future__ import annotations
 
@@ -181,12 +181,14 @@ class LLMClient(ABC):
         self.on_retry = on_retry
 
     def complete(self, node: str, system: str, messages: list[dict],
-                 schema: type[BaseModel] | None = None) -> LLMResult:
+                 schema: type[BaseModel] | None = None, screener: str | None = None) -> LLMResult:
         """messages: [{"role": "user" | "assistant", "content": str}, ...], ending with a user turn.
-        With a schema, `parsed` is a validated instance; otherwise `text` holds the reply."""
+        With a schema, `parsed` is a validated instance; otherwise `text` holds the reply. screener (A, B or C)
+        names whose call this is; only the anthropic client uses it, for that screener's effort (OD7)."""
         check_messages(messages)
         reply, attempts = with_retries(
-            lambda: self._call(node, system, messages, schema), self.retry, self.sleep, self.on_retry)
+            lambda: self._call(node, system, messages, schema, screener=screener),
+            self.retry, self.sleep, self.on_retry)
         result = LLMResult(node=node, text=reply.text, parsed=None, usage=reply.usage,
                            stop_reason=reply.stop_reason, attempts=attempts,
                            request_hash=request_hash(system, messages, schema),
@@ -203,7 +205,7 @@ class LLMClient(ABC):
         return result
 
     @abstractmethod
-    def _call(self, node: str, system: str, messages: list[dict], schema) -> Reply:
+    def _call(self, node: str, system: str, messages: list[dict], schema, screener: str | None = None) -> Reply:
         """One attempt; raises RetryableError to retry."""
 
 

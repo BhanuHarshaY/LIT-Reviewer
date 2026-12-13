@@ -2,13 +2,17 @@
 them, the order resolve opens full records in, the category of a combined decision, what resolve may decide
 (PR #16 review: B's evidence standard, never overruling two screeners on a judgement call, the screeners'
 category), A's title-only exclusions, and its exclusions of papers the previous version included, going to
-B (OD6), and C screening only the papers A and B split on (OD5/OD6 as amended 12 Dec).
+B (OD6), C screening only the papers A and B split on (OD5/OD6 as amended 12 Dec), and which screeners'
+calls carry an effort on anthropic (OD7 as amended 13 Dec).
 
 Everything runs on the fake provider and the mock search: no network, no API key.
 """
 import json
 import unittest
+from unittest import mock
 
+from harness.config import load_models, resolve_models
+from harness.llm import make_client
 from harness.agents.proposed.fixtures import FIXTURES
 from harness.agents.proposed.nodes import Pipeline, cited_by_included, combined_category, resolve_order, split_ab
 from harness.agents.proposed.prompts import PROMPTS
@@ -49,6 +53,31 @@ class TestRolePrompts(unittest.TestCase):
                 seen.add("resolve")
                 self.assertEqual(call["system"], PROMPTS["resolve"])
         self.assertEqual(seen, {"A", "B", "C", "resolve"})
+
+    def test_only_b_and_cs_screening_calls_carry_an_effort_on_anthropic(self):
+        """OD7 as amended 13 Dec: every screener call names its screener, and with config/models.yaml's
+        screen_effort an anthropic request gets an effort on B's and C's screening calls only. A's, resolve's
+        (which reuses the screener code as A) and every other node's go at the API default."""
+        agent, rec = make_agent(fixtures={"screen": split_on("T002")})     # A, B, C and resolve are all called
+        agent.respond(TASK, turn=1)
+        with mock.patch("anthropic.Anthropic"):
+            claude = make_client("agent", resolve_models(load_models()))
+        effort = {}
+        for call in agent.llm.calls:
+            if call["node"] == "screen":
+                self.assertEqual(call["screener"], payload(call)["screener"])
+            elif call["node"] == "resolve":
+                self.assertEqual(call["screener"], "A")
+            else:
+                self.assertIsNone(call["screener"], call["node"])
+            req = claude.request(call["system"], call["messages"], node=call["node"], screener=call["screener"])
+            effort.setdefault((call["node"], call["screener"]), set()).add(
+                (req.get("output_config") or {}).get("effort"))
+        self.assertEqual({k: v for k, v in effort.items() if k[0] in ("screen", "resolve")},
+                         {("screen", "A"): {None}, ("screen", "B"): {"medium"}, ("screen", "C"): {"medium"},
+                          ("resolve", "A"): {None}})
+        self.assertEqual({e for (node, _), v in effort.items() if node not in ("screen", "resolve") for e in v},
+                         {None})
 
     def test_the_prompts_differ_by_role_and_keep_the_shared_rules(self):
         self.assertIn("(strict)", PROMPTS["screen"])
