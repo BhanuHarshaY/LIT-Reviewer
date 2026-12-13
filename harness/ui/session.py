@@ -176,7 +176,7 @@ class UISession:
         if self.study_session is None or self.run_dir is None or not self.run_dir.is_dir():
             return
         from ..survey.survey import normalize_participant_id
-        ended = ("error" if self.error is not None else
+        ended = ("error" if self.failure() else
                  f"aborted: {self.user.stop_reason}" if self.user.stop_reason else "done")
         study = {"study_session": self.study_session, "participant_id": normalize_participant_id(self.participant_id),
                  "case": self.case_name, "agent": self.agent_name, "ended": ended, "survey": self.survey_status}
@@ -186,6 +186,21 @@ class UISession:
                 f.write("\n")
         except OSError as e:
             print(f"study.json not written ({type(e).__name__}: {e})", file=sys.stderr)
+
+    def failure(self) -> str | None:
+        """Why the run failed, if it did: run_session raised, or it returned ok=False without a stop (an agent
+        error or the cost limit, which it records in the trajectory instead of raising)."""
+        if self.error is not None:
+            return f"{type(self.error).__name__}: {self.error}"
+        if self.result is None or self.result.ok or self.user.stop_reason:
+            return None
+        if (self.result.config or {}).get("stopped_by_cost"):
+            return "the cost limit (--max-cost-usd) was reached"
+        errors = [e for e in self.activity if e.get("type") in ("error", "agent_error")]
+        if errors:
+            e = errors[-1]
+            return f"{e.get('error_type') or e['type']}: {e.get('message') or e.get('error') or 'see trajectory.json'}"
+        return "the run didn't finish (see trajectory.json)"
 
     def _survey(self, run_dir, config) -> None:
         """run_session calls this after a session that ended with /done or the
@@ -240,10 +255,12 @@ class UISession:
         finally:
             self._write_study()
             ok = self.result.ok if self.result is not None else False
-            run_dir = str(self.result.run_dir) if self.result is not None else None
+            run_dir = (str(self.result.run_dir) if self.result is not None else    # raised: the folder, if made
+                       str(self.run_dir) if self.run_dir is not None and self.run_dir.is_dir() else None)
             self.user.outbox.put({"kind": "finished", "ok": ok, "run_dir": run_dir,
                                   "aborted": self.user.stop_reason, "survey": self.survey_status,
-                                  "error": None if self.error is None else f"{type(self.error).__name__}: {self.error}"})
+                                  "error": None if self.error is None else f"{type(self.error).__name__}: {self.error}",
+                                  "failed": None if self.error is not None else self.failure()})
 
 
 def turn_activity(activity, turn: int) -> list[dict]:

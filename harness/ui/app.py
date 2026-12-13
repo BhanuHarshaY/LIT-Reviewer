@@ -12,6 +12,11 @@ Two views, picked in the sidebar:
     streamlit run harness/ui/app.py -- --case case1_systematic_review --agent proposed --provider anthropic --study-session 2
     streamlit run harness/ui/app.py -- --gates path/to/gate_messages.json
 
+Started without docker compose, use `python -X utf8 -m streamlit run harness/ui/app.py --server.address
+127.0.0.1 -- ...` (shared/study/moderator_checklist.md): on Windows the case files load only in Python's UTF-8
+mode, and the address keeps the app off the network. app.py copies ANTHROPIC_API_KEY from .env, which compose
+would otherwise load.
+
 --case, --agent, --provider and --study-session only preselect the setup
 page; the person running the study confirms them there before starting. The
 study session has no default: it must be picked every time, and
@@ -23,6 +28,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import sys
 from pathlib import Path
 
@@ -32,7 +38,7 @@ from pydantic import ValidationError
 if __package__ in (None, ""):  # `streamlit run harness/ui/app.py` runs this as a script
     sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 
-from harness.config import PROVIDERS  # noqa: E402
+from harness.config import PROVIDERS, read_secret  # noqa: E402
 from harness.contracts import GATE_ADAPTER, gate_text_errors  # noqa: E402
 from harness.ui.cards import render_gate_card, reset_card, submitted_response  # noqa: E402
 from harness.ui.chat import render_session_page, session_open  # noqa: E402
@@ -67,7 +73,17 @@ def load_gates(path: str):
     return gates, errors
 
 
+def load_api_key() -> None:
+    """docker compose loads .env into the environment, but a native `streamlit run` doesn't, and the Anthropic
+    client reads its key only from the environment. Copy the key from .env when the environment has none."""
+    if not os.environ.get("ANTHROPIC_API_KEY"):
+        key = read_secret("ANTHROPIC_API_KEY")
+        if key:
+            os.environ["ANTHROPIC_API_KEY"] = key
+
+
 def main():
+    load_api_key()
     args = parse_args(sys.argv[1:])
     st.set_page_config(page_title="Literature review", layout="wide")
     with st.sidebar:

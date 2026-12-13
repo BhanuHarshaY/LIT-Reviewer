@@ -179,10 +179,10 @@ def save_survey(run_dir: str | Path, participant_id: str | None, tlx: dict, like
     return result
 
 
-def write_interview_template(run_dir: str | Path, config: dict, participant_id: str | None = None) -> Path:
-    run_dir = Path(run_dir)
+def interview_template(config: dict, run_name: str, participant_id: str | None = None) -> str:
+    """interview_notes.md before any notes are typed (review_text skips exactly these lines)."""
     lines = [
-        f"# Interview notes: {config.get('case')} / {config.get('agent')} / {run_dir.name}",
+        f"# Interview notes: {config.get('case')} / {config.get('agent')} / {run_name}",
         "",
         f"- Participant ID: {normalize_participant_id(participant_id) or ''}",
         "- Interviewer:",
@@ -196,6 +196,11 @@ def write_interview_template(run_dir: str | Path, config: dict, participant_id: 
     for i, q in enumerate(INTERVIEW, 1):
         lines += [f"## {i}. {q}", "", "Notes:", "", ""]
     lines += ["## Other observations", "", ""]
+    return "\n".join(lines)
+
+
+def write_interview_template(run_dir: str | Path, config: dict, participant_id: str | None = None) -> Path:
+    run_dir = Path(run_dir)
     path = run_dir / "interview_notes.md"
-    path.write_text("\n".join(lines), encoding="utf-8")
+    path.write_text(interview_template(config, run_dir.name, participant_id), encoding="utf-8")
     return path

@@ -3,6 +3,7 @@ be picked every time (no default), --study-session preselects it, and it is
 not carried over to the next session. Runs Streamlit's AppTest headless with
 the fake provider ($0)."""
 import json
+import os
 import tempfile
 import time
 import unittest
@@ -16,10 +17,10 @@ from harness.ui.app import parse_args
 from harness.ui.survey_form import STUDY_SESSION_ARGS, STUDY_SESSIONS
 
 
-def page(study_session=None):
+def page(study_session=None, case="_toy", agent="proposed", provider="fake"):
     """The session page as app.py renders it, preselecting the fake provider."""
     from harness.ui.chat import render_session_page
-    render_session_page({"case": "_toy", "agent": "proposed", "provider": "fake",
+    render_session_page({"case": case, "agent": agent, "provider": provider,
                          "study_session": study_session})
 
 
@@ -42,12 +43,17 @@ def wait_for(at, check, timeout=30):
     raise AssertionError("timed out waiting for the page")
 
 
-class TestSetupPage(unittest.TestCase):
+class _PageTest(unittest.TestCase):
     def setUp(self):
         from harness.ui.chat import _shared
         _shared()["state"] = None                     # one session per process: start from the setup page
         _shared()["started"] = 0
+        from harness.ui.chat import _freeze_refusal
+        _freeze_refusal.clear()
         self.addCleanup(self._stop)
+        env = mock.patch.dict(os.environ, {"ANTHROPIC_API_KEY": ""})   # the same result with or without a key here
+        env.start()
+        self.addCleanup(env.stop)
 
     def _stop(self):
         from harness.ui.chat import _shared
@@ -57,6 +63,8 @@ class TestSetupPage(unittest.TestCase):
             state["session"]._thread.join(timeout=30)
             _shared()["state"] = None
 
+
+class TestSetupPage(_PageTest):
     def test_no_default_and_start_waits_for_a_choice(self):
         at = AppTest.from_function(page).run(timeout=30)
         self.assertFalse(at.exception)
@@ -103,6 +111,133 @@ class TestSetupPage(unittest.TestCase):
             next(b for b in at.button if b.label == "New session").click().run(timeout=30)
             self.assertIsNone(study_radio(at).value)                # not preselected again
             self.assertTrue(start_button(at).disabled)
+
+
+class TestFreezeOnSetup(_PageTest):
+    """A proposed session on a test case needs the frozen checkout (DESIGN.md §6). The setup page says so
+    before Start, instead of the session failing after the participant has begun."""
+
+    def test_unfrozen_checkout_is_refused_before_start(self):
+        with mock.patch("harness.freeze.require",
+                        side_effect=run.freeze.FreezeError("a proposed run on a test case needs the frozen "
+                                                           "checkout (DESIGN.md §6):\n  tag freeze-v1 doesn't "
+                                                           "exist\n  the tree isn't clean: ?? notes.txt")):
+            at = AppTest.from_function(page, args=(None, "case1_systematic_review", "proposed", "anthropic"))
+            at.run(timeout=30)
+        self.assertFalse(at.exception)
+        self.assertFalse([b for b in at.button if b.label == "Start session"])
+        msg = at.error[0].value
+        self.assertIn("can't start here", msg)
+        self.assertIn("A proposed run on a test case needs the frozen checkout (DESIGN.md §6): tag freeze-v1 doesn't exist; "
+                      "the tree isn't clean: ?? notes.txt", msg)
+
+    def test_fake_provider_on_a_test_case_is_refused(self):
+        # a valid freeze otherwise (mocked, so the result doesn't depend on this machine's git)
+        with mock.patch("harness.freeze.problems", return_value=("freeze-v1", [])):
+            at = AppTest.from_function(page, args=(None, "case2_related_work", "proposed", "fake")).run(timeout=30)
+        self.assertFalse([b for b in at.button if b.label == "Start session"])
+        self.assertIn("provider is fake", at.error[0].value)
+
+    def test_a_failing_freeze_check_is_shown_not_raised(self):
+        with mock.patch("harness.freeze.problems", side_effect=FileNotFoundError("git")):
+            at = AppTest.from_function(page, args=(None, "case1_systematic_review", "proposed", "anthropic"))
+            at.run(timeout=30)
+        self.assertFalse(at.exception)
+        self.assertFalse([b for b in at.button if b.label == "Start session"])
+        self.assertIn("The freeze check itself failed (FileNotFoundError", at.error[0].value)
+
+    def test_refusal_text(self):
+        from harness.ui.chat import refusal_text
+        self.assertEqual(refusal_text("needs the freeze:\n  a\n\n  b"), "Needs the freeze: a; b")
+        self.assertEqual(refusal_text("git rev-parse HEAD failed: not a repo"), "Git rev-parse HEAD failed: not a repo")
+        self.assertEqual(refusal_text("needs the freeze:\n"), "Needs the freeze")
+
+    def test_frozen_checkout_baseline_and_dev_case_can_start(self):
+        os.environ["ANTHROPIC_API_KEY"] = "sk-test"     # restored by setUp's patch
+        with mock.patch("harness.freeze.require", return_value="freeze-v1") as req:
+            at = AppTest.from_function(page, args=(None, "case3_field_map", "proposed", "anthropic"))
+            at.run(timeout=30)
+            self.assertTrue(req.called)
+        self.assertFalse(at.error)
+        self.assertTrue([b for b in at.button if b.label == "Start session"])
+        with mock.patch("harness.freeze.require", side_effect=AssertionError("not checked")), \
+                mock.patch("harness.freeze.current_tag", return_value=None):
+            for args in ((None, "case1_systematic_review", "baseline", "anthropic"), (None, "_toy", "proposed", "fake")):
+                at = AppTest.from_function(page, args=args).run(timeout=30)
+                self.assertFalse(at.exception)
+                self.assertTrue([b for b in at.button if b.label == "Start session"], args)
+
+
+class TestNativeLaunch(_PageTest):
+    """What a native launch (python -m streamlit run, not docker compose) can lack: the API key in the
+    environment, and Python's UTF-8 mode on Windows. The setup page says so before Start."""
+
+    def test_missing_api_key_is_refused_before_start(self):
+        with mock.patch("harness.freeze.require", return_value="freeze-v1"), \
+                mock.patch("harness.freeze.current_tag", return_value=None):
+            for args in ((None, "case3_field_map", "proposed", "anthropic"),
+                         (None, "case1_systematic_review", "baseline", "anthropic")):
+                at = AppTest.from_function(page, args=args).run(timeout=30)
+                self.assertFalse(at.exception)
+                self.assertFalse([b for b in at.button if b.label == "Start session"], args)
+                self.assertIn("no ANTHROPIC_API_KEY", at.error[0].value)
+        at = AppTest.from_function(page).run(timeout=30)                 # the fake provider needs none
+        self.assertTrue([b for b in at.button if b.label == "Start session"])
+
+    def test_missing_key(self):
+        from harness.ui.chat import missing_key
+        self.assertEqual(missing_key("anthropic"), "ANTHROPIC_API_KEY")
+        with mock.patch.dict(os.environ, {"ANTHROPIC_API_KEY": "sk-test"}):
+            self.assertIsNone(missing_key("anthropic"))
+        with mock.patch("harness.ui.chat.read_secret", return_value=None):  # the Gemini client reads .env too
+            self.assertEqual(missing_key("gemini"), "GEMINI_API_KEY")
+        with mock.patch("harness.ui.chat.read_secret", return_value="g-test"):
+            self.assertIsNone(missing_key("gemini"))
+        self.assertIsNone(missing_key("fake"))
+
+    def test_app_copies_the_key_from_dotenv(self):
+        from harness.ui import app
+        with mock.patch.object(app, "read_secret", return_value="sk-from-dotenv") as read:
+            app.load_api_key()
+            self.assertEqual(os.environ["ANTHROPIC_API_KEY"], "sk-from-dotenv")
+            read.reset_mock()
+            app.load_api_key()
+            read.assert_not_called()                                      # already set: .env isn't read
+        os.environ["ANTHROPIC_API_KEY"] = "sk-from-env"
+        with mock.patch.object(app, "read_secret", return_value="sk-from-dotenv"):
+            app.load_api_key()
+        self.assertEqual(os.environ["ANTHROPIC_API_KEY"], "sk-from-env")  # the environment wins
+
+    def test_utf8_mode_is_required(self):
+        with mock.patch("harness.ui.chat.default_encoding", return_value="cp1252"):
+            at = AppTest.from_function(page).run(timeout=30)
+        self.assertFalse(at.exception)
+        self.assertFalse([b for b in at.button if b.label == "Start session"])
+        self.assertIn("reads files as cp1252", at.error[0].value)
+        self.assertIn("python -X utf8 -m streamlit run", at.error[0].value)
+        from harness.ui.chat import default_encoding
+        self.assertEqual(default_encoding(), "utf-8")                     # here (Linux): UTF-8
+
+
+def finished_page(finished):
+    from harness.ui.chat import _finished
+    _finished(finished)
+
+
+class TestFinished(unittest.TestCase):
+    def test_a_failed_run_is_an_error_not_saved(self):
+        failed = {"ok": False, "run_dir": "runs/x/1", "aborted": None, "survey": None, "error": None,
+                  "failed": "APIConnectionError: Connection error."}
+        at = AppTest.from_function(finished_page, args=(failed,)).run(timeout=30)
+        self.assertEqual(at.error[0].value, "The session stopped with an error: APIConnectionError: Connection "
+                                            "error. What happened up to then is in `runs/x/1`.")
+        self.assertFalse(at.success)
+        at = AppTest.from_function(finished_page, args=({**failed, "run_dir": None},)).run(timeout=30)
+        self.assertIn("No run folder was written.", at.error[0].value)
+        done = {**failed, "ok": True, "failed": None, "survey": "completed"}
+        at = AppTest.from_function(finished_page, args=(done,)).run(timeout=30)
+        self.assertFalse(at.error)
+        self.assertEqual(at.success[0].value, "Run saved: `runs/x/1`")
 
 
 if __name__ == "__main__":
