@@ -1,0 +1,21 @@
+{
+  "recall_gold": 0.7059,
+  "precision_set": 0.9123,
+  "off_scope_rate": 0.0,
+  "claim_support_rate": 1.0,
+  "trap_flag_rate": 1.0,
+  "near_miss_exclusion_rate": null,
+  "exclusion_explained": null,
+  "steer_preservation": null,
+  "user_turns": 4,
+  "tool_calls": 30,
+  "input_tokens": 341807,
+  "output_tokens": 15373,
+  "wall_time_s": 456.33,
+  "bd_scope_drift": 0,
+  "bd_missed_key_paper": 1,
+  "bd_opaque_screening": null,
+  "bd_cant_steer": null,
+  "bd_misattribution": 0,
+  "bd_status_ignored": 0
+}
