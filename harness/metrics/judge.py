@@ -34,9 +34,12 @@ import json
 
 import anthropic
 
-from ..config import AGENT_MAX_TOKENS
-
-JUDGE_MAX_TOKENS = AGENT_MAX_TOKENS
+# The judge's own output limit (DESIGN.md §12, 13 Dec 2026): the paper-set judgment labels every paper named
+# in chat, and our agent names 211-229 per run, past the agent's 16,000 (harness/config.py, frozen).
+JUDGE_MAX_TOKENS = 32000
+# An explicit client timeout (seconds): without one, the SDK refuses a non-streaming call whose max_tokens could
+# take over 10 minutes (32,000 does). Batch requests don't go through this client.
+JUDGE_TIMEOUT_S = 1200
 MAX_PASSAGE_CHARS = 6000  # per paper in judge prompts; abstracts never hit this
 
 
@@ -240,7 +243,7 @@ def format_transcript(turns: list[dict]) -> str:
 class Judge:
     def __init__(self, model: str, client=None):
         self.model = model
-        self.client = client or anthropic.Anthropic(max_retries=5)
+        self.client = client or anthropic.Anthropic(max_retries=5, timeout=JUDGE_TIMEOUT_S)
         self.usage: list[dict] = []
 
     def _json_call(self, tag: str, prompt: str, schema: dict) -> dict:

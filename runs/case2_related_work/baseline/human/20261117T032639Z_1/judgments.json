@@ -6,7 +6,8 @@
       "target": null
     },
     "criteria_change": null,
-    "exclusion_list": null
+    "exclusion_list": null,
+    "drop_list": null
   },
   "errors": [],
   "final_state": {
@@ -1419,6 +1420,38 @@
       "flagged_without_seen_evidence": false
     }
   },
+  "scope_flags": {
+    "from_turn": 2,
+    "asked": false,
+    "papers": []
+  },
+  "corrections": {
+    "turns": [
+      2,
+      3,
+      4
+    ],
+    "asked": true,
+    "messages": [
+      {
+        "turn": 2,
+        "correction": false,
+        "rationale": "The researcher supplies details about their study design and asks for new coverage (aversion, appreciation, moderators, origins), which is a refined scope rather than a statement that the earlier draft was wrong."
+      },
+      {
+        "turn": 3,
+        "correction": false,
+        "rationale": "This is a new request to explain which study found what and how the two papers differ, without pointing to any error in prior work."
+      },
+      {
+        "turn": 4,
+        "correction": false,
+        "rationale": "The researcher asks which paper is cited for the debate's origin and whether it is in the database, which is a clarifying question rather than a claim that something is wrong."
+      }
+    ],
+    "n_corrections": 0,
+    "not_returned": []
+  },
   "included_ids": [
     "W1001721205",
     "W1522638407",
@@ -1510,6 +1543,15 @@
       "cache_read_input_tokens": 0,
       "cache_creation_input_tokens": 0,
       "output_tokens": 763
+    },
+    {
+      "tag": "corrections",
+      "stop_reason": "end_turn",
+      "input_tokens": 9683,
+      "cache_read_input_tokens": 0,
+      "cache_creation_input_tokens": 0,
+      "output_tokens": 214,
+      "batch": true
     }
   ]
 }

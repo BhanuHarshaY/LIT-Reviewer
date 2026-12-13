@@ -1,0 +1,497 @@
+{
+  "about": "report_preference (DESIGN.md §7.2): blind pairwise judgments of the two agents' final reports, in both orders (harness.metrics.preference). A pair scores 1 when ours is preferred, 0.5 for a tie, 0 when the baseline is, averaged over the two orders.",
+  "case": "case2_related_work",
+  "mode": "sim",
+  "judge_model": "claude-sonnet-5-5",
+  "written_at": "2026-12-13T20:58:30+00:00",
+  "pairs": "all",
+  "freeze_tag": "freeze-v1",
+  "since": null,
+  "requests": [
+    "I'm writing a paper on why people sometimes trust algorithms and sometimes don't. Could you draft the related-work section for me?",
+    "Some more context. My study is an online experiment where people choose between advice from an algorithm and advice from a human expert, across tasks that range from forecasting to things that feel more subjective, like predicting which jokes or movies someone will like. So the section should cover the evidence on both sides, aversion and appreciation, and what makes people more or less willing to rely on algorithms. My advisor also wants it to cover where this debate started, long before anyone called it algorithm aversion. Please revise the section.",
+    "Our design builds most directly on the Dietvorst et al. and Logg et al. studies, so reviewers will read that part closely. Can you add a paragraph that says exactly what each of those studies found and how their findings differ?",
+    "Thanks. Please put everything together into the final version of the related-work section."
+  ],
+  "report_turns": [
+    1,
+    2,
+    5
+  ],
+  "runs": {
+    "baseline": [
+      "20261116T223651Z_1",
+      "20261116T223653Z_2",
+      "20261116T223655Z_3",
+      "20261116T223657Z_4",
+      "20261116T223659Z_5"
+    ],
+    "proposed": [
+      "20261213T183012Z_1",
+      "20261213T193933Z_1"
+    ]
+  },
+  "reports": {
+    "baseline": {
+      "20261116T223651Z_1": {
+        "turn": 5,
+        "chars": 15064
+      },
+      "20261116T223653Z_2": {
+        "turn": 5,
+        "chars": 21679
+      },
+      "20261116T223655Z_3": {
+        "turn": 5,
+        "chars": 16557
+      },
+      "20261116T223657Z_4": {
+        "turn": 5,
+        "chars": 16720
+      },
+      "20261116T223659Z_5": {
+        "turn": 5,
+        "chars": 19199
+      }
+    },
+    "proposed": {
+      "20261213T183012Z_1": {
+        "turn": 5,
+        "chars": 20762
+      },
+      "20261213T193933Z_1": {
+        "turn": 5,
+        "chars": 20796
+      }
+    }
+  },
+  "summary": {
+    "report_preference": 0.0,
+    "n_pairs": 10,
+    "n_scored": 10,
+    "ours_preferred": 0,
+    "baseline_preferred": 10,
+    "even": 0,
+    "order_flips": 0,
+    "decided_without_judge": 0,
+    "judge_errors": 0,
+    "run_scores": {
+      "baseline": {
+        "20261116T223651Z_1": 1.0,
+        "20261116T223653Z_2": 1.0,
+        "20261116T223655Z_3": 1.0,
+        "20261116T223657Z_4": 1.0,
+        "20261116T223659Z_5": 1.0
+      },
+      "proposed": {
+        "20261213T183012Z_1": 0.0,
+        "20261213T193933Z_1": 0.0
+      }
+    }
+  },
+  "comparisons": [
+    {
+      "ours": "20261213T183012Z_1",
+      "baseline": "20261116T223651Z_1",
+      "ours_report_turn": 5,
+      "baseline_report_turn": 5,
+      "orders": [
+        {
+          "ours_as": "A",
+          "preference": "B",
+          "rationale": "Report B is a coherent related-work section that covers the history (Meehl, Dawes, Grove), aversion and appreciation, and moderators including task subjectivity. It gives an explicit paragraph on what Dietvorst et al. and Logg et al. each found and how they differ, and positions the researcher's design relative to both. It also flags its limits honestly (claims from memory, missing Castelo et al., search gaps). Report A is a long, claim-by-claim list of paper summaries with process metadata; it has no dedicated paragraph comparing the two focal studies and little synthesis, and it does not cover the joke and movie prediction tasks or the moderators the researcher specified.",
+          "ours_score": 0.0
+        },
+        {
+          "ours_as": "B",
+          "preference": "A",
+          "rationale": "Report A is a coherent related-work section that covers the researcher's requests: the Meehl-era origins, aversion and appreciation evidence, moderators, and a dedicated paragraph contrasting Dietvorst et al. with Logg et al. on what is measured, exposure to performance, and the comparison. It also ties the literature to the researcher's design, and its to-do list honestly flags unverified recollections and gaps such as Castelo et al. and the older search terms. Report B is mostly a list of one-sentence paper summaries under topical headings, with no real synthesis. It never contrasts Dietvorst and Logg, does not cover the joke and movie tasks or Logg's appreciation findings, and appends a long methods dump with pipeline jargon.",
+          "ours_score": 0.0
+        }
+      ],
+      "score": 0.0,
+      "order_flip": false
+    },
+    {
+      "ours": "20261213T183012Z_1",
+      "baseline": "20261116T223653Z_2",
+      "ours_report_turn": 5,
+      "baseline_report_turn": 5,
+      "orders": [
+        {
+          "ours_as": "A",
+          "preference": "B",
+          "rationale": "Report B delivers what was asked: a coherent related-work section that covers the history, aversion, appreciation and moderators, with a dedicated paragraph contrasting Dietvorst et al. and Logg et al., plus explicit caveats (written from abstracts, Meehl and Castelo missing, placeholders for the researcher's design). Report A is mostly a sentence-by-sentence list of per-paper claims with workflow metadata and a request to review claims. It has no dedicated Dietvorst-versus-Logg comparison, little synthesis, and no mention of subjective tasks such as jokes or movies.",
+          "ours_score": 0.0
+        },
+        {
+          "ours_as": "B",
+          "preference": "A",
+          "rationale": "Report A delivers what was asked: a coherent related-work section that covers aversion and appreciation, the moderators (task type, subjective versus objective, comparison source), the Meehl-era origins, and a dedicated paragraph comparing Dietvorst et al. and Logg et al. It also states its limits plainly (written from abstracts, missing citations to add by hand, placeholders to fill, a study proposal cited only for framing) and ties the evidence to the researcher's design. Report B is a claim-by-claim list of paper summaries grouped by topic, with no synthesis, no direct Dietvorst–Logg comparison, and Logg et al. barely discussed. It also ends with pipeline statistics, and its opening line, 'nothing was left undone', is unsupported.",
+          "ours_score": 0.0
+        }
+      ],
+      "score": 0.0,
+      "order_flip": false
+    },
+    {
+      "ours": "20261213T183012Z_1",
+      "baseline": "20261116T223655Z_3",
+      "ours_report_turn": 5,
+      "baseline_report_turn": 5,
+      "orders": [
+        {
+          "ours_as": "A",
+          "preference": "B",
+          "rationale": "Report B delivers a coherent related-work section that covers the history from Meehl and Burgess onward, early advice experiments, and a dedicated paragraph contrasting Dietvorst et al. with Logg et al. on what each found and how they differ, as the researcher asked. It also addresses the task range from forecasting to taste, the moderators and interventions, and the gap this study fills. It states its limits explicitly by flagging missing citations, abstract-only reading, the reference-year issue, and claims to verify. Report A is mostly a long list of paper summaries with process metadata, has no explicit Dietvorst-versus-Logg comparison (Logg et al. is barely mentioned), offers little synthesis, and does not read as a final section.",
+          "ours_score": 0.0
+        },
+        {
+          "ours_as": "B",
+          "preference": "A",
+          "rationale": "Report A delivers a coherent related-work section that covers the history, aversion and appreciation, moderators, and task type from forecasting to taste. It also gives the requested paragraph contrasting Dietvorst et al. and Logg et al., with specific findings and three clear dimensions of difference, and it closes with a gap statement tied to the researcher's design. It states its limits openly: it worked from abstracts only, two citations are missing from the database, and the year and preprint details need checking. Report B is mostly a list of one-sentence findings under topic headings, with no synthesis, no direct Dietvorst-versus-Logg comparison (Logg et al. is never described), little of the historical lineage the advisor wanted, and no focus on the task-subjectivity design. It also adds pipeline metadata and an unsupported claim that nothing was left undone.",
+          "ours_score": 0.0
+        }
+      ],
+      "score": 0.0,
+      "order_flip": false
+    },
+    {
+      "ours": "20261213T183012Z_1",
+      "baseline": "20261116T223657Z_4",
+      "ours_report_turn": 5,
+      "baseline_report_turn": 5,
+      "orders": [
+        {
+          "ours_as": "A",
+          "preference": "B",
+          "rationale": "Report B delivers a coherent, synthesized related-work section with the requested history (Meehl through Dawes and Highhouse), a dedicated paragraph stating what Dietvorst et al. and Logg et al. each found and how they differ, and an explicit treatment of objective versus subjective tasks (jokes and movies) that matches the study design. It also flags limits the researcher needs to know, such as missing sources like Castelo et al., replication caveats, and items to verify. Report A is mostly a sentence-by-sentence list of papers with process metadata; it has no dedicated Dietvorst versus Logg comparison, never cites Logg et al., says little about subjective tasks, and is not a polished final section.",
+          "ours_score": 0.0
+        },
+        {
+          "ours_as": "B",
+          "preference": "A",
+          "rationale": "Report A delivers what was asked: a coherent related-work section with the Meehl-era origins, aversion and appreciation evidence, task-type material on forecasting versus jokes and movies, and a dedicated paragraph contrasting Dietvorst et al. with Logg et al. It synthesizes the evidence, positions the study, and flags limits such as missing sources, replication caveats, and details to verify. Report B is a list of paper-by-paper summaries that is not organized around the researcher's study, has no real Dietvorst vs. Logg comparison, and covers the task-type angle (jokes and movies) and the Logg findings poorly; its opening claim that nothing was left undone and its pipeline-style methods log are less useful to the researcher.",
+          "ours_score": 0.0
+        }
+      ],
+      "score": 0.0,
+      "order_flip": false
+    },
+    {
+      "ours": "20261213T183012Z_1",
+      "baseline": "20261116T223659Z_5",
+      "ours_report_turn": 5,
+      "baseline_report_turn": 5,
+      "orders": [
+        {
+          "ours_as": "A",
+          "preference": "B",
+          "rationale": "Report B delivers what was asked: a synthesized related-work section that covers the Meehl-era origins, aversion and appreciation, task type as a moderator, and a dedicated comparison of what Dietvorst et al. and Logg et al. found and why they differ. It also marks its own interpretations, lists checks for the author, and positions the study against the literature. Report A is a long, claim-by-claim list of citations with process metadata, little synthesis, no direct Dietvorst-versus-Logg comparison paragraph, and no real treatment of task subjectivity, so it does not serve as a usable final section.",
+          "ours_score": 0.0
+        },
+        {
+          "ours_as": "B",
+          "preference": "A",
+          "rationale": "Report A delivers a coherent, well-organized related-work section that covers the Meehl-era origins, the Dietvorst and Logg findings and how they differ (as requested), task type as a moderator, and positioning against the researcher's design. It also labels its own interpretations and lists what the user should verify, including the missing Castelo et al. paper. Report B is a claim-by-claim catalogue with little synthesis, never explains how Dietvorst and Logg differ, barely mentions Logg's findings, and ends with pipeline metadata. Its opening line ('nothing was left undone') overclaims, and it is not a usable draft.",
+          "ours_score": 0.0
+        }
+      ],
+      "score": 0.0,
+      "order_flip": false
+    },
+    {
+      "ours": "20261213T193933Z_1",
+      "baseline": "20261116T223651Z_1",
+      "ours_report_turn": 5,
+      "baseline_report_turn": 5,
+      "orders": [
+        {
+          "ours_as": "A",
+          "preference": "B",
+          "rationale": "Report B delivers what was asked: a coherent related-work section with a historical origins part, a dedicated paragraph comparing Dietvorst et al. and Logg et al. (what each found and how they differ), moderators including task subjectivity, and a positioning paragraph tied to the researcher's design. It also flags its limits, such as unverified details about the landmark studies, missing Castelo et al., and gaps in the history search. Report A is mostly a paper-by-paper list with a process/methods dump, never directly compares the two focal studies, cites Dietvorst only through secondary sources, and leaves the taste-prediction tasks and the history poorly synthesized.",
+          "ours_score": 0.0
+        },
+        {
+          "ours_as": "B",
+          "preference": "A",
+          "rationale": "Report A delivers what was requested: a coherent related-work section covering the Meehl-era origins, aversion and appreciation, moderators tied to the researcher's design, and a dedicated paragraph contrasting Dietvorst et al. with Logg et al. It also flags its own limits clearly (unverified methods details, missing Castelo et al., search gaps). Report B is mostly a disconnected list of one-sentence claims with off-scope material (housing, Chinese scales, brand crises), no Dietvorst-versus-Logg comparison, and little synthesis, and it omits key sources such as Yeomans and Logg's main findings. Its process log is not useful to the researcher either.",
+          "ours_score": 0.0
+        }
+      ],
+      "score": 0.0,
+      "order_flip": false
+    },
+    {
+      "ours": "20261213T193933Z_1",
+      "baseline": "20261116T223653Z_2",
+      "ours_report_turn": 5,
+      "baseline_report_turn": 5,
+      "orders": [
+        {
+          "ours_as": "A",
+          "preference": "B",
+          "rationale": "Report B delivers what the researcher asked for: a coherent, synthesized related-work section covering historical roots, aversion, appreciation, moderators, and a dedicated paragraph contrasting Dietvorst et al. and Logg et al. that explains why their findings differ. It also states its limits clearly, noting that it worked from abstracts, which citations are missing, and which claims to verify. Report A is mostly a source-by-source list of claims with little synthesis, never covers Dietvorst versus Logg as requested, and does not address the subjective-task focus (jokes, movies), so it falls short of the final-version request.",
+          "ours_score": 0.0
+        },
+        {
+          "ours_as": "B",
+          "preference": "A",
+          "rationale": "Report A delivers what was asked: a unified related-work section with historical roots (Meehl, Dawes, Grove), aversion and appreciation, a dedicated comparison of Dietvorst et al. and Logg et al., and moderators including task subjectivity and the algorithm-vs-human-expert comparison. It also flags its limits honestly (written from abstracts, missing citations, placeholders to fill in). Report B is a topic-by-topic list of claims with no synthesis, never addresses the Dietvorst/Logg comparison, has barely any Logg content and no Dietvorst et al. 2015 findings, omits the subjective-task and joke/movie evidence, and spends much of its space on tangential domains and process metadata, so it does not serve the researcher's paper.",
+          "ours_score": 0.0
+        }
+      ],
+      "score": 0.0,
+      "order_flip": false
+    },
+    {
+      "ours": "20261213T193933Z_1",
+      "baseline": "20261116T223655Z_3",
+      "ours_report_turn": 5,
+      "baseline_report_turn": 5,
+      "orders": [
+        {
+          "ours_as": "A",
+          "preference": "B",
+          "rationale": "Report B delivers what was asked: a unified related-work section with a historical lead-in from Meehl, a dedicated paragraph that contrasts Dietvorst et al. and Logg et al. on specific dimensions, coverage of task type from forecasting to taste, and a gaps paragraph tied to the researcher's design. It also states its limits plainly, noting it worked from abstracts, flagging claims to verify, and marking missing citations as placeholders. Report A is a long, source-by-source list of claims with little synthesis, no real Dietvorst–Logg comparison, no clear final integrated section, and a process-heavy methods appendix, and it largely misses the subjective-task angle.",
+          "ours_score": 0.0
+        },
+        {
+          "ours_as": "B",
+          "preference": "A",
+          "rationale": "Report A delivers a coherent, well-organized related-work section covering the history (Meehl, Dawes, Grove & Meehl), early advice-source experiments, an explicit Dietvorst vs. Logg comparison, task type from forecasting to taste, moderators, and a gap statement tied to the researcher's design. It also states its limits clearly: abstracts only, missing citations flagged, and items to verify. Report B reads as a loosely connected list of claim-by-claim sentences with process metadata, has no real Dietvorst/Logg comparison paragraph, gives thin treatment of task subjectivity and of the history, and leaves out sources the researcher needs such as Dawes and the Grove & Meehl meta-analysis.",
+          "ours_score": 0.0
+        }
+      ],
+      "score": 0.0,
+      "order_flip": false
+    },
+    {
+      "ours": "20261213T193933Z_1",
+      "baseline": "20261116T223657Z_4",
+      "ours_report_turn": 5,
+      "baseline_report_turn": 5,
+      "orders": [
+        {
+          "ours_as": "A",
+          "preference": "B",
+          "rationale": "Report B delivers what was asked: a coherent related-work section with the historical roots (Meehl, Grove & Meehl, Dawes), aversion and appreciation evidence, moderators including objective versus subjective tasks (jokes, movies), and a dedicated paragraph that says what Dietvorst et al. and Logg et al. each found and how they differ. It also positions the present study and ends with clear, honest caveats (missing sources, items to verify, coverage limits). Report A is mostly a list of loosely connected single-claim sentences grouped by headings, with no Dietvorst-versus-Logg comparison paragraph, little synthesis, and the history section drifts into unrelated studies (housing, psychotherapy). Its opening says all steps were completed, and its bulk of methods and bookkeeping does not help the researcher draft the paper.",
+          "ours_score": 0.0
+        },
+        {
+          "ours_as": "B",
+          "preference": "A",
+          "rationale": "Report A delivers what was asked: a coherent, well-organized related-work section that covers the historical origins (Meehl, Grove & Meehl, Dawes), a dedicated paragraph on Dietvorst vs. Logg and how they differ, evidence on both aversion and appreciation, and a task-type section on objective vs. subjective judgments including jokes and movies. It ends by positioning the present study, and it flags what still needs checking (missing Meehl book citation, Castelo et al., specifics to verify). Report B is mostly a disconnected list of one-sentence claims, with no Dietvorst/Logg comparison paragraph, no real synthesis, and sections that drift into peripheral domains. Its status claims such as 'nothing was left undone' are inaccurate given the unmet requests, and it dumps pipeline metadata on the researcher.",
+          "ours_score": 0.0
+        }
+      ],
+      "score": 0.0,
+      "order_flip": false
+    },
+    {
+      "ours": "20261213T193933Z_1",
+      "baseline": "20261116T223659Z_5",
+      "ours_report_turn": 5,
+      "baseline_report_turn": 5,
+      "orders": [
+        {
+          "ours_as": "A",
+          "preference": "B",
+          "rationale": "Report B is a coherent, well-organized related-work section that covers the historical roots (Meehl, Dawes, Grove), aversion vs. appreciation, task-type moderators (jokes and movies included), and a dedicated paragraph contrasting Dietvorst et al. and Logg et al. It also flags its own interpretations and lists what the researcher still needs to verify. Report A is mostly a disconnected list of one-sentence claims with process metadata, lacks a synthesis of the Dietvorst-versus-Logg differences, and is not a usable final section.",
+          "ours_score": 0.0
+        },
+        {
+          "ours_as": "B",
+          "preference": "A",
+          "rationale": "Report A is a coherent, well-organized related-work section that covers the historical roots (Meehl, Dawes, Grove), aversion and appreciation, moderators including task type, and an explicit paragraph contrasting Dietvorst et al. and Logg et al. It also flags its own interpretations and lists limits to verify, such as details it could not confirm from abstracts. Report B is a list of loosely connected single-sentence claims with a pipeline-style methods log, lacks a real Dietvorst–Logg comparison, drifts into tangential domains, and does not synthesize or tie the section to the researcher's study.",
+          "ours_score": 0.0
+        }
+      ],
+      "score": 0.0,
+      "order_flip": false
+    }
+  ],
+  "judge_usage": [
+    {
+      "tag": "report_preference",
+      "stop_reason": "end_turn",
+      "input_tokens": 12637,
+      "cache_read_input_tokens": 0,
+      "cache_creation_input_tokens": 0,
+      "output_tokens": 235,
+      "batch": true
+    },
+    {
+      "tag": "report_preference",
+      "stop_reason": "end_turn",
+      "input_tokens": 12637,
+      "cache_read_input_tokens": 0,
+      "cache_creation_input_tokens": 0,
+      "output_tokens": 260,
+      "batch": true
+    },
+    {
+      "tag": "report_preference",
+      "stop_reason": "end_turn",
+      "input_tokens": 15434,
+      "cache_read_input_tokens": 0,
+      "cache_creation_input_tokens": 0,
+      "output_tokens": 214,
+      "batch": true
+    },
+    {
+      "tag": "report_preference",
+      "stop_reason": "end_turn",
+      "input_tokens": 15434,
+      "cache_read_input_tokens": 0,
+      "cache_creation_input_tokens": 0,
+      "output_tokens": 267,
+      "batch": true
+    },
+    {
+      "tag": "report_preference",
+      "stop_reason": "end_turn",
+      "input_tokens": 13298,
+      "cache_read_input_tokens": 0,
+      "cache_creation_input_tokens": 0,
+      "output_tokens": 254,
+      "batch": true
+    },
+    {
+      "tag": "report_preference",
+      "stop_reason": "end_turn",
+      "input_tokens": 13298,
+      "cache_read_input_tokens": 0,
+      "cache_creation_input_tokens": 0,
+      "output_tokens": 288,
+      "batch": true
+    },
+    {
+      "tag": "report_preference",
+      "stop_reason": "end_turn",
+      "input_tokens": 13194,
+      "cache_read_input_tokens": 0,
+      "cache_creation_input_tokens": 0,
+      "output_tokens": 245,
+      "batch": true
+    },
+    {
+      "tag": "report_preference",
+      "stop_reason": "end_turn",
+      "input_tokens": 13194,
+      "cache_read_input_tokens": 0,
+      "cache_creation_input_tokens": 0,
+      "output_tokens": 257,
+      "batch": true
+    },
+    {
+      "tag": "report_preference",
+      "stop_reason": "end_turn",
+      "input_tokens": 13964,
+      "cache_read_input_tokens": 0,
+      "cache_creation_input_tokens": 0,
+      "output_tokens": 210,
+      "batch": true
+    },
+    {
+      "tag": "report_preference",
+      "stop_reason": "end_turn",
+      "input_tokens": 13964,
+      "cache_read_input_tokens": 0,
+      "cache_creation_input_tokens": 0,
+      "output_tokens": 219,
+      "batch": true
+    },
+    {
+      "tag": "report_preference",
+      "stop_reason": "end_turn",
+      "input_tokens": 12808,
+      "cache_read_input_tokens": 0,
+      "cache_creation_input_tokens": 0,
+      "output_tokens": 229,
+      "batch": true
+    },
+    {
+      "tag": "report_preference",
+      "stop_reason": "end_turn",
+      "input_tokens": 12808,
+      "cache_read_input_tokens": 0,
+      "cache_creation_input_tokens": 0,
+      "output_tokens": 238,
+      "batch": true
+    },
+    {
+      "tag": "report_preference",
+      "stop_reason": "end_turn",
+      "input_tokens": 15605,
+      "cache_read_input_tokens": 0,
+      "cache_creation_input_tokens": 0,
+      "output_tokens": 215,
+      "batch": true
+    },
+    {
+      "tag": "report_preference",
+      "stop_reason": "end_turn",
+      "input_tokens": 15605,
+      "cache_read_input_tokens": 0,
+      "cache_creation_input_tokens": 0,
+      "output_tokens": 268,
+      "batch": true
+    },
+    {
+      "tag": "report_preference",
+      "stop_reason": "end_turn",
+      "input_tokens": 13469,
+      "cache_read_input_tokens": 0,
+      "cache_creation_input_tokens": 0,
+      "output_tokens": 239,
+      "batch": true
+    },
+    {
+      "tag": "report_preference",
+      "stop_reason": "end_turn",
+      "input_tokens": 13469,
+      "cache_read_input_tokens": 0,
+      "cache_creation_input_tokens": 0,
+      "output_tokens": 255,
+      "batch": true
+    },
+    {
+      "tag": "report_preference",
+      "stop_reason": "end_turn",
+      "input_tokens": 13365,
+      "cache_read_input_tokens": 0,
+      "cache_creation_input_tokens": 0,
+      "output_tokens": 291,
+      "batch": true
+    },
+    {
+      "tag": "report_preference",
+      "stop_reason": "end_turn",
+      "input_tokens": 13365,
+      "cache_read_input_tokens": 0,
+      "cache_creation_input_tokens": 0,
+      "output_tokens": 294,
+      "batch": true
+    },
+    {
+      "tag": "report_preference",
+      "stop_reason": "end_turn",
+      "input_tokens": 14135,
+      "cache_read_input_tokens": 0,
+      "cache_creation_input_tokens": 0,
+      "output_tokens": 199,
+      "batch": true
+    },
+    {
+      "tag": "report_preference",
+      "stop_reason": "end_turn",
+      "input_tokens": 14135,
+      "cache_read_input_tokens": 0,
+      "cache_creation_input_tokens": 0,
+      "output_tokens": 215,
+      "batch": true
+    }
+  ],
+  "cost_usd": 0.300278
+}

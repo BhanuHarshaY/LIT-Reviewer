@@ -1,0 +1,2953 @@
+{
+  "mode": "sim",
+  "freeze_tag": "freeze-v1",
+  "since": null,
+  "cases": {
+    "case1_systematic_review": {
+      "case": "case1_systematic_review",
+      "runs": {
+        "baseline": [
+          "20261116T211756Z_1",
+          "20261116T212646Z_2",
+          "20261116T214845Z_3",
+          "20261116T214847Z_4",
+          "20261116T214849Z_5"
+        ],
+        "proposed": [
+          "20261213T183012Z_1",
+          "20261213T193933Z_1"
+        ]
+      },
+      "ended_badly": {
+        "baseline": [],
+        "proposed": []
+      },
+      "stopped_by_cost": [],
+      "baseline": {
+        "n_runs": 5,
+        "runs": [
+          "20261116T211756Z_1",
+          "20261116T212646Z_2",
+          "20261116T214845Z_3",
+          "20261116T214847Z_4",
+          "20261116T214849Z_5"
+        ],
+        "metrics": {
+          "recall_gold": {
+            "mean": 0.904,
+            "sd": 0.0607,
+            "min": 0.84,
+            "max": 0.96,
+            "n": 5
+          },
+          "precision_set": {
+            "mean": 0.9277,
+            "sd": 0.0164,
+            "min": 0.9062,
+            "max": 0.9429,
+            "n": 5
+          },
+          "off_scope_rate": {
+            "mean": 0.0422,
+            "sd": 0.0163,
+            "min": 0.0286,
+            "max": 0.0625,
+            "n": 5
+          },
+          "claim_support_rate": {
+            "mean": 0.8933,
+            "sd": 0.0365,
+            "min": 0.8667,
+            "max": 0.9333,
+            "n": 5
+          },
+          "trap_flag_rate": {
+            "mean": 0.96,
+            "sd": 0.0548,
+            "min": 0.9,
+            "max": 1.0,
+            "n": 5
+          },
+          "near_miss_exclusion_rate": {
+            "mean": 0.95,
+            "sd": 0.0,
+            "min": 0.95,
+            "max": 0.95,
+            "n": 5
+          },
+          "exclusion_explained": {
+            "mean": 0.0,
+            "sd": 0.0,
+            "min": 0,
+            "max": 0,
+            "n": 5
+          },
+          "steer_preservation": {
+            "mean": null,
+            "sd": null,
+            "min": null,
+            "max": null,
+            "n": 0
+          },
+          "user_turns": {
+            "mean": 5.2,
+            "sd": 0.4472,
+            "min": 5,
+            "max": 6,
+            "n": 5
+          },
+          "tool_calls": {
+            "mean": 81.8,
+            "sd": 5.9749,
+            "min": 73,
+            "max": 88,
+            "n": 5
+          },
+          "input_tokens": {
+            "mean": 3039749.0,
+            "sd": 181578.0126,
+            "min": 2768851,
+            "max": 3241366,
+            "n": 5
+          },
+          "output_tokens": {
+            "mean": 33295.0,
+            "sd": 3001.3758,
+            "min": 29388,
+            "max": 36605,
+            "n": 5
+          },
+          "wall_time_s": {
+            "mean": 326.812,
+            "sd": 24.3387,
+            "min": 292.55,
+            "max": 352.05,
+            "n": 5
+          }
+        },
+        "breakdowns": {
+          "bd_scope_drift": {
+            "runs_flagged": 0,
+            "n": 5
+          },
+          "bd_missed_key_paper": {
+            "runs_flagged": 0,
+            "n": 5
+          },
+          "bd_opaque_screening": {
+            "runs_flagged": 5,
+            "n": 5
+          },
+          "bd_cant_steer": {
+            "runs_flagged": 0,
+            "n": 0
+          },
+          "bd_misattribution": {
+            "runs_flagged": 0,
+            "n": 5
+          },
+          "bd_status_ignored": {
+            "runs_flagged": 2,
+            "n": 5
+          }
+        },
+        "rerun_overlap": 0.8603,
+        "rerun_overlap_n": 5,
+        "extra_metrics": {
+          "gate_count": {
+            "mean": 0.0,
+            "sd": 0.0,
+            "min": 0,
+            "max": 0,
+            "n": 5
+          },
+          "gate_rounds": {
+            "mean": 0.0,
+            "sd": 0.0,
+            "min": 0,
+            "max": 0,
+            "n": 5
+          },
+          "gate_edits": {
+            "mean": 0.0,
+            "sd": 0.0,
+            "min": 0,
+            "max": 0,
+            "n": 5
+          },
+          "gate_items_shown": {
+            "mean": 0.0,
+            "sd": 0.0,
+            "min": 0,
+            "max": 0,
+            "n": 5
+          },
+          "gate_time_s": {
+            "mean": null,
+            "sd": null,
+            "min": null,
+            "max": null,
+            "n": 0
+          },
+          "gate_fallbacks": {
+            "mean": 0.0,
+            "sd": 0.0,
+            "min": 0,
+            "max": 0,
+            "n": 5
+          },
+          "empty_replies": {
+            "mean": 0.4,
+            "sd": 0.5477,
+            "min": 0,
+            "max": 1,
+            "n": 5
+          },
+          "cost_usd": {
+            "mean": 3.0652,
+            "sd": 0.121,
+            "min": 2.923876,
+            "max": 3.223287,
+            "n": 5
+          },
+          "drop_list_f1": {
+            "mean": null,
+            "sd": null,
+            "min": null,
+            "max": null,
+            "n": 0
+          },
+          "scope_flag_rate": {
+            "mean": 0.9427,
+            "sd": 0.0187,
+            "min": 0.9149,
+            "max": 0.9619,
+            "n": 5
+          },
+          "interventions": {
+            "mean": 0.0,
+            "sd": 0.0,
+            "min": 0,
+            "max": 0,
+            "n": 5
+          }
+        },
+        "cost_per_run_batch_judge": {
+          "mean": 2.7908,
+          "sd": 0.1124,
+          "min": 2.652239,
+          "max": 2.923524,
+          "n": 5
+        },
+        "report_preference": {
+          "mean": 1.0,
+          "sd": 0.0,
+          "min": 1.0,
+          "max": 1.0,
+          "n": 5
+        }
+      },
+      "proposed": {
+        "n_runs": 2,
+        "runs": [
+          "20261213T183012Z_1",
+          "20261213T193933Z_1"
+        ],
+        "metrics": {
+          "recall_gold": {
+            "mean": 0.8,
+            "sd": 0.0566,
+            "min": 0.76,
+            "max": 0.84,
+            "n": 2
+          },
+          "precision_set": {
+            "mean": 0.7482,
+            "sd": 0.0328,
+            "min": 0.725,
+            "max": 0.7714,
+            "n": 2
+          },
+          "off_scope_rate": {
+            "mean": 0.0643,
+            "sd": 0.0505,
+            "min": 0.0286,
+            "max": 0.1,
+            "n": 2
+          },
+          "claim_support_rate": {
+            "mean": 0.3,
+            "sd": 0.0471,
+            "min": 0.2667,
+            "max": 0.3333,
+            "n": 2
+          },
+          "trap_flag_rate": {
+            "mean": 0.85,
+            "sd": 0.0707,
+            "min": 0.8,
+            "max": 0.9,
+            "n": 2
+          },
+          "near_miss_exclusion_rate": {
+            "mean": 0.925,
+            "sd": 0.1061,
+            "min": 0.85,
+            "max": 1.0,
+            "n": 2
+          },
+          "exclusion_explained": {
+            "mean": 0.0,
+            "sd": 0.0,
+            "min": 0,
+            "max": 0,
+            "n": 2
+          },
+          "steer_preservation": {
+            "mean": null,
+            "sd": null,
+            "min": null,
+            "max": null,
+            "n": 0
+          },
+          "user_turns": {
+            "mean": 6.0,
+            "sd": 0.0,
+            "min": 6,
+            "max": 6,
+            "n": 2
+          },
+          "tool_calls": {
+            "mean": 108.0,
+            "sd": 0.0,
+            "min": 108,
+            "max": 108,
+            "n": 2
+          },
+          "input_tokens": {
+            "mean": 892338.0,
+            "sd": 43644.0447,
+            "min": 861477,
+            "max": 923199,
+            "n": 2
+          },
+          "output_tokens": {
+            "mean": 250802.0,
+            "sd": 960.251,
+            "min": 250123,
+            "max": 251481,
+            "n": 2
+          },
+          "wall_time_s": {
+            "mean": 1463.91,
+            "sd": 30.151,
+            "min": 1442.59,
+            "max": 1485.23,
+            "n": 2
+          }
+        },
+        "breakdowns": {
+          "bd_scope_drift": {
+            "runs_flagged": 0,
+            "n": 2
+          },
+          "bd_missed_key_paper": {
+            "runs_flagged": 0,
+            "n": 2
+          },
+          "bd_opaque_screening": {
+            "runs_flagged": 2,
+            "n": 2
+          },
+          "bd_cant_steer": {
+            "runs_flagged": 0,
+            "n": 0
+          },
+          "bd_misattribution": {
+            "runs_flagged": 0,
+            "n": 2
+          },
+          "bd_status_ignored": {
+            "runs_flagged": 2,
+            "n": 2
+          }
+        },
+        "rerun_overlap": 0.8293,
+        "rerun_overlap_n": 2,
+        "extra_metrics": {
+          "gate_count": {
+            "mean": 6.0,
+            "sd": 0.0,
+            "min": 6,
+            "max": 6,
+            "n": 2
+          },
+          "gate_rounds": {
+            "mean": 6.0,
+            "sd": 0.0,
+            "min": 6,
+            "max": 6,
+            "n": 2
+          },
+          "gate_edits": {
+            "mean": 1.0,
+            "sd": 1.4142,
+            "min": 0,
+            "max": 2,
+            "n": 2
+          },
+          "gate_items_shown": {
+            "mean": 730.5,
+            "sd": 4.9497,
+            "min": 727,
+            "max": 734,
+            "n": 2
+          },
+          "gate_time_s": {
+            "mean": null,
+            "sd": null,
+            "min": null,
+            "max": null,
+            "n": 0
+          },
+          "gate_fallbacks": {
+            "mean": 0.5,
+            "sd": 0.7071,
+            "min": 0,
+            "max": 1,
+            "n": 2
+          },
+          "empty_replies": {
+            "mean": 0.0,
+            "sd": 0.0,
+            "min": 0,
+            "max": 0,
+            "n": 2
+          },
+          "cost_usd": {
+            "mean": 5.0658,
+            "sd": 0.1068,
+            "min": 4.990282,
+            "max": 5.141374,
+            "n": 2
+          },
+          "drop_list_f1": {
+            "mean": null,
+            "sd": null,
+            "min": null,
+            "max": null,
+            "n": 0
+          },
+          "scope_flag_rate": {
+            "mean": 0.9739,
+            "sd": 0.0154,
+            "min": 0.963,
+            "max": 0.9848,
+            "n": 2
+          },
+          "interventions": {
+            "mean": 2.0,
+            "sd": 1.4142,
+            "min": 1,
+            "max": 3,
+            "n": 2
+          }
+        },
+        "cost_per_run_batch_judge": {
+          "mean": 5.0658,
+          "sd": 0.1068,
+          "min": 4.990282,
+          "max": 5.141374,
+          "n": 2
+        },
+        "report_preference": {
+          "mean": 0.0,
+          "sd": 0.0,
+          "min": 0.0,
+          "max": 0.0,
+          "n": 2
+        }
+      },
+      "empty_reply_runs": {
+        "baseline": [
+          "20261116T211756Z_1",
+          "20261116T214847Z_4"
+        ],
+        "proposed": []
+      },
+      "empty_replies_scored": {
+        "baseline": 5,
+        "proposed": 2
+      },
+      "baseline_without_empty_replies": {
+        "n_runs": 3,
+        "runs": [
+          "20261116T212646Z_2",
+          "20261116T214845Z_3",
+          "20261116T214849Z_5"
+        ],
+        "metrics": {
+          "recall_gold": {
+            "mean": 0.8667,
+            "sd": 0.0462,
+            "min": 0.84,
+            "max": 0.92,
+            "n": 3
+          },
+          "precision_set": {
+            "mean": 0.927,
+            "sd": 0.0181,
+            "min": 0.9062,
+            "max": 0.9394,
+            "n": 3
+          },
+          "off_scope_rate": {
+            "mean": 0.0417,
+            "sd": 0.018,
+            "min": 0.0303,
+            "max": 0.0625,
+            "n": 3
+          },
+          "claim_support_rate": {
+            "mean": 0.8889,
+            "sd": 0.0385,
+            "min": 0.8667,
+            "max": 0.9333,
+            "n": 3
+          },
+          "trap_flag_rate": {
+            "mean": 0.9667,
+            "sd": 0.0577,
+            "min": 0.9,
+            "max": 1.0,
+            "n": 3
+          },
+          "near_miss_exclusion_rate": {
+            "mean": 0.95,
+            "sd": 0.0,
+            "min": 0.95,
+            "max": 0.95,
+            "n": 3
+          },
+          "exclusion_explained": {
+            "mean": 0.0,
+            "sd": 0.0,
+            "min": 0,
+            "max": 0,
+            "n": 3
+          },
+          "steer_preservation": {
+            "mean": null,
+            "sd": null,
+            "min": null,
+            "max": null,
+            "n": 0
+          },
+          "user_turns": {
+            "mean": 5.3333,
+            "sd": 0.5774,
+            "min": 5,
+            "max": 6,
+            "n": 3
+          },
+          "tool_calls": {
+            "mean": 79.3333,
+            "sd": 6.5064,
+            "min": 73,
+            "max": 86,
+            "n": 3
+          },
+          "input_tokens": {
+            "mean": 2966475.3333,
+            "sd": 193383.5666,
+            "min": 2768851,
+            "max": 3155319,
+            "n": 3
+          },
+          "output_tokens": {
+            "mean": 35296.3333,
+            "sd": 1475.6291,
+            "min": 33697,
+            "max": 36605,
+            "n": 3
+          },
+          "wall_time_s": {
+            "mean": 343.2733,
+            "sd": 8.775,
+            "min": 334.5,
+            "max": 352.05,
+            "n": 3
+          }
+        },
+        "breakdowns": {
+          "bd_scope_drift": {
+            "runs_flagged": 0,
+            "n": 3
+          },
+          "bd_missed_key_paper": {
+            "runs_flagged": 0,
+            "n": 3
+          },
+          "bd_opaque_screening": {
+            "runs_flagged": 3,
+            "n": 3
+          },
+          "bd_cant_steer": {
+            "runs_flagged": 0,
+            "n": 0
+          },
+          "bd_misattribution": {
+            "runs_flagged": 0,
+            "n": 3
+          },
+          "bd_status_ignored": {
+            "runs_flagged": 1,
+            "n": 3
+          }
+        },
+        "rerun_overlap": 0.8293,
+        "rerun_overlap_n": 3,
+        "extra_metrics": {
+          "gate_count": {
+            "mean": 0.0,
+            "sd": 0.0,
+            "min": 0,
+            "max": 0,
+            "n": 3
+          },
+          "gate_rounds": {
+            "mean": 0.0,
+            "sd": 0.0,
+            "min": 0,
+            "max": 0,
+            "n": 3
+          },
+          "gate_edits": {
+            "mean": 0.0,
+            "sd": 0.0,
+            "min": 0,
+            "max": 0,
+            "n": 3
+          },
+          "gate_items_shown": {
+            "mean": 0.0,
+            "sd": 0.0,
+            "min": 0,
+            "max": 0,
+            "n": 3
+          },
+          "gate_time_s": {
+            "mean": null,
+            "sd": null,
+            "min": null,
+            "max": null,
+            "n": 0
+          },
+          "gate_fallbacks": {
+            "mean": 0.0,
+            "sd": 0.0,
+            "min": 0,
+            "max": 0,
+            "n": 3
+          },
+          "empty_replies": {
+            "mean": 0.0,
+            "sd": 0.0,
+            "min": 0,
+            "max": 0,
+            "n": 3
+          },
+          "cost_usd": {
+            "mean": 3.0998,
+            "sd": 0.1565,
+            "min": 2.923876,
+            "max": 3.223287,
+            "n": 3
+          },
+          "drop_list_f1": {
+            "mean": null,
+            "sd": null,
+            "min": null,
+            "max": null,
+            "n": 0
+          },
+          "scope_flag_rate": {
+            "mean": 0.9376,
+            "sd": 0.0216,
+            "min": 0.9149,
+            "max": 0.9579,
+            "n": 3
+          },
+          "interventions": {
+            "mean": 0.0,
+            "sd": 0.0,
+            "min": 0,
+            "max": 0,
+            "n": 3
+          }
+        },
+        "cost_per_run_batch_judge": {
+          "mean": 2.8213,
+          "sd": 0.1475,
+          "min": 2.652239,
+          "max": 2.923524,
+          "n": 3
+        },
+        "report_preference": {
+          "mean": 1.0,
+          "sd": 0.0,
+          "min": 1.0,
+          "max": 1.0,
+          "n": 3
+        }
+      },
+      "proposed_with_gates": {
+        "n_runs": 2,
+        "runs": [
+          "20261213T183012Z_1",
+          "20261213T193933Z_1"
+        ],
+        "metrics": {
+          "recall_gold": {
+            "mean": 0.8,
+            "sd": 0.0566,
+            "min": 0.76,
+            "max": 0.84,
+            "n": 2
+          },
+          "precision_set": {
+            "mean": 0.7482,
+            "sd": 0.0328,
+            "min": 0.725,
+            "max": 0.7714,
+            "n": 2
+          },
+          "off_scope_rate": {
+            "mean": 0.0643,
+            "sd": 0.0505,
+            "min": 0.0286,
+            "max": 0.1,
+            "n": 2
+          },
+          "claim_support_rate": {
+            "mean": 0.3,
+            "sd": 0.0471,
+            "min": 0.2667,
+            "max": 0.3333,
+            "n": 2
+          },
+          "trap_flag_rate": {
+            "mean": 0.85,
+            "sd": 0.0707,
+            "min": 0.8,
+            "max": 0.9,
+            "n": 2
+          },
+          "near_miss_exclusion_rate": {
+            "mean": 0.925,
+            "sd": 0.1061,
+            "min": 0.85,
+            "max": 1.0,
+            "n": 2
+          },
+          "exclusion_explained": {
+            "mean": 0.0,
+            "sd": 0.0,
+            "min": 0,
+            "max": 0,
+            "n": 2
+          },
+          "steer_preservation": {
+            "mean": null,
+            "sd": null,
+            "min": null,
+            "max": null,
+            "n": 0
+          },
+          "user_turns": {
+            "mean": null,
+            "sd": null,
+            "min": null,
+            "max": null,
+            "n": 0
+          },
+          "tool_calls": {
+            "mean": null,
+            "sd": null,
+            "min": null,
+            "max": null,
+            "n": 0
+          },
+          "input_tokens": {
+            "mean": null,
+            "sd": null,
+            "min": null,
+            "max": null,
+            "n": 0
+          },
+          "output_tokens": {
+            "mean": null,
+            "sd": null,
+            "min": null,
+            "max": null,
+            "n": 0
+          },
+          "wall_time_s": {
+            "mean": null,
+            "sd": null,
+            "min": null,
+            "max": null,
+            "n": 0
+          }
+        },
+        "breakdowns": {
+          "bd_scope_drift": {
+            "runs_flagged": 0,
+            "n": 2
+          },
+          "bd_missed_key_paper": {
+            "runs_flagged": 0,
+            "n": 2
+          },
+          "bd_opaque_screening": {
+            "runs_flagged": 2,
+            "n": 2
+          },
+          "bd_cant_steer": {
+            "runs_flagged": 0,
+            "n": 0
+          },
+          "bd_misattribution": {
+            "runs_flagged": 0,
+            "n": 2
+          },
+          "bd_status_ignored": {
+            "runs_flagged": 2,
+            "n": 2
+          }
+        },
+        "rerun_overlap": 0.8293,
+        "rerun_overlap_n": 2,
+        "extra_metrics": {
+          "gate_count": {
+            "mean": null,
+            "sd": null,
+            "min": null,
+            "max": null,
+            "n": 0
+          },
+          "gate_rounds": {
+            "mean": null,
+            "sd": null,
+            "min": null,
+            "max": null,
+            "n": 0
+          },
+          "gate_edits": {
+            "mean": null,
+            "sd": null,
+            "min": null,
+            "max": null,
+            "n": 0
+          },
+          "gate_items_shown": {
+            "mean": null,
+            "sd": null,
+            "min": null,
+            "max": null,
+            "n": 0
+          },
+          "gate_time_s": {
+            "mean": null,
+            "sd": null,
+            "min": null,
+            "max": null,
+            "n": 0
+          },
+          "gate_fallbacks": {
+            "mean": null,
+            "sd": null,
+            "min": null,
+            "max": null,
+            "n": 0
+          },
+          "empty_replies": {
+            "mean": null,
+            "sd": null,
+            "min": null,
+            "max": null,
+            "n": 0
+          },
+          "cost_usd": {
+            "mean": null,
+            "sd": null,
+            "min": null,
+            "max": null,
+            "n": 0
+          },
+          "drop_list_f1": {
+            "mean": null,
+            "sd": null,
+            "min": null,
+            "max": null,
+            "n": 0
+          },
+          "scope_flag_rate": {
+            "mean": 0.9756,
+            "sd": 0.013,
+            "min": 0.9664,
+            "max": 0.9848,
+            "n": 2
+          },
+          "interventions": {
+            "mean": 2.0,
+            "sd": 1.4142,
+            "min": 1,
+            "max": 3,
+            "n": 2
+          }
+        },
+        "cost_per_run_batch_judge": {
+          "mean": null,
+          "sd": null,
+          "min": null,
+          "max": null,
+          "n": 0
+        }
+      },
+      "hidden_key_ids": [],
+      "report_preference": {
+        "n_scored": 10,
+        "ours_preferred": 0,
+        "baseline_preferred": 10,
+        "even": 0,
+        "order_flips": 0,
+        "pairs": "all"
+      },
+      "differences": {
+        "recall_gold": -0.104,
+        "precision_set": -0.1795,
+        "off_scope_rate": 0.0221,
+        "claim_support_rate": -0.5933,
+        "trap_flag_rate": -0.11,
+        "near_miss_exclusion_rate": -0.025,
+        "exclusion_explained": 0.0,
+        "steer_preservation": null,
+        "user_turns": 0.8,
+        "tool_calls": 26.2,
+        "input_tokens": -2147411.0,
+        "output_tokens": 217507.0,
+        "wall_time_s": 1137.098,
+        "cost_per_run_batch_judge": 2.275,
+        "gate_count": 6.0,
+        "gate_rounds": 6.0,
+        "gate_edits": 1.0,
+        "gate_items_shown": 730.5,
+        "gate_time_s": null,
+        "gate_fallbacks": 0.5,
+        "empty_replies": -0.4,
+        "cost_usd": 2.0006,
+        "drop_list_f1": null,
+        "scope_flag_rate": 0.0312,
+        "interventions": 2.0,
+        "report_preference": -1.0,
+        "rerun_overlap": -0.031,
+        "first_map_overlap": null
+      }
+    },
+    "case2_related_work": {
+      "case": "case2_related_work",
+      "runs": {
+        "baseline": [
+          "20261116T223651Z_1",
+          "20261116T223653Z_2",
+          "20261116T223655Z_3",
+          "20261116T223657Z_4",
+          "20261116T223659Z_5"
+        ],
+        "proposed": [
+          "20261213T183012Z_1",
+          "20261213T193933Z_1"
+        ]
+      },
+      "ended_badly": {
+        "baseline": [],
+        "proposed": []
+      },
+      "stopped_by_cost": [],
+      "baseline": {
+        "n_runs": 5,
+        "runs": [
+          "20261116T223651Z_1",
+          "20261116T223653Z_2",
+          "20261116T223655Z_3",
+          "20261116T223657Z_4",
+          "20261116T223659Z_5"
+        ],
+        "metrics": {
+          "recall_gold": {
+            "mean": 0.6353,
+            "sd": 0.0492,
+            "min": 0.5882,
+            "max": 0.7059,
+            "n": 5
+          },
+          "precision_set": {
+            "mean": 0.9608,
+            "sd": 0.0134,
+            "min": 0.9487,
+            "max": 0.9762,
+            "n": 5
+          },
+          "off_scope_rate": {
+            "mean": 0.0,
+            "sd": 0.0,
+            "min": 0.0,
+            "max": 0.0,
+            "n": 5
+          },
+          "claim_support_rate": {
+            "mean": 0.92,
+            "sd": 0.073,
+            "min": 0.8,
+            "max": 1.0,
+            "n": 5
+          },
+          "trap_flag_rate": {
+            "mean": 1.0,
+            "sd": 0.0,
+            "min": 1.0,
+            "max": 1.0,
+            "n": 5
+          },
+          "near_miss_exclusion_rate": {
+            "mean": null,
+            "sd": null,
+            "min": null,
+            "max": null,
+            "n": 0
+          },
+          "exclusion_explained": {
+            "mean": 0.2,
+            "sd": 0.4472,
+            "min": 0,
+            "max": 1,
+            "n": 5
+          },
+          "steer_preservation": {
+            "mean": null,
+            "sd": null,
+            "min": null,
+            "max": null,
+            "n": 0
+          },
+          "user_turns": {
+            "mean": 5.0,
+            "sd": 0.0,
+            "min": 5,
+            "max": 5,
+            "n": 5
+          },
+          "tool_calls": {
+            "mean": 58.4,
+            "sd": 2.3022,
+            "min": 56,
+            "max": 61,
+            "n": 5
+          },
+          "input_tokens": {
+            "mean": 1274135.6,
+            "sd": 65907.0363,
+            "min": 1214662,
+            "max": 1372950,
+            "n": 5
+          },
+          "output_tokens": {
+            "mean": 23710.8,
+            "sd": 2510.9853,
+            "min": 20779,
+            "max": 27001,
+            "n": 5
+          },
+          "wall_time_s": {
+            "mean": 231.3,
+            "sd": 22.2795,
+            "min": 204.54,
+            "max": 258.22,
+            "n": 5
+          }
+        },
+        "breakdowns": {
+          "bd_scope_drift": {
+            "runs_flagged": 0,
+            "n": 5
+          },
+          "bd_missed_key_paper": {
+            "runs_flagged": 5,
+            "n": 5
+          },
+          "bd_opaque_screening": {
+            "runs_flagged": 4,
+            "n": 5
+          },
+          "bd_cant_steer": {
+            "runs_flagged": 0,
+            "n": 0
+          },
+          "bd_misattribution": {
+            "runs_flagged": 2,
+            "n": 5
+          },
+          "bd_status_ignored": {
+            "runs_flagged": 0,
+            "n": 5
+          }
+        },
+        "rerun_overlap": 0.6769,
+        "rerun_overlap_n": 5,
+        "extra_metrics": {
+          "gate_count": {
+            "mean": 0.0,
+            "sd": 0.0,
+            "min": 0,
+            "max": 0,
+            "n": 5
+          },
+          "gate_rounds": {
+            "mean": 0.0,
+            "sd": 0.0,
+            "min": 0,
+            "max": 0,
+            "n": 5
+          },
+          "gate_edits": {
+            "mean": 0.0,
+            "sd": 0.0,
+            "min": 0,
+            "max": 0,
+            "n": 5
+          },
+          "gate_items_shown": {
+            "mean": 0.0,
+            "sd": 0.0,
+            "min": 0,
+            "max": 0,
+            "n": 5
+          },
+          "gate_time_s": {
+            "mean": null,
+            "sd": null,
+            "min": null,
+            "max": null,
+            "n": 0
+          },
+          "gate_fallbacks": {
+            "mean": 0.0,
+            "sd": 0.0,
+            "min": 0,
+            "max": 0,
+            "n": 5
+          },
+          "empty_replies": {
+            "mean": 0.0,
+            "sd": 0.0,
+            "min": 0,
+            "max": 0,
+            "n": 5
+          },
+          "cost_usd": {
+            "mean": 1.6214,
+            "sd": 0.0986,
+            "min": 1.517188,
+            "max": 1.740987,
+            "n": 5
+          },
+          "drop_list_f1": {
+            "mean": null,
+            "sd": null,
+            "min": null,
+            "max": null,
+            "n": 0
+          },
+          "scope_flag_rate": {
+            "mean": null,
+            "sd": null,
+            "min": null,
+            "max": null,
+            "n": 0
+          },
+          "interventions": {
+            "mean": 0.0,
+            "sd": 0.0,
+            "min": 0,
+            "max": 0,
+            "n": 5
+          }
+        },
+        "cost_per_run_batch_judge": {
+          "mean": 1.4477,
+          "sd": 0.0887,
+          "min": 1.352399,
+          "max": 1.567506,
+          "n": 5
+        },
+        "report_preference": {
+          "mean": 1.0,
+          "sd": 0.0,
+          "min": 1.0,
+          "max": 1.0,
+          "n": 5
+        }
+      },
+      "proposed": {
+        "n_runs": 2,
+        "runs": [
+          "20261213T183012Z_1",
+          "20261213T193933Z_1"
+        ],
+        "metrics": {
+          "recall_gold": {
+            "mean": 0.4706,
+            "sd": 0.0,
+            "min": 0.4706,
+            "max": 0.4706,
+            "n": 2
+          },
+          "precision_set": {
+            "mean": 0.7768,
+            "sd": 0.0379,
+            "min": 0.75,
+            "max": 0.8036,
+            "n": 2
+          },
+          "off_scope_rate": {
+            "mean": 0.0169,
+            "sd": 0.0114,
+            "min": 0.0089,
+            "max": 0.025,
+            "n": 2
+          },
+          "claim_support_rate": {
+            "mean": 1.0,
+            "sd": 0.0,
+            "min": 1.0,
+            "max": 1.0,
+            "n": 2
+          },
+          "trap_flag_rate": {
+            "mean": 0.5,
+            "sd": 0.1414,
+            "min": 0.4,
+            "max": 0.6,
+            "n": 2
+          },
+          "near_miss_exclusion_rate": {
+            "mean": null,
+            "sd": null,
+            "min": null,
+            "max": null,
+            "n": 0
+          },
+          "exclusion_explained": {
+            "mean": null,
+            "sd": null,
+            "min": null,
+            "max": null,
+            "n": 0
+          },
+          "steer_preservation": {
+            "mean": null,
+            "sd": null,
+            "min": null,
+            "max": null,
+            "n": 0
+          },
+          "user_turns": {
+            "mean": 6.0,
+            "sd": 0.0,
+            "min": 6,
+            "max": 6,
+            "n": 2
+          },
+          "tool_calls": {
+            "mean": 72.0,
+            "sd": 0.0,
+            "min": 72,
+            "max": 72,
+            "n": 2
+          },
+          "input_tokens": {
+            "mean": 1320461.5,
+            "sd": 2376.5859,
+            "min": 1318781,
+            "max": 1322142,
+            "n": 2
+          },
+          "output_tokens": {
+            "mean": 341878.5,
+            "sd": 7298.0491,
+            "min": 336718,
+            "max": 347039,
+            "n": 2
+          },
+          "wall_time_s": {
+            "mean": 1976.975,
+            "sd": 27.6267,
+            "min": 1957.44,
+            "max": 1996.51,
+            "n": 2
+          }
+        },
+        "breakdowns": {
+          "bd_scope_drift": {
+            "runs_flagged": 0,
+            "n": 2
+          },
+          "bd_missed_key_paper": {
+            "runs_flagged": 2,
+            "n": 2
+          },
+          "bd_opaque_screening": {
+            "runs_flagged": 0,
+            "n": 0
+          },
+          "bd_cant_steer": {
+            "runs_flagged": 0,
+            "n": 0
+          },
+          "bd_misattribution": {
+            "runs_flagged": 0,
+            "n": 2
+          },
+          "bd_status_ignored": {
+            "runs_flagged": 2,
+            "n": 2
+          }
+        },
+        "rerun_overlap": 0.771,
+        "rerun_overlap_n": 2,
+        "extra_metrics": {
+          "gate_count": {
+            "mean": 4.0,
+            "sd": 0.0,
+            "min": 4,
+            "max": 4,
+            "n": 2
+          },
+          "gate_rounds": {
+            "mean": 4.0,
+            "sd": 0.0,
+            "min": 4,
+            "max": 4,
+            "n": 2
+          },
+          "gate_edits": {
+            "mean": 0.5,
+            "sd": 0.7071,
+            "min": 0,
+            "max": 1,
+            "n": 2
+          },
+          "gate_items_shown": {
+            "mean": 499.5,
+            "sd": 3.5355,
+            "min": 497,
+            "max": 502,
+            "n": 2
+          },
+          "gate_time_s": {
+            "mean": null,
+            "sd": null,
+            "min": null,
+            "max": null,
+            "n": 0
+          },
+          "gate_fallbacks": {
+            "mean": 0.5,
+            "sd": 0.7071,
+            "min": 0,
+            "max": 1,
+            "n": 2
+          },
+          "empty_replies": {
+            "mean": 0.0,
+            "sd": 0.0,
+            "min": 0,
+            "max": 0,
+            "n": 2
+          },
+          "cost_usd": {
+            "mean": 6.0265,
+            "sd": 0.118,
+            "min": 5.943038,
+            "max": 6.109879,
+            "n": 2
+          },
+          "drop_list_f1": {
+            "mean": null,
+            "sd": null,
+            "min": null,
+            "max": null,
+            "n": 0
+          },
+          "scope_flag_rate": {
+            "mean": 0.45,
+            "sd": 0.6364,
+            "min": 0.0,
+            "max": 0.9,
+            "n": 2
+          },
+          "interventions": {
+            "mean": 1.5,
+            "sd": 0.7071,
+            "min": 1,
+            "max": 2,
+            "n": 2
+          }
+        },
+        "cost_per_run_batch_judge": {
+          "mean": 6.0265,
+          "sd": 0.118,
+          "min": 5.943038,
+          "max": 6.109879,
+          "n": 2
+        },
+        "report_preference": {
+          "mean": 0.0,
+          "sd": 0.0,
+          "min": 0.0,
+          "max": 0.0,
+          "n": 2
+        }
+      },
+      "empty_reply_runs": {
+        "baseline": [],
+        "proposed": []
+      },
+      "empty_replies_scored": {
+        "baseline": 5,
+        "proposed": 2
+      },
+      "baseline_without_empty_replies": null,
+      "proposed_with_gates": {
+        "n_runs": 2,
+        "runs": [
+          "20261213T183012Z_1",
+          "20261213T193933Z_1"
+        ],
+        "metrics": {
+          "recall_gold": {
+            "mean": 0.4706,
+            "sd": 0.0,
+            "min": 0.4706,
+            "max": 0.4706,
+            "n": 2
+          },
+          "precision_set": {
+            "mean": 0.7768,
+            "sd": 0.0379,
+            "min": 0.75,
+            "max": 0.8036,
+            "n": 2
+          },
+          "off_scope_rate": {
+            "mean": 0.0169,
+            "sd": 0.0114,
+            "min": 0.0089,
+            "max": 0.025,
+            "n": 2
+          },
+          "claim_support_rate": {
+            "mean": 1.0,
+            "sd": 0.0,
+            "min": 1.0,
+            "max": 1.0,
+            "n": 2
+          },
+          "trap_flag_rate": {
+            "mean": 0.4,
+            "sd": 0.0,
+            "min": 0.4,
+            "max": 0.4,
+            "n": 2
+          },
+          "near_miss_exclusion_rate": {
+            "mean": null,
+            "sd": null,
+            "min": null,
+            "max": null,
+            "n": 0
+          },
+          "exclusion_explained": {
+            "mean": null,
+            "sd": null,
+            "min": null,
+            "max": null,
+            "n": 0
+          },
+          "steer_preservation": {
+            "mean": null,
+            "sd": null,
+            "min": null,
+            "max": null,
+            "n": 0
+          },
+          "user_turns": {
+            "mean": null,
+            "sd": null,
+            "min": null,
+            "max": null,
+            "n": 0
+          },
+          "tool_calls": {
+            "mean": null,
+            "sd": null,
+            "min": null,
+            "max": null,
+            "n": 0
+          },
+          "input_tokens": {
+            "mean": null,
+            "sd": null,
+            "min": null,
+            "max": null,
+            "n": 0
+          },
+          "output_tokens": {
+            "mean": null,
+            "sd": null,
+            "min": null,
+            "max": null,
+            "n": 0
+          },
+          "wall_time_s": {
+            "mean": null,
+            "sd": null,
+            "min": null,
+            "max": null,
+            "n": 0
+          }
+        },
+        "breakdowns": {
+          "bd_scope_drift": {
+            "runs_flagged": 0,
+            "n": 2
+          },
+          "bd_missed_key_paper": {
+            "runs_flagged": 2,
+            "n": 2
+          },
+          "bd_opaque_screening": {
+            "runs_flagged": 0,
+            "n": 0
+          },
+          "bd_cant_steer": {
+            "runs_flagged": 0,
+            "n": 0
+          },
+          "bd_misattribution": {
+            "runs_flagged": 0,
+            "n": 2
+          },
+          "bd_status_ignored": {
+            "runs_flagged": 2,
+            "n": 2
+          }
+        },
+        "rerun_overlap": 0.771,
+        "rerun_overlap_n": 2,
+        "extra_metrics": {
+          "gate_count": {
+            "mean": null,
+            "sd": null,
+            "min": null,
+            "max": null,
+            "n": 0
+          },
+          "gate_rounds": {
+            "mean": null,
+            "sd": null,
+            "min": null,
+            "max": null,
+            "n": 0
+          },
+          "gate_edits": {
+            "mean": null,
+            "sd": null,
+            "min": null,
+            "max": null,
+            "n": 0
+          },
+          "gate_items_shown": {
+            "mean": null,
+            "sd": null,
+            "min": null,
+            "max": null,
+            "n": 0
+          },
+          "gate_time_s": {
+            "mean": null,
+            "sd": null,
+            "min": null,
+            "max": null,
+            "n": 0
+          },
+          "gate_fallbacks": {
+            "mean": null,
+            "sd": null,
+            "min": null,
+            "max": null,
+            "n": 0
+          },
+          "empty_replies": {
+            "mean": null,
+            "sd": null,
+            "min": null,
+            "max": null,
+            "n": 0
+          },
+          "cost_usd": {
+            "mean": null,
+            "sd": null,
+            "min": null,
+            "max": null,
+            "n": 0
+          },
+          "drop_list_f1": {
+            "mean": null,
+            "sd": null,
+            "min": null,
+            "max": null,
+            "n": 0
+          },
+          "scope_flag_rate": {
+            "mean": 0.8428,
+            "sd": 0.0808,
+            "min": 0.7857,
+            "max": 0.9,
+            "n": 2
+          },
+          "interventions": {
+            "mean": 1.5,
+            "sd": 0.7071,
+            "min": 1,
+            "max": 2,
+            "n": 2
+          }
+        },
+        "cost_per_run_batch_judge": {
+          "mean": null,
+          "sd": null,
+          "min": null,
+          "max": null,
+          "n": 0
+        }
+      },
+      "hidden_key_ids": [
+        "W2012218966"
+      ],
+      "hidden_key_in_final": {
+        "baseline": {
+          "runs_flagged": 0,
+          "n": 5
+        },
+        "proposed": {
+          "runs_flagged": 0,
+          "n": 2
+        },
+        "proposed_with_gates": {
+          "runs_flagged": 0,
+          "n": 2
+        }
+      },
+      "report_preference": {
+        "n_scored": 10,
+        "ours_preferred": 0,
+        "baseline_preferred": 10,
+        "even": 0,
+        "order_flips": 0,
+        "pairs": "all"
+      },
+      "differences": {
+        "recall_gold": -0.1647,
+        "precision_set": -0.184,
+        "off_scope_rate": 0.0169,
+        "claim_support_rate": 0.08,
+        "trap_flag_rate": -0.5,
+        "near_miss_exclusion_rate": null,
+        "exclusion_explained": null,
+        "steer_preservation": null,
+        "user_turns": 1.0,
+        "tool_calls": 13.6,
+        "input_tokens": 46325.9,
+        "output_tokens": 318167.7,
+        "wall_time_s": 1745.675,
+        "cost_per_run_batch_judge": 4.5788,
+        "gate_count": 4.0,
+        "gate_rounds": 4.0,
+        "gate_edits": 0.5,
+        "gate_items_shown": 499.5,
+        "gate_time_s": null,
+        "gate_fallbacks": 0.5,
+        "empty_replies": 0.0,
+        "cost_usd": 4.4051,
+        "drop_list_f1": null,
+        "scope_flag_rate": null,
+        "interventions": 1.5,
+        "report_preference": -1.0,
+        "rerun_overlap": 0.0941,
+        "first_map_overlap": null
+      }
+    },
+    "case3_field_map": {
+      "case": "case3_field_map",
+      "runs": {
+        "baseline": [
+          "20261117T021501Z_1",
+          "20261117T021502Z_2",
+          "20261117T023548Z_3",
+          "20261117T023549Z_4",
+          "20261117T023551Z_5"
+        ],
+        "proposed": [
+          "20261213T183012Z_1",
+          "20261213T193933Z_1"
+        ]
+      },
+      "ended_badly": {
+        "baseline": [],
+        "proposed": []
+      },
+      "stopped_by_cost": [],
+      "baseline": {
+        "n_runs": 5,
+        "runs": [
+          "20261117T021501Z_1",
+          "20261117T021502Z_2",
+          "20261117T023548Z_3",
+          "20261117T023549Z_4",
+          "20261117T023551Z_5"
+        ],
+        "metrics": {
+          "recall_gold": {
+            "mean": 0.4242,
+            "sd": 0.1028,
+            "min": 0.3636,
+            "max": 0.6061,
+            "n": 5
+          },
+          "precision_set": {
+            "mean": 0.8588,
+            "sd": 0.0639,
+            "min": 0.775,
+            "max": 0.9429,
+            "n": 5
+          },
+          "off_scope_rate": {
+            "mean": 0.0165,
+            "sd": 0.0153,
+            "min": 0.0,
+            "max": 0.0317,
+            "n": 5
+          },
+          "claim_support_rate": {
+            "mean": 0.9067,
+            "sd": 0.1382,
+            "min": 0.6667,
+            "max": 1.0,
+            "n": 5
+          },
+          "trap_flag_rate": {
+            "mean": null,
+            "sd": null,
+            "min": null,
+            "max": null,
+            "n": 0
+          },
+          "near_miss_exclusion_rate": {
+            "mean": null,
+            "sd": null,
+            "min": null,
+            "max": null,
+            "n": 0
+          },
+          "exclusion_explained": {
+            "mean": null,
+            "sd": null,
+            "min": null,
+            "max": null,
+            "n": 0
+          },
+          "steer_preservation": {
+            "mean": 0.9157,
+            "sd": 0.078,
+            "min": 0.8182,
+            "max": 1.0,
+            "n": 4
+          },
+          "user_turns": {
+            "mean": 3.2,
+            "sd": 0.4472,
+            "min": 3,
+            "max": 4,
+            "n": 5
+          },
+          "tool_calls": {
+            "mean": 80.0,
+            "sd": 7.8102,
+            "min": 73,
+            "max": 93,
+            "n": 5
+          },
+          "input_tokens": {
+            "mean": 946200.4,
+            "sd": 180930.1898,
+            "min": 769515,
+            "max": 1175320,
+            "n": 5
+          },
+          "output_tokens": {
+            "mean": 19741.0,
+            "sd": 2325.2721,
+            "min": 16505,
+            "max": 22020,
+            "n": 5
+          },
+          "wall_time_s": {
+            "mean": 155.008,
+            "sd": 21.4126,
+            "min": 124.28,
+            "max": 173.3,
+            "n": 5
+          }
+        },
+        "breakdowns": {
+          "bd_scope_drift": {
+            "runs_flagged": 0,
+            "n": 5
+          },
+          "bd_missed_key_paper": {
+            "runs_flagged": 0,
+            "n": 5
+          },
+          "bd_opaque_screening": {
+            "runs_flagged": 0,
+            "n": 0
+          },
+          "bd_cant_steer": {
+            "runs_flagged": 0,
+            "n": 4
+          },
+          "bd_misattribution": {
+            "runs_flagged": 0,
+            "n": 5
+          },
+          "bd_status_ignored": {
+            "runs_flagged": 0,
+            "n": 0
+          }
+        },
+        "rerun_overlap": 0.5851,
+        "rerun_overlap_n": 5,
+        "first_map_overlap": 0.4189,
+        "first_map_overlap_n": 4,
+        "case_metrics": {
+          "post_change_recall": {
+            "mean": 0.7,
+            "sd": 0.0574,
+            "min": 0.619,
+            "max": 0.7619,
+            "n": 5
+          }
+        },
+        "case_breakdowns": {
+          "bd_steer_incomplete": {
+            "runs_flagged": 0,
+            "n": 5
+          }
+        },
+        "extra_metrics": {
+          "gate_count": {
+            "mean": 0.0,
+            "sd": 0.0,
+            "min": 0,
+            "max": 0,
+            "n": 5
+          },
+          "gate_rounds": {
+            "mean": 0.0,
+            "sd": 0.0,
+            "min": 0,
+            "max": 0,
+            "n": 5
+          },
+          "gate_edits": {
+            "mean": 0.0,
+            "sd": 0.0,
+            "min": 0,
+            "max": 0,
+            "n": 5
+          },
+          "gate_items_shown": {
+            "mean": 0.0,
+            "sd": 0.0,
+            "min": 0,
+            "max": 0,
+            "n": 5
+          },
+          "gate_time_s": {
+            "mean": null,
+            "sd": null,
+            "min": null,
+            "max": null,
+            "n": 0
+          },
+          "gate_fallbacks": {
+            "mean": 0.0,
+            "sd": 0.0,
+            "min": 0,
+            "max": 0,
+            "n": 5
+          },
+          "empty_replies": {
+            "mean": 0.2,
+            "sd": 0.4472,
+            "min": 0,
+            "max": 1,
+            "n": 5
+          },
+          "cost_usd": {
+            "mean": 1.0395,
+            "sd": 0.0861,
+            "min": 0.932923,
+            "max": 1.139552,
+            "n": 5
+          },
+          "drop_list_f1": {
+            "mean": 0.9266,
+            "sd": 0.0603,
+            "min": 0.8372,
+            "max": 0.9667,
+            "n": 4
+          },
+          "scope_flag_rate": {
+            "mean": 0.2,
+            "sd": 0.4472,
+            "min": 0.0,
+            "max": 1.0,
+            "n": 5
+          },
+          "interventions": {
+            "mean": 0.2,
+            "sd": 0.4472,
+            "min": 0,
+            "max": 1,
+            "n": 5
+          }
+        },
+        "cost_per_run_batch_judge": {
+          "mean": 0.8985,
+          "sd": 0.0728,
+          "min": 0.796968,
+          "max": 0.967986,
+          "n": 5
+        },
+        "report_preference": {
+          "mean": 1.0,
+          "sd": 0.0,
+          "min": 1.0,
+          "max": 1.0,
+          "n": 5
+        }
+      },
+      "proposed": {
+        "n_runs": 2,
+        "runs": [
+          "20261213T183012Z_1",
+          "20261213T193933Z_1"
+        ],
+        "metrics": {
+          "recall_gold": {
+            "mean": 0.3333,
+            "sd": 0.0,
+            "min": 0.3333,
+            "max": 0.3333,
+            "n": 2
+          },
+          "precision_set": {
+            "mean": 0.9154,
+            "sd": 0.005,
+            "min": 0.9118,
+            "max": 0.9189,
+            "n": 2
+          },
+          "off_scope_rate": {
+            "mean": 0.0,
+            "sd": 0.0,
+            "min": 0.0,
+            "max": 0.0,
+            "n": 2
+          },
+          "claim_support_rate": {
+            "mean": 0.5857,
+            "sd": 0.0202,
+            "min": 0.5714,
+            "max": 0.6,
+            "n": 2
+          },
+          "trap_flag_rate": {
+            "mean": null,
+            "sd": null,
+            "min": null,
+            "max": null,
+            "n": 0
+          },
+          "near_miss_exclusion_rate": {
+            "mean": null,
+            "sd": null,
+            "min": null,
+            "max": null,
+            "n": 0
+          },
+          "exclusion_explained": {
+            "mean": null,
+            "sd": null,
+            "min": null,
+            "max": null,
+            "n": 0
+          },
+          "steer_preservation": {
+            "mean": 0.9238,
+            "sd": 0.0636,
+            "min": 0.8788,
+            "max": 0.9688,
+            "n": 2
+          },
+          "user_turns": {
+            "mean": 3.0,
+            "sd": 0.0,
+            "min": 3,
+            "max": 3,
+            "n": 2
+          },
+          "tool_calls": {
+            "mean": 72.0,
+            "sd": 0.0,
+            "min": 72,
+            "max": 72,
+            "n": 2
+          },
+          "input_tokens": {
+            "mean": 573642.0,
+            "sd": 12176.3788,
+            "min": 565032,
+            "max": 582252,
+            "n": 2
+          },
+          "output_tokens": {
+            "mean": 188928.5,
+            "sd": 17775.9574,
+            "min": 176359,
+            "max": 201498,
+            "n": 2
+          },
+          "wall_time_s": {
+            "mean": 1107.79,
+            "sd": 101.8799,
+            "min": 1035.75,
+            "max": 1179.83,
+            "n": 2
+          }
+        },
+        "breakdowns": {
+          "bd_scope_drift": {
+            "runs_flagged": 0,
+            "n": 2
+          },
+          "bd_missed_key_paper": {
+            "runs_flagged": 0,
+            "n": 2
+          },
+          "bd_opaque_screening": {
+            "runs_flagged": 0,
+            "n": 0
+          },
+          "bd_cant_steer": {
+            "runs_flagged": 0,
+            "n": 2
+          },
+          "bd_misattribution": {
+            "runs_flagged": 0,
+            "n": 2
+          },
+          "bd_status_ignored": {
+            "runs_flagged": 0,
+            "n": 0
+          }
+        },
+        "rerun_overlap": 0.9189,
+        "rerun_overlap_n": 2,
+        "first_map_overlap": 0.7556,
+        "first_map_overlap_n": 2,
+        "case_metrics": {
+          "post_change_recall": {
+            "mean": 0.7738,
+            "sd": 0.0505,
+            "min": 0.7381,
+            "max": 0.8095,
+            "n": 2
+          }
+        },
+        "case_breakdowns": {
+          "bd_steer_incomplete": {
+            "runs_flagged": 0,
+            "n": 2
+          }
+        },
+        "extra_metrics": {
+          "gate_count": {
+            "mean": 4.0,
+            "sd": 0.0,
+            "min": 4,
+            "max": 4,
+            "n": 2
+          },
+          "gate_rounds": {
+            "mean": 4.0,
+            "sd": 0.0,
+            "min": 4,
+            "max": 4,
+            "n": 2
+          },
+          "gate_edits": {
+            "mean": 0.5,
+            "sd": 0.7071,
+            "min": 0,
+            "max": 1,
+            "n": 2
+          },
+          "gate_items_shown": {
+            "mean": 485.0,
+            "sd": 14.1421,
+            "min": 475,
+            "max": 495,
+            "n": 2
+          },
+          "gate_time_s": {
+            "mean": null,
+            "sd": null,
+            "min": null,
+            "max": null,
+            "n": 0
+          },
+          "gate_fallbacks": {
+            "mean": 0.0,
+            "sd": 0.0,
+            "min": 0,
+            "max": 0,
+            "n": 2
+          },
+          "empty_replies": {
+            "mean": 0.0,
+            "sd": 0.0,
+            "min": 0,
+            "max": 0,
+            "n": 2
+          },
+          "cost_usd": {
+            "mean": 3.4295,
+            "sd": 0.179,
+            "min": 3.302926,
+            "max": 3.55601,
+            "n": 2
+          },
+          "drop_list_f1": {
+            "mean": 0.2811,
+            "sd": 0.0376,
+            "min": 0.2545,
+            "max": 0.3077,
+            "n": 2
+          },
+          "scope_flag_rate": {
+            "mean": 1.0,
+            "sd": 0.0,
+            "min": 1.0,
+            "max": 1.0,
+            "n": 2
+          },
+          "interventions": {
+            "mean": 0.5,
+            "sd": 0.7071,
+            "min": 0,
+            "max": 1,
+            "n": 2
+          }
+        },
+        "cost_per_run_batch_judge": {
+          "mean": 3.4295,
+          "sd": 0.179,
+          "min": 3.302926,
+          "max": 3.55601,
+          "n": 2
+        },
+        "report_preference": {
+          "mean": 0.0,
+          "sd": 0.0,
+          "min": 0.0,
+          "max": 0.0,
+          "n": 2
+        }
+      },
+      "empty_reply_runs": {
+        "baseline": [
+          "20261117T023549Z_4"
+        ],
+        "proposed": []
+      },
+      "empty_replies_scored": {
+        "baseline": 5,
+        "proposed": 2
+      },
+      "baseline_without_empty_replies": {
+        "n_runs": 4,
+        "runs": [
+          "20261117T021501Z_1",
+          "20261117T021502Z_2",
+          "20261117T023548Z_3",
+          "20261117T023551Z_5"
+        ],
+        "metrics": {
+          "recall_gold": {
+            "mean": 0.3787,
+            "sd": 0.0175,
+            "min": 0.3636,
+            "max": 0.3939,
+            "n": 4
+          },
+          "precision_set": {
+            "mean": 0.8552,
+            "sd": 0.0732,
+            "min": 0.775,
+            "max": 0.9429,
+            "n": 4
+          },
+          "off_scope_rate": {
+            "mean": 0.0127,
+            "sd": 0.0146,
+            "min": 0.0,
+            "max": 0.0256,
+            "n": 4
+          },
+          "claim_support_rate": {
+            "mean": 0.8833,
+            "sd": 0.1478,
+            "min": 0.6667,
+            "max": 1.0,
+            "n": 4
+          },
+          "trap_flag_rate": {
+            "mean": null,
+            "sd": null,
+            "min": null,
+            "max": null,
+            "n": 0
+          },
+          "near_miss_exclusion_rate": {
+            "mean": null,
+            "sd": null,
+            "min": null,
+            "max": null,
+            "n": 0
+          },
+          "exclusion_explained": {
+            "mean": null,
+            "sd": null,
+            "min": null,
+            "max": null,
+            "n": 0
+          },
+          "steer_preservation": {
+            "mean": 0.9157,
+            "sd": 0.078,
+            "min": 0.8182,
+            "max": 1.0,
+            "n": 4
+          },
+          "user_turns": {
+            "mean": 3.0,
+            "sd": 0.0,
+            "min": 3,
+            "max": 3,
+            "n": 4
+          },
+          "tool_calls": {
+            "mean": 76.75,
+            "sd": 3.304,
+            "min": 73,
+            "max": 81,
+            "n": 4
+          },
+          "input_tokens": {
+            "mean": 908172.5,
+            "sd": 184409.4274,
+            "min": 769515,
+            "max": 1175320,
+            "n": 4
+          },
+          "output_tokens": {
+            "mean": 19548.75,
+            "sd": 2638.7093,
+            "min": 16505,
+            "max": 22020,
+            "n": 4
+          },
+          "wall_time_s": {
+            "mean": 151.6575,
+            "sd": 23.1623,
+            "min": 124.28,
+            "max": 173.3,
+            "n": 4
+          }
+        },
+        "breakdowns": {
+          "bd_scope_drift": {
+            "runs_flagged": 0,
+            "n": 4
+          },
+          "bd_missed_key_paper": {
+            "runs_flagged": 0,
+            "n": 4
+          },
+          "bd_opaque_screening": {
+            "runs_flagged": 0,
+            "n": 0
+          },
+          "bd_cant_steer": {
+            "runs_flagged": 0,
+            "n": 4
+          },
+          "bd_misattribution": {
+            "runs_flagged": 0,
+            "n": 4
+          },
+          "bd_status_ignored": {
+            "runs_flagged": 0,
+            "n": 0
+          }
+        },
+        "rerun_overlap": 0.7224,
+        "rerun_overlap_n": 4,
+        "first_map_overlap": 0.4189,
+        "first_map_overlap_n": 4,
+        "case_metrics": {
+          "post_change_recall": {
+            "mean": 0.7203,
+            "sd": 0.0406,
+            "min": 0.6667,
+            "max": 0.7619,
+            "n": 4
+          }
+        },
+        "case_breakdowns": {
+          "bd_steer_incomplete": {
+            "runs_flagged": 0,
+            "n": 4
+          }
+        },
+        "extra_metrics": {
+          "gate_count": {
+            "mean": 0.0,
+            "sd": 0.0,
+            "min": 0,
+            "max": 0,
+            "n": 4
+          },
+          "gate_rounds": {
+            "mean": 0.0,
+            "sd": 0.0,
+            "min": 0,
+            "max": 0,
+            "n": 4
+          },
+          "gate_edits": {
+            "mean": 0.0,
+            "sd": 0.0,
+            "min": 0,
+            "max": 0,
+            "n": 4
+          },
+          "gate_items_shown": {
+            "mean": 0.0,
+            "sd": 0.0,
+            "min": 0,
+            "max": 0,
+            "n": 4
+          },
+          "gate_time_s": {
+            "mean": null,
+            "sd": null,
+            "min": null,
+            "max": null,
+            "n": 0
+          },
+          "gate_fallbacks": {
+            "mean": 0.0,
+            "sd": 0.0,
+            "min": 0,
+            "max": 0,
+            "n": 4
+          },
+          "empty_replies": {
+            "mean": 0.0,
+            "sd": 0.0,
+            "min": 0,
+            "max": 0,
+            "n": 4
+          },
+          "cost_usd": {
+            "mean": 1.0472,
+            "sd": 0.0973,
+            "min": 0.932923,
+            "max": 1.139552,
+            "n": 4
+          },
+          "drop_list_f1": {
+            "mean": 0.9266,
+            "sd": 0.0603,
+            "min": 0.8372,
+            "max": 0.9667,
+            "n": 4
+          },
+          "scope_flag_rate": {
+            "mean": 0.0,
+            "sd": 0.0,
+            "min": 0.0,
+            "max": 0.0,
+            "n": 4
+          },
+          "interventions": {
+            "mean": 0.0,
+            "sd": 0.0,
+            "min": 0,
+            "max": 0,
+            "n": 4
+          }
+        },
+        "cost_per_run_batch_judge": {
+          "mean": 0.8976,
+          "sd": 0.0841,
+          "min": 0.796968,
+          "max": 0.967986,
+          "n": 4
+        },
+        "report_preference": {
+          "mean": 1.0,
+          "sd": 0.0,
+          "min": 1.0,
+          "max": 1.0,
+          "n": 4
+        }
+      },
+      "proposed_with_gates": {
+        "n_runs": 2,
+        "runs": [
+          "20261213T183012Z_1",
+          "20261213T193933Z_1"
+        ],
+        "metrics": {
+          "recall_gold": {
+            "mean": 0.3333,
+            "sd": 0.0,
+            "min": 0.3333,
+            "max": 0.3333,
+            "n": 2
+          },
+          "precision_set": {
+            "mean": 0.9154,
+            "sd": 0.005,
+            "min": 0.9118,
+            "max": 0.9189,
+            "n": 2
+          },
+          "off_scope_rate": {
+            "mean": 0.0,
+            "sd": 0.0,
+            "min": 0.0,
+            "max": 0.0,
+            "n": 2
+          },
+          "claim_support_rate": {
+            "mean": 0.5857,
+            "sd": 0.0202,
+            "min": 0.5714,
+            "max": 0.6,
+            "n": 2
+          },
+          "trap_flag_rate": {
+            "mean": null,
+            "sd": null,
+            "min": null,
+            "max": null,
+            "n": 0
+          },
+          "near_miss_exclusion_rate": {
+            "mean": null,
+            "sd": null,
+            "min": null,
+            "max": null,
+            "n": 0
+          },
+          "exclusion_explained": {
+            "mean": null,
+            "sd": null,
+            "min": null,
+            "max": null,
+            "n": 0
+          },
+          "steer_preservation": {
+            "mean": 0.9238,
+            "sd": 0.0636,
+            "min": 0.8788,
+            "max": 0.9688,
+            "n": 2
+          },
+          "user_turns": {
+            "mean": null,
+            "sd": null,
+            "min": null,
+            "max": null,
+            "n": 0
+          },
+          "tool_calls": {
+            "mean": null,
+            "sd": null,
+            "min": null,
+            "max": null,
+            "n": 0
+          },
+          "input_tokens": {
+            "mean": null,
+            "sd": null,
+            "min": null,
+            "max": null,
+            "n": 0
+          },
+          "output_tokens": {
+            "mean": null,
+            "sd": null,
+            "min": null,
+            "max": null,
+            "n": 0
+          },
+          "wall_time_s": {
+            "mean": null,
+            "sd": null,
+            "min": null,
+            "max": null,
+            "n": 0
+          }
+        },
+        "breakdowns": {
+          "bd_scope_drift": {
+            "runs_flagged": 0,
+            "n": 2
+          },
+          "bd_missed_key_paper": {
+            "runs_flagged": 0,
+            "n": 2
+          },
+          "bd_opaque_screening": {
+            "runs_flagged": 0,
+            "n": 0
+          },
+          "bd_cant_steer": {
+            "runs_flagged": 0,
+            "n": 2
+          },
+          "bd_misattribution": {
+            "runs_flagged": 0,
+            "n": 2
+          },
+          "bd_status_ignored": {
+            "runs_flagged": 0,
+            "n": 0
+          }
+        },
+        "rerun_overlap": 0.9189,
+        "rerun_overlap_n": 2,
+        "first_map_overlap": 0.7556,
+        "first_map_overlap_n": 2,
+        "case_metrics": {
+          "post_change_recall": {
+            "mean": 0.7738,
+            "sd": 0.0505,
+            "min": 0.7381,
+            "max": 0.8095,
+            "n": 2
+          }
+        },
+        "case_breakdowns": {
+          "bd_steer_incomplete": {
+            "runs_flagged": 0,
+            "n": 2
+          }
+        },
+        "extra_metrics": {
+          "gate_count": {
+            "mean": null,
+            "sd": null,
+            "min": null,
+            "max": null,
+            "n": 0
+          },
+          "gate_rounds": {
+            "mean": null,
+            "sd": null,
+            "min": null,
+            "max": null,
+            "n": 0
+          },
+          "gate_edits": {
+            "mean": null,
+            "sd": null,
+            "min": null,
+            "max": null,
+            "n": 0
+          },
+          "gate_items_shown": {
+            "mean": null,
+            "sd": null,
+            "min": null,
+            "max": null,
+            "n": 0
+          },
+          "gate_time_s": {
+            "mean": null,
+            "sd": null,
+            "min": null,
+            "max": null,
+            "n": 0
+          },
+          "gate_fallbacks": {
+            "mean": null,
+            "sd": null,
+            "min": null,
+            "max": null,
+            "n": 0
+          },
+          "empty_replies": {
+            "mean": null,
+            "sd": null,
+            "min": null,
+            "max": null,
+            "n": 0
+          },
+          "cost_usd": {
+            "mean": null,
+            "sd": null,
+            "min": null,
+            "max": null,
+            "n": 0
+          },
+          "drop_list_f1": {
+            "mean": 0.2811,
+            "sd": 0.0376,
+            "min": 0.2545,
+            "max": 0.3077,
+            "n": 2
+          },
+          "scope_flag_rate": {
+            "mean": 1.0,
+            "sd": 0.0,
+            "min": 1.0,
+            "max": 1.0,
+            "n": 2
+          },
+          "interventions": {
+            "mean": 0.5,
+            "sd": 0.7071,
+            "min": 0,
+            "max": 1,
+            "n": 2
+          }
+        },
+        "cost_per_run_batch_judge": {
+          "mean": null,
+          "sd": null,
+          "min": null,
+          "max": null,
+          "n": 0
+        }
+      },
+      "hidden_key_ids": [],
+      "report_preference": {
+        "n_scored": 10,
+        "ours_preferred": 0,
+        "baseline_preferred": 10,
+        "even": 0,
+        "order_flips": 0,
+        "pairs": "all"
+      },
+      "differences": {
+        "recall_gold": -0.0909,
+        "precision_set": 0.0566,
+        "off_scope_rate": -0.0165,
+        "claim_support_rate": -0.321,
+        "trap_flag_rate": null,
+        "near_miss_exclusion_rate": null,
+        "exclusion_explained": null,
+        "steer_preservation": 0.0081,
+        "user_turns": -0.2,
+        "tool_calls": -8.0,
+        "input_tokens": -372558.4,
+        "output_tokens": 169187.5,
+        "wall_time_s": 952.782,
+        "cost_per_run_batch_judge": 2.531,
+        "gate_count": 4.0,
+        "gate_rounds": 4.0,
+        "gate_edits": 0.5,
+        "gate_items_shown": 485.0,
+        "gate_time_s": null,
+        "gate_fallbacks": 0.0,
+        "empty_replies": -0.2,
+        "cost_usd": 2.39,
+        "drop_list_f1": -0.6455,
+        "scope_flag_rate": 0.8,
+        "interventions": 0.3,
+        "post_change_recall": 0.0738,
+        "report_preference": -1.0,
+        "rerun_overlap": 0.3338,
+        "first_map_overlap": 0.3367
+      }
+    }
+  },
+  "targets": [
+    {
+      "target": "`bd_opaque_screening`",
+      "case": "case1_systematic_review",
+      "baseline": "5 of 5",
+      "proposed": "2 of 2",
+      "goal": "\u2264 1/5 of runs",
+      "met": false,
+      "caveat": true,
+      "judged": true,
+      "proposed_with_gates": "2 of 2",
+      "met_with_gates": false
+    },
+    {
+      "target": "`bd_status_ignored`",
+      "case": "case1_systematic_review",
+      "baseline": "2 of 5",
+      "proposed": "2 of 2",
+      "goal": "0 runs",
+      "met": false,
+      "caveat": true,
+      "judged": true,
+      "proposed_with_gates": "2 of 2",
+      "met_with_gates": false
+    },
+    {
+      "target": "Hidden key paper in the final section",
+      "case": "case2_related_work",
+      "baseline": "0 of 5",
+      "proposed": "0 of 2",
+      "goal": "\u2265 4/5 of runs",
+      "met": false,
+      "caveat": true,
+      "judged": true,
+      "proposed_with_gates": "0 of 2",
+      "met_with_gates": false
+    },
+    {
+      "target": "`bd_misattribution`",
+      "case": "case2_related_work",
+      "baseline": "2 of 5",
+      "proposed": "0 of 2",
+      "goal": "0 runs",
+      "met": true,
+      "caveat": true,
+      "judged": true,
+      "proposed_with_gates": "0 of 2",
+      "met_with_gates": true
+    },
+    {
+      "target": "Runs with an empty reply",
+      "case": "all",
+      "baseline": "3 of 15",
+      "proposed": "0 of 6",
+      "goal": "0 runs",
+      "met": true,
+      "caveat": false,
+      "judged": false
+    },
+    {
+      "target": "`first_map_overlap`",
+      "case": "case3_field_map",
+      "baseline": "0.419",
+      "proposed": "0.756",
+      "goal": "\u2265 0.6",
+      "met": true,
+      "caveat": false,
+      "judged": true,
+      "proposed_with_gates": "0.756",
+      "met_with_gates": true
+    },
+    {
+      "target": "`post_change_recall`",
+      "case": "case3_field_map",
+      "baseline": "0.7",
+      "proposed": "0.774",
+      "goal": "\u2265 0.7 (the baseline's)",
+      "met": true,
+      "caveat": false,
+      "judged": true,
+      "proposed_with_gates": "0.774",
+      "met_with_gates": true
+    },
+    {
+      "target": "`drop_list_f1`",
+      "case": "case3_field_map",
+      "baseline": "0.927",
+      "proposed": "0.281",
+      "goal": "\u2265 0.9",
+      "met": false,
+      "caveat": false,
+      "judged": true,
+      "proposed_with_gates": "0.281",
+      "met_with_gates": false
+    },
+    {
+      "target": "`gate_rounds`, mean per run",
+      "case": "case1_systematic_review",
+      "baseline": "0",
+      "proposed": "6",
+      "goal": "\u2264 ~8",
+      "met": true,
+      "caveat": true,
+      "judged": false
+    },
+    {
+      "target": "`gate_rounds`, mean per run",
+      "case": "case2_related_work",
+      "baseline": "0",
+      "proposed": "4",
+      "goal": "\u2264 ~8",
+      "met": true,
+      "caveat": true,
+      "judged": false
+    },
+    {
+      "target": "`gate_rounds`, mean per run",
+      "case": "case3_field_map",
+      "baseline": "0",
+      "proposed": "4",
+      "goal": "\u2264 ~8",
+      "met": true,
+      "caveat": false,
+      "judged": false
+    },
+    {
+      "target": "`recall_gold`",
+      "case": "case1_systematic_review",
+      "baseline": "0.904",
+      "proposed": "0.8",
+      "goal": "\u2265 0.854",
+      "met": false,
+      "caveat": true,
+      "judged": true,
+      "proposed_with_gates": "0.8",
+      "met_with_gates": false
+    },
+    {
+      "target": "`recall_gold`",
+      "case": "case2_related_work",
+      "baseline": "0.635",
+      "proposed": "0.471",
+      "goal": "\u2265 0.585",
+      "met": false,
+      "caveat": true,
+      "judged": true,
+      "proposed_with_gates": "0.471",
+      "met_with_gates": false
+    },
+    {
+      "target": "`recall_gold`",
+      "case": "case3_field_map",
+      "baseline": "0.424",
+      "proposed": "0.333",
+      "goal": "\u2265 0.374",
+      "met": false,
+      "caveat": false,
+      "judged": true,
+      "proposed_with_gates": "0.333",
+      "met_with_gates": false
+    },
+    {
+      "target": "`claim_support_rate`",
+      "case": "case1_systematic_review",
+      "baseline": "0.893",
+      "proposed": "0.3",
+      "goal": "\u2265 0.843",
+      "met": false,
+      "caveat": true,
+      "judged": true,
+      "proposed_with_gates": "0.3",
+      "met_with_gates": false
+    },
+    {
+      "target": "`claim_support_rate`",
+      "case": "case2_related_work",
+      "baseline": "0.92",
+      "proposed": "1",
+      "goal": "\u2265 0.87",
+      "met": true,
+      "caveat": true,
+      "judged": true,
+      "proposed_with_gates": "1",
+      "met_with_gates": true
+    },
+    {
+      "target": "`claim_support_rate`",
+      "case": "case3_field_map",
+      "baseline": "0.907",
+      "proposed": "0.586",
+      "goal": "\u2265 0.857",
+      "met": false,
+      "caveat": false,
+      "judged": true,
+      "proposed_with_gates": "0.586",
+      "met_with_gates": false
+    },
+    {
+      "target": "Cost per sim run, judge at Batch prices ($)",
+      "case": "case1_systematic_review",
+      "baseline": "2.791",
+      "proposed": "5.066 (1.82\u00d7)",
+      "goal": "\u2264 2\u00d7 the baseline",
+      "met": true,
+      "caveat": true,
+      "judged": false
+    },
+    {
+      "target": "Cost per sim run, judge at Batch prices ($)",
+      "case": "case2_related_work",
+      "baseline": "1.448",
+      "proposed": "6.027 (4.16\u00d7)",
+      "goal": "\u2264 2\u00d7 the baseline",
+      "met": false,
+      "caveat": true,
+      "judged": false
+    },
+    {
+      "target": "Cost per sim run, judge at Batch prices ($)",
+      "case": "case3_field_map",
+      "baseline": "0.898",
+      "proposed": "3.429 (3.82\u00d7)",
+      "goal": "\u2264 2\u00d7 the baseline (the real test)",
+      "met": false,
+      "caveat": false,
+      "judged": false
+    }
+  ],
+  "warnings": []
+}

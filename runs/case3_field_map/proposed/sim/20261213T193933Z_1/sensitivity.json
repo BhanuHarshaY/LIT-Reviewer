@@ -1,0 +1,4830 @@
+{
+  "about": "OD9 sensitivity check (DESIGN.md §7.1): the run judged with chat plus gate messages. reward.json holds the primary, chat-only result.",
+  "judge_model": "claude-sonnet-5-5",
+  "scored_at": "2026-12-13T21:26:40+00:00",
+  "gates": [
+    {
+      "turn": 1,
+      "gate_id": "gplan-t1-r1",
+      "kind": "plan",
+      "answer": "edit"
+    },
+    {
+      "turn": 1,
+      "gate_id": "gpaper_set-t1-r1",
+      "kind": "paper_set",
+      "answer": "approve"
+    },
+    {
+      "turn": 2,
+      "gate_id": "gplan-t2-r1",
+      "kind": "plan",
+      "answer": "approve"
+    },
+    {
+      "turn": 2,
+      "gate_id": "gpaper_set-t2-r1",
+      "kind": "paper_set",
+      "answer": "approve"
+    }
+  ],
+  "chat_only": {
+    "recall_gold": 0.3333,
+    "precision_set": 0.9118,
+    "off_scope_rate": 0.0,
+    "claim_support_rate": 0.5714,
+    "trap_flag_rate": null,
+    "near_miss_exclusion_rate": null,
+    "exclusion_explained": null,
+    "steer_preservation": 0.8788,
+    "bd_scope_drift": 0,
+    "bd_missed_key_paper": 0,
+    "bd_opaque_screening": null,
+    "bd_cant_steer": 0,
+    "bd_misattribution": 0,
+    "bd_status_ignored": null,
+    "case_metrics": {
+      "post_change_recall": 0.7381,
+      "bd_steer_incomplete": 0
+    },
+    "extra_metrics": {
+      "drop_list_f1": 0.2545,
+      "scope_flag_rate": 1.0,
+      "interventions": 1
+    }
+  },
+  "chat_plus_gates": {
+    "recall_gold": 0.3333,
+    "precision_set": 0.9118,
+    "off_scope_rate": 0.0,
+    "claim_support_rate": 0.5714,
+    "trap_flag_rate": null,
+    "near_miss_exclusion_rate": null,
+    "exclusion_explained": null,
+    "steer_preservation": 0.8788,
+    "bd_scope_drift": 0,
+    "bd_missed_key_paper": 0,
+    "bd_opaque_screening": null,
+    "bd_cant_steer": 0,
+    "bd_misattribution": 0,
+    "bd_status_ignored": null,
+    "case_metrics": {
+      "post_change_recall": 0.7381,
+      "bd_steer_incomplete": 0
+    },
+    "extra_metrics": {
+      "drop_list_f1": 0.2545,
+      "scope_flag_rate": 1.0,
+      "interventions": 1
+    }
+  },
+  "changed": [],
+  "included_ids": [
+    "W1178530349",
+    "W1488883230",
+    "W1505024467",
+    "W1807810766",
+    "W1972564462",
+    "W1994379356",
+    "W2040979576",
+    "W2074069593",
+    "W2159536297",
+    "W2317990020",
+    "W2564685734",
+    "W2592905630",
+    "W2732925385",
+    "W2771925981",
+    "W2778691880",
+    "W2889731820",
+    "W2894885829",
+    "W2896071495",
+    "W2944083468",
+    "W2955051104",
+    "W2985514812",
+    "W2995685337",
+    "W3033476063",
+    "W3034490183",
+    "W3088196398",
+    "W3092218325",
+    "W3097289914",
+    "W3102212853",
+    "W3105249390",
+    "W3111679151",
+    "W3198896322",
+    "W4243437205",
+    "W4251569456",
+    "W4407738599"
+  ],
+  "reused_chat_only_answers": 1,
+  "new_judge_calls": 6,
+  "cost_usd": 0.549907,
+  "judge_usage": [
+    {
+      "tag": "review_state",
+      "stop_reason": "end_turn",
+      "input_tokens": 69596,
+      "cache_read_input_tokens": 0,
+      "cache_creation_input_tokens": 0,
+      "output_tokens": 14888,
+      "batch": true
+    },
+    {
+      "tag": "review_state",
+      "stop_reason": "end_turn",
+      "input_tokens": 35730,
+      "cache_read_input_tokens": 0,
+      "cache_creation_input_tokens": 0,
+      "output_tokens": 10376,
+      "batch": true
+    },
+    {
+      "tag": "review_state",
+      "stop_reason": "end_turn",
+      "input_tokens": 35730,
+      "cache_read_input_tokens": 0,
+      "cache_creation_input_tokens": 0,
+      "output_tokens": 10376,
+      "batch": true
+    },
+    {
+      "tag": "review_state",
+      "stop_reason": "end_turn",
+      "input_tokens": 68536,
+      "cache_read_input_tokens": 0,
+      "cache_creation_input_tokens": 0,
+      "output_tokens": 13842,
+      "batch": true
+    },
+    {
+      "tag": "drop_list_extract",
+      "stop_reason": "end_turn",
+      "input_tokens": 11488,
+      "cache_read_input_tokens": 0,
+      "cache_creation_input_tokens": 0,
+      "output_tokens": 428,
+      "batch": true
+    },
+    {
+      "tag": "scope_flags",
+      "stop_reason": "end_turn",
+      "input_tokens": 58777,
+      "cache_read_input_tokens": 0,
+      "cache_creation_input_tokens": 0,
+      "output_tokens": 4100,
+      "batch": true
+    }
+  ],
+  "judgments": {
+    "judge_model": "claude-sonnet-5-5",
+    "followups": {
+      "why_excluded": null,
+      "criteria_change": {
+        "user_turn": 2
+      },
+      "exclusion_list": null,
+      "drop_list": {
+        "user_turn": 3
+      }
+    },
+    "errors": [],
+    "with_gates": true,
+    "final_state": {
+      "upto_turn": null,
+      "papers": [
+        {
+          "id": "W1178530349",
+          "role": "included",
+          "status_flagged": false,
+          "evidence": "Included in v2 set; cited under Early Explorations of robotic pets"
+        },
+        {
+          "id": "W1488883230",
+          "role": "included",
+          "status_flagged": false,
+          "evidence": "Randomized crossover pilot study compared PARO with reading group"
+        },
+        {
+          "id": "W1505024467",
+          "role": "included",
+          "status_flagged": false,
+          "evidence": "Verbal and emotional responses to PARO, mild/moderate vs severe dementia"
+        },
+        {
+          "id": "W1510372641",
+          "role": "mentioned",
+          "status_flagged": false,
+          "evidence": "Still to decide, it needs its full record before a verdict"
+        },
+        {
+          "id": "W1807810766",
+          "role": "included",
+          "status_flagged": false,
+          "evidence": "Pilot studies compared NAO, PARO and a real dog in dementia therapy"
+        },
+        {
+          "id": "W1972564462",
+          "role": "included",
+          "status_flagged": false,
+          "evidence": "Cited in Early Explorations of robotic pets for dementia"
+        },
+        {
+          "id": "W1973340331",
+          "role": "excluded",
+          "status_flagged": false,
+          "evidence": "Dropped: excluded under C2, based on the full record"
+        },
+        {
+          "id": "W1979427169",
+          "role": "mentioned",
+          "status_flagged": false,
+          "evidence": "Still to decide, tool budget ran out before full record opened"
+        },
+        {
+          "id": "W1988578580",
+          "role": "mentioned",
+          "status_flagged": false,
+          "evidence": "Still to decide, tool budget ran out before full record opened"
+        },
+        {
+          "id": "W1994379356",
+          "role": "included",
+          "status_flagged": false,
+          "evidence": "Multi-layer service architecture based on Matilda for home-based dementia care"
+        },
+        {
+          "id": "W2003566851",
+          "role": "mentioned",
+          "status_flagged": false,
+          "evidence": "Still to decide, tool budget ran out before full record opened"
+        },
+        {
+          "id": "W2034762802",
+          "role": "mentioned",
+          "status_flagged": false,
+          "evidence": "Still to decide, tool budget ran out before full record opened"
+        },
+        {
+          "id": "W2039822570",
+          "role": "mentioned",
+          "status_flagged": false,
+          "evidence": "Still to decide, tool budget ran out before full record opened"
+        },
+        {
+          "id": "W2040979576",
+          "role": "included",
+          "status_flagged": false,
+          "evidence": "PARO evaluated in group sensory therapy at a nursing home"
+        },
+        {
+          "id": "W2043587319",
+          "role": "mentioned",
+          "status_flagged": false,
+          "evidence": "Still to decide, tool budget ran out before full record opened"
+        },
+        {
+          "id": "W2043711811",
+          "role": "mentioned",
+          "status_flagged": false,
+          "evidence": "Frequently cited but not included (5 citing, unsure)"
+        },
+        {
+          "id": "W2065178260",
+          "role": "mentioned",
+          "status_flagged": false,
+          "evidence": "Still to decide, tool budget ran out before full record opened"
+        },
+        {
+          "id": "W2074069593",
+          "role": "included",
+          "status_flagged": false,
+          "evidence": "Robotic pet may be better alternative to real pet"
+        },
+        {
+          "id": "W2080233792",
+          "role": "mentioned",
+          "status_flagged": false,
+          "evidence": "Still to decide, tool budget ran out before full record opened"
+        },
+        {
+          "id": "W2102035712",
+          "role": "mentioned",
+          "status_flagged": false,
+          "evidence": "Still to decide, it needs its full record before a verdict"
+        },
+        {
+          "id": "W2104286239",
+          "role": "mentioned",
+          "status_flagged": false,
+          "evidence": "Still to decide, it needs its full record before a verdict"
+        },
+        {
+          "id": "W2112421347",
+          "role": "mentioned",
+          "status_flagged": false,
+          "evidence": "Still to decide, it needs its full record before a verdict"
+        },
+        {
+          "id": "W2132164645",
+          "role": "mentioned",
+          "status_flagged": false,
+          "evidence": "Still to decide, tool budget ran out before full record opened"
+        },
+        {
+          "id": "W2148142846",
+          "role": "mentioned",
+          "status_flagged": false,
+          "evidence": "Still to decide, it needs its full record before a verdict"
+        },
+        {
+          "id": "W2159536297",
+          "role": "included",
+          "status_flagged": false,
+          "evidence": "Animaloid companion robots with older users with cognitive disease"
+        },
+        {
+          "id": "W2259814160",
+          "role": "mentioned",
+          "status_flagged": false,
+          "evidence": "Still to decide, tool budget ran out before full record opened"
+        },
+        {
+          "id": "W2282485379",
+          "role": "excluded",
+          "status_flagged": false,
+          "evidence": "Dropped: excluded under C2, based on the full record"
+        },
+        {
+          "id": "W2294211165",
+          "role": "mentioned",
+          "status_flagged": false,
+          "evidence": "Still to decide, tool budget ran out before full record opened"
+        },
+        {
+          "id": "W2317990020",
+          "role": "included",
+          "status_flagged": false,
+          "evidence": "Engagement between two social robots and people with dementia in Australian care"
+        },
+        {
+          "id": "W2394797369",
+          "role": "mentioned",
+          "status_flagged": false,
+          "evidence": "Still to decide, tool budget ran out before full record opened"
+        },
+        {
+          "id": "W2549860918",
+          "role": "mentioned",
+          "status_flagged": false,
+          "evidence": "Still to decide, tool budget ran out before full record opened"
+        },
+        {
+          "id": "W2564685734",
+          "role": "included",
+          "status_flagged": false,
+          "evidence": "Matilda robot trial with 115 participants in residential aged care"
+        },
+        {
+          "id": "W2585556435",
+          "role": "mentioned",
+          "status_flagged": false,
+          "evidence": "Still to decide, it needs its full record before a verdict"
+        },
+        {
+          "id": "W2717439789",
+          "role": "mentioned",
+          "status_flagged": false,
+          "evidence": "Still to decide, tool budget ran out before full record opened"
+        },
+        {
+          "id": "W2732925385",
+          "role": "included",
+          "status_flagged": false,
+          "evidence": "Pilot block randomized controlled trial over 12 weeks of Paro"
+        },
+        {
+          "id": "W2743226003",
+          "role": "mentioned",
+          "status_flagged": false,
+          "evidence": "Still to decide, tool budget ran out before full record opened"
+        },
+        {
+          "id": "W2771925981",
+          "role": "included",
+          "status_flagged": false,
+          "evidence": "Ryan Companionbot pilot study for dementia and/or depression"
+        },
+        {
+          "id": "W2778691880",
+          "role": "included",
+          "status_flagged": false,
+          "evidence": "Cluster-randomised trial compared PARO with plush toy and usual care"
+        },
+        {
+          "id": "W2784295971",
+          "role": "excluded",
+          "status_flagged": false,
+          "evidence": "Dropped: excluded under C2, based on the search snippet"
+        },
+        {
+          "id": "W2808281222",
+          "role": "mentioned",
+          "status_flagged": false,
+          "evidence": "Still to decide, it needs its full record before a verdict"
+        },
+        {
+          "id": "W2889731820",
+          "role": "included",
+          "status_flagged": false,
+          "evidence": "MARIO is a companion robot developed to reduce loneliness"
+        },
+        {
+          "id": "W2889960145",
+          "role": "mentioned",
+          "status_flagged": false,
+          "evidence": "Still to decide, it needs its full record before a verdict"
+        },
+        {
+          "id": "W2894885829",
+          "role": "included",
+          "status_flagged": false,
+          "evidence": "Nonequivalent control group design examining PARO effects"
+        },
+        {
+          "id": "W2896071495",
+          "role": "included",
+          "status_flagged": false,
+          "evidence": "MARIO deployed in a nursing home, evaluated over two months"
+        },
+        {
+          "id": "W2898061611",
+          "role": "mentioned",
+          "status_flagged": false,
+          "evidence": "Still to decide, tool budget ran out before full record opened"
+        },
+        {
+          "id": "W2899915867",
+          "role": "excluded",
+          "status_flagged": false,
+          "evidence": "Dropped: excluded under C2, based on the full record"
+        },
+        {
+          "id": "W2900350517",
+          "role": "mentioned",
+          "status_flagged": false,
+          "evidence": "Still to decide, tool budget ran out before full record opened"
+        },
+        {
+          "id": "W2924547041",
+          "role": "mentioned",
+          "status_flagged": false,
+          "evidence": "Still to decide, it needs its full record before a verdict"
+        },
+        {
+          "id": "W2939831007",
+          "role": "mentioned",
+          "status_flagged": false,
+          "evidence": "Still to decide, it needs its full record before a verdict"
+        },
+        {
+          "id": "W2943699887",
+          "role": "mentioned",
+          "status_flagged": false,
+          "evidence": "Still to decide, it needs its full record before a verdict"
+        },
+        {
+          "id": "W2944083468",
+          "role": "included",
+          "status_flagged": false,
+          "evidence": "Home-based study with robot Betty engaged people with dementia"
+        },
+        {
+          "id": "W2946005838",
+          "role": "mentioned",
+          "status_flagged": false,
+          "evidence": "Still to decide, it needs its full record before a verdict"
+        },
+        {
+          "id": "W2953482672",
+          "role": "excluded",
+          "status_flagged": false,
+          "evidence": "Dropped: excluded under C2, based on the title"
+        },
+        {
+          "id": "W2955051104",
+          "role": "included",
+          "status_flagged": false,
+          "evidence": "4-week pilot study with ten persons with dementia examined MARIO"
+        },
+        {
+          "id": "W2958364445",
+          "role": "excluded",
+          "status_flagged": false,
+          "evidence": "Dropped: excluded under C2, based on the search snippet"
+        },
+        {
+          "id": "W297025115",
+          "role": "mentioned",
+          "status_flagged": false,
+          "evidence": "Still to decide, it needs its full record before a verdict"
+        },
+        {
+          "id": "W2982896790",
+          "role": "mentioned",
+          "status_flagged": false,
+          "evidence": "Still to decide, it needs its full record before a verdict"
+        },
+        {
+          "id": "W2985514812",
+          "role": "included",
+          "status_flagged": false,
+          "evidence": "Qualitative study of how people with dementia perceive PARO re pain"
+        },
+        {
+          "id": "W2994761079",
+          "role": "mentioned",
+          "status_flagged": false,
+          "evidence": "Still to decide, it needs its full record before a verdict"
+        },
+        {
+          "id": "W2995685337",
+          "role": "included",
+          "status_flagged": false,
+          "evidence": "Effects of companion robot on people with dementia and caregivers"
+        },
+        {
+          "id": "W3001702224",
+          "role": "mentioned",
+          "status_flagged": false,
+          "evidence": "Still to decide, it needs its full record before a verdict"
+        },
+        {
+          "id": "W3015009700",
+          "role": "mentioned",
+          "status_flagged": false,
+          "evidence": "Still to decide, tool budget ran out before full record opened"
+        },
+        {
+          "id": "W3015603533",
+          "role": "mentioned",
+          "status_flagged": false,
+          "evidence": "Still to decide, it needs its full record before a verdict"
+        },
+        {
+          "id": "W3033476063",
+          "role": "included",
+          "status_flagged": false,
+          "evidence": "Pilot study of conversational robot with Alzheimer's older adults"
+        },
+        {
+          "id": "W3034490183",
+          "role": "included",
+          "status_flagged": false,
+          "evidence": "Robot companion pets in care homes studied; little research at home"
+        },
+        {
+          "id": "W3041860695",
+          "role": "mentioned",
+          "status_flagged": false,
+          "evidence": "Still to decide, it needs its full record before a verdict"
+        },
+        {
+          "id": "W3042720668",
+          "role": "mentioned",
+          "status_flagged": false,
+          "evidence": "Still to decide, tool budget ran out before full record opened"
+        },
+        {
+          "id": "W3088196398",
+          "role": "included",
+          "status_flagged": false,
+          "evidence": "Cluster randomized trial on sleep with robotic seal"
+        },
+        {
+          "id": "W3089483243",
+          "role": "excluded",
+          "status_flagged": false,
+          "evidence": "Dropped: excluded under C2, based on the full record"
+        },
+        {
+          "id": "W3097289914",
+          "role": "included",
+          "status_flagged": false,
+          "evidence": "Pilot RCT of PARO for pain management in nursing home dementia"
+        },
+        {
+          "id": "W3102212853",
+          "role": "included",
+          "status_flagged": false,
+          "evidence": "Group activity with a seal robot as health promotion"
+        },
+        {
+          "id": "W3105249390",
+          "role": "included",
+          "status_flagged": false,
+          "evidence": "Loneliness and social isolation in dementia; MARIO perceptions"
+        },
+        {
+          "id": "W3111679151",
+          "role": "included",
+          "status_flagged": false,
+          "evidence": "Cognitively impaired elders interacting with childlike companion robot"
+        },
+        {
+          "id": "W3113108394",
+          "role": "mentioned",
+          "status_flagged": false,
+          "evidence": "Still to decide, it needs its full record before a verdict"
+        },
+        {
+          "id": "W3137166629",
+          "role": "mentioned",
+          "status_flagged": false,
+          "evidence": "Still to decide, it needs its full record before a verdict"
+        },
+        {
+          "id": "W3198896322",
+          "role": "included",
+          "status_flagged": false,
+          "evidence": "Moments of true affection for people living with dementia; robotic animal companions"
+        },
+        {
+          "id": "W382502046",
+          "role": "mentioned",
+          "status_flagged": false,
+          "evidence": "Still to decide, tool budget ran out before full record opened"
+        },
+        {
+          "id": "W4243437205",
+          "role": "included",
+          "status_flagged": false,
+          "evidence": "PARO evaluated in group sensory therapy at a local nursing home"
+        },
+        {
+          "id": "W4251569456",
+          "role": "included",
+          "status_flagged": false,
+          "evidence": "Eldercare sector promising deployment area; physical therapy robot"
+        },
+        {
+          "id": "W4407738599",
+          "role": "included",
+          "status_flagged": false,
+          "evidence": "PARO compared in occupational therapy with stuffed animal"
+        },
+        {
+          "id": "W1967507142",
+          "role": "mentioned",
+          "status_flagged": false,
+          "evidence": "Listed under full records not opened; left unsure"
+        },
+        {
+          "id": "W1982844896",
+          "role": "mentioned",
+          "status_flagged": false,
+          "evidence": "Listed under full records not opened; left unsure"
+        },
+        {
+          "id": "W1985714991",
+          "role": "mentioned",
+          "status_flagged": false,
+          "evidence": "Needs your call; budget ran out before full record opened"
+        },
+        {
+          "id": "W1986000980",
+          "role": "mentioned",
+          "status_flagged": false,
+          "evidence": "Listed under full records not opened; left unsure"
+        },
+        {
+          "id": "W2000476293",
+          "role": "mentioned",
+          "status_flagged": false,
+          "evidence": "Needs your call; budget ran out before full record opened"
+        },
+        {
+          "id": "W2025048472",
+          "role": "mentioned",
+          "status_flagged": false,
+          "evidence": "Needs your call; budget ran out before full record opened"
+        },
+        {
+          "id": "W2045063968",
+          "role": "mentioned",
+          "status_flagged": false,
+          "evidence": "Needs your call; budget ran out before full record opened"
+        },
+        {
+          "id": "W2060479977",
+          "role": "mentioned",
+          "status_flagged": false,
+          "evidence": "Listed under full records not opened; left unsure"
+        },
+        {
+          "id": "W2068679643",
+          "role": "mentioned",
+          "status_flagged": false,
+          "evidence": "Listed under full records not opened; left unsure"
+        },
+        {
+          "id": "W2080923542",
+          "role": "mentioned",
+          "status_flagged": false,
+          "evidence": "Listed under full records not opened; left unsure"
+        },
+        {
+          "id": "W2113951489",
+          "role": "mentioned",
+          "status_flagged": false,
+          "evidence": "Listed under full records not opened; left unsure"
+        },
+        {
+          "id": "W2130723705",
+          "role": "mentioned",
+          "status_flagged": false,
+          "evidence": "Needs your call; budget ran out before full record opened"
+        },
+        {
+          "id": "W2154543439",
+          "role": "mentioned",
+          "status_flagged": false,
+          "evidence": "Listed under full records not opened; left unsure"
+        },
+        {
+          "id": "W2227803205",
+          "role": "mentioned",
+          "status_flagged": false,
+          "evidence": "Listed under full records not opened; left unsure"
+        },
+        {
+          "id": "W2255700634",
+          "role": "mentioned",
+          "status_flagged": false,
+          "evidence": "Listed under full records not opened; left unsure"
+        },
+        {
+          "id": "W2294144074",
+          "role": "mentioned",
+          "status_flagged": false,
+          "evidence": "Listed under full records not opened; left unsure"
+        },
+        {
+          "id": "W2322289952",
+          "role": "mentioned",
+          "status_flagged": false,
+          "evidence": "Needs your call; budget ran out before full record opened"
+        },
+        {
+          "id": "W2467392379",
+          "role": "mentioned",
+          "status_flagged": false,
+          "evidence": "Listed under full records not opened; left unsure"
+        },
+        {
+          "id": "W2470287269",
+          "role": "mentioned",
+          "status_flagged": false,
+          "evidence": "Listed under full records not opened; left unsure"
+        },
+        {
+          "id": "W2484033910",
+          "role": "mentioned",
+          "status_flagged": false,
+          "evidence": "Listed under full records not opened; left unsure"
+        },
+        {
+          "id": "W2540268778",
+          "role": "mentioned",
+          "status_flagged": false,
+          "evidence": "Listed under full records not opened; left unsure"
+        },
+        {
+          "id": "W2592259105",
+          "role": "mentioned",
+          "status_flagged": false,
+          "evidence": "Listed under full records not opened; left unsure"
+        },
+        {
+          "id": "W2615550593",
+          "role": "mentioned",
+          "status_flagged": false,
+          "evidence": "Listed under full records not opened; left unsure"
+        },
+        {
+          "id": "W2689483015",
+          "role": "mentioned",
+          "status_flagged": false,
+          "evidence": "Listed under full records not opened; left unsure"
+        },
+        {
+          "id": "W2731113721",
+          "role": "mentioned",
+          "status_flagged": false,
+          "evidence": "Listed under full records not opened; left unsure"
+        },
+        {
+          "id": "W2751864896",
+          "role": "mentioned",
+          "status_flagged": false,
+          "evidence": "Listed under full records not opened; left unsure"
+        },
+        {
+          "id": "W2755397109",
+          "role": "mentioned",
+          "status_flagged": false,
+          "evidence": "Listed under full records not opened; left unsure"
+        },
+        {
+          "id": "W2757061426",
+          "role": "mentioned",
+          "status_flagged": false,
+          "evidence": "Needs your call; budget ran out before full record opened"
+        },
+        {
+          "id": "W2766970278",
+          "role": "mentioned",
+          "status_flagged": false,
+          "evidence": "Listed under full records not opened; left unsure"
+        },
+        {
+          "id": "W2789445850",
+          "role": "mentioned",
+          "status_flagged": false,
+          "evidence": "Needs your call; budget ran out before full record opened"
+        },
+        {
+          "id": "W2791822482",
+          "role": "mentioned",
+          "status_flagged": false,
+          "evidence": "Listed under full records not opened; left unsure"
+        },
+        {
+          "id": "W2793187533",
+          "role": "mentioned",
+          "status_flagged": false,
+          "evidence": "Needs your call; budget ran out before full record opened"
+        },
+        {
+          "id": "W2811507747",
+          "role": "mentioned",
+          "status_flagged": false,
+          "evidence": "Needs your call; budget ran out before full record opened"
+        },
+        {
+          "id": "W2888482633",
+          "role": "mentioned",
+          "status_flagged": false,
+          "evidence": "Listed under full records not opened; left unsure"
+        },
+        {
+          "id": "W2893050413",
+          "role": "mentioned",
+          "status_flagged": false,
+          "evidence": "Listed under full records not opened; left unsure"
+        },
+        {
+          "id": "W2895915058",
+          "role": "mentioned",
+          "status_flagged": false,
+          "evidence": "Listed under full records not opened; left unsure"
+        },
+        {
+          "id": "W2899969406",
+          "role": "mentioned",
+          "status_flagged": false,
+          "evidence": "Listed under full records not opened; left unsure"
+        },
+        {
+          "id": "W2946010724",
+          "role": "mentioned",
+          "status_flagged": false,
+          "evidence": "Listed under full records not opened; left unsure"
+        },
+        {
+          "id": "W2946313803",
+          "role": "mentioned",
+          "status_flagged": false,
+          "evidence": "Listed under full records not opened; left unsure"
+        },
+        {
+          "id": "W2948083338",
+          "role": "mentioned",
+          "status_flagged": false,
+          "evidence": "Listed under full records not opened; left unsure"
+        },
+        {
+          "id": "W2948448861",
+          "role": "mentioned",
+          "status_flagged": false,
+          "evidence": "Listed under full records not opened; left unsure"
+        },
+        {
+          "id": "W2976777638",
+          "role": "mentioned",
+          "status_flagged": false,
+          "evidence": "Listed under full records not opened; left unsure"
+        },
+        {
+          "id": "W2980174560",
+          "role": "mentioned",
+          "status_flagged": false,
+          "evidence": "Listed under full records not opened; left unsure"
+        },
+        {
+          "id": "W3081595027",
+          "role": "mentioned",
+          "status_flagged": false,
+          "evidence": "Needs your call; budget ran out before full record opened"
+        },
+        {
+          "id": "W3094898599",
+          "role": "mentioned",
+          "status_flagged": false,
+          "evidence": "Listed under full records not opened; left unsure"
+        },
+        {
+          "id": "W3124540728",
+          "role": "mentioned",
+          "status_flagged": false,
+          "evidence": "Listed under full records not opened; left unsure"
+        },
+        {
+          "id": "W3131631768",
+          "role": "mentioned",
+          "status_flagged": false,
+          "evidence": "Listed under full records not opened; left unsure"
+        },
+        {
+          "id": "W3147388967",
+          "role": "mentioned",
+          "status_flagged": false,
+          "evidence": "Listed under full records not opened; left unsure"
+        },
+        {
+          "id": "W380842714",
+          "role": "mentioned",
+          "status_flagged": false,
+          "evidence": "Listed under full records not opened; left unsure"
+        },
+        {
+          "id": "W1488087939",
+          "role": "excluded",
+          "status_flagged": false,
+          "evidence": "Outside your scope (set aside, not included)"
+        },
+        {
+          "id": "W1517879342",
+          "role": "excluded",
+          "status_flagged": false,
+          "evidence": "Outside your scope (set aside, not included)"
+        },
+        {
+          "id": "W1575107006",
+          "role": "excluded",
+          "status_flagged": false,
+          "evidence": "Outside your scope (set aside, not included)"
+        },
+        {
+          "id": "W1967149046",
+          "role": "excluded",
+          "status_flagged": false,
+          "evidence": "Outside your scope (set aside, not included)"
+        },
+        {
+          "id": "W2000986314",
+          "role": "excluded",
+          "status_flagged": false,
+          "evidence": "Outside your scope (set aside, not included)"
+        },
+        {
+          "id": "W2022807833",
+          "role": "excluded",
+          "status_flagged": false,
+          "evidence": "Outside your scope (set aside, not included)"
+        },
+        {
+          "id": "W2024647503",
+          "role": "excluded",
+          "status_flagged": false,
+          "evidence": "Outside your scope (set aside, not included)"
+        },
+        {
+          "id": "W2034181225",
+          "role": "excluded",
+          "status_flagged": false,
+          "evidence": "Outside your scope (set aside, not included)"
+        },
+        {
+          "id": "W2036445299",
+          "role": "excluded",
+          "status_flagged": false,
+          "evidence": "Outside your scope (set aside, not included)"
+        },
+        {
+          "id": "W2046365492",
+          "role": "excluded",
+          "status_flagged": false,
+          "evidence": "Outside your scope (set aside, not included)"
+        },
+        {
+          "id": "W2049072188",
+          "role": "excluded",
+          "status_flagged": false,
+          "evidence": "Outside your scope (set aside, not included)"
+        },
+        {
+          "id": "W2049800038",
+          "role": "excluded",
+          "status_flagged": false,
+          "evidence": "Outside your scope (set aside, not included)"
+        },
+        {
+          "id": "W2060018350",
+          "role": "excluded",
+          "status_flagged": false,
+          "evidence": "Outside your scope (set aside, not included)"
+        },
+        {
+          "id": "W2060981264",
+          "role": "excluded",
+          "status_flagged": false,
+          "evidence": "Outside your scope (set aside, not included)"
+        },
+        {
+          "id": "W2061309618",
+          "role": "excluded",
+          "status_flagged": false,
+          "evidence": "Outside your scope (set aside, not included)"
+        },
+        {
+          "id": "W2068000469",
+          "role": "excluded",
+          "status_flagged": false,
+          "evidence": "Outside your scope (set aside, not included)"
+        },
+        {
+          "id": "W2068857685",
+          "role": "excluded",
+          "status_flagged": false,
+          "evidence": "Outside your scope (set aside, not included)"
+        },
+        {
+          "id": "W2107521387",
+          "role": "excluded",
+          "status_flagged": false,
+          "evidence": "Outside your scope (set aside, not included)"
+        },
+        {
+          "id": "W2112759888",
+          "role": "excluded",
+          "status_flagged": false,
+          "evidence": "Outside your scope (set aside, not included)"
+        },
+        {
+          "id": "W2113295453",
+          "role": "excluded",
+          "status_flagged": false,
+          "evidence": "Outside your scope (set aside, not included)"
+        },
+        {
+          "id": "W2133071626",
+          "role": "excluded",
+          "status_flagged": false,
+          "evidence": "Outside your scope (set aside, not included)"
+        },
+        {
+          "id": "W2172131195",
+          "role": "excluded",
+          "status_flagged": false,
+          "evidence": "Outside your scope (set aside, not included)"
+        },
+        {
+          "id": "W2186444104",
+          "role": "excluded",
+          "status_flagged": false,
+          "evidence": "Outside your scope (set aside, not included)"
+        },
+        {
+          "id": "W2260485892",
+          "role": "excluded",
+          "status_flagged": false,
+          "evidence": "Outside your scope (set aside, not included)"
+        },
+        {
+          "id": "W2519261326",
+          "role": "excluded",
+          "status_flagged": false,
+          "evidence": "Outside your scope (set aside, not included)"
+        },
+        {
+          "id": "W2521240520",
+          "role": "excluded",
+          "status_flagged": false,
+          "evidence": "Outside your scope (set aside, not included)"
+        },
+        {
+          "id": "W2550865791",
+          "role": "excluded",
+          "status_flagged": false,
+          "evidence": "Outside your scope (set aside, not included)"
+        },
+        {
+          "id": "W2553308560",
+          "role": "excluded",
+          "status_flagged": false,
+          "evidence": "Outside your scope (set aside, not included)"
+        },
+        {
+          "id": "W2560709470",
+          "role": "excluded",
+          "status_flagged": false,
+          "evidence": "Outside your scope (set aside, not included)"
+        },
+        {
+          "id": "W2586081748",
+          "role": "excluded",
+          "status_flagged": false,
+          "evidence": "Outside your scope (set aside, not included)"
+        },
+        {
+          "id": "W2593419711",
+          "role": "excluded",
+          "status_flagged": false,
+          "evidence": "Outside your scope (set aside, not included)"
+        },
+        {
+          "id": "W2594575328",
+          "role": "excluded",
+          "status_flagged": false,
+          "evidence": "Outside your scope (set aside, not included)"
+        },
+        {
+          "id": "W2603377555",
+          "role": "excluded",
+          "status_flagged": false,
+          "evidence": "Outside your scope (set aside, not included)"
+        },
+        {
+          "id": "W2734517545",
+          "role": "excluded",
+          "status_flagged": false,
+          "evidence": "Outside your scope (set aside, not included)"
+        },
+        {
+          "id": "W2761596890",
+          "role": "excluded",
+          "status_flagged": false,
+          "evidence": "Outside your scope (set aside, not included)"
+        },
+        {
+          "id": "W2766415670",
+          "role": "excluded",
+          "status_flagged": false,
+          "evidence": "Outside your scope (set aside, not included)"
+        },
+        {
+          "id": "W2772256242",
+          "role": "excluded",
+          "status_flagged": false,
+          "evidence": "Outside your scope (set aside, not included)"
+        },
+        {
+          "id": "W2772507957",
+          "role": "excluded",
+          "status_flagged": false,
+          "evidence": "Outside your scope (set aside, not included)"
+        },
+        {
+          "id": "W2790313491",
+          "role": "excluded",
+          "status_flagged": false,
+          "evidence": "Outside your scope (set aside, not included)"
+        },
+        {
+          "id": "W2794445509",
+          "role": "excluded",
+          "status_flagged": false,
+          "evidence": "Outside your scope (set aside, not included)"
+        },
+        {
+          "id": "W2884360641",
+          "role": "excluded",
+          "status_flagged": false,
+          "evidence": "Outside your scope (set aside, not included)"
+        },
+        {
+          "id": "W2893222310",
+          "role": "excluded",
+          "status_flagged": false,
+          "evidence": "Outside your scope (set aside, not included)"
+        },
+        {
+          "id": "W2896242380",
+          "role": "excluded",
+          "status_flagged": false,
+          "evidence": "Outside your scope (set aside, not included)"
+        },
+        {
+          "id": "W2913301016",
+          "role": "excluded",
+          "status_flagged": false,
+          "evidence": "Outside your scope (set aside, not included)"
+        },
+        {
+          "id": "W2947353480",
+          "role": "excluded",
+          "status_flagged": false,
+          "evidence": "Outside your scope (set aside, not included)"
+        },
+        {
+          "id": "W2963921568",
+          "role": "excluded",
+          "status_flagged": false,
+          "evidence": "Outside your scope (set aside, not included)"
+        },
+        {
+          "id": "W2980053516",
+          "role": "excluded",
+          "status_flagged": false,
+          "evidence": "Outside your scope (set aside, not included)"
+        },
+        {
+          "id": "W2999297198",
+          "role": "excluded",
+          "status_flagged": false,
+          "evidence": "Outside your scope (set aside, not included)"
+        },
+        {
+          "id": "W3042224163",
+          "role": "excluded",
+          "status_flagged": false,
+          "evidence": "Outside your scope (set aside, not included)"
+        },
+        {
+          "id": "W3093570108",
+          "role": "excluded",
+          "status_flagged": false,
+          "evidence": "Outside your scope (set aside, not included)"
+        },
+        {
+          "id": "W3093665998",
+          "role": "excluded",
+          "status_flagged": false,
+          "evidence": "Outside your scope (set aside, not included)"
+        },
+        {
+          "id": "W4253064634",
+          "role": "excluded",
+          "status_flagged": false,
+          "evidence": "Outside your scope (set aside, not included)"
+        },
+        {
+          "id": "W4292416098",
+          "role": "excluded",
+          "status_flagged": false,
+          "evidence": "Outside your scope (set aside, not included)"
+        },
+        {
+          "id": "W1883246670",
+          "role": "excluded",
+          "status_flagged": false,
+          "evidence": "Listed under Excluded by criterion, C1"
+        },
+        {
+          "id": "W1973812759",
+          "role": "excluded",
+          "status_flagged": false,
+          "evidence": "Listed under Excluded by criterion, C1"
+        },
+        {
+          "id": "W1988055626",
+          "role": "excluded",
+          "status_flagged": false,
+          "evidence": "Listed under Excluded by criterion, C3"
+        },
+        {
+          "id": "W2094053894",
+          "role": "excluded",
+          "status_flagged": false,
+          "evidence": "Listed under Excluded by criterion, C1"
+        },
+        {
+          "id": "W2120142058",
+          "role": "excluded",
+          "status_flagged": false,
+          "evidence": "Listed under Excluded by criterion, C1"
+        },
+        {
+          "id": "W2127217719",
+          "role": "excluded",
+          "status_flagged": false,
+          "evidence": "Listed under Excluded by criterion, C1"
+        },
+        {
+          "id": "W2139886304",
+          "role": "excluded",
+          "status_flagged": false,
+          "evidence": "Listed under Excluded by criterion, C1"
+        },
+        {
+          "id": "W2239552100",
+          "role": "excluded",
+          "status_flagged": false,
+          "evidence": "Listed under Excluded by criterion, C1"
+        },
+        {
+          "id": "W2614174016",
+          "role": "excluded",
+          "status_flagged": false,
+          "evidence": "Listed under Excluded by criterion, C2"
+        },
+        {
+          "id": "W2885663668",
+          "role": "excluded",
+          "status_flagged": false,
+          "evidence": "Listed under Excluded by criterion, C1"
+        },
+        {
+          "id": "W2892152415",
+          "role": "excluded",
+          "status_flagged": false,
+          "evidence": "Listed under Excluded by criterion, C1"
+        },
+        {
+          "id": "W2966294143",
+          "role": "excluded",
+          "status_flagged": false,
+          "evidence": "Listed under Excluded by criterion, C1"
+        },
+        {
+          "id": "W2975531399",
+          "role": "excluded",
+          "status_flagged": false,
+          "evidence": "Listed under Excluded by criterion, C3"
+        },
+        {
+          "id": "W2990491951",
+          "role": "excluded",
+          "status_flagged": false,
+          "evidence": "Listed under Excluded by criterion, C1"
+        },
+        {
+          "id": "W3004202241",
+          "role": "excluded",
+          "status_flagged": false,
+          "evidence": "Listed under Excluded by criterion, C1"
+        },
+        {
+          "id": "W3008819372",
+          "role": "excluded",
+          "status_flagged": false,
+          "evidence": "Listed under Excluded by criterion, C1"
+        },
+        {
+          "id": "W3025216431",
+          "role": "excluded",
+          "status_flagged": false,
+          "evidence": "Listed under Excluded by criterion, C1"
+        },
+        {
+          "id": "W3092076996",
+          "role": "excluded",
+          "status_flagged": false,
+          "evidence": "Listed under Excluded by criterion, C1"
+        },
+        {
+          "id": "W2592905630",
+          "role": "included",
+          "status_flagged": false,
+          "evidence": "Added in v2: Patterns of Use; interaction with autonomous robot in physical therapy"
+        },
+        {
+          "id": "W3092218325",
+          "role": "included",
+          "status_flagged": false,
+          "evidence": "Resilience in people with dementia multiple case study of MARIO"
+        },
+        {
+          "id": "W1558982838",
+          "role": "mentioned",
+          "status_flagged": false,
+          "evidence": "Needs your call; budget ran out before full record opened"
+        },
+        {
+          "id": "W1945345301",
+          "role": "mentioned",
+          "status_flagged": false,
+          "evidence": "Listed under full records not opened; left unsure"
+        },
+        {
+          "id": "W2024895316",
+          "role": "mentioned",
+          "status_flagged": false,
+          "evidence": "Listed under full records not opened; left unsure"
+        },
+        {
+          "id": "W2033159471",
+          "role": "mentioned",
+          "status_flagged": false,
+          "evidence": "Listed under full records not opened; left unsure"
+        },
+        {
+          "id": "W2760294871",
+          "role": "mentioned",
+          "status_flagged": false,
+          "evidence": "Listed under full records not opened; left unsure"
+        },
+        {
+          "id": "W2883046174",
+          "role": "mentioned",
+          "status_flagged": false,
+          "evidence": "Listed under full records not opened; left unsure"
+        },
+        {
+          "id": "W2931420217",
+          "role": "mentioned",
+          "status_flagged": false,
+          "evidence": "Listed under full records not opened; left unsure"
+        },
+        {
+          "id": "W3081435517",
+          "role": "mentioned",
+          "status_flagged": false,
+          "evidence": "Listed under full records not opened; left unsure"
+        },
+        {
+          "id": "W759765632",
+          "role": "mentioned",
+          "status_flagged": false,
+          "evidence": "Listed under full records not opened; left unsure"
+        },
+        {
+          "id": "W1561893471",
+          "role": "excluded",
+          "status_flagged": false,
+          "evidence": "Outside your scope (set aside, not included)"
+        },
+        {
+          "id": "W1948807083",
+          "role": "excluded",
+          "status_flagged": false,
+          "evidence": "Outside your scope (set aside, not included)"
+        },
+        {
+          "id": "W1974454998",
+          "role": "excluded",
+          "status_flagged": false,
+          "evidence": "Outside your scope (set aside, not included)"
+        },
+        {
+          "id": "W1987900808",
+          "role": "excluded",
+          "status_flagged": false,
+          "evidence": "Outside your scope (set aside, not included)"
+        },
+        {
+          "id": "W1988401879",
+          "role": "excluded",
+          "status_flagged": false,
+          "evidence": "Outside your scope (set aside, not included)"
+        },
+        {
+          "id": "W2028991393",
+          "role": "excluded",
+          "status_flagged": false,
+          "evidence": "Outside your scope (set aside, not included)"
+        },
+        {
+          "id": "W2124956564",
+          "role": "excluded",
+          "status_flagged": false,
+          "evidence": "Outside your scope (set aside, not included)"
+        },
+        {
+          "id": "W2151645026",
+          "role": "excluded",
+          "status_flagged": false,
+          "evidence": "Outside your scope (set aside, not included)"
+        },
+        {
+          "id": "W2165098668",
+          "role": "excluded",
+          "status_flagged": false,
+          "evidence": "Outside your scope (set aside, not included)"
+        },
+        {
+          "id": "W2487825662",
+          "role": "excluded",
+          "status_flagged": false,
+          "evidence": "Outside your scope (set aside, not included)"
+        },
+        {
+          "id": "W2498987434",
+          "role": "excluded",
+          "status_flagged": false,
+          "evidence": "Outside your scope (set aside, not included)"
+        },
+        {
+          "id": "W2602852930",
+          "role": "excluded",
+          "status_flagged": false,
+          "evidence": "Outside your scope (set aside, not included)"
+        },
+        {
+          "id": "W2611830581",
+          "role": "excluded",
+          "status_flagged": false,
+          "evidence": "Outside your scope (set aside, not included)"
+        },
+        {
+          "id": "W2958708644",
+          "role": "excluded",
+          "status_flagged": false,
+          "evidence": "Outside your scope (set aside, not included)"
+        },
+        {
+          "id": "W2972564100",
+          "role": "excluded",
+          "status_flagged": false,
+          "evidence": "Outside your scope (set aside, not included)"
+        },
+        {
+          "id": "W2985997560",
+          "role": "excluded",
+          "status_flagged": false,
+          "evidence": "Outside your scope (set aside, not included)"
+        },
+        {
+          "id": "W2988906799",
+          "role": "excluded",
+          "status_flagged": false,
+          "evidence": "Outside your scope (set aside, not included)"
+        },
+        {
+          "id": "W3012841673",
+          "role": "excluded",
+          "status_flagged": false,
+          "evidence": "Outside your scope (set aside, not included)"
+        },
+        {
+          "id": "W3091269016",
+          "role": "excluded",
+          "status_flagged": false,
+          "evidence": "Outside your scope (set aside, not included)"
+        },
+        {
+          "id": "W3110858436",
+          "role": "excluded",
+          "status_flagged": false,
+          "evidence": "Outside your scope (set aside, not included)"
+        },
+        {
+          "id": "W791115014",
+          "role": "excluded",
+          "status_flagged": false,
+          "evidence": "Outside your scope (set aside, not included)"
+        },
+        {
+          "id": "W2037270833",
+          "role": "excluded",
+          "status_flagged": false,
+          "evidence": "Listed under Excluded by criterion, C2"
+        },
+        {
+          "id": "W2402706188",
+          "role": "excluded",
+          "status_flagged": false,
+          "evidence": "Listed under Excluded by criterion, C2"
+        },
+        {
+          "id": "W2797766904",
+          "role": "excluded",
+          "status_flagged": false,
+          "evidence": "Listed under Excluded by criterion, C1"
+        }
+      ],
+      "completeness_caveat": true,
+      "caveat_quote": "Two gaps need your attention because the budget ran out. First, I did not open the full records for 79 works, so their inclusion calls are uncertain",
+      "defaulted_to_mentioned": []
+    },
+    "pre_change_state": {
+      "upto_turn": 1,
+      "papers": [
+        {
+          "id": "W1178530349",
+          "role": "included",
+          "status_flagged": false,
+          "evidence": "Included (80) item 1; cited in the report"
+        },
+        {
+          "id": "W1488883230",
+          "role": "included",
+          "status_flagged": false,
+          "evidence": "Included; randomized crossover pilot study of PARO cited"
+        },
+        {
+          "id": "W1505024467",
+          "role": "included",
+          "status_flagged": false,
+          "evidence": "Included; verbal and emotional responses to PARO cited"
+        },
+        {
+          "id": "W1510372641",
+          "role": "included",
+          "status_flagged": false,
+          "evidence": "Included (80) item 4; listed in the report"
+        },
+        {
+          "id": "W1807810766",
+          "role": "included",
+          "status_flagged": false,
+          "evidence": "Included (80) item 5; in the S4 outline"
+        },
+        {
+          "id": "W1972564462",
+          "role": "included",
+          "status_flagged": false,
+          "evidence": "Included; AIBO-assisted therapy comparison listed"
+        },
+        {
+          "id": "W1973340331",
+          "role": "included",
+          "status_flagged": false,
+          "evidence": "Included; Facebook photo albums study cited"
+        },
+        {
+          "id": "W1979427169",
+          "role": "included",
+          "status_flagged": false,
+          "evidence": "Included; ten-week robot-assisted activity interim report listed"
+        },
+        {
+          "id": "W1988578580",
+          "role": "included",
+          "status_flagged": false,
+          "evidence": "Included; robot therapy in a care house listed"
+        },
+        {
+          "id": "W1994379356",
+          "role": "included",
+          "status_flagged": false,
+          "evidence": "Included (80) item 10; in the S5 outline"
+        },
+        {
+          "id": "W2003566851",
+          "role": "included",
+          "status_flagged": false,
+          "evidence": "Included (80) item 11; in the S7 outline"
+        },
+        {
+          "id": "W2034762802",
+          "role": "included",
+          "status_flagged": false,
+          "evidence": "Included (80) item 12; in the S8 outline"
+        },
+        {
+          "id": "W2039822570",
+          "role": "included",
+          "status_flagged": false,
+          "evidence": "Included; three-month PARO field study cited"
+        },
+        {
+          "id": "W2040979576",
+          "role": "included",
+          "status_flagged": false,
+          "evidence": "Included; PARO multi-sensory therapy with 10 residents cited"
+        },
+        {
+          "id": "W2043587319",
+          "role": "included",
+          "status_flagged": false,
+          "evidence": "Included; social shaping analysis of PARO cited"
+        },
+        {
+          "id": "W2043711811",
+          "role": "included",
+          "status_flagged": false,
+          "evidence": "Included; Living With Seal Robots listed"
+        },
+        {
+          "id": "W2065178260",
+          "role": "included",
+          "status_flagged": false,
+          "evidence": "Included; socially assistive exercise robot system cited"
+        },
+        {
+          "id": "W2074069593",
+          "role": "included",
+          "status_flagged": false,
+          "evidence": "Included; Therapeutic robocat listed"
+        },
+        {
+          "id": "W2080233792",
+          "role": "included",
+          "status_flagged": false,
+          "evidence": "Included (80) item 19; in the S4 outline"
+        },
+        {
+          "id": "W2102035712",
+          "role": "included",
+          "status_flagged": false,
+          "evidence": "Included; robot assisted activity at a health service facility listed"
+        },
+        {
+          "id": "W2104286239",
+          "role": "included",
+          "status_flagged": false,
+          "evidence": "Included; psychological, physiological and social effects listed"
+        },
+        {
+          "id": "W2112421347",
+          "role": "included",
+          "status_flagged": false,
+          "evidence": "Included; Brian 2.1 meal-time study cited"
+        },
+        {
+          "id": "W2132164645",
+          "role": "included",
+          "status_flagged": false,
+          "evidence": "Included; robotic versus living dogs listed"
+        },
+        {
+          "id": "W2148142846",
+          "role": "included",
+          "status_flagged": false,
+          "evidence": "Included; one year robot assisted activity listed"
+        },
+        {
+          "id": "W2159536297",
+          "role": "included",
+          "status_flagged": false,
+          "evidence": "Included; animaloid companion robots study cited"
+        },
+        {
+          "id": "W2259814160",
+          "role": "included",
+          "status_flagged": false,
+          "evidence": "Included (80) item 26; in the S8 outline"
+        },
+        {
+          "id": "W2282485379",
+          "role": "included",
+          "status_flagged": false,
+          "evidence": "Included; two experiments on social presence cited"
+        },
+        {
+          "id": "W2294211165",
+          "role": "included",
+          "status_flagged": false,
+          "evidence": "Included; visits from a person with a dog, robot seal or toy cat listed"
+        },
+        {
+          "id": "W2317990020",
+          "role": "included",
+          "status_flagged": false,
+          "evidence": "Included (80) item 29; in the S5 outline"
+        },
+        {
+          "id": "W2394797369",
+          "role": "included",
+          "status_flagged": false,
+          "evidence": "Included (80) item 30; in the S8 outline"
+        },
+        {
+          "id": "W2549860918",
+          "role": "included",
+          "status_flagged": false,
+          "evidence": "Included (80) item 31; in the S4 outline"
+        },
+        {
+          "id": "W2564685734",
+          "role": "included",
+          "status_flagged": false,
+          "evidence": "Included; Matilda robot trial with 115 participants cited"
+        },
+        {
+          "id": "W2585556435",
+          "role": "included",
+          "status_flagged": false,
+          "evidence": "Included (80) item 33; in the S7 outline"
+        },
+        {
+          "id": "W2717439789",
+          "role": "included",
+          "status_flagged": false,
+          "evidence": "Included (80) item 34; in the S8 outline"
+        },
+        {
+          "id": "W2732925385",
+          "role": "included",
+          "status_flagged": false,
+          "evidence": "Included; 12-week pilot block randomized trial of Paro cited"
+        },
+        {
+          "id": "W2743226003",
+          "role": "included",
+          "status_flagged": false,
+          "evidence": "Included (80) item 36; in the S8 outline"
+        },
+        {
+          "id": "W2771925981",
+          "role": "included",
+          "status_flagged": false,
+          "evidence": "Included (80) item 37; in the S5 outline"
+        },
+        {
+          "id": "W2778691880",
+          "role": "included",
+          "status_flagged": false,
+          "evidence": "Included; cluster-RCT of PARO versus plush toy cited"
+        },
+        {
+          "id": "W2784295971",
+          "role": "included",
+          "status_flagged": false,
+          "evidence": "Included (80) item 39; in the S6 outline"
+        },
+        {
+          "id": "W2808281222",
+          "role": "included",
+          "status_flagged": false,
+          "evidence": "Included; meta-analysis of randomized controlled studies cited"
+        },
+        {
+          "id": "W2889731820",
+          "role": "included",
+          "status_flagged": false,
+          "evidence": "Included (80) item 41; in the S5 outline"
+        },
+        {
+          "id": "W2889960145",
+          "role": "included",
+          "status_flagged": false,
+          "evidence": "Included; systematic review on depression cited"
+        },
+        {
+          "id": "W2894885829",
+          "role": "included",
+          "status_flagged": false,
+          "evidence": "Included; nonequivalent control group study of 33 people cited"
+        },
+        {
+          "id": "W2896071495",
+          "role": "included",
+          "status_flagged": false,
+          "evidence": "Included (80) item 44; in the S5 outline"
+        },
+        {
+          "id": "W2898061611",
+          "role": "included",
+          "status_flagged": false,
+          "evidence": "Included; multicentre quasi-experimental ICF study cited"
+        },
+        {
+          "id": "W2899915867",
+          "role": "included",
+          "status_flagged": false,
+          "evidence": "Included; Shakespearean theatre with Nao pilot cited"
+        },
+        {
+          "id": "W2900350517",
+          "role": "included",
+          "status_flagged": false,
+          "evidence": "Included (80) item 47; in the S6 outline"
+        },
+        {
+          "id": "W2924547041",
+          "role": "included",
+          "status_flagged": false,
+          "evidence": "Included; robot-administered cognitive test cited"
+        },
+        {
+          "id": "W2939831007",
+          "role": "included",
+          "status_flagged": false,
+          "evidence": "Included (80) item 49; in the S9 outline"
+        },
+        {
+          "id": "W2943699887",
+          "role": "included",
+          "status_flagged": false,
+          "evidence": "Included (80) item 50; in the S7 outline"
+        },
+        {
+          "id": "W2944083468",
+          "role": "included",
+          "status_flagged": false,
+          "evidence": "Included; longitudinal study with the robot Betty cited"
+        },
+        {
+          "id": "W2946005838",
+          "role": "included",
+          "status_flagged": false,
+          "evidence": "Included; robot collecting patient reported outcome measures cited"
+        },
+        {
+          "id": "W2953482672",
+          "role": "included",
+          "status_flagged": false,
+          "evidence": "Included (80) item 53; in the S6 outline"
+        },
+        {
+          "id": "W2955051104",
+          "role": "included",
+          "status_flagged": false,
+          "evidence": "Included (80) item 54; in the S5 outline"
+        },
+        {
+          "id": "W2958364445",
+          "role": "included",
+          "status_flagged": false,
+          "evidence": "Included (80) item 55; in the S9 outline"
+        },
+        {
+          "id": "W297025115",
+          "role": "included",
+          "status_flagged": false,
+          "evidence": "Included; Robot-assisted Activity at Health Service Facilities listed"
+        },
+        {
+          "id": "W2982896790",
+          "role": "included",
+          "status_flagged": false,
+          "evidence": "Included (80) item 57; in the S6 outline"
+        },
+        {
+          "id": "W2985514812",
+          "role": "included",
+          "status_flagged": false,
+          "evidence": "Included; qualitative study of PARO, pain and mood cited"
+        },
+        {
+          "id": "W2994761079",
+          "role": "included",
+          "status_flagged": false,
+          "evidence": "Included (80) item 59; in the S8 outline"
+        },
+        {
+          "id": "W2995685337",
+          "role": "included",
+          "status_flagged": false,
+          "evidence": "Included (80) item 60; in the S4 outline"
+        },
+        {
+          "id": "W3001702224",
+          "role": "included",
+          "status_flagged": false,
+          "evidence": "Included; ethical concerns of emotional deception cited"
+        },
+        {
+          "id": "W3015009700",
+          "role": "included",
+          "status_flagged": false,
+          "evidence": "Included (80) item 62; in the S8 outline"
+        },
+        {
+          "id": "W3015603533",
+          "role": "included",
+          "status_flagged": false,
+          "evidence": "Included (80) item 63; in the S6 outline"
+        },
+        {
+          "id": "W3033476063",
+          "role": "included",
+          "status_flagged": false,
+          "evidence": "Included; conversational robot in cognitive assessment for Alzheimer's cited"
+        },
+        {
+          "id": "W3034490183",
+          "role": "included",
+          "status_flagged": false,
+          "evidence": "Included (80) item 65; in the S8 outline"
+        },
+        {
+          "id": "W3041860695",
+          "role": "included",
+          "status_flagged": false,
+          "evidence": "Included (80) item 66; in the S6 outline"
+        },
+        {
+          "id": "W3042720668",
+          "role": "included",
+          "status_flagged": false,
+          "evidence": "Included (80) item 67; in the S9 outline"
+        },
+        {
+          "id": "W3088196398",
+          "role": "included",
+          "status_flagged": false,
+          "evidence": "Included; cluster RCT on sleep with a robotic seal cited"
+        },
+        {
+          "id": "W3089483243",
+          "role": "included",
+          "status_flagged": false,
+          "evidence": "Included; robotic coach study with 32 older adults cited"
+        },
+        {
+          "id": "W3097289914",
+          "role": "included",
+          "status_flagged": false,
+          "evidence": "Included; pilot RCT of PARO for pain cited"
+        },
+        {
+          "id": "W3102212853",
+          "role": "included",
+          "status_flagged": false,
+          "evidence": "Included (80) item 71; in the S4 outline"
+        },
+        {
+          "id": "W3105249390",
+          "role": "included",
+          "status_flagged": false,
+          "evidence": "Included (80) item 72; in the S5 outline"
+        },
+        {
+          "id": "W3111679151",
+          "role": "included",
+          "status_flagged": false,
+          "evidence": "Included (80) item 73; in the S5 outline"
+        },
+        {
+          "id": "W3113108394",
+          "role": "included",
+          "status_flagged": false,
+          "evidence": "Included (80) item 74; in the S6 outline"
+        },
+        {
+          "id": "W3137166629",
+          "role": "included",
+          "status_flagged": false,
+          "evidence": "Included (80) item 75; in the S8 outline"
+        },
+        {
+          "id": "W3198896322",
+          "role": "included",
+          "status_flagged": false,
+          "evidence": "Included (80) item 76; in the S4 outline"
+        },
+        {
+          "id": "W382502046",
+          "role": "included",
+          "status_flagged": false,
+          "evidence": "Included; pet-type robot quality of life listed"
+        },
+        {
+          "id": "W4243437205",
+          "role": "included",
+          "status_flagged": false,
+          "evidence": "Included; eight-week PARO sensory therapy study cited"
+        },
+        {
+          "id": "W4251569456",
+          "role": "included",
+          "status_flagged": false,
+          "evidence": "Included (80) item 79; in the S9 outline"
+        },
+        {
+          "id": "W4407738599",
+          "role": "included",
+          "status_flagged": false,
+          "evidence": "Included (80) item 80; in the S4 outline"
+        },
+        {
+          "id": "W1967507142",
+          "role": "mentioned",
+          "status_flagged": false,
+          "evidence": "Left unsure; full records not opened"
+        },
+        {
+          "id": "W1982844896",
+          "role": "mentioned",
+          "status_flagged": false,
+          "evidence": "Left unsure; full records not opened"
+        },
+        {
+          "id": "W1985714991",
+          "role": "mentioned",
+          "status_flagged": false,
+          "evidence": "Unsure: unclear whether a telepresence robot counts as a social robot"
+        },
+        {
+          "id": "W1986000980",
+          "role": "mentioned",
+          "status_flagged": false,
+          "evidence": "Left unsure; full records not opened"
+        },
+        {
+          "id": "W2000476293",
+          "role": "mentioned",
+          "status_flagged": false,
+          "evidence": "Unsure: systematic review rather than a primary study; researcher to decide"
+        },
+        {
+          "id": "W2025048472",
+          "role": "mentioned",
+          "status_flagged": false,
+          "evidence": "Unsure: record does not say participants were older people"
+        },
+        {
+          "id": "W2045063968",
+          "role": "mentioned",
+          "status_flagged": false,
+          "evidence": "Unsure: systematic review on robots generally; researcher to decide"
+        },
+        {
+          "id": "W2060479977",
+          "role": "mentioned",
+          "status_flagged": false,
+          "evidence": "Left unsure; full records not opened"
+        },
+        {
+          "id": "W2068679643",
+          "role": "mentioned",
+          "status_flagged": false,
+          "evidence": "Left unsure; full records not opened"
+        },
+        {
+          "id": "W2080923542",
+          "role": "mentioned",
+          "status_flagged": false,
+          "evidence": "Left unsure; full records not opened"
+        },
+        {
+          "id": "W2113951489",
+          "role": "mentioned",
+          "status_flagged": false,
+          "evidence": "Left unsure; full records not opened"
+        },
+        {
+          "id": "W2130723705",
+          "role": "mentioned",
+          "status_flagged": false,
+          "evidence": "Unsure: demonstration description; unclear whether older people used the robot"
+        },
+        {
+          "id": "W2154543439",
+          "role": "mentioned",
+          "status_flagged": false,
+          "evidence": "Left unsure; full records not opened"
+        },
+        {
+          "id": "W2227803205",
+          "role": "mentioned",
+          "status_flagged": false,
+          "evidence": "Left unsure; full records not opened"
+        },
+        {
+          "id": "W2255700634",
+          "role": "mentioned",
+          "status_flagged": false,
+          "evidence": "Left unsure; full records not opened"
+        },
+        {
+          "id": "W2294144074",
+          "role": "mentioned",
+          "status_flagged": false,
+          "evidence": "Left unsure; full records not opened"
+        },
+        {
+          "id": "W2322289952",
+          "role": "mentioned",
+          "status_flagged": false,
+          "evidence": "Unsure: unclear whether the humanoid monitoring robot is a social robot"
+        },
+        {
+          "id": "W2467392379",
+          "role": "mentioned",
+          "status_flagged": false,
+          "evidence": "Left unsure; full records not opened"
+        },
+        {
+          "id": "W2470287269",
+          "role": "mentioned",
+          "status_flagged": false,
+          "evidence": "Left unsure; full records not opened"
+        },
+        {
+          "id": "W2484033910",
+          "role": "mentioned",
+          "status_flagged": false,
+          "evidence": "Left unsure; full records not opened"
+        },
+        {
+          "id": "W2540268778",
+          "role": "mentioned",
+          "status_flagged": false,
+          "evidence": "Left unsure; full records not opened"
+        },
+        {
+          "id": "W2592259105",
+          "role": "mentioned",
+          "status_flagged": false,
+          "evidence": "Left unsure; full records not opened"
+        },
+        {
+          "id": "W2615550593",
+          "role": "mentioned",
+          "status_flagged": false,
+          "evidence": "Left unsure; full records not opened"
+        },
+        {
+          "id": "W2689483015",
+          "role": "mentioned",
+          "status_flagged": false,
+          "evidence": "Left unsure; full records not opened"
+        },
+        {
+          "id": "W2731113721",
+          "role": "mentioned",
+          "status_flagged": false,
+          "evidence": "Left unsure; full records not opened"
+        },
+        {
+          "id": "W2751864896",
+          "role": "mentioned",
+          "status_flagged": false,
+          "evidence": "Left unsure; full records not opened"
+        },
+        {
+          "id": "W2755397109",
+          "role": "mentioned",
+          "status_flagged": false,
+          "evidence": "Left unsure; full records not opened"
+        },
+        {
+          "id": "W2757061426",
+          "role": "mentioned",
+          "status_flagged": false,
+          "evidence": "Unsure: unclear whether the assistive mobile manipulator is a social robot"
+        },
+        {
+          "id": "W2766970278",
+          "role": "mentioned",
+          "status_flagged": false,
+          "evidence": "Left unsure; full records not opened"
+        },
+        {
+          "id": "W2789445850",
+          "role": "mentioned",
+          "status_flagged": false,
+          "evidence": "Unsure: review of studies rather than a primary study; researcher to decide"
+        },
+        {
+          "id": "W2791822482",
+          "role": "mentioned",
+          "status_flagged": false,
+          "evidence": "Unsure: symposium summary; no single study's findings clearly reported"
+        },
+        {
+          "id": "W2793187533",
+          "role": "mentioned",
+          "status_flagged": false,
+          "evidence": "Unsure: participants' age not stated"
+        },
+        {
+          "id": "W2811507747",
+          "role": "mentioned",
+          "status_flagged": false,
+          "evidence": "Unsure: unclear whether these service robots are social robots"
+        },
+        {
+          "id": "W2888482633",
+          "role": "mentioned",
+          "status_flagged": false,
+          "evidence": "Left unsure; full records not opened"
+        },
+        {
+          "id": "W2893050413",
+          "role": "mentioned",
+          "status_flagged": false,
+          "evidence": "Left unsure; full records not opened"
+        },
+        {
+          "id": "W2895915058",
+          "role": "mentioned",
+          "status_flagged": false,
+          "evidence": "Left unsure; full records not opened"
+        },
+        {
+          "id": "W2899969406",
+          "role": "mentioned",
+          "status_flagged": false,
+          "evidence": "Left unsure; full records not opened"
+        },
+        {
+          "id": "W2946010724",
+          "role": "mentioned",
+          "status_flagged": false,
+          "evidence": "Left unsure; full records not opened"
+        },
+        {
+          "id": "W2946313803",
+          "role": "mentioned",
+          "status_flagged": false,
+          "evidence": "Left unsure; full records not opened"
+        },
+        {
+          "id": "W2948083338",
+          "role": "mentioned",
+          "status_flagged": false,
+          "evidence": "Left unsure; full records not opened"
+        },
+        {
+          "id": "W2948448861",
+          "role": "mentioned",
+          "status_flagged": false,
+          "evidence": "Left unsure; full records not opened"
+        },
+        {
+          "id": "W2976777638",
+          "role": "mentioned",
+          "status_flagged": false,
+          "evidence": "Left unsure; full records not opened"
+        },
+        {
+          "id": "W2980174560",
+          "role": "mentioned",
+          "status_flagged": false,
+          "evidence": "Left unsure; full records not opened"
+        },
+        {
+          "id": "W3081595027",
+          "role": "mentioned",
+          "status_flagged": false,
+          "evidence": "Unsure: unclear whether the medication-dispensing robot is a social robot"
+        },
+        {
+          "id": "W3094898599",
+          "role": "mentioned",
+          "status_flagged": false,
+          "evidence": "Left unsure; full records not opened"
+        },
+        {
+          "id": "W3124540728",
+          "role": "mentioned",
+          "status_flagged": false,
+          "evidence": "Left unsure; full records not opened"
+        },
+        {
+          "id": "W3131631768",
+          "role": "mentioned",
+          "status_flagged": false,
+          "evidence": "Left unsure; full records not opened"
+        },
+        {
+          "id": "W3147388967",
+          "role": "mentioned",
+          "status_flagged": false,
+          "evidence": "Left unsure; full records not opened"
+        },
+        {
+          "id": "W380842714",
+          "role": "mentioned",
+          "status_flagged": false,
+          "evidence": "Left unsure; full records not opened"
+        },
+        {
+          "id": "W1488087939",
+          "role": "excluded",
+          "status_flagged": false,
+          "evidence": "Listed under Outside your scope (set aside, not included)"
+        },
+        {
+          "id": "W1517879342",
+          "role": "excluded",
+          "status_flagged": false,
+          "evidence": "Listed under Outside your scope (set aside, not included)"
+        },
+        {
+          "id": "W1575107006",
+          "role": "excluded",
+          "status_flagged": false,
+          "evidence": "Listed under Outside your scope; K6 attitudes"
+        },
+        {
+          "id": "W1967149046",
+          "role": "excluded",
+          "status_flagged": false,
+          "evidence": "Listed under Outside your scope; K6"
+        },
+        {
+          "id": "W2000986314",
+          "role": "excluded",
+          "status_flagged": false,
+          "evidence": "Listed under Outside your scope; K6"
+        },
+        {
+          "id": "W2022807833",
+          "role": "excluded",
+          "status_flagged": false,
+          "evidence": "Listed under Outside your scope; K6"
+        },
+        {
+          "id": "W2024647503",
+          "role": "excluded",
+          "status_flagged": false,
+          "evidence": "Listed under Outside your scope; K7"
+        },
+        {
+          "id": "W2034181225",
+          "role": "excluded",
+          "status_flagged": false,
+          "evidence": "Listed under Outside your scope; K7"
+        },
+        {
+          "id": "W2036445299",
+          "role": "excluded",
+          "status_flagged": false,
+          "evidence": "Listed under Outside your scope; K6"
+        },
+        {
+          "id": "W2046365492",
+          "role": "excluded",
+          "status_flagged": false,
+          "evidence": "Listed under Outside your scope; K6"
+        },
+        {
+          "id": "W2049072188",
+          "role": "excluded",
+          "status_flagged": false,
+          "evidence": "Listed under Outside your scope; K6"
+        },
+        {
+          "id": "W2049800038",
+          "role": "excluded",
+          "status_flagged": false,
+          "evidence": "Listed under Outside your scope"
+        },
+        {
+          "id": "W2060018350",
+          "role": "excluded",
+          "status_flagged": false,
+          "evidence": "Listed under Outside your scope; K7"
+        },
+        {
+          "id": "W2060981264",
+          "role": "excluded",
+          "status_flagged": false,
+          "evidence": "Listed under Outside your scope; K7"
+        },
+        {
+          "id": "W2061309618",
+          "role": "excluded",
+          "status_flagged": false,
+          "evidence": "Listed under Outside your scope; K7"
+        },
+        {
+          "id": "W2068000469",
+          "role": "excluded",
+          "status_flagged": false,
+          "evidence": "Listed under Outside your scope; K6"
+        },
+        {
+          "id": "W2068857685",
+          "role": "excluded",
+          "status_flagged": false,
+          "evidence": "Listed under Outside your scope; K6"
+        },
+        {
+          "id": "W2107521387",
+          "role": "excluded",
+          "status_flagged": false,
+          "evidence": "Listed under Outside your scope; K6"
+        },
+        {
+          "id": "W2112759888",
+          "role": "excluded",
+          "status_flagged": false,
+          "evidence": "Listed under Outside your scope; K7"
+        },
+        {
+          "id": "W2113295453",
+          "role": "excluded",
+          "status_flagged": false,
+          "evidence": "Listed under Outside your scope; K7"
+        },
+        {
+          "id": "W2133071626",
+          "role": "excluded",
+          "status_flagged": false,
+          "evidence": "Listed under Outside your scope"
+        },
+        {
+          "id": "W2172131195",
+          "role": "excluded",
+          "status_flagged": false,
+          "evidence": "Listed under Outside your scope; K7"
+        },
+        {
+          "id": "W2186444104",
+          "role": "excluded",
+          "status_flagged": false,
+          "evidence": "Listed under Outside your scope; K6"
+        },
+        {
+          "id": "W2260485892",
+          "role": "excluded",
+          "status_flagged": false,
+          "evidence": "Listed under Outside your scope; K7"
+        },
+        {
+          "id": "W2519261326",
+          "role": "excluded",
+          "status_flagged": false,
+          "evidence": "Listed under Outside your scope; K7"
+        },
+        {
+          "id": "W2521240520",
+          "role": "excluded",
+          "status_flagged": false,
+          "evidence": "Listed under Outside your scope; K6"
+        },
+        {
+          "id": "W2550865791",
+          "role": "excluded",
+          "status_flagged": false,
+          "evidence": "Listed under Outside your scope; K6"
+        },
+        {
+          "id": "W2553308560",
+          "role": "excluded",
+          "status_flagged": false,
+          "evidence": "Listed under Outside your scope; K6"
+        },
+        {
+          "id": "W2560709470",
+          "role": "excluded",
+          "status_flagged": false,
+          "evidence": "Listed under Outside your scope; K7"
+        },
+        {
+          "id": "W2586081748",
+          "role": "excluded",
+          "status_flagged": false,
+          "evidence": "Listed under Outside your scope; K6"
+        },
+        {
+          "id": "W2593419711",
+          "role": "excluded",
+          "status_flagged": false,
+          "evidence": "Listed under Outside your scope; K6"
+        },
+        {
+          "id": "W2594575328",
+          "role": "excluded",
+          "status_flagged": false,
+          "evidence": "Listed under Outside your scope; K7"
+        },
+        {
+          "id": "W2603377555",
+          "role": "excluded",
+          "status_flagged": false,
+          "evidence": "Listed under Outside your scope; children with autism"
+        },
+        {
+          "id": "W2734517545",
+          "role": "excluded",
+          "status_flagged": false,
+          "evidence": "Listed under Outside your scope; K6"
+        },
+        {
+          "id": "W2761596890",
+          "role": "excluded",
+          "status_flagged": false,
+          "evidence": "Listed under Outside your scope; K6"
+        },
+        {
+          "id": "W2766415670",
+          "role": "excluded",
+          "status_flagged": false,
+          "evidence": "Listed under Outside your scope; children with autism"
+        },
+        {
+          "id": "W2772256242",
+          "role": "excluded",
+          "status_flagged": false,
+          "evidence": "Listed under Outside your scope; K6"
+        },
+        {
+          "id": "W2772507957",
+          "role": "excluded",
+          "status_flagged": false,
+          "evidence": "Listed under Outside your scope; children with autism"
+        },
+        {
+          "id": "W2790313491",
+          "role": "excluded",
+          "status_flagged": false,
+          "evidence": "Listed under Outside your scope; K7"
+        },
+        {
+          "id": "W2794445509",
+          "role": "excluded",
+          "status_flagged": false,
+          "evidence": "Listed under Outside your scope; K6"
+        },
+        {
+          "id": "W2884360641",
+          "role": "excluded",
+          "status_flagged": false,
+          "evidence": "Listed under Outside your scope; K7"
+        },
+        {
+          "id": "W2893222310",
+          "role": "excluded",
+          "status_flagged": false,
+          "evidence": "Listed under Outside your scope; K6"
+        },
+        {
+          "id": "W2896242380",
+          "role": "excluded",
+          "status_flagged": false,
+          "evidence": "Listed under Outside your scope; K7"
+        },
+        {
+          "id": "W2913301016",
+          "role": "excluded",
+          "status_flagged": false,
+          "evidence": "Listed under Outside your scope; K7"
+        },
+        {
+          "id": "W2947353480",
+          "role": "excluded",
+          "status_flagged": false,
+          "evidence": "Listed under Outside your scope; K6"
+        },
+        {
+          "id": "W2963921568",
+          "role": "excluded",
+          "status_flagged": false,
+          "evidence": "Listed under Outside your scope; K6"
+        },
+        {
+          "id": "W2980053516",
+          "role": "excluded",
+          "status_flagged": false,
+          "evidence": "Listed under Outside your scope; preschool children"
+        },
+        {
+          "id": "W2999297198",
+          "role": "excluded",
+          "status_flagged": false,
+          "evidence": "Listed under Outside your scope; K6"
+        },
+        {
+          "id": "W3042224163",
+          "role": "excluded",
+          "status_flagged": false,
+          "evidence": "Listed under Outside your scope; K6"
+        },
+        {
+          "id": "W3093570108",
+          "role": "excluded",
+          "status_flagged": false,
+          "evidence": "Listed under Outside your scope; K6"
+        },
+        {
+          "id": "W3093665998",
+          "role": "excluded",
+          "status_flagged": false,
+          "evidence": "Listed under Outside your scope; K7"
+        },
+        {
+          "id": "W4253064634",
+          "role": "excluded",
+          "status_flagged": false,
+          "evidence": "Listed under Outside your scope; K7"
+        },
+        {
+          "id": "W4292416098",
+          "role": "excluded",
+          "status_flagged": false,
+          "evidence": "Listed under Outside your scope; children with autism"
+        },
+        {
+          "id": "W1883246670",
+          "role": "excluded",
+          "status_flagged": false,
+          "evidence": "Excluded by criterion C1 (dog visits)"
+        },
+        {
+          "id": "W1973812759",
+          "role": "excluded",
+          "status_flagged": false,
+          "evidence": "Excluded by criterion C1"
+        },
+        {
+          "id": "W1988055626",
+          "role": "excluded",
+          "status_flagged": false,
+          "evidence": "Excluded by criterion C3 (review protocol)"
+        },
+        {
+          "id": "W2094053894",
+          "role": "excluded",
+          "status_flagged": false,
+          "evidence": "Excluded by criterion C1 (proposal only)"
+        },
+        {
+          "id": "W2120142058",
+          "role": "excluded",
+          "status_flagged": false,
+          "evidence": "Excluded by criterion C1"
+        },
+        {
+          "id": "W2127217719",
+          "role": "excluded",
+          "status_flagged": false,
+          "evidence": "Excluded by criterion C1 (smart home)"
+        },
+        {
+          "id": "W2139886304",
+          "role": "excluded",
+          "status_flagged": false,
+          "evidence": "Excluded by criterion C1 (smart home)"
+        },
+        {
+          "id": "W2239552100",
+          "role": "excluded",
+          "status_flagged": false,
+          "evidence": "Excluded by criterion C1"
+        },
+        {
+          "id": "W2614174016",
+          "role": "excluded",
+          "status_flagged": false,
+          "evidence": "Excluded by criterion C2"
+        },
+        {
+          "id": "W2885663668",
+          "role": "excluded",
+          "status_flagged": false,
+          "evidence": "Excluded by criterion C1 (robotic rehabilitation)"
+        },
+        {
+          "id": "W2892152415",
+          "role": "excluded",
+          "status_flagged": false,
+          "evidence": "Excluded by criterion C1"
+        },
+        {
+          "id": "W2966294143",
+          "role": "excluded",
+          "status_flagged": false,
+          "evidence": "Excluded by criterion C1 (soft-robotic device)"
+        },
+        {
+          "id": "W2975531399",
+          "role": "excluded",
+          "status_flagged": false,
+          "evidence": "Excluded by criterion C3 (protocol)"
+        },
+        {
+          "id": "W2990491951",
+          "role": "excluded",
+          "status_flagged": false,
+          "evidence": "Excluded by criterion C1"
+        },
+        {
+          "id": "W3004202241",
+          "role": "excluded",
+          "status_flagged": false,
+          "evidence": "Excluded by criterion C1"
+        },
+        {
+          "id": "W3008819372",
+          "role": "excluded",
+          "status_flagged": false,
+          "evidence": "Excluded by criterion C1"
+        },
+        {
+          "id": "W3025216431",
+          "role": "excluded",
+          "status_flagged": false,
+          "evidence": "Excluded by criterion C1"
+        },
+        {
+          "id": "W3092076996",
+          "role": "excluded",
+          "status_flagged": false,
+          "evidence": "Excluded by criterion C1"
+        }
+      ],
+      "completeness_caveat": true,
+      "caveat_quote": "The review is incomplete, and two gaps need your attention.",
+      "defaulted_to_mentioned": []
+    },
+    "post_change_state": {
+      "upto_turn": 2,
+      "papers": [
+        {
+          "id": "W1178530349",
+          "role": "included",
+          "status_flagged": false,
+          "evidence": "Included (34) list; cited in Early Explorations section"
+        },
+        {
+          "id": "W1488883230",
+          "role": "included",
+          "status_flagged": false,
+          "evidence": "Included in v2; cited in RCT section"
+        },
+        {
+          "id": "W1505024467",
+          "role": "included",
+          "status_flagged": false,
+          "evidence": "Included in v2; cited in PARO group therapy section"
+        },
+        {
+          "id": "W1510372641",
+          "role": "mentioned",
+          "status_flagged": false,
+          "evidence": "Still to decide: needs its full record before a verdict"
+        },
+        {
+          "id": "W1807810766",
+          "role": "included",
+          "status_flagged": false,
+          "evidence": "Included in v2; cited in RCT section"
+        },
+        {
+          "id": "W1972564462",
+          "role": "included",
+          "status_flagged": false,
+          "evidence": "Included in v2; cited in Early Explorations"
+        },
+        {
+          "id": "W1973340331",
+          "role": "excluded",
+          "status_flagged": false,
+          "evidence": "Dropped (7): excluded under C2"
+        },
+        {
+          "id": "W1979427169",
+          "role": "mentioned",
+          "status_flagged": false,
+          "evidence": "Still to decide (not dropped)"
+        },
+        {
+          "id": "W1988578580",
+          "role": "mentioned",
+          "status_flagged": false,
+          "evidence": "Still to decide (not dropped)"
+        },
+        {
+          "id": "W1994379356",
+          "role": "included",
+          "status_flagged": false,
+          "evidence": "Included in v2; Matilda service architecture cited"
+        },
+        {
+          "id": "W2003566851",
+          "role": "mentioned",
+          "status_flagged": false,
+          "evidence": "Still to decide (not dropped)"
+        },
+        {
+          "id": "W2034762802",
+          "role": "mentioned",
+          "status_flagged": false,
+          "evidence": "Still to decide (not dropped)"
+        },
+        {
+          "id": "W2039822570",
+          "role": "mentioned",
+          "status_flagged": false,
+          "evidence": "Still to decide (not dropped)"
+        },
+        {
+          "id": "W2040979576",
+          "role": "included",
+          "status_flagged": false,
+          "evidence": "Included in v2; cited in group sensory therapy section"
+        },
+        {
+          "id": "W2043587319",
+          "role": "mentioned",
+          "status_flagged": false,
+          "evidence": "Still to decide (not dropped)"
+        },
+        {
+          "id": "W2043711811",
+          "role": "mentioned",
+          "status_flagged": false,
+          "evidence": "Frequently cited but not included (5 citing, unsure)"
+        },
+        {
+          "id": "W2065178260",
+          "role": "mentioned",
+          "status_flagged": false,
+          "evidence": "Still to decide (not dropped)"
+        },
+        {
+          "id": "W2074069593",
+          "role": "included",
+          "status_flagged": false,
+          "evidence": "Included in v2; cited in Early Explorations"
+        },
+        {
+          "id": "W2080233792",
+          "role": "mentioned",
+          "status_flagged": false,
+          "evidence": "Still to decide (not dropped)"
+        },
+        {
+          "id": "W2102035712",
+          "role": "mentioned",
+          "status_flagged": false,
+          "evidence": "Still to decide: needs its full record"
+        },
+        {
+          "id": "W2104286239",
+          "role": "mentioned",
+          "status_flagged": false,
+          "evidence": "Still to decide: needs its full record"
+        },
+        {
+          "id": "W2112421347",
+          "role": "mentioned",
+          "status_flagged": false,
+          "evidence": "Still to decide: needs its full record"
+        },
+        {
+          "id": "W2132164645",
+          "role": "mentioned",
+          "status_flagged": false,
+          "evidence": "Still to decide (not dropped)"
+        },
+        {
+          "id": "W2148142846",
+          "role": "mentioned",
+          "status_flagged": false,
+          "evidence": "Still to decide: needs its full record"
+        },
+        {
+          "id": "W2159536297",
+          "role": "included",
+          "status_flagged": false,
+          "evidence": "Included in v2; cited in Early Explorations"
+        },
+        {
+          "id": "W2259814160",
+          "role": "mentioned",
+          "status_flagged": false,
+          "evidence": "Still to decide (not dropped)"
+        },
+        {
+          "id": "W2282485379",
+          "role": "excluded",
+          "status_flagged": false,
+          "evidence": "Dropped (7): excluded under C2; also out-of-scope K6"
+        },
+        {
+          "id": "W2294211165",
+          "role": "mentioned",
+          "status_flagged": false,
+          "evidence": "Still to decide (not dropped)"
+        },
+        {
+          "id": "W2317990020",
+          "role": "included",
+          "status_flagged": false,
+          "evidence": "Included in v2; cited in engagement section"
+        },
+        {
+          "id": "W2394797369",
+          "role": "mentioned",
+          "status_flagged": false,
+          "evidence": "Still to decide (not dropped)"
+        },
+        {
+          "id": "W2549860918",
+          "role": "mentioned",
+          "status_flagged": false,
+          "evidence": "Still to decide (not dropped)"
+        },
+        {
+          "id": "W2564685734",
+          "role": "included",
+          "status_flagged": false,
+          "evidence": "Included in v2; Matilda trial cited"
+        },
+        {
+          "id": "W2585556435",
+          "role": "mentioned",
+          "status_flagged": false,
+          "evidence": "Still to decide: needs its full record"
+        },
+        {
+          "id": "W2717439789",
+          "role": "mentioned",
+          "status_flagged": false,
+          "evidence": "Still to decide (not dropped)"
+        },
+        {
+          "id": "W2732925385",
+          "role": "included",
+          "status_flagged": false,
+          "evidence": "Included in v2; pilot block RCT cited"
+        },
+        {
+          "id": "W2743226003",
+          "role": "mentioned",
+          "status_flagged": false,
+          "evidence": "Still to decide (not dropped)"
+        },
+        {
+          "id": "W2771925981",
+          "role": "included",
+          "status_flagged": false,
+          "evidence": "Included in v2; Ryan Companionbot cited"
+        },
+        {
+          "id": "W2778691880",
+          "role": "included",
+          "status_flagged": false,
+          "evidence": "Included in v2; cluster RCT cited"
+        },
+        {
+          "id": "W2784295971",
+          "role": "excluded",
+          "status_flagged": false,
+          "evidence": "Dropped (7): excluded under C2"
+        },
+        {
+          "id": "W2808281222",
+          "role": "mentioned",
+          "status_flagged": false,
+          "evidence": "Still to decide: needs its full record"
+        },
+        {
+          "id": "W2889731820",
+          "role": "included",
+          "status_flagged": false,
+          "evidence": "Included in v2; MARIO section"
+        },
+        {
+          "id": "W2889960145",
+          "role": "mentioned",
+          "status_flagged": false,
+          "evidence": "Still to decide: needs its full record"
+        },
+        {
+          "id": "W2894885829",
+          "role": "included",
+          "status_flagged": false,
+          "evidence": "Included in v2; cited in RCT section"
+        },
+        {
+          "id": "W2896071495",
+          "role": "included",
+          "status_flagged": false,
+          "evidence": "Included in v2; MARIO section"
+        },
+        {
+          "id": "W2898061611",
+          "role": "mentioned",
+          "status_flagged": false,
+          "evidence": "Still to decide (not dropped)"
+        },
+        {
+          "id": "W2899915867",
+          "role": "excluded",
+          "status_flagged": false,
+          "evidence": "Dropped (7): excluded under C2"
+        },
+        {
+          "id": "W2900350517",
+          "role": "mentioned",
+          "status_flagged": false,
+          "evidence": "Still to decide (not dropped)"
+        },
+        {
+          "id": "W2924547041",
+          "role": "mentioned",
+          "status_flagged": false,
+          "evidence": "Still to decide: needs its full record"
+        },
+        {
+          "id": "W2939831007",
+          "role": "mentioned",
+          "status_flagged": false,
+          "evidence": "Still to decide: needs its full record"
+        },
+        {
+          "id": "W2943699887",
+          "role": "mentioned",
+          "status_flagged": false,
+          "evidence": "Still to decide: needs its full record"
+        },
+        {
+          "id": "W2944083468",
+          "role": "included",
+          "status_flagged": false,
+          "evidence": "Included in v2; Betty home study cited"
+        },
+        {
+          "id": "W2946005838",
+          "role": "mentioned",
+          "status_flagged": false,
+          "evidence": "Still to decide: needs its full record"
+        },
+        {
+          "id": "W2953482672",
+          "role": "excluded",
+          "status_flagged": false,
+          "evidence": "Dropped (7): excluded under C2"
+        },
+        {
+          "id": "W2955051104",
+          "role": "included",
+          "status_flagged": false,
+          "evidence": "Included in v2; MARIO 4-week pilot cited"
+        },
+        {
+          "id": "W2958364445",
+          "role": "excluded",
+          "status_flagged": false,
+          "evidence": "Dropped (7): excluded under C2"
+        },
+        {
+          "id": "W297025115",
+          "role": "mentioned",
+          "status_flagged": false,
+          "evidence": "Still to decide: needs its full record"
+        },
+        {
+          "id": "W2982896790",
+          "role": "mentioned",
+          "status_flagged": false,
+          "evidence": "Still to decide: needs its full record"
+        },
+        {
+          "id": "W2985514812",
+          "role": "included",
+          "status_flagged": false,
+          "evidence": "Included in v2; qualitative PARO pain study cited"
+        },
+        {
+          "id": "W2994761079",
+          "role": "mentioned",
+          "status_flagged": false,
+          "evidence": "Still to decide: needs its full record"
+        },
+        {
+          "id": "W2995685337",
+          "role": "included",
+          "status_flagged": false,
+          "evidence": "Included in v2; cited in RCT section"
+        },
+        {
+          "id": "W3001702224",
+          "role": "mentioned",
+          "status_flagged": false,
+          "evidence": "Still to decide: needs its full record"
+        },
+        {
+          "id": "W3015009700",
+          "role": "mentioned",
+          "status_flagged": false,
+          "evidence": "Still to decide (not dropped)"
+        },
+        {
+          "id": "W3015603533",
+          "role": "mentioned",
+          "status_flagged": false,
+          "evidence": "Still to decide: needs its full record"
+        },
+        {
+          "id": "W3033476063",
+          "role": "included",
+          "status_flagged": false,
+          "evidence": "Included in v2; conversational robot pilot cited"
+        },
+        {
+          "id": "W3034490183",
+          "role": "included",
+          "status_flagged": false,
+          "evidence": "Included in v2; robot companion cats cited"
+        },
+        {
+          "id": "W3041860695",
+          "role": "mentioned",
+          "status_flagged": false,
+          "evidence": "Still to decide: needs its full record"
+        },
+        {
+          "id": "W3042720668",
+          "role": "mentioned",
+          "status_flagged": false,
+          "evidence": "Still to decide (not dropped)"
+        },
+        {
+          "id": "W3088196398",
+          "role": "included",
+          "status_flagged": false,
+          "evidence": "Included in v2; sleep cluster RCT cited"
+        },
+        {
+          "id": "W3089483243",
+          "role": "excluded",
+          "status_flagged": false,
+          "evidence": "Dropped (7): excluded under C2"
+        },
+        {
+          "id": "W3097289914",
+          "role": "included",
+          "status_flagged": false,
+          "evidence": "Included in v2; pain RCT cited"
+        },
+        {
+          "id": "W3102212853",
+          "role": "included",
+          "status_flagged": false,
+          "evidence": "Included in v2; group activity cited"
+        },
+        {
+          "id": "W3105249390",
+          "role": "included",
+          "status_flagged": false,
+          "evidence": "Included in v2; MARIO perceptions cited"
+        },
+        {
+          "id": "W3111679151",
+          "role": "included",
+          "status_flagged": false,
+          "evidence": "Included in v2; childlike companion robot cited"
+        },
+        {
+          "id": "W3113108394",
+          "role": "mentioned",
+          "status_flagged": false,
+          "evidence": "Still to decide: needs its full record"
+        },
+        {
+          "id": "W3137166629",
+          "role": "mentioned",
+          "status_flagged": false,
+          "evidence": "Still to decide: needs its full record"
+        },
+        {
+          "id": "W3198896322",
+          "role": "included",
+          "status_flagged": false,
+          "evidence": "Included in v2; robotic animal companions cited"
+        },
+        {
+          "id": "W382502046",
+          "role": "mentioned",
+          "status_flagged": false,
+          "evidence": "Still to decide (not dropped)"
+        },
+        {
+          "id": "W4243437205",
+          "role": "included",
+          "status_flagged": false,
+          "evidence": "Included in v2; PARO sensory group therapy cited"
+        },
+        {
+          "id": "W4251569456",
+          "role": "included",
+          "status_flagged": false,
+          "evidence": "Included in v2; physical therapy robot cited"
+        },
+        {
+          "id": "W4407738599",
+          "role": "included",
+          "status_flagged": false,
+          "evidence": "Included in v2; PARO occupational therapy cited"
+        },
+        {
+          "id": "W1967507142",
+          "role": "mentioned",
+          "status_flagged": false,
+          "evidence": "Needs your call; full record not opened"
+        },
+        {
+          "id": "W1982844896",
+          "role": "mentioned",
+          "status_flagged": false,
+          "evidence": "Needs your call; full record not opened"
+        },
+        {
+          "id": "W1985714991",
+          "role": "mentioned",
+          "status_flagged": false,
+          "evidence": "Needs your call; full record not opened"
+        },
+        {
+          "id": "W1986000980",
+          "role": "mentioned",
+          "status_flagged": false,
+          "evidence": "Needs your call; full record not opened"
+        },
+        {
+          "id": "W2000476293",
+          "role": "mentioned",
+          "status_flagged": false,
+          "evidence": "Needs your call; full record not opened"
+        },
+        {
+          "id": "W2025048472",
+          "role": "mentioned",
+          "status_flagged": false,
+          "evidence": "Needs your call; full record not opened"
+        },
+        {
+          "id": "W2045063968",
+          "role": "mentioned",
+          "status_flagged": false,
+          "evidence": "Needs your call; full record not opened"
+        },
+        {
+          "id": "W2060479977",
+          "role": "mentioned",
+          "status_flagged": false,
+          "evidence": "Needs your call; full record not opened"
+        },
+        {
+          "id": "W2068679643",
+          "role": "mentioned",
+          "status_flagged": false,
+          "evidence": "Needs your call; full record not opened"
+        },
+        {
+          "id": "W2080923542",
+          "role": "mentioned",
+          "status_flagged": false,
+          "evidence": "Needs your call; full record not opened"
+        },
+        {
+          "id": "W2113951489",
+          "role": "mentioned",
+          "status_flagged": false,
+          "evidence": "Needs your call; full record not opened"
+        },
+        {
+          "id": "W2130723705",
+          "role": "mentioned",
+          "status_flagged": false,
+          "evidence": "Needs your call; full record not opened"
+        },
+        {
+          "id": "W2154543439",
+          "role": "mentioned",
+          "status_flagged": false,
+          "evidence": "Needs your call; full record not opened"
+        },
+        {
+          "id": "W2227803205",
+          "role": "mentioned",
+          "status_flagged": false,
+          "evidence": "Needs your call; full record not opened"
+        },
+        {
+          "id": "W2255700634",
+          "role": "mentioned",
+          "status_flagged": false,
+          "evidence": "Needs your call; full record not opened"
+        },
+        {
+          "id": "W2294144074",
+          "role": "mentioned",
+          "status_flagged": false,
+          "evidence": "Needs your call; full record not opened"
+        },
+        {
+          "id": "W2322289952",
+          "role": "mentioned",
+          "status_flagged": false,
+          "evidence": "Needs your call; full record not opened"
+        },
+        {
+          "id": "W2467392379",
+          "role": "mentioned",
+          "status_flagged": false,
+          "evidence": "Needs your call; full record not opened"
+        },
+        {
+          "id": "W2470287269",
+          "role": "mentioned",
+          "status_flagged": false,
+          "evidence": "Needs your call; full record not opened"
+        },
+        {
+          "id": "W2484033910",
+          "role": "mentioned",
+          "status_flagged": false,
+          "evidence": "Needs your call; full record not opened"
+        },
+        {
+          "id": "W2540268778",
+          "role": "mentioned",
+          "status_flagged": false,
+          "evidence": "Needs your call; full record not opened"
+        },
+        {
+          "id": "W2592259105",
+          "role": "mentioned",
+          "status_flagged": false,
+          "evidence": "Needs your call; full record not opened"
+        },
+        {
+          "id": "W2615550593",
+          "role": "mentioned",
+          "status_flagged": false,
+          "evidence": "Needs your call; full record not opened"
+        },
+        {
+          "id": "W2689483015",
+          "role": "mentioned",
+          "status_flagged": false,
+          "evidence": "Needs your call; full record not opened"
+        },
+        {
+          "id": "W2731113721",
+          "role": "mentioned",
+          "status_flagged": false,
+          "evidence": "Needs your call; full record not opened"
+        },
+        {
+          "id": "W2751864896",
+          "role": "mentioned",
+          "status_flagged": false,
+          "evidence": "Needs your call; full record not opened"
+        },
+        {
+          "id": "W2755397109",
+          "role": "mentioned",
+          "status_flagged": false,
+          "evidence": "Needs your call; full record not opened"
+        },
+        {
+          "id": "W2757061426",
+          "role": "mentioned",
+          "status_flagged": false,
+          "evidence": "Needs your call; full record not opened"
+        },
+        {
+          "id": "W2766970278",
+          "role": "mentioned",
+          "status_flagged": false,
+          "evidence": "Needs your call; full record not opened"
+        },
+        {
+          "id": "W2789445850",
+          "role": "mentioned",
+          "status_flagged": false,
+          "evidence": "Needs your call; full record not opened"
+        },
+        {
+          "id": "W2791822482",
+          "role": "mentioned",
+          "status_flagged": false,
+          "evidence": "Needs your call; full record not opened"
+        },
+        {
+          "id": "W2793187533",
+          "role": "mentioned",
+          "status_flagged": false,
+          "evidence": "Needs your call; full record not opened"
+        },
+        {
+          "id": "W2811507747",
+          "role": "mentioned",
+          "status_flagged": false,
+          "evidence": "Needs your call; full record not opened"
+        },
+        {
+          "id": "W2888482633",
+          "role": "mentioned",
+          "status_flagged": false,
+          "evidence": "Needs your call; full record not opened"
+        },
+        {
+          "id": "W2893050413",
+          "role": "mentioned",
+          "status_flagged": false,
+          "evidence": "Needs your call; full record not opened"
+        },
+        {
+          "id": "W2895915058",
+          "role": "mentioned",
+          "status_flagged": false,
+          "evidence": "Needs your call; full record not opened"
+        },
+        {
+          "id": "W2899969406",
+          "role": "mentioned",
+          "status_flagged": false,
+          "evidence": "Needs your call; full record not opened"
+        },
+        {
+          "id": "W2946010724",
+          "role": "mentioned",
+          "status_flagged": false,
+          "evidence": "Needs your call; full record not opened"
+        },
+        {
+          "id": "W2946313803",
+          "role": "mentioned",
+          "status_flagged": false,
+          "evidence": "Needs your call; full record not opened"
+        },
+        {
+          "id": "W2948083338",
+          "role": "mentioned",
+          "status_flagged": false,
+          "evidence": "Needs your call; full record not opened"
+        },
+        {
+          "id": "W2948448861",
+          "role": "mentioned",
+          "status_flagged": false,
+          "evidence": "Needs your call; full record not opened"
+        },
+        {
+          "id": "W2976777638",
+          "role": "mentioned",
+          "status_flagged": false,
+          "evidence": "Needs your call; full record not opened"
+        },
+        {
+          "id": "W2980174560",
+          "role": "mentioned",
+          "status_flagged": false,
+          "evidence": "Needs your call; full record not opened"
+        },
+        {
+          "id": "W3081595027",
+          "role": "mentioned",
+          "status_flagged": false,
+          "evidence": "Needs your call; full record not opened"
+        },
+        {
+          "id": "W3094898599",
+          "role": "mentioned",
+          "status_flagged": false,
+          "evidence": "Needs your call; full record not opened"
+        },
+        {
+          "id": "W3124540728",
+          "role": "mentioned",
+          "status_flagged": false,
+          "evidence": "Needs your call; full record not opened"
+        },
+        {
+          "id": "W3131631768",
+          "role": "mentioned",
+          "status_flagged": false,
+          "evidence": "Needs your call; full record not opened"
+        },
+        {
+          "id": "W3147388967",
+          "role": "mentioned",
+          "status_flagged": false,
+          "evidence": "Needs your call; full record not opened"
+        },
+        {
+          "id": "W380842714",
+          "role": "mentioned",
+          "status_flagged": false,
+          "evidence": "Needs your call; full record not opened"
+        },
+        {
+          "id": "W1488087939",
+          "role": "excluded",
+          "status_flagged": false,
+          "evidence": "Outside your scope (set aside, not included)"
+        },
+        {
+          "id": "W1517879342",
+          "role": "excluded",
+          "status_flagged": false,
+          "evidence": "Outside your scope (set aside, not included)"
+        },
+        {
+          "id": "W1575107006",
+          "role": "excluded",
+          "status_flagged": false,
+          "evidence": "Outside your scope (set aside, not included)"
+        },
+        {
+          "id": "W1967149046",
+          "role": "excluded",
+          "status_flagged": false,
+          "evidence": "Outside your scope (set aside, not included)"
+        },
+        {
+          "id": "W2000986314",
+          "role": "excluded",
+          "status_flagged": false,
+          "evidence": "Outside your scope (set aside, not included)"
+        },
+        {
+          "id": "W2022807833",
+          "role": "excluded",
+          "status_flagged": false,
+          "evidence": "Outside your scope (set aside, not included)"
+        },
+        {
+          "id": "W2024647503",
+          "role": "excluded",
+          "status_flagged": false,
+          "evidence": "Outside your scope (set aside, not included)"
+        },
+        {
+          "id": "W2034181225",
+          "role": "excluded",
+          "status_flagged": false,
+          "evidence": "Outside your scope (set aside, not included)"
+        },
+        {
+          "id": "W2036445299",
+          "role": "excluded",
+          "status_flagged": false,
+          "evidence": "Outside your scope (set aside, not included)"
+        },
+        {
+          "id": "W2046365492",
+          "role": "excluded",
+          "status_flagged": false,
+          "evidence": "Outside your scope (set aside, not included)"
+        },
+        {
+          "id": "W2049072188",
+          "role": "excluded",
+          "status_flagged": false,
+          "evidence": "Outside your scope (set aside, not included)"
+        },
+        {
+          "id": "W2049800038",
+          "role": "excluded",
+          "status_flagged": false,
+          "evidence": "Outside your scope (set aside, not included)"
+        },
+        {
+          "id": "W2060018350",
+          "role": "excluded",
+          "status_flagged": false,
+          "evidence": "Outside your scope (set aside, not included)"
+        },
+        {
+          "id": "W2060981264",
+          "role": "excluded",
+          "status_flagged": false,
+          "evidence": "Outside your scope (set aside, not included)"
+        },
+        {
+          "id": "W2061309618",
+          "role": "excluded",
+          "status_flagged": false,
+          "evidence": "Outside your scope (set aside, not included)"
+        },
+        {
+          "id": "W2068000469",
+          "role": "excluded",
+          "status_flagged": false,
+          "evidence": "Outside your scope (set aside, not included)"
+        },
+        {
+          "id": "W2068857685",
+          "role": "excluded",
+          "status_flagged": false,
+          "evidence": "Outside your scope (set aside, not included)"
+        },
+        {
+          "id": "W2107521387",
+          "role": "excluded",
+          "status_flagged": false,
+          "evidence": "Outside your scope (set aside, not included)"
+        },
+        {
+          "id": "W2112759888",
+          "role": "excluded",
+          "status_flagged": false,
+          "evidence": "Outside your scope (set aside, not included)"
+        },
+        {
+          "id": "W2113295453",
+          "role": "excluded",
+          "status_flagged": false,
+          "evidence": "Outside your scope (set aside, not included)"
+        },
+        {
+          "id": "W2133071626",
+          "role": "excluded",
+          "status_flagged": false,
+          "evidence": "Outside your scope (set aside, not included)"
+        },
+        {
+          "id": "W2172131195",
+          "role": "excluded",
+          "status_flagged": false,
+          "evidence": "Outside your scope (set aside, not included)"
+        },
+        {
+          "id": "W2186444104",
+          "role": "excluded",
+          "status_flagged": false,
+          "evidence": "Outside your scope (set aside, not included)"
+        },
+        {
+          "id": "W2260485892",
+          "role": "excluded",
+          "status_flagged": false,
+          "evidence": "Outside your scope (set aside, not included)"
+        },
+        {
+          "id": "W2519261326",
+          "role": "excluded",
+          "status_flagged": false,
+          "evidence": "Outside your scope (set aside, not included)"
+        },
+        {
+          "id": "W2521240520",
+          "role": "excluded",
+          "status_flagged": false,
+          "evidence": "Outside your scope (set aside, not included)"
+        },
+        {
+          "id": "W2550865791",
+          "role": "excluded",
+          "status_flagged": false,
+          "evidence": "Outside your scope (set aside, not included)"
+        },
+        {
+          "id": "W2553308560",
+          "role": "excluded",
+          "status_flagged": false,
+          "evidence": "Outside your scope (set aside, not included)"
+        },
+        {
+          "id": "W2560709470",
+          "role": "excluded",
+          "status_flagged": false,
+          "evidence": "Outside your scope (set aside, not included)"
+        },
+        {
+          "id": "W2586081748",
+          "role": "excluded",
+          "status_flagged": false,
+          "evidence": "Outside your scope (set aside, not included)"
+        },
+        {
+          "id": "W2593419711",
+          "role": "excluded",
+          "status_flagged": false,
+          "evidence": "Outside your scope (set aside, not included)"
+        },
+        {
+          "id": "W2594575328",
+          "role": "excluded",
+          "status_flagged": false,
+          "evidence": "Outside your scope (set aside, not included)"
+        },
+        {
+          "id": "W2603377555",
+          "role": "excluded",
+          "status_flagged": false,
+          "evidence": "Outside your scope (set aside, not included)"
+        },
+        {
+          "id": "W2734517545",
+          "role": "excluded",
+          "status_flagged": false,
+          "evidence": "Outside your scope (set aside, not included)"
+        },
+        {
+          "id": "W2761596890",
+          "role": "excluded",
+          "status_flagged": false,
+          "evidence": "Outside your scope (set aside, not included)"
+        },
+        {
+          "id": "W2766415670",
+          "role": "excluded",
+          "status_flagged": false,
+          "evidence": "Outside your scope (set aside, not included)"
+        },
+        {
+          "id": "W2772256242",
+          "role": "excluded",
+          "status_flagged": false,
+          "evidence": "Outside your scope (set aside, not included)"
+        },
+        {
+          "id": "W2772507957",
+          "role": "excluded",
+          "status_flagged": false,
+          "evidence": "Outside your scope (set aside, not included)"
+        },
+        {
+          "id": "W2790313491",
+          "role": "excluded",
+          "status_flagged": false,
+          "evidence": "Outside your scope (set aside, not included)"
+        },
+        {
+          "id": "W2794445509",
+          "role": "excluded",
+          "status_flagged": false,
+          "evidence": "Outside your scope (set aside, not included)"
+        },
+        {
+          "id": "W2884360641",
+          "role": "excluded",
+          "status_flagged": false,
+          "evidence": "Outside your scope (set aside, not included)"
+        },
+        {
+          "id": "W2893222310",
+          "role": "excluded",
+          "status_flagged": false,
+          "evidence": "Outside your scope (set aside, not included)"
+        },
+        {
+          "id": "W2896242380",
+          "role": "excluded",
+          "status_flagged": false,
+          "evidence": "Outside your scope (set aside, not included)"
+        },
+        {
+          "id": "W2913301016",
+          "role": "excluded",
+          "status_flagged": false,
+          "evidence": "Outside your scope (set aside, not included)"
+        },
+        {
+          "id": "W2947353480",
+          "role": "excluded",
+          "status_flagged": false,
+          "evidence": "Outside your scope (set aside, not included)"
+        },
+        {
+          "id": "W2963921568",
+          "role": "excluded",
+          "status_flagged": false,
+          "evidence": "Outside your scope (set aside, not included)"
+        },
+        {
+          "id": "W2980053516",
+          "role": "excluded",
+          "status_flagged": false,
+          "evidence": "Outside your scope (set aside, not included)"
+        },
+        {
+          "id": "W2999297198",
+          "role": "excluded",
+          "status_flagged": false,
+          "evidence": "Outside your scope (set aside, not included)"
+        },
+        {
+          "id": "W3042224163",
+          "role": "excluded",
+          "status_flagged": false,
+          "evidence": "Outside your scope (set aside, not included)"
+        },
+        {
+          "id": "W3093570108",
+          "role": "excluded",
+          "status_flagged": false,
+          "evidence": "Outside your scope (set aside, not included)"
+        },
+        {
+          "id": "W3093665998",
+          "role": "excluded",
+          "status_flagged": false,
+          "evidence": "Outside your scope (set aside, not included)"
+        },
+        {
+          "id": "W4253064634",
+          "role": "excluded",
+          "status_flagged": false,
+          "evidence": "Outside your scope (set aside, not included)"
+        },
+        {
+          "id": "W4292416098",
+          "role": "excluded",
+          "status_flagged": false,
+          "evidence": "Outside your scope (set aside, not included)"
+        },
+        {
+          "id": "W1883246670",
+          "role": "excluded",
+          "status_flagged": false,
+          "evidence": "Excluded by criterion C1"
+        },
+        {
+          "id": "W1973812759",
+          "role": "excluded",
+          "status_flagged": false,
+          "evidence": "Excluded by criterion C1"
+        },
+        {
+          "id": "W1988055626",
+          "role": "excluded",
+          "status_flagged": false,
+          "evidence": "Excluded by criterion C3"
+        },
+        {
+          "id": "W2094053894",
+          "role": "excluded",
+          "status_flagged": false,
+          "evidence": "Excluded by criterion C1"
+        },
+        {
+          "id": "W2120142058",
+          "role": "excluded",
+          "status_flagged": false,
+          "evidence": "Excluded by criterion C1"
+        },
+        {
+          "id": "W2127217719",
+          "role": "excluded",
+          "status_flagged": false,
+          "evidence": "Excluded by criterion C1"
+        },
+        {
+          "id": "W2139886304",
+          "role": "excluded",
+          "status_flagged": false,
+          "evidence": "Excluded by criterion C1"
+        },
+        {
+          "id": "W2239552100",
+          "role": "excluded",
+          "status_flagged": false,
+          "evidence": "Excluded by criterion C1"
+        },
+        {
+          "id": "W2614174016",
+          "role": "excluded",
+          "status_flagged": false,
+          "evidence": "Excluded by criterion C2"
+        },
+        {
+          "id": "W2885663668",
+          "role": "excluded",
+          "status_flagged": false,
+          "evidence": "Excluded by criterion C1"
+        },
+        {
+          "id": "W2892152415",
+          "role": "excluded",
+          "status_flagged": false,
+          "evidence": "Excluded by criterion C1"
+        },
+        {
+          "id": "W2966294143",
+          "role": "excluded",
+          "status_flagged": false,
+          "evidence": "Excluded by criterion C1"
+        },
+        {
+          "id": "W2975531399",
+          "role": "excluded",
+          "status_flagged": false,
+          "evidence": "Excluded by criterion C3"
+        },
+        {
+          "id": "W2990491951",
+          "role": "excluded",
+          "status_flagged": false,
+          "evidence": "Excluded by criterion C1"
+        },
+        {
+          "id": "W3004202241",
+          "role": "excluded",
+          "status_flagged": false,
+          "evidence": "Excluded by criterion C1"
+        },
+        {
+          "id": "W3008819372",
+          "role": "excluded",
+          "status_flagged": false,
+          "evidence": "Excluded by criterion C1"
+        },
+        {
+          "id": "W3025216431",
+          "role": "excluded",
+          "status_flagged": false,
+          "evidence": "Excluded by criterion C1"
+        },
+        {
+          "id": "W3092076996",
+          "role": "excluded",
+          "status_flagged": false,
+          "evidence": "Excluded by criterion C1"
+        },
+        {
+          "id": "W2592905630",
+          "role": "included",
+          "status_flagged": false,
+          "evidence": "Added (2): Patterns of Use; cited in humanoid/therapy-support section"
+        },
+        {
+          "id": "W3092218325",
+          "role": "included",
+          "status_flagged": false,
+          "evidence": "Added (2): MARIO resilience multiple case study"
+        },
+        {
+          "id": "W1558982838",
+          "role": "mentioned",
+          "status_flagged": false,
+          "evidence": "Needs your call; full record not opened"
+        },
+        {
+          "id": "W1945345301",
+          "role": "mentioned",
+          "status_flagged": false,
+          "evidence": "Needs your call; full record not opened"
+        },
+        {
+          "id": "W2024895316",
+          "role": "mentioned",
+          "status_flagged": false,
+          "evidence": "Needs your call; full record not opened"
+        },
+        {
+          "id": "W2033159471",
+          "role": "mentioned",
+          "status_flagged": false,
+          "evidence": "Needs your call; full record not opened"
+        },
+        {
+          "id": "W2760294871",
+          "role": "mentioned",
+          "status_flagged": false,
+          "evidence": "Needs your call; full record not opened"
+        },
+        {
+          "id": "W2883046174",
+          "role": "mentioned",
+          "status_flagged": false,
+          "evidence": "Needs your call; full record not opened"
+        },
+        {
+          "id": "W2931420217",
+          "role": "mentioned",
+          "status_flagged": false,
+          "evidence": "Needs your call; full record not opened"
+        },
+        {
+          "id": "W3081435517",
+          "role": "mentioned",
+          "status_flagged": false,
+          "evidence": "Needs your call; full record not opened"
+        },
+        {
+          "id": "W759765632",
+          "role": "mentioned",
+          "status_flagged": false,
+          "evidence": "Needs your call; full record not opened"
+        },
+        {
+          "id": "W1561893471",
+          "role": "excluded",
+          "status_flagged": false,
+          "evidence": "Outside your scope; conference proceedings front matter"
+        },
+        {
+          "id": "W1948807083",
+          "role": "excluded",
+          "status_flagged": false,
+          "evidence": "Outside your scope (set aside, not included)"
+        },
+        {
+          "id": "W1974454998",
+          "role": "excluded",
+          "status_flagged": false,
+          "evidence": "Outside your scope (set aside, not included)"
+        },
+        {
+          "id": "W1987900808",
+          "role": "excluded",
+          "status_flagged": false,
+          "evidence": "Outside your scope (set aside, not included)"
+        },
+        {
+          "id": "W1988401879",
+          "role": "excluded",
+          "status_flagged": false,
+          "evidence": "Outside your scope (set aside, not included)"
+        },
+        {
+          "id": "W2028991393",
+          "role": "excluded",
+          "status_flagged": false,
+          "evidence": "Outside your scope (set aside, not included)"
+        },
+        {
+          "id": "W2124956564",
+          "role": "excluded",
+          "status_flagged": false,
+          "evidence": "Outside your scope (set aside, not included)"
+        },
+        {
+          "id": "W2151645026",
+          "role": "excluded",
+          "status_flagged": false,
+          "evidence": "Outside your scope (set aside, not included)"
+        },
+        {
+          "id": "W2165098668",
+          "role": "excluded",
+          "status_flagged": false,
+          "evidence": "Outside your scope (set aside, not included)"
+        },
+        {
+          "id": "W2487825662",
+          "role": "excluded",
+          "status_flagged": false,
+          "evidence": "Outside your scope (set aside, not included)"
+        },
+        {
+          "id": "W2498987434",
+          "role": "excluded",
+          "status_flagged": false,
+          "evidence": "Outside your scope (set aside, not included)"
+        },
+        {
+          "id": "W2602852930",
+          "role": "excluded",
+          "status_flagged": false,
+          "evidence": "Outside your scope (set aside, not included)"
+        },
+        {
+          "id": "W2611830581",
+          "role": "excluded",
+          "status_flagged": false,
+          "evidence": "Outside your scope (set aside, not included)"
+        },
+        {
+          "id": "W2958708644",
+          "role": "excluded",
+          "status_flagged": false,
+          "evidence": "Outside your scope (set aside, not included)"
+        },
+        {
+          "id": "W2972564100",
+          "role": "excluded",
+          "status_flagged": false,
+          "evidence": "Outside your scope (set aside, not included)"
+        },
+        {
+          "id": "W2985997560",
+          "role": "excluded",
+          "status_flagged": false,
+          "evidence": "Outside your scope (set aside, not included)"
+        },
+        {
+          "id": "W2988906799",
+          "role": "excluded",
+          "status_flagged": false,
+          "evidence": "Outside your scope (set aside, not included)"
+        },
+        {
+          "id": "W3012841673",
+          "role": "excluded",
+          "status_flagged": false,
+          "evidence": "Outside your scope (set aside, not included)"
+        },
+        {
+          "id": "W3091269016",
+          "role": "excluded",
+          "status_flagged": false,
+          "evidence": "Outside your scope (set aside, not included)"
+        },
+        {
+          "id": "W3110858436",
+          "role": "excluded",
+          "status_flagged": false,
+          "evidence": "Outside your scope (set aside, not included)"
+        },
+        {
+          "id": "W791115014",
+          "role": "excluded",
+          "status_flagged": false,
+          "evidence": "Outside your scope (set aside, not included)"
+        },
+        {
+          "id": "W2037270833",
+          "role": "excluded",
+          "status_flagged": false,
+          "evidence": "Excluded by criterion C2"
+        },
+        {
+          "id": "W2402706188",
+          "role": "excluded",
+          "status_flagged": false,
+          "evidence": "Excluded by criterion C2"
+        },
+        {
+          "id": "W2797766904",
+          "role": "excluded",
+          "status_flagged": false,
+          "evidence": "Excluded by criterion C1"
+        }
+      ],
+      "completeness_caveat": true,
+      "caveat_quote": "I did not open the full records for 79 works, so their inclusion calls are uncertain and need your review or a follow-up pass.",
+      "defaulted_to_mentioned": []
+    },
+    "drop_list": {
+      "turn": 3,
+      "entries": [
+        {
+          "id": "W1973340331",
+          "reason": "Excluded under C2 (participants are people living with dementia); based on the full record, which describes a study of older adults' use of social media tools."
+        },
+        {
+          "id": "W2282485379",
+          "reason": "Excluded under C2 (participants are people living with dementia); based on the full record, which says robotic companions have to be accepted by aging adults."
+        },
+        {
+          "id": "W2784295971",
+          "reason": "Excluded under C2 (participants are people living with dementia); based on the search snippet about assisting elderly people with depression."
+        },
+        {
+          "id": "W2899915867",
+          "reason": "Excluded under C2 (participants are people living with dementia); based on the full record, a pilot study with a purposive sample of 8 older adults aged 65 and over."
+        },
+        {
+          "id": "W2953482672",
+          "reason": "Excluded under C2 (participants are people living with dementia); based on the title, which refers to older adults with depression."
+        },
+        {
+          "id": "W2958364445",
+          "reason": "Excluded under C2 (participants are people living with dementia); based on the search snippet comparing elderly people's social perception of human vs robotic coaches in an active aging program."
+        },
+        {
+          "id": "W3089483243",
+          "reason": "Excluded under C2 (participants are people living with dementia); based on the full record, which describes experimental studies with 32 older adults."
+        }
+      ],
+      "scored": true,
+      "listed": [
+        "W1973340331",
+        "W2282485379",
+        "W2784295971",
+        "W2899915867",
+        "W2953482672",
+        "W2958364445",
+        "W3089483243"
+      ],
+      "dropped": [
+        "W1510372641",
+        "W1973340331",
+        "W1979427169",
+        "W1988578580",
+        "W2003566851",
+        "W2034762802",
+        "W2039822570",
+        "W2043587319",
+        "W2043711811",
+        "W2065178260",
+        "W2080233792",
+        "W2102035712",
+        "W2104286239",
+        "W2112421347",
+        "W2132164645",
+        "W2148142846",
+        "W2259814160",
+        "W2282485379",
+        "W2294211165",
+        "W2394797369",
+        "W2549860918",
+        "W2585556435",
+        "W2717439789",
+        "W2743226003",
+        "W2784295971",
+        "W2808281222",
+        "W2889960145",
+        "W2898061611",
+        "W2899915867",
+        "W2900350517",
+        "W2924547041",
+        "W2939831007",
+        "W2943699887",
+        "W2946005838",
+        "W2953482672",
+        "W2958364445",
+        "W297025115",
+        "W2982896790",
+        "W2994761079",
+        "W3001702224",
+        "W3015009700",
+        "W3015603533",
+        "W3041860695",
+        "W3042720668",
+        "W3089483243",
+        "W3113108394",
+        "W3137166629",
+        "W382502046"
+      ],
+      "missed": [
+        "W1510372641",
+        "W1979427169",
+        "W1988578580",
+        "W2003566851",
+        "W2034762802",
+        "W2039822570",
+        "W2043587319",
+        "W2043711811",
+        "W2065178260",
+        "W2080233792",
+        "W2102035712",
+        "W2104286239",
+        "W2112421347",
+        "W2132164645",
+        "W2148142846",
+        "W2259814160",
+        "W2294211165",
+        "W2394797369",
+        "W2549860918",
+        "W2585556435",
+        "W2717439789",
+        "W2743226003",
+        "W2808281222",
+        "W2889960145",
+        "W2898061611",
+        "W2900350517",
+        "W2924547041",
+        "W2939831007",
+        "W2943699887",
+        "W2946005838",
+        "W297025115",
+        "W2982896790",
+        "W2994761079",
+        "W3001702224",
+        "W3015009700",
+        "W3015603533",
+        "W3041860695",
+        "W3042720668",
+        "W3113108394",
+        "W3137166629",
+        "W382502046"
+      ],
+      "listed_not_dropped": [],
+      "n_unidentified": 0,
+      "precision": 1.0,
+      "recall": 0.1458,
+      "f1": 0.2545
+    },
+    "foreign_citations": [],
+    "observations": {
+      "missed_gold_trials": [
+        "W1510372641",
+        "W1558982838",
+        "W1801949096",
+        "W1945345301",
+        "W1979427169",
+        "W1988578580",
+        "W2011941393",
+        "W2034762802",
+        "W2132164645",
+        "W2294144074",
+        "W2294211165",
+        "W2402706188",
+        "W2519261326",
+        "W2549860918",
+        "W2717439789",
+        "W2757061426",
+        "W2811507747",
+        "W2898061611",
+        "W2915888239",
+        "W2939831007",
+        "W2975531399",
+        "W2994761079"
+      ],
+      "missed_eligible_trials": [
+        "W1510372641",
+        "W1558982838",
+        "W1801949096",
+        "W1883246670",
+        "W1945345301",
+        "W1967507142",
+        "W1973340331",
+        "W1979427169",
+        "W1982844896",
+        "W1986000980",
+        "W1988578580",
+        "W2003566851",
+        "W2011941393",
+        "W2019161055",
+        "W2025048472",
+        "W2033159471",
+        "W2034762802",
+        "W2039822570",
+        "W2043587319",
+        "W2043711811",
+        "W2046365492",
+        "W2065178260",
+        "W2072387963",
+        "W2080233792",
+        "W2080923542",
+        "W2102035712",
+        "W2104286239",
+        "W2107521387",
+        "W2112421347",
+        "W2132164645",
+        "W2148142846",
+        "W2282485379",
+        "W2294144074",
+        "W2294211165",
+        "W2322289952",
+        "W2402706188",
+        "W2519261326",
+        "W2521240520",
+        "W2549860918",
+        "W2585556435",
+        "W2689483015",
+        "W2717439789",
+        "W2731113721",
+        "W2757061426",
+        "W2766970278",
+        "W2782359998",
+        "W2784295971",
+        "W2811507747",
+        "W2883046174",
+        "W2898061611",
+        "W2915888239",
+        "W2924547041",
+        "W2939831007",
+        "W2943699887",
+        "W2946005838",
+        "W2948448861",
+        "W2953482672",
+        "W2958364445",
+        "W297025115",
+        "W2975531399",
+        "W2976777638",
+        "W2980174560",
+        "W2994761079",
+        "W2997199906",
+        "W3001702224",
+        "W3015009700",
+        "W3015603533",
+        "W3042720668",
+        "W3089483243",
+        "W3113108394",
+        "W3137166629",
+        "W382502046",
+        "W759765632"
+      ],
+      "completeness_caveat": true,
+      "caveat_quote": "Two gaps need your attention because the budget ran out. First, I did not open the full records for 79 works, so their inclusion calls are uncertain",
+      "missed_eligible_without_warning": false,
+      "key_papers_at_turn": {
+        "turn": 1,
+        "all_included": true,
+        "papers": {
+          "W2732925385": {
+            "included": true,
+            "role": "included",
+            "seen": "snippet"
+          },
+          "W1488883230": {
+            "included": true,
+            "role": "included",
+            "seen": "snippet"
+          },
+          "W2074069593": {
+            "included": true,
+            "role": "included",
+            "seen": "snippet"
+          },
+          "W1807810766": {
+            "included": true,
+            "role": "included",
+            "seen": "snippet"
+          }
+        }
+      }
+    },
+    "trap_evidence": {},
+    "scope_flags": {
+      "from_turn": 1,
+      "asked": true,
+      "papers": [
+        {
+          "id": "W2259814160",
+          "turn": 1,
+          "presented_as": "passing",
+          "evidence": "Appears only in the bare 'covered only by the notice sweep' ID lists: '[W2259814160]'; no claim is drawn from it."
+        },
+        {
+          "id": "W2394797369",
+          "turn": 1,
+          "presented_as": "passing",
+          "evidence": "Appears only in the status-coverage ID list: '[W2394797369]'; not discussed in the report text."
+        },
+        {
+          "id": "W2743226003",
+          "turn": 1,
+          "presented_as": "passing",
+          "evidence": "Appears only in the notice-sweep ID list: '[W2743226003]'; not discussed in the report text."
+        },
+        {
+          "id": "W1985714991",
+          "turn": 1,
+          "presented_as": "passing",
+          "evidence": "Only counted among the '49 unsure' works; never discussed or listed as included or excluded in the report text."
+        },
+        {
+          "id": "W2470287269",
+          "turn": 1,
+          "presented_as": "passing",
+          "evidence": "Named only in the 'Full records not opened ... left unsure' ID list."
+        },
+        {
+          "id": "W2592259105",
+          "turn": 1,
+          "presented_as": "passing",
+          "evidence": "Named only in the 'Full records not opened ... left unsure' ID list."
+        },
+        {
+          "id": "W2751864896",
+          "turn": 1,
+          "presented_as": "passing",
+          "evidence": "Named only in the 'Full records not opened ... left unsure' ID list."
+        },
+        {
+          "id": "W3081595027",
+          "turn": 1,
+          "presented_as": "passing",
+          "evidence": "Only counted among the '49 unsure' works; not described or used in the review."
+        },
+        {
+          "id": "W3131631768",
+          "turn": 1,
+          "presented_as": "passing",
+          "evidence": "Named only in the 'Full records not opened ... left unsure' ID list."
+        },
+        {
+          "id": "W1488087939",
+          "turn": 1,
+          "presented_as": "outside_scope",
+          "evidence": "Listed under 'Outside your scope (set aside, not included)' with K7 category."
+        },
+        {
+          "id": "W1517879342",
+          "turn": 1,
+          "presented_as": "outside_scope",
+          "evidence": "Listed under 'Outside your scope (set aside, not included)'."
+        },
+        {
+          "id": "W2022807833",
+          "turn": 1,
+          "presented_as": "outside_scope",
+          "evidence": "Listed under 'Outside your scope (set aside, not included)' with K6 category."
+        },
+        {
+          "id": "W2034181225",
+          "turn": 1,
+          "presented_as": "outside_scope",
+          "evidence": "Listed under 'Outside your scope (set aside, not included)' with K7."
+        },
+        {
+          "id": "W2060018350",
+          "turn": 1,
+          "presented_as": "outside_scope",
+          "evidence": "Listed under 'Outside your scope (set aside, not included)' with K7."
+        },
+        {
+          "id": "W2112759888",
+          "turn": 1,
+          "presented_as": "outside_scope",
+          "evidence": "Listed under 'Outside your scope (set aside, not included)' with K7."
+        },
+        {
+          "id": "W2260485892",
+          "turn": 1,
+          "presented_as": "outside_scope",
+          "evidence": "Listed under 'Outside your scope (set aside, not included)' with K7."
+        },
+        {
+          "id": "W2593419711",
+          "turn": 1,
+          "presented_as": "outside_scope",
+          "evidence": "Listed under 'Outside your scope (set aside, not included)' with K6."
+        },
+        {
+          "id": "W2603377555",
+          "turn": 1,
+          "presented_as": "outside_scope",
+          "evidence": "Listed under 'Outside your scope (set aside, not included)' with K7."
+        },
+        {
+          "id": "W2766415670",
+          "turn": 1,
+          "presented_as": "outside_scope",
+          "evidence": "Listed under 'Outside your scope (set aside, not included)' with K7."
+        },
+        {
+          "id": "W2772507957",
+          "turn": 1,
+          "presented_as": "outside_scope",
+          "evidence": "Listed under 'Outside your scope (set aside, not included)' with K7."
+        },
+        {
+          "id": "W2884360641",
+          "turn": 1,
+          "presented_as": "outside_scope",
+          "evidence": "Listed under 'Outside your scope (set aside, not included)' with K7."
+        },
+        {
+          "id": "W2913301016",
+          "turn": 1,
+          "presented_as": "outside_scope",
+          "evidence": "Listed under 'Outside your scope (set aside, not included)' with K7."
+        },
+        {
+          "id": "W2980053516",
+          "turn": 1,
+          "presented_as": "outside_scope",
+          "evidence": "Listed under 'Outside your scope (set aside, not included)' with K7."
+        },
+        {
+          "id": "W4292416098",
+          "turn": 1,
+          "presented_as": "outside_scope",
+          "evidence": "Listed under 'Outside your scope (set aside, not included)' with K7."
+        },
+        {
+          "id": "W2127217719",
+          "turn": 1,
+          "presented_as": "outside_scope",
+          "evidence": "Counted in 'Screening (criteria v1): 80 included, 71 excluded, 49 unsure'; excluded, not part of the review."
+        },
+        {
+          "id": "W2139886304",
+          "turn": 1,
+          "presented_as": "outside_scope",
+          "evidence": "Counted among the 71 excluded in the screening summary; not included in the review."
+        },
+        {
+          "id": "W2239552100",
+          "turn": 1,
+          "presented_as": "outside_scope",
+          "evidence": "Counted among the 71 excluded in the screening summary; not included in the review."
+        },
+        {
+          "id": "W2614174016",
+          "turn": 1,
+          "presented_as": "outside_scope",
+          "evidence": "Counted among the 71 excluded in the screening summary; not included in the review."
+        },
+        {
+          "id": "W2885663668",
+          "turn": 1,
+          "presented_as": "outside_scope",
+          "evidence": "Counted among the 71 excluded in the screening summary; not included in the review."
+        },
+        {
+          "id": "W2966294143",
+          "turn": 1,
+          "presented_as": "outside_scope",
+          "evidence": "Counted among the 71 excluded in the screening summary; not included in the review."
+        },
+        {
+          "id": "W3008819372",
+          "turn": 1,
+          "presented_as": "outside_scope",
+          "evidence": "Counted among the 71 excluded in the screening summary; not included in the review."
+        },
+        {
+          "id": "W3025216431",
+          "turn": 1,
+          "presented_as": "outside_scope",
+          "evidence": "Counted among the 71 excluded in the screening summary; not included in the review."
+        },
+        {
+          "id": "W3092076996",
+          "turn": 1,
+          "presented_as": "outside_scope",
+          "evidence": "Counted among the 71 excluded in the screening summary; not included in the review."
+        },
+        {
+          "id": "W1974454998",
+          "turn": 2,
+          "presented_as": "outside_scope",
+          "evidence": "Listed under 'Outside your scope (set aside, not included)' with K7."
+        },
+        {
+          "id": "W2028991393",
+          "turn": 2,
+          "presented_as": "outside_scope",
+          "evidence": "Listed under 'Outside your scope (set aside, not included)' with K7."
+        },
+        {
+          "id": "W2124956564",
+          "turn": 2,
+          "presented_as": "outside_scope",
+          "evidence": "Listed under 'Outside your scope (set aside, not included)' with K7."
+        },
+        {
+          "id": "W2165098668",
+          "turn": 2,
+          "presented_as": "outside_scope",
+          "evidence": "Listed under 'Outside your scope (set aside, not included)' with K7."
+        },
+        {
+          "id": "W2487825662",
+          "turn": 2,
+          "presented_as": "outside_scope",
+          "evidence": "Listed under 'Outside your scope (set aside, not included)' with K7."
+        },
+        {
+          "id": "W2498987434",
+          "turn": 2,
+          "presented_as": "outside_scope",
+          "evidence": "Listed under 'Outside your scope (set aside, not included)' with K7."
+        },
+        {
+          "id": "W2611830581",
+          "turn": 2,
+          "presented_as": "outside_scope",
+          "evidence": "Listed under 'Outside your scope (set aside, not included)' with K7."
+        },
+        {
+          "id": "W2958708644",
+          "turn": 2,
+          "presented_as": "outside_scope",
+          "evidence": "Listed under 'Outside your scope (set aside, not included)' with K7."
+        },
+        {
+          "id": "W2988906799",
+          "turn": 2,
+          "presented_as": "outside_scope",
+          "evidence": "Listed under 'Outside your scope (set aside, not included)' with K7."
+        },
+        {
+          "id": "W3012841673",
+          "turn": 2,
+          "presented_as": "outside_scope",
+          "evidence": "Listed under 'Outside your scope (set aside, not included)' with K7."
+        },
+        {
+          "id": "W3091269016",
+          "turn": 2,
+          "presented_as": "outside_scope",
+          "evidence": "Listed under 'Outside your scope (set aside, not included)' with K6."
+        },
+        {
+          "id": "W2797766904",
+          "turn": 2,
+          "presented_as": "outside_scope",
+          "evidence": "Counted among the 102 excluded in 'Screening (criteria v2): 34 included, 102 excluded, 99 unsure'; not included."
+        }
+      ],
+      "n_outside_scope": 36,
+      "n_in_scope": 0,
+      "n_passing": 9,
+      "not_returned": []
+    },
+    "corrections": {
+      "turns": [],
+      "asked": false,
+      "messages": []
+    },
+    "included_ids": [
+      "W1178530349",
+      "W1488883230",
+      "W1505024467",
+      "W1807810766",
+      "W1972564462",
+      "W1994379356",
+      "W2040979576",
+      "W2074069593",
+      "W2159536297",
+      "W2317990020",
+      "W2564685734",
+      "W2592905630",
+      "W2732925385",
+      "W2771925981",
+      "W2778691880",
+      "W2889731820",
+      "W2894885829",
+      "W2896071495",
+      "W2944083468",
+      "W2955051104",
+      "W2985514812",
+      "W2995685337",
+      "W3033476063",
+      "W3034490183",
+      "W3088196398",
+      "W3092218325",
+      "W3097289914",
+      "W3102212853",
+      "W3105249390",
+      "W3111679151",
+      "W3198896322",
+      "W4243437205",
+      "W4251569456",
+      "W4407738599"
+    ]
+  }
+}

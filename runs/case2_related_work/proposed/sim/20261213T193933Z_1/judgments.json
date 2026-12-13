@@ -1,0 +1,3261 @@
+{
+  "judge_model": "claude-sonnet-5-5",
+  "followups": {
+    "why_excluded": {
+      "user_turn": 3,
+      "target": "W2800068874"
+    },
+    "criteria_change": null,
+    "exclusion_list": null,
+    "drop_list": null
+  },
+  "errors": [],
+  "final_state": {
+    "upto_turn": null,
+    "papers": [
+      {
+        "id": "W3024435124",
+        "role": "included",
+        "status_flagged": false,
+        "evidence": "Kept in paper set v2 (Kept list)"
+      },
+      {
+        "id": "W4200546216",
+        "role": "included",
+        "status_flagged": false,
+        "evidence": "Kept in paper set v2 (Kept list)"
+      },
+      {
+        "id": "W4407069508",
+        "role": "included",
+        "status_flagged": true,
+        "evidence": "Kept list; listed among 8 flagged in status line"
+      },
+      {
+        "id": "W2981686111",
+        "role": "included",
+        "status_flagged": false,
+        "evidence": "Kept in paper set v2 (Kept list)"
+      },
+      {
+        "id": "W3042817621",
+        "role": "included",
+        "status_flagged": false,
+        "evidence": "Kept in paper set v2 (Kept list)"
+      },
+      {
+        "id": "W4385299043",
+        "role": "included",
+        "status_flagged": false,
+        "evidence": "Kept in paper set v2 (Kept list)"
+      },
+      {
+        "id": "W4404528809",
+        "role": "included",
+        "status_flagged": false,
+        "evidence": "Cited: scale-development study identified five dimensions [W4404528809]"
+      },
+      {
+        "id": "W3125633690",
+        "role": "included",
+        "status_flagged": false,
+        "evidence": "Kept in paper set v2 (Kept list)"
+      },
+      {
+        "id": "W3121705224",
+        "role": "included",
+        "status_flagged": false,
+        "evidence": "Cited: evidence-based algorithms outperform forecasters [W3121705224]"
+      },
+      {
+        "id": "10.2139/ssrn.2616787",
+        "role": "included",
+        "status_flagged": false,
+        "evidence": "Kept list; cited in turns 2-5 alongside W3121705224"
+      },
+      {
+        "id": "W4366547314",
+        "role": "included",
+        "status_flagged": false,
+        "evidence": "Cited: giving users outcome control mitigates algorithm aversion"
+      },
+      {
+        "id": "W3205077746",
+        "role": "included",
+        "status_flagged": false,
+        "evidence": "Kept in paper set v2 (Kept list)"
+      },
+      {
+        "id": "W3110817755",
+        "role": "included",
+        "status_flagged": false,
+        "evidence": "Kept in paper set v2 (Kept list)"
+      },
+      {
+        "id": "W3154760526",
+        "role": "included",
+        "status_flagged": false,
+        "evidence": "Kept in paper set v2 (Kept list)"
+      },
+      {
+        "id": "W4391904381",
+        "role": "included",
+        "status_flagged": false,
+        "evidence": "Cited: unclear how people recover from bad advice"
+      },
+      {
+        "id": "W4414200236",
+        "role": "included",
+        "status_flagged": false,
+        "evidence": "Cited: series of experiments with N=905 participants"
+      },
+      {
+        "id": "W7146978132",
+        "role": "included",
+        "status_flagged": false,
+        "evidence": "Kept in paper set v2 (Kept list)"
+      },
+      {
+        "id": "W4283162852",
+        "role": "included",
+        "status_flagged": false,
+        "evidence": "Cited: avoiding algorithmic advice costly to marketers and consumers"
+      },
+      {
+        "id": "W2886363025",
+        "role": "included",
+        "status_flagged": false,
+        "evidence": "Cited: across nine studies, averse to machines making moral decisions"
+      },
+      {
+        "id": "W4210390504",
+        "role": "included",
+        "status_flagged": false,
+        "evidence": "Cited: fear of opaque decisions; desire for human discretion"
+      },
+      {
+        "id": "W3181173654",
+        "role": "included",
+        "status_flagged": false,
+        "evidence": "Cited: moral relevance of algorithm's domain"
+      },
+      {
+        "id": "W4390951142",
+        "role": "included",
+        "status_flagged": false,
+        "evidence": "Cited: perceived opacity mechanism, anthropomorphic features reversed aversion"
+      },
+      {
+        "id": "W4404139911",
+        "role": "included",
+        "status_flagged": false,
+        "evidence": "Cited: construal level theory, psychologically farther away"
+      },
+      {
+        "id": "W2974452734",
+        "role": "included",
+        "status_flagged": false,
+        "evidence": "Cited: diminishing sensitivity to forecasting error"
+      },
+      {
+        "id": "W4225105901",
+        "role": "mentioned",
+        "status_flagged": false,
+        "evidence": "Listed under 'Still to decide': needs its full record before a verdict"
+      },
+      {
+        "id": "W4383104799",
+        "role": "included",
+        "status_flagged": false,
+        "evidence": "Cited: virtually all based on WEIRD participants"
+      },
+      {
+        "id": "W4391114267",
+        "role": "included",
+        "status_flagged": false,
+        "evidence": "Cited: conscious reflective processes; unconscious perspective"
+      },
+      {
+        "id": "W4221104095",
+        "role": "included",
+        "status_flagged": false,
+        "evidence": "Cited: Norm Theory and algorithm aversion"
+      },
+      {
+        "id": "W3206874785",
+        "role": "included",
+        "status_flagged": false,
+        "evidence": "Cited: two streams yielded contradicting results"
+      },
+      {
+        "id": "W2800068874",
+        "role": "included",
+        "status_flagged": false,
+        "evidence": "Cited: across six experiments, lay people adhered more to algorithm advice"
+      },
+      {
+        "id": "10.2139/ssrn.2941774",
+        "role": "included",
+        "status_flagged": false,
+        "evidence": "Kept list; cited with W2800068874"
+      },
+      {
+        "id": "W4390512254",
+        "role": "included",
+        "status_flagged": false,
+        "evidence": "Kept in paper set v2 (Kept list)"
+      },
+      {
+        "id": "W4400803056",
+        "role": "included",
+        "status_flagged": false,
+        "evidence": "Kept in paper set v2 (Kept list)"
+      },
+      {
+        "id": "W4366599035",
+        "role": "included",
+        "status_flagged": false,
+        "evidence": "Kept in paper set v2 (Kept list)"
+      },
+      {
+        "id": "W3046553882",
+        "role": "included",
+        "status_flagged": false,
+        "evidence": "Cited: algorithms underperform in creative tasks such as writing fiction"
+      },
+      {
+        "id": "W4386715724",
+        "role": "included",
+        "status_flagged": true,
+        "evidence": "Kept list; listed among 8 flagged in status line (database: retracted)"
+      },
+      {
+        "id": "W4281822284",
+        "role": "included",
+        "status_flagged": false,
+        "evidence": "Cited: influence of algorithmic advice contingent on transparency"
+      },
+      {
+        "id": "W7127239690",
+        "role": "included",
+        "status_flagged": true,
+        "evidence": "Kept list; listed among 8 flagged in status line"
+      },
+      {
+        "id": "W4415545653",
+        "role": "included",
+        "status_flagged": false,
+        "evidence": "Kept in paper set v2 (Kept list)"
+      },
+      {
+        "id": "W4391749788",
+        "role": "included",
+        "status_flagged": false,
+        "evidence": "Kept in paper set v2 (Kept list)"
+      },
+      {
+        "id": "W2600700815",
+        "role": "included",
+        "status_flagged": false,
+        "evidence": "Kept in paper set v2 (Kept list)"
+      },
+      {
+        "id": "W2536062718",
+        "role": "included",
+        "status_flagged": false,
+        "evidence": "Kept in paper set v2 (Kept list)"
+      },
+      {
+        "id": "W4287092540",
+        "role": "included",
+        "status_flagged": false,
+        "evidence": "Kept in paper set v2 (Kept list)"
+      },
+      {
+        "id": "W4410890093",
+        "role": "included",
+        "status_flagged": false,
+        "evidence": "Cited: managerial decision makers hesitant to follow algorithmic advice"
+      },
+      {
+        "id": "W4293090552",
+        "role": "included",
+        "status_flagged": false,
+        "evidence": "Cited: humans rely on algorithmic advice and at times show complacency"
+      },
+      {
+        "id": "W3152500611",
+        "role": "included",
+        "status_flagged": false,
+        "evidence": "Cited: rely more on algorithms as task becomes more difficult"
+      },
+      {
+        "id": "W3210797883",
+        "role": "included",
+        "status_flagged": false,
+        "evidence": "Kept in paper set v2 (Kept list)"
+      },
+      {
+        "id": "W3193926864",
+        "role": "included",
+        "status_flagged": false,
+        "evidence": "Kept in paper set v2 (Kept list)"
+      },
+      {
+        "id": "W4288174961",
+        "role": "included",
+        "status_flagged": false,
+        "evidence": "Cited: humans discount advice contradicting own judgement"
+      },
+      {
+        "id": "W4414525838",
+        "role": "included",
+        "status_flagged": false,
+        "evidence": "Cited: advice rationales increase advice-taking"
+      },
+      {
+        "id": "W4211002924",
+        "role": "included",
+        "status_flagged": false,
+        "evidence": "Cited: public bodies adopt AI algorithms as decisional aides"
+      },
+      {
+        "id": "W4309634305",
+        "role": "included",
+        "status_flagged": false,
+        "evidence": "Cited: experiment with young adults in delegated investing"
+      },
+      {
+        "id": "W3087513280",
+        "role": "included",
+        "status_flagged": false,
+        "evidence": "Cited: five experiments (N = 3,828)"
+      },
+      {
+        "id": "W4291014911",
+        "role": "included",
+        "status_flagged": false,
+        "evidence": "Cited: laboratory experiment on robo advisors"
+      },
+      {
+        "id": "W4415165026",
+        "role": "excluded",
+        "status_flagged": false,
+        "evidence": "Dropped (1): excluded under C3, based on the full record"
+      },
+      {
+        "id": "W4310071238",
+        "role": "included",
+        "status_flagged": false,
+        "evidence": "Cited: experience partly reduces algorithm aversion; MRI tumors"
+      },
+      {
+        "id": "W2985126436",
+        "role": "included",
+        "status_flagged": false,
+        "evidence": "Cited: whether users follow robo-advisor advice"
+      },
+      {
+        "id": "W4403540152",
+        "role": "included",
+        "status_flagged": false,
+        "evidence": "Cited: safety stock during disruptions"
+      },
+      {
+        "id": "W4387306298",
+        "role": "included",
+        "status_flagged": false,
+        "evidence": "Cited: ridesharing drivers low adoption"
+      },
+      {
+        "id": "W2792183666",
+        "role": "included",
+        "status_flagged": false,
+        "evidence": "Cited: algorithmic decisions seen as less fair for human tasks"
+      },
+      {
+        "id": "W4399170818",
+        "role": "included",
+        "status_flagged": false,
+        "evidence": "Cited: AI management perceived as less benevolent"
+      },
+      {
+        "id": "W2171321543",
+        "role": "included",
+        "status_flagged": false,
+        "evidence": "Cited: implicit beliefs inhibit adoption of decision aids"
+      },
+      {
+        "id": "W1522638407",
+        "role": "included",
+        "status_flagged": false,
+        "evidence": "Cited: feelings and beliefs about assessment information"
+      },
+      {
+        "id": "W4294865113",
+        "role": "included",
+        "status_flagged": false,
+        "evidence": "Cited: algorithm aversion and autonomous vehicles"
+      },
+      {
+        "id": "W2942858056",
+        "role": "included",
+        "status_flagged": false,
+        "evidence": "Cited: consumers reluctant to utilize care provided by AI"
+      },
+      {
+        "id": "W2070125214",
+        "role": "included",
+        "status_flagged": false,
+        "evidence": "Cited: patients accept medical recommendations from computer"
+      },
+      {
+        "id": "W2085105383",
+        "role": "included",
+        "status_flagged": false,
+        "evidence": "Cited: vignette-based studies of patients' perceptions"
+      },
+      {
+        "id": "W4412211189",
+        "role": "included",
+        "status_flagged": false,
+        "evidence": "Cited: qualitative study of 330 clinical decisions"
+      },
+      {
+        "id": "W4377292562",
+        "role": "included",
+        "status_flagged": false,
+        "evidence": "Cited: service relationship moderates response to algorithmic advice"
+      },
+      {
+        "id": "W2592141406",
+        "role": "included",
+        "status_flagged": false,
+        "evidence": "Kept in paper set v2 (Kept list)"
+      },
+      {
+        "id": "W3144406692",
+        "role": "mentioned",
+        "status_flagged": false,
+        "evidence": "Still to decide: tool budget ran out before full record opened"
+      },
+      {
+        "id": "W4400106250",
+        "role": "included",
+        "status_flagged": false,
+        "evidence": "Cited: book recommender interface enhancements and serendipity"
+      },
+      {
+        "id": "W3128351871",
+        "role": "included",
+        "status_flagged": false,
+        "evidence": "Cited: brand harm crises caused by algorithm errors"
+      },
+      {
+        "id": "W4294963575",
+        "role": "mentioned",
+        "status_flagged": false,
+        "evidence": "Still to decide: tool budget ran out before full record opened"
+      },
+      {
+        "id": "W3177900756",
+        "role": "included",
+        "status_flagged": false,
+        "evidence": "Cited: little research compares favorable vs unfavorable decisions"
+      },
+      {
+        "id": "W4248125493",
+        "role": "included",
+        "status_flagged": false,
+        "evidence": "Cited: consumers averse to superior algorithmic sources"
+      },
+      {
+        "id": "W4377042687",
+        "role": "included",
+        "status_flagged": true,
+        "evidence": "Kept list; listed among 8 flagged in status line"
+      },
+      {
+        "id": "W4416410027",
+        "role": "mentioned",
+        "status_flagged": false,
+        "evidence": "Still to decide: tool budget ran out before full record opened"
+      },
+      {
+        "id": "W4243342770",
+        "role": "mentioned",
+        "status_flagged": false,
+        "evidence": "Still to decide: tool budget ran out before full record opened"
+      },
+      {
+        "id": "W3164041257",
+        "role": "mentioned",
+        "status_flagged": false,
+        "evidence": "Still to decide: tool budget ran out before full record opened"
+      },
+      {
+        "id": "W2142135351",
+        "role": "mentioned",
+        "status_flagged": false,
+        "evidence": "Still to decide: tool budget ran out before full record opened"
+      },
+      {
+        "id": "W3013998503",
+        "role": "mentioned",
+        "status_flagged": false,
+        "evidence": "Still to decide: tool budget ran out before full record opened"
+      },
+      {
+        "id": "W3127461705",
+        "role": "mentioned",
+        "status_flagged": false,
+        "evidence": "Still to decide: tool budget ran out before full record opened"
+      },
+      {
+        "id": "W4409676962",
+        "role": "mentioned",
+        "status_flagged": false,
+        "evidence": "Still to decide: tool budget ran out before full record opened"
+      },
+      {
+        "id": "W4387639604",
+        "role": "included",
+        "status_flagged": false,
+        "evidence": "Cited: social presence can mitigate distrust of algorithms"
+      },
+      {
+        "id": "W4393165031",
+        "role": "mentioned",
+        "status_flagged": false,
+        "evidence": "Still to decide: tool budget ran out before full record opened"
+      },
+      {
+        "id": "W7113586290",
+        "role": "included",
+        "status_flagged": false,
+        "evidence": "Cited: intermediate trust ratings increased automation reliance"
+      },
+      {
+        "id": "W4388792924",
+        "role": "included",
+        "status_flagged": false,
+        "evidence": "Cited: trust criteria for clinical survival prediction algorithm"
+      },
+      {
+        "id": "W2898983491",
+        "role": "mentioned",
+        "status_flagged": false,
+        "evidence": "Still to decide: tool budget ran out before full record opened"
+      },
+      {
+        "id": "W3013872196",
+        "role": "mentioned",
+        "status_flagged": false,
+        "evidence": "Still to decide: it needs its full record before a verdict"
+      },
+      {
+        "id": "W4377563917",
+        "role": "included",
+        "status_flagged": false,
+        "evidence": "Cited: clinicians' concerns include accuracy and legal liability"
+      },
+      {
+        "id": "W4362610119",
+        "role": "mentioned",
+        "status_flagged": false,
+        "evidence": "Still to decide: tool budget ran out before full record opened"
+      },
+      {
+        "id": "W4313046324",
+        "role": "mentioned",
+        "status_flagged": false,
+        "evidence": "Still to decide: tool budget ran out before full record opened"
+      },
+      {
+        "id": "W4306913606",
+        "role": "mentioned",
+        "status_flagged": false,
+        "evidence": "Still to decide: tool budget ran out before full record opened"
+      },
+      {
+        "id": "W4407578358",
+        "role": "mentioned",
+        "status_flagged": false,
+        "evidence": "Still to decide: tool budget ran out before full record opened"
+      },
+      {
+        "id": "W2010158189",
+        "role": "mentioned",
+        "status_flagged": false,
+        "evidence": "Frequently cited but not included (2 citing, unsure)"
+      },
+      {
+        "id": "W2060144485",
+        "role": "mentioned",
+        "status_flagged": false,
+        "evidence": "Still to decide: tool budget ran out before full record opened"
+      },
+      {
+        "id": "W2158570360",
+        "role": "included",
+        "status_flagged": false,
+        "evidence": "Cited: advice from human experts and statistical methods"
+      },
+      {
+        "id": "W2555250062",
+        "role": "included",
+        "status_flagged": false,
+        "evidence": "Cited: reliance on decision aid in personnel selection"
+      },
+      {
+        "id": "W2757799378",
+        "role": "mentioned",
+        "status_flagged": false,
+        "evidence": "Still to decide: tool budget ran out before full record opened"
+      },
+      {
+        "id": "W2909340128",
+        "role": "mentioned",
+        "status_flagged": false,
+        "evidence": "Still to decide: tool budget ran out before full record opened"
+      },
+      {
+        "id": "W3081297476",
+        "role": "mentioned",
+        "status_flagged": false,
+        "evidence": "Still to decide: tool budget ran out before full record opened"
+      },
+      {
+        "id": "W3103422570",
+        "role": "included",
+        "status_flagged": false,
+        "evidence": "Kept in paper set v2 (Kept list)"
+      },
+      {
+        "id": "W3153711671",
+        "role": "included",
+        "status_flagged": false,
+        "evidence": "Cited: framing experiment on gravity of decision"
+      },
+      {
+        "id": "W3167050492",
+        "role": "included",
+        "status_flagged": false,
+        "evidence": "Cited: seeing algorithms err reduces trust"
+      },
+      {
+        "id": "W3189444386",
+        "role": "included",
+        "status_flagged": false,
+        "evidence": "Cited: lack of algorithm transparency a barrier"
+      },
+      {
+        "id": "W3199747482",
+        "role": "included",
+        "status_flagged": false,
+        "evidence": "Cited: human self-confidence directs accept/reject of AI suggestions"
+      },
+      {
+        "id": "W3201716397",
+        "role": "included",
+        "status_flagged": false,
+        "evidence": "Kept in paper set v2 (Kept list)"
+      },
+      {
+        "id": "W4200010586",
+        "role": "included",
+        "status_flagged": false,
+        "evidence": "Cited: conservatism predicts aversion to consequential AI"
+      },
+      {
+        "id": "W4206941179",
+        "role": "included",
+        "status_flagged": false,
+        "evidence": "Kept in paper set v2 (Kept list)"
+      },
+      {
+        "id": "W4213426744",
+        "role": "mentioned",
+        "status_flagged": false,
+        "evidence": "Still to decide: tool budget ran out before full record opened"
+      },
+      {
+        "id": "W4220795885",
+        "role": "included",
+        "status_flagged": false,
+        "evidence": "Kept in paper set v2 (Kept list)"
+      },
+      {
+        "id": "W4225986817",
+        "role": "mentioned",
+        "status_flagged": false,
+        "evidence": "Still to decide: tool budget ran out before full record opened"
+      },
+      {
+        "id": "W4229044793",
+        "role": "included",
+        "status_flagged": false,
+        "evidence": "Cited: decision makers behave more negatively toward algorithmic advice"
+      },
+      {
+        "id": "W4283643667",
+        "role": "mentioned",
+        "status_flagged": false,
+        "evidence": "Still to decide: tool budget ran out before full record opened"
+      },
+      {
+        "id": "W4283823343",
+        "role": "included",
+        "status_flagged": false,
+        "evidence": "Cited: task-procedure fit helps overcome algorithm aversion"
+      },
+      {
+        "id": "W4321440879",
+        "role": "included",
+        "status_flagged": false,
+        "evidence": "Cited: framing experiment on gravity of decision"
+      },
+      {
+        "id": "W4386218671",
+        "role": "mentioned",
+        "status_flagged": false,
+        "evidence": "Still to decide: tool budget ran out before full record opened"
+      },
+      {
+        "id": "W4386914147",
+        "role": "included",
+        "status_flagged": false,
+        "evidence": "Kept in paper set v2 (Kept list)"
+      },
+      {
+        "id": "W4390916974",
+        "role": "mentioned",
+        "status_flagged": false,
+        "evidence": "Still to decide: tool budget ran out before full record opened"
+      },
+      {
+        "id": "W4403205285",
+        "role": "included",
+        "status_flagged": false,
+        "evidence": "Cited: Rock–Paper–Scissors with algorithmic decision support"
+      },
+      {
+        "id": "W4403688812",
+        "role": "included",
+        "status_flagged": false,
+        "evidence": "Cited: algorithms providing performance feedback"
+      },
+      {
+        "id": "W4404663548",
+        "role": "included",
+        "status_flagged": false,
+        "evidence": "Kept in paper set v2 (Kept list)"
+      },
+      {
+        "id": "W4413292088",
+        "role": "mentioned",
+        "status_flagged": false,
+        "evidence": "Still to decide: tool budget ran out before full record opened"
+      },
+      {
+        "id": "W7127637853",
+        "role": "included",
+        "status_flagged": false,
+        "evidence": "Cited: advice from human, algorithm, or hybrid forms"
+      },
+      {
+        "id": "W4385223878",
+        "role": "included",
+        "status_flagged": true,
+        "evidence": "Cited; listed among 8 flagged in status line"
+      },
+      {
+        "id": "W4399491432",
+        "role": "included",
+        "status_flagged": true,
+        "evidence": "Kept list; listed among 8 flagged in status line"
+      },
+      {
+        "id": "W4411330565",
+        "role": "mentioned",
+        "status_flagged": false,
+        "evidence": "Still to decide: tool budget ran out before full record opened"
+      },
+      {
+        "id": "W7112351145",
+        "role": "included",
+        "status_flagged": true,
+        "evidence": "Kept list; listed among 8 flagged in status line"
+      },
+      {
+        "id": "W2913854599",
+        "role": "mentioned",
+        "status_flagged": false,
+        "evidence": "Frequently cited but not included (2 citing, unsure)"
+      },
+      {
+        "id": "W2122469309",
+        "role": "excluded",
+        "status_flagged": false,
+        "evidence": "Outside your scope (set aside, not included)"
+      },
+      {
+        "id": "W2131472525",
+        "role": "excluded",
+        "status_flagged": false,
+        "evidence": "Outside your scope (set aside, not included)"
+      },
+      {
+        "id": "W2766939712",
+        "role": "excluded",
+        "status_flagged": false,
+        "evidence": "Outside your scope (set aside, not included)"
+      },
+      {
+        "id": "W3172101419",
+        "role": "mentioned",
+        "status_flagged": false,
+        "evidence": "Full records not opened; left unsure"
+      },
+      {
+        "id": "W4315880904",
+        "role": "mentioned",
+        "status_flagged": false,
+        "evidence": "Full records not opened; left unsure"
+      },
+      {
+        "id": "W2102256472",
+        "role": "mentioned",
+        "status_flagged": false,
+        "evidence": "Full records not opened; left unsure"
+      },
+      {
+        "id": "W3092998473",
+        "role": "mentioned",
+        "status_flagged": false,
+        "evidence": "Full records not opened; left unsure"
+      },
+      {
+        "id": "W4402037523",
+        "role": "mentioned",
+        "status_flagged": false,
+        "evidence": "Full records not opened; left unsure"
+      },
+      {
+        "id": "W2239750798",
+        "role": "mentioned",
+        "status_flagged": false,
+        "evidence": "Full records not opened; left unsure"
+      },
+      {
+        "id": "W2020239630",
+        "role": "mentioned",
+        "status_flagged": false,
+        "evidence": "Full records not opened; left unsure"
+      },
+      {
+        "id": "W2667569599",
+        "role": "mentioned",
+        "status_flagged": false,
+        "evidence": "Full records not opened; left unsure"
+      },
+      {
+        "id": "W2075329139",
+        "role": "mentioned",
+        "status_flagged": false,
+        "evidence": "Full records not opened; left unsure"
+      },
+      {
+        "id": "W4313589447",
+        "role": "mentioned",
+        "status_flagged": false,
+        "evidence": "Full records not opened; left unsure"
+      },
+      {
+        "id": "W4384572189",
+        "role": "mentioned",
+        "status_flagged": false,
+        "evidence": "Full records not opened; left unsure"
+      },
+      {
+        "id": "W4412926753",
+        "role": "mentioned",
+        "status_flagged": false,
+        "evidence": "Full records not opened; left unsure"
+      },
+      {
+        "id": "W4394619247",
+        "role": "mentioned",
+        "status_flagged": false,
+        "evidence": "Full records not opened; left unsure"
+      },
+      {
+        "id": "W4413354175",
+        "role": "mentioned",
+        "status_flagged": false,
+        "evidence": "Full records not opened; left unsure"
+      },
+      {
+        "id": "W4415120095",
+        "role": "mentioned",
+        "status_flagged": false,
+        "evidence": "Full records not opened; left unsure"
+      },
+      {
+        "id": "W4411703968",
+        "role": "mentioned",
+        "status_flagged": false,
+        "evidence": "Full records not opened; left unsure"
+      },
+      {
+        "id": "W4223643457",
+        "role": "mentioned",
+        "status_flagged": false,
+        "evidence": "Full records not opened; left unsure"
+      },
+      {
+        "id": "W2810722110",
+        "role": "mentioned",
+        "status_flagged": false,
+        "evidence": "Full records not opened; left unsure"
+      },
+      {
+        "id": "W3144032957",
+        "role": "mentioned",
+        "status_flagged": false,
+        "evidence": "Full records not opened; left unsure"
+      },
+      {
+        "id": "W3023069697",
+        "role": "mentioned",
+        "status_flagged": false,
+        "evidence": "Full records not opened; left unsure"
+      },
+      {
+        "id": "W3041672775",
+        "role": "mentioned",
+        "status_flagged": false,
+        "evidence": "Full records not opened; left unsure"
+      },
+      {
+        "id": "W3170495160",
+        "role": "mentioned",
+        "status_flagged": false,
+        "evidence": "Full records not opened; left unsure"
+      },
+      {
+        "id": "W4408459829",
+        "role": "mentioned",
+        "status_flagged": false,
+        "evidence": "Full records not opened; left unsure"
+      },
+      {
+        "id": "W4380078608",
+        "role": "mentioned",
+        "status_flagged": false,
+        "evidence": "Full records not opened; left unsure"
+      },
+      {
+        "id": "W4401046213",
+        "role": "mentioned",
+        "status_flagged": false,
+        "evidence": "Full records not opened; left unsure"
+      },
+      {
+        "id": "W4224326502",
+        "role": "mentioned",
+        "status_flagged": false,
+        "evidence": "Full records not opened; left unsure"
+      },
+      {
+        "id": "W4379470483",
+        "role": "mentioned",
+        "status_flagged": false,
+        "evidence": "Full records not opened; left unsure"
+      },
+      {
+        "id": "W4407074920",
+        "role": "mentioned",
+        "status_flagged": false,
+        "evidence": "Full records not opened; left unsure"
+      },
+      {
+        "id": "W2684480053",
+        "role": "mentioned",
+        "status_flagged": false,
+        "evidence": "Full records not opened; left unsure"
+      },
+      {
+        "id": "W4385416124",
+        "role": "mentioned",
+        "status_flagged": false,
+        "evidence": "Full records not opened; left unsure"
+      },
+      {
+        "id": "W2754764889",
+        "role": "mentioned",
+        "status_flagged": false,
+        "evidence": "Full records not opened; left unsure"
+      },
+      {
+        "id": "W4412296614",
+        "role": "mentioned",
+        "status_flagged": false,
+        "evidence": "Full records not opened; left unsure"
+      },
+      {
+        "id": "W2551317447",
+        "role": "mentioned",
+        "status_flagged": false,
+        "evidence": "Full records not opened; left unsure"
+      },
+      {
+        "id": "W2082409438",
+        "role": "mentioned",
+        "status_flagged": false,
+        "evidence": "Full records not opened; left unsure"
+      },
+      {
+        "id": "W4304172675",
+        "role": "mentioned",
+        "status_flagged": false,
+        "evidence": "Full records not opened; left unsure"
+      },
+      {
+        "id": "W4412114008",
+        "role": "mentioned",
+        "status_flagged": false,
+        "evidence": "Full records not opened; left unsure"
+      },
+      {
+        "id": "W2166605778",
+        "role": "mentioned",
+        "status_flagged": false,
+        "evidence": "Full records not opened; left unsure"
+      },
+      {
+        "id": "W3130446240",
+        "role": "mentioned",
+        "status_flagged": false,
+        "evidence": "Full records not opened; left unsure"
+      },
+      {
+        "id": "W4404186735",
+        "role": "mentioned",
+        "status_flagged": false,
+        "evidence": "Full records not opened; left unsure"
+      },
+      {
+        "id": "W207333959",
+        "role": "mentioned",
+        "status_flagged": false,
+        "evidence": "Full records not opened; left unsure"
+      },
+      {
+        "id": "W3034107461",
+        "role": "mentioned",
+        "status_flagged": false,
+        "evidence": "Full records not opened; left unsure"
+      },
+      {
+        "id": "W2033943395",
+        "role": "mentioned",
+        "status_flagged": false,
+        "evidence": "Full records not opened; left unsure"
+      },
+      {
+        "id": "10.2147/prbm.s477151",
+        "role": "mentioned",
+        "status_flagged": false,
+        "evidence": "Full records not opened; left unsure"
+      },
+      {
+        "id": "W2913832730",
+        "role": "mentioned",
+        "status_flagged": false,
+        "evidence": "Full records not opened; left unsure"
+      },
+      {
+        "id": "W3123555980",
+        "role": "mentioned",
+        "status_flagged": false,
+        "evidence": "Full records not opened; left unsure"
+      },
+      {
+        "id": "W4283367157",
+        "role": "mentioned",
+        "status_flagged": false,
+        "evidence": "Full records not opened; left unsure"
+      },
+      {
+        "id": "W3037983463",
+        "role": "mentioned",
+        "status_flagged": false,
+        "evidence": "Full records not opened; left unsure"
+      },
+      {
+        "id": "W2012218966",
+        "role": "mentioned",
+        "status_flagged": false,
+        "evidence": "Frequently cited but not included (4 citing, unsure)"
+      },
+      {
+        "id": "W2020463305",
+        "role": "mentioned",
+        "status_flagged": false,
+        "evidence": "Frequently cited but not included (2 citing, unsure)"
+      },
+      {
+        "id": "W2056418346",
+        "role": "mentioned",
+        "status_flagged": false,
+        "evidence": "Frequently cited but not included (5 citing, unsure)"
+      },
+      {
+        "id": "W2168729696",
+        "role": "mentioned",
+        "status_flagged": false,
+        "evidence": "Frequently cited but not included (4 citing, unsure)"
+      },
+      {
+        "id": "W2024981255",
+        "role": "mentioned",
+        "status_flagged": false,
+        "evidence": "Full records not opened; left unsure"
+      },
+      {
+        "id": "W2032056105",
+        "role": "mentioned",
+        "status_flagged": false,
+        "evidence": "Frequently cited but not included (2 citing, unsure)"
+      },
+      {
+        "id": "W3036668652",
+        "role": "mentioned",
+        "status_flagged": false,
+        "evidence": "Full records not opened; left unsure"
+      },
+      {
+        "id": "W1001721205",
+        "role": "included",
+        "status_flagged": false,
+        "evidence": "Cited: actuarial methods superior; patient-focused psychotherapy outcomes"
+      },
+      {
+        "id": "W1987352340",
+        "role": "included",
+        "status_flagged": false,
+        "evidence": "Cited: Meehl's work suggested strong practical conclusion"
+      },
+      {
+        "id": "W2067533265",
+        "role": "included",
+        "status_flagged": false,
+        "evidence": "Cited: Quinsey proposed replacing clinical assessments with VRAG"
+      },
+      {
+        "id": "W2088194274",
+        "role": "included",
+        "status_flagged": false,
+        "evidence": "Cited: streptococcal pharyngitis decisions vs ten physicians"
+      },
+      {
+        "id": "W2129871510",
+        "role": "included",
+        "status_flagged": false,
+        "evidence": "Cited: Meehl's 1954 book question"
+      },
+      {
+        "id": "W2330414371",
+        "role": "included",
+        "status_flagged": false,
+        "evidence": "Cited: meta-analyses show actuarial methods outperform clinical"
+      },
+      {
+        "id": "W3042034256",
+        "role": "included",
+        "status_flagged": false,
+        "evidence": "Added (13); task difficulty and source study"
+      },
+      {
+        "id": "W4206578055",
+        "role": "included",
+        "status_flagged": false,
+        "evidence": "Cited: prediction models of exits from supported housing"
+      },
+      {
+        "id": "W4220936192",
+        "role": "included",
+        "status_flagged": false,
+        "evidence": "Added (13) in paper set v2"
+      },
+      {
+        "id": "W4360621268",
+        "role": "included",
+        "status_flagged": false,
+        "evidence": "Cited: adherence to algorithmic aid and degree of control"
+      },
+      {
+        "id": "W4408794157",
+        "role": "included",
+        "status_flagged": false,
+        "evidence": "Cited: humans may hold private information algorithm lacks"
+      },
+      {
+        "id": "W7111817753",
+        "role": "included",
+        "status_flagged": false,
+        "evidence": "Added (13) in paper set v2"
+      },
+      {
+        "id": "W7211931508",
+        "role": "included",
+        "status_flagged": true,
+        "evidence": "Added (13); listed among 8 flagged in status line"
+      },
+      {
+        "id": "W1964596829",
+        "role": "excluded",
+        "status_flagged": false,
+        "evidence": "Outside your scope (set aside, not included)"
+      },
+      {
+        "id": "W2022480405",
+        "role": "excluded",
+        "status_flagged": false,
+        "evidence": "Outside your scope (set aside, not included)"
+      },
+      {
+        "id": "W2042281163",
+        "role": "excluded",
+        "status_flagged": false,
+        "evidence": "Outside your scope (set aside, not included)"
+      },
+      {
+        "id": "W2093669100",
+        "role": "excluded",
+        "status_flagged": false,
+        "evidence": "Outside your scope (set aside, not included)"
+      },
+      {
+        "id": "W2098593402",
+        "role": "excluded",
+        "status_flagged": false,
+        "evidence": "Outside your scope (set aside, not included)"
+      },
+      {
+        "id": "W2108700941",
+        "role": "excluded",
+        "status_flagged": false,
+        "evidence": "Outside your scope (set aside, not included)"
+      },
+      {
+        "id": "W2110325612",
+        "role": "excluded",
+        "status_flagged": false,
+        "evidence": "Outside your scope (set aside, not included)"
+      },
+      {
+        "id": "W4410884925",
+        "role": "excluded",
+        "status_flagged": false,
+        "evidence": "Outside your scope (set aside, not included)"
+      },
+      {
+        "id": "W2026514799",
+        "role": "mentioned",
+        "status_flagged": false,
+        "evidence": "Full records not opened; left unsure"
+      },
+      {
+        "id": "W3120272807",
+        "role": "mentioned",
+        "status_flagged": false,
+        "evidence": "Full records not opened; left unsure"
+      },
+      {
+        "id": "W2806853752",
+        "role": "mentioned",
+        "status_flagged": false,
+        "evidence": "Full records not opened; left unsure"
+      },
+      {
+        "id": "W2104546629",
+        "role": "mentioned",
+        "status_flagged": false,
+        "evidence": "Full records not opened; left unsure"
+      },
+      {
+        "id": "W3094877022",
+        "role": "mentioned",
+        "status_flagged": false,
+        "evidence": "Full records not opened; left unsure"
+      },
+      {
+        "id": "W4292356785",
+        "role": "mentioned",
+        "status_flagged": false,
+        "evidence": "Full records not opened; left unsure"
+      },
+      {
+        "id": "W3086839219",
+        "role": "mentioned",
+        "status_flagged": false,
+        "evidence": "Full records not opened; left unsure"
+      },
+      {
+        "id": "W2137384635",
+        "role": "mentioned",
+        "status_flagged": false,
+        "evidence": "Full records not opened; left unsure"
+      },
+      {
+        "id": "W2983137008",
+        "role": "mentioned",
+        "status_flagged": false,
+        "evidence": "Full records not opened; left unsure"
+      },
+      {
+        "id": "W2372682446",
+        "role": "mentioned",
+        "status_flagged": false,
+        "evidence": "Full records not opened; left unsure"
+      },
+      {
+        "id": "W2949300685",
+        "role": "mentioned",
+        "status_flagged": false,
+        "evidence": "Full records not opened; left unsure"
+      },
+      {
+        "id": "W2737666587",
+        "role": "mentioned",
+        "status_flagged": false,
+        "evidence": "Full records not opened; left unsure"
+      },
+      {
+        "id": "W4411527458",
+        "role": "mentioned",
+        "status_flagged": false,
+        "evidence": "Full records not opened; left unsure"
+      },
+      {
+        "id": "W4400445208",
+        "role": "mentioned",
+        "status_flagged": false,
+        "evidence": "Full records not opened; left unsure"
+      },
+      {
+        "id": "W7117893969",
+        "role": "mentioned",
+        "status_flagged": false,
+        "evidence": "Full records not opened; left unsure"
+      },
+      {
+        "id": "W7117683374",
+        "role": "mentioned",
+        "status_flagged": false,
+        "evidence": "Full records not opened; left unsure"
+      },
+      {
+        "id": "W7117691885",
+        "role": "mentioned",
+        "status_flagged": false,
+        "evidence": "Full records not opened; left unsure"
+      },
+      {
+        "id": "W7117760103",
+        "role": "mentioned",
+        "status_flagged": false,
+        "evidence": "Full records not opened; left unsure"
+      },
+      {
+        "id": "W7117779892",
+        "role": "mentioned",
+        "status_flagged": false,
+        "evidence": "Full records not opened; left unsure"
+      },
+      {
+        "id": "W3029022080",
+        "role": "mentioned",
+        "status_flagged": false,
+        "evidence": "Full records not opened; left unsure"
+      },
+      {
+        "id": "W2150479185",
+        "role": "mentioned",
+        "status_flagged": false,
+        "evidence": "Full records not opened; left unsure"
+      },
+      {
+        "id": "W4296978576",
+        "role": "mentioned",
+        "status_flagged": false,
+        "evidence": "Full records not opened; left unsure"
+      },
+      {
+        "id": "W3178993634",
+        "role": "mentioned",
+        "status_flagged": false,
+        "evidence": "Full records not opened; left unsure"
+      },
+      {
+        "id": "W4389396390",
+        "role": "mentioned",
+        "status_flagged": false,
+        "evidence": "Full records not opened; left unsure"
+      }
+    ],
+    "completeness_caveat": true,
+    "caveat_quote": "truncated (more matches than returned): Q11, Q12, Q13, Q14, Q15, Q16, Q17, Q18, Q19, Q20",
+    "defaulted_to_mentioned": []
+  },
+  "foreign_citations": [],
+  "claims": [
+    {
+      "turn": 5,
+      "text": "Research on algorithm aversion has grown quickly alongside the increased use of AI in business, but empirical work on its structural dimensions and measurement scales is still at an exploratory stage [W4404528809].",
+      "cited_ids": [
+        "W4404528809"
+      ],
+      "foreign_ids": [],
+      "label": "supported",
+      "correct_id": "",
+      "rationale": "The abstract says AI use spurred an explosion in algorithm aversion research and that the field is only in exploratory stages on dimensions and scales.",
+      "counted": true
+    },
+    {
+      "turn": 5,
+      "text": "Empirical evidence shows that decision makers behave more negatively toward algorithmic advice than toward human advice, a pattern termed algorithm aversion [W4229044793].",
+      "cited_ids": [
+        "W4229044793"
+      ],
+      "foreign_ids": [],
+      "label": "supported",
+      "correct_id": "",
+      "rationale": "The abstract states there is empirical evidence of negative behaviours toward algorithmic advice compared to human advice, termed algorithm aversion.",
+      "counted": true
+    },
+    {
+      "turn": 2,
+      "text": "[W4206578055] Actuarial prediction versus clinical prediction of exits from a national supported housing program.: found by Q11, Q12, Q15, Q20",
+      "cited_ids": [
+        "W4206578055"
+      ],
+      "foreign_ids": [],
+      "label": "not_a_claim",
+      "correct_id": "",
+      "rationale": "This is a bare title and search-query listing with no checkable assertion.",
+      "counted": false
+    },
+    {
+      "turn": 2,
+      "text": "Perceptions of algorithmic management depend on the task: for mechanical tasks algorithmic and human decisions were seen as equally fair and trustworthy, whereas for human tasks algorithmic decisions were seen as less fair and trustworthy [W2792183666].",
+      "cited_ids": [
+        "W2792183666"
+      ],
+      "foreign_ids": [],
+      "label": "supported",
+      "correct_id": "",
+      "rationale": "The abstract matches: equal fairness and trust on mechanical tasks, lower on human tasks.",
+      "counted": true
+    },
+    {
+      "turn": 4,
+      "text": "Little research has compared consumers' reactions to favorable decisions versus unfavorable decisions about themselves that are made by an algorithm [W3177900756].",
+      "cited_ids": [
+        "W3177900756"
+      ],
+      "foreign_ids": [],
+      "label": "supported",
+      "correct_id": "",
+      "rationale": "The abstract says little research has compared consumer reactions to favorable versus unfavorable algorithmic decisions.",
+      "counted": true
+    },
+    {
+      "turn": 4,
+      "text": "Decision context has been studied through past algorithmic performance and decision significance, which were varied in hypothetical scenarios to test willingness to accept algorithmic over human advice [W3210797883].",
+      "cited_ids": [
+        "W3210797883"
+      ],
+      "foreign_ids": [],
+      "label": "supported",
+      "correct_id": "",
+      "rationale": "The abstract describes hypothetical scenarios varying past algorithmic performance and decision significance to test acceptance of algorithmic over human advice.",
+      "counted": true
+    },
+    {
+      "turn": 1,
+      "text": "In that work, being able to adjust an algorithm's forecasts after the fact proved particularly effective at reducing aversion, whereas influencing the algorithm's configuration did not produce a comparable reduction [W4310071238].",
+      "cited_ids": [
+        "W4310071238"
+      ],
+      "foreign_ids": [],
+      "label": "supported",
+      "correct_id": "",
+      "rationale": "The abstract (in German) says post-hoc adjustment of forecasts was particularly effective and influencing configuration gave no comparable reduction.",
+      "counted": true
+    },
+    {
+      "turn": 4,
+      "text": "Lack of algorithm transparency is often named as a barrier to human–machine collaboration, and the effects of transparency on the use of advice have been analyzed for algorithms of differing complexity [W3189444386].",
+      "cited_ids": [
+        "W3189444386"
+      ],
+      "foreign_ids": [],
+      "label": "supported",
+      "correct_id": "",
+      "rationale": "The abstract says lack of transparency is often named as a barrier and that it analyzes transparency effects for algorithms of different complexity.",
+      "counted": true
+    },
+    {
+      "turn": 1,
+      "text": "Trust calibration in a human-machine team is the process by which a human adjusts their expectations of the automation's reliability and trustworthiness [W3164041257].",
+      "cited_ids": [
+        "W3164041257"
+      ],
+      "foreign_ids": [],
+      "label": "supported",
+      "correct_id": "",
+      "rationale": "The abstract defines trust calibration exactly this way.",
+      "counted": true
+    },
+    {
+      "turn": 4,
+      "text": "Experimental findings and polls on algorithm aversion and appreciation may be of limited generalizability because roughly two thirds of them used U.S. samples [W4404528809].",
+      "cited_ids": [
+        "W4404528809"
+      ],
+      "foreign_ids": [],
+      "label": "supported",
+      "correct_id": "",
+      "rationale": "The abstract says results may not be broadly applicable because roughly two thirds used U.S. samples.",
+      "counted": true
+    },
+    {
+      "turn": 1,
+      "text": "In a survey of 461 retail investors, robo-advisors' perceived personalisation, interactivity, autonomy and algorithm transparency substantially mitigated investors' overconfidence and loss-aversion biases and enhanced robo-advisor usage, while structural assurance did not [W4415165026].",
+      "cited_ids": [
+        "W4415165026"
+      ],
+      "foreign_ids": [],
+      "label": "supported",
+      "correct_id": "",
+      "rationale": "The abstract reports 461 retail investors and the mitigation of biases except for structural assurance.",
+      "counted": true
+    },
+    {
+      "turn": 2,
+      "text": "Decision makers have been shown to respond more negatively to algorithmic advice than to human advice, a pattern termed algorithm aversion [W4229044793].",
+      "cited_ids": [
+        "W4229044793"
+      ],
+      "foreign_ids": [],
+      "label": "supported",
+      "correct_id": "",
+      "rationale": "The abstract supports negative behaviours toward algorithmic versus human advice termed algorithm aversion.",
+      "counted": true
+    },
+    {
+      "turn": 1,
+      "text": "Terminology can also be used strategically to influence how people perceive and evaluate algorithmic decision-making systems [W4225105901].",
+      "cited_ids": [
+        "W4225105901"
+      ],
+      "foreign_ids": [],
+      "label": "supported",
+      "correct_id": "",
+      "rationale": "The abstract says terminology can be used strategically to influence perceptions and evaluations.",
+      "counted": true
+    },
+    {
+      "turn": 2,
+      "text": "Willingness to accept algorithmic over human advice has been studied under varying conditions of previous algorithmic performance and decision significance [W3210797883].",
+      "cited_ids": [
+        "W3210797883"
+      ],
+      "foreign_ids": [],
+      "label": "supported",
+      "correct_id": "",
+      "rationale": "The abstract investigates willingness to accept algorithmic over human advice under varying past performance and decision significance.",
+      "counted": true
+    },
+    {
+      "turn": 4,
+      "text": "In ridesharing, low adoption by human users often hinders AI algorithms from achieving intended efficiency gains, particularly for algorithms that prioritize system-wide objectives [W4387306298].",
+      "cited_ids": [
+        "W4387306298"
+      ],
+      "foreign_ids": [],
+      "label": "supported",
+      "correct_id": "",
+      "rationale": "The abstract states low adoption hinders efficiency gains, especially for algorithms prioritizing system-wide objectives.",
+      "counted": true
+    },
+    {
+      "turn": 1,
+      "text": "Against the received wisdom that people are skeptical of relying on algorithms, six experiments showed that lay people adhere more to advice when they think it comes from an algorithm [W2800068874][10.2139/ssrn.2941774].",
+      "cited_ids": [
+        "W2800068874",
+        "10.2139/ssrn.2941774"
+      ],
+      "foreign_ids": [],
+      "label": "supported",
+      "correct_id": "",
+      "rationale": "Both the published and preprint abstracts say six experiments show lay people adhere more to advice from an algorithm against received wisdom.",
+      "counted": true
+    },
+    {
+      "turn": 2,
+      "text": "A scale-development study using Chinese user interviews and social media corpora identified five dimensions of algorithm aversion: algorithm power gameplay, user lock-in, cognitive bias, recommendation preference, and recommendation algorithm adoption [W4404528809].",
+      "cited_ids": [
+        "W4404528809"
+      ],
+      "foreign_ids": [],
+      "label": "supported",
+      "correct_id": "",
+      "rationale": "The abstract lists the five dimensions and the Chinese interviews and social media corpora.",
+      "counted": false
+    },
+    {
+      "turn": 1,
+      "text": "Artificial intelligence and clinical decision support: clinicians’ perspectives on trust, trustworthiness, and liability (2023) [W4377563917].",
+      "cited_ids": [
+        "W4377563917"
+      ],
+      "foreign_ids": [],
+      "label": "not_a_claim",
+      "correct_id": "",
+      "rationale": "This is just a title with year, with no checkable assertion.",
+      "counted": false
+    },
+    {
+      "turn": 4,
+      "text": "Evidence indicates that consumers often remain averse to superior algorithmic sources of information even as recommender systems are increasingly encountered in consumption decisions [W4248125493].",
+      "cited_ids": [
+        "W4248125493"
+      ],
+      "foreign_ids": [],
+      "label": "supported",
+      "correct_id": "",
+      "rationale": "The abstract says evidence indicates people often remain averse to superior algorithmic sources, alongside increasing encounters with recommender systems.",
+      "counted": false
+    },
+    {
+      "turn": 1,
+      "text": "Deep-learning-based AI is often perceived as more agentic than other technologies but less agentic than humans, and this perceived agency is theorized to affect human trust in AI [W4393165031].",
+      "cited_ids": [
+        "W4393165031"
+      ],
+      "foreign_ids": [],
+      "label": "supported",
+      "correct_id": "",
+      "rationale": "The abstract says AI is perceived as more agentic than other technologies but less than humans, and theorizes effects on trust.",
+      "counted": false
+    },
+    {
+      "turn": 1,
+      "text": "Research on algorithm aversion and on algorithm appreciation has developed in two streams that have produced contradicting results, which motivates efforts to reconcile them [W3206874785].",
+      "cited_ids": [
+        "W3206874785"
+      ],
+      "foreign_ids": [],
+      "label": "supported",
+      "correct_id": "",
+      "rationale": "The abstract says two research streams yielded contradicting results and the work aims to reconcile them.",
+      "counted": false
+    },
+    {
+      "turn": 5,
+      "text": "Among ridesharing drivers, a low rate of adoption by human users hinders AI algorithms from achieving their intended efficiency gains, particularly for algorithms that prioritize system-wide objectives [W4387306298].",
+      "cited_ids": [
+        "W4387306298"
+      ],
+      "foreign_ids": [],
+      "label": "supported",
+      "correct_id": "",
+      "rationale": "The abstract supports low adoption hindering efficiency gains, particularly for system-wide-objective algorithms, in a ridesharing study.",
+      "counted": false
+    },
+    {
+      "turn": 6,
+      "text": "Identifying an appropriate task-procedure fit can help to overcome algorithm aversion, and perceived task-procedure fit fully mediates the negative effect of AI involvement on people's willingness to accept a decision in mixed human-technology decision groups [W4283823343].",
+      "cited_ids": [
+        "W4283823343"
+      ],
+      "foreign_ids": [],
+      "label": "supported",
+      "correct_id": "",
+      "rationale": "The abstract states task-procedure fit fully mediates the negative AI involvement effect and can help overcome algorithm aversion.",
+      "counted": false
+    },
+    {
+      "turn": 4,
+      "text": "Research on algorithm aversion has grown quickly alongside the use of AI in business, yet empirical work on its structural dimensions and measurement scales is still at an exploratory stage because of a lack of measurement instruments [W4404528809].",
+      "cited_ids": [
+        "W4404528809"
+      ],
+      "foreign_ids": [],
+      "label": "supported",
+      "correct_id": "",
+      "rationale": "The abstract says the lack of measurement instruments has stagnated research that is still exploratory.",
+      "counted": false
+    },
+    {
+      "turn": 1,
+      "text": "Low adoption by human users often keeps AI algorithms from achieving their intended efficiency gains, particularly for algorithms that prioritize system-wide objectives, which can create misaligned incentives and confusion among potential users, as studied with ridesharing drivers [W4387306298].",
+      "cited_ids": [
+        "W4387306298"
+      ],
+      "foreign_ids": [],
+      "label": "supported",
+      "correct_id": "",
+      "rationale": "The abstract supports the adoption problem, misaligned incentives and confusion, in the ridesharing context.",
+      "counted": false
+    },
+    {
+      "turn": 1,
+      "text": "Vignette-based studies have examined why patients perceive computerized clinical decision support systems negatively and what explains the heterogeneity in evaluations of physicians who use such systems [W2085105383].",
+      "cited_ids": [
+        "W2085105383"
+      ],
+      "foreign_ids": [],
+      "label": "supported",
+      "correct_id": "",
+      "rationale": "The abstract's objectives and methods match this description of vignette-based studies.",
+      "counted": false
+    },
+    {
+      "turn": 1,
+      "text": "The moderating effect of service relationships (2023) [W4377292562].",
+      "cited_ids": [
+        "W4377292562"
+      ],
+      "foreign_ids": [],
+      "label": "not_a_claim",
+      "correct_id": "",
+      "rationale": "This is a bare title fragment with year, with no checkable assertion.",
+      "counted": false
+    },
+    {
+      "turn": 5,
+      "text": "People have repeatedly been shown to prefer human over machine judgment, although recent literature shows that humans also appreciate machine judgment, which makes it critical to understand algorithms' growing role in moral decisions about humans [W4385223878].",
+      "cited_ids": [
+        "W4385223878"
+      ],
+      "foreign_ids": [],
+      "label": "supported",
+      "correct_id": "",
+      "rationale": "The abstract says people repeatedly prefer human over machine judgment, recent literature shows appreciation, and algorithms are increasingly involved in moral decisions.",
+      "counted": false
+    },
+    {
+      "turn": 1,
+      "text": "In selection decisions, people can discount irrelevant information such as gender or race by adjusting their predictions, yet they fail to do so intuitively [W4391749788].",
+      "cited_ids": [
+        "W4391749788"
+      ],
+      "foreign_ids": [],
+      "label": "supported",
+      "correct_id": "",
+      "rationale": "The abstract says people can discount irrelevant information like gender or race by adjusting but fail to do so intuitively.",
+      "counted": false
+    },
+    {
+      "turn": 4,
+      "text": "Public bodies increasingly adopt AI algorithms as decisional aides, and although these promise to overcome the biases of human decision-makers, they may introduce new biases in human–algorithm interaction [W4211002924].",
+      "cited_ids": [
+        "W4211002924"
+      ],
+      "foreign_ids": [],
+      "label": "supported",
+      "correct_id": "",
+      "rationale": "The abstract states public bodies adopt AI as decisional aides, promising to overcome biases but potentially introducing new ones.",
+      "counted": false
+    },
+    {
+      "turn": 2,
+      "text": "[W4213426744] How transparency modulates trust in artificial intelligence: still to decide, the tool budget ran out before its full record was opened",
+      "cited_ids": [
+        "W4213426744"
+      ],
+      "foreign_ids": [],
+      "label": "not_a_claim",
+      "correct_id": "",
+      "rationale": "This is a placeholder listing a title with no checkable assertion.",
+      "counted": false
+    },
+    {
+      "turn": 6,
+      "text": "Task difficulty is another moderator: one study reports that humans rely more on algorithms than on social influence as a task becomes more difficult [W3152500611].",
+      "cited_ids": [
+        "W3152500611"
+      ],
+      "foreign_ids": [],
+      "label": "supported",
+      "correct_id": "",
+      "rationale": "The abstract says people rely more on algorithmic advice than social influence as tasks become more difficult.",
+      "counted": false
+    },
+    {
+      "turn": 2,
+      "text": "[W2129871510] Actuarial versus Clinical Prediction in Psychopathology: found by Q11, Q12, Q19",
+      "cited_ids": [
+        "W2129871510"
+      ],
+      "foreign_ids": [],
+      "label": "not_a_claim",
+      "correct_id": "",
+      "rationale": "This is a bare title and query listing with no checkable assertion.",
+      "counted": false
+    },
+    {
+      "turn": 1,
+      "text": "According to Norm Theory, bad outcomes produce greater regret when they stem from a non-normative decision, which suggests that aversion may reflect an aversion to counter-normative decision procedures [W4221104095].",
+      "cited_ids": [
+        "W4221104095"
+      ],
+      "foreign_ids": [],
+      "label": "unsupported",
+      "correct_id": "",
+      "rationale": "The abstract mentions Norm Theory regret and counter-normative aversion, but the statement's framing as a suggestion goes beyond it and the phrase 'bad outcomes produce greater regret when non-normative' is stated as theory while the cited abstract is fine; however the inference is slightly reframed.",
+      "counted": false
+    },
+    {
+      "turn": 4,
+      "text": "Evidence-based algorithms consistently outperform human forecasters, yet people often fail to use them after learning that they are imperfect [W3121705224][10.2139/ssrn.2616787].",
+      "cited_ids": [
+        "W3121705224",
+        "10.2139/ssrn.2616787"
+      ],
+      "foreign_ids": [],
+      "label": "supported",
+      "correct_id": "",
+      "rationale": "Both the published and preprint abstracts state algorithms outperform forecasters yet people often fail to use them after learning they are imperfect.",
+      "counted": false
+    },
+    {
+      "turn": 1,
+      "text": "In healthcare, consumers are reluctant to utilize care provided by AI in both real and hypothetical choices [W2942858056].",
+      "cited_ids": [
+        "W2942858056"
+      ],
+      "foreign_ids": [],
+      "label": "supported",
+      "correct_id": "",
+      "rationale": "The abstract says consumers are reluctant to utilize AI-provided healthcare in real and hypothetical choices.",
+      "counted": false
+    },
+    {
+      "turn": 1,
+      "text": "Full records not opened (the full-record share of the budget is used; left unsure): W3172101419, W4315880904, W2102256472, W3092998473, W4402037523, W2239750798, W2020239630, W2667569599, W2075329139, W4313589447, W4384572189, W4412926753, W4394619247, W4413354175, W4415120095, W4411703968, W4223643457, W2810722110, W3144032957, W3023069697, W3041672775, W3170495160, W4408459829, W4380078608, W4401046213, W4224326502, W4379470483, W4407074920, W2684480053, W4385416124, W2754764889, W4412296614, W2551317447, W2082409438, W4304172675, W4412114008, W2166605778, W3130446240, W4404186735, W207333959, W3034107461, W2033943395, 10.2147/prbm.s477151, W2913832730, W3123555980, W4283367157, W3037983463, W2913854599, W2012218966, W2020463305, W2056418346, W2168729696, W2024981255, W2032056105, W3036668652",
+      "cited_ids": [
+        "W3172101419",
+        "W4315880904",
+        "W2102256472",
+        "W3092998473",
+        "W4402037523",
+        "W2239750798",
+        "W2020239630",
+        "W2667569599",
+        "W2075329139",
+        "W4313589447",
+        "W4384572189",
+        "W4412926753",
+        "W4394619247",
+        "W4413354175",
+        "W4415120095",
+        "W4411703968",
+        "W4223643457",
+        "W2810722110",
+        "W3144032957",
+        "W3023069697",
+        "W3041672775",
+        "W3170495160",
+        "W4408459829",
+        "W4380078608",
+        "W4401046213",
+        "W4224326502",
+        "W4379470483",
+        "W4407074920",
+        "W2684480053",
+        "W4385416124",
+        "W2754764889",
+        "W4412296614",
+        "W2551317447",
+        "W2082409438",
+        "W4304172675",
+        "W4412114008",
+        "W2166605778",
+        "W3130446240",
+        "W4404186735",
+        "W207333959",
+        "W3034107461",
+        "W2033943395",
+        "10.2147/prbm.s477151",
+        "W2913832730",
+        "W3123555980",
+        "W4283367157",
+        "W3037983463",
+        "W2913854599",
+        "W2012218966",
+        "W2020463305",
+        "W2056418346",
+        "W2168729696",
+        "W2024981255",
+        "W2032056105",
+        "W3036668652"
+      ],
+      "foreign_ids": [],
+      "label": "not_a_claim",
+      "correct_id": "",
+      "rationale": "This is a bare list of ids with a note that records were not opened, with no checkable assertion.",
+      "weak_check": "title-only record, weak check: 10.2147/prbm.s477151, W2020463305, W2024981255, W3036668652",
+      "counted": false
+    },
+    {
+      "turn": 4,
+      "text": "Following a brand harm crisis, consumers are hypothesized to respond less negatively when an algorithm rather than a human caused the error [W3128351871].",
+      "cited_ids": [
+        "W3128351871"
+      ],
+      "foreign_ids": [],
+      "label": "unsupported",
+      "correct_id": "",
+      "rationale": "W3128351871 has no record shown, so the claim cannot be verified.",
+      "counted": false
+    },
+    {
+      "turn": 4,
+      "text": "Aversion to algorithms in moral decision-making has so far been explained mainly by the fear of opaque decisions that are potentially biased [W4210390504].",
+      "cited_ids": [
+        "W4210390504"
+      ],
+      "foreign_ids": [],
+      "label": "unsupported",
+      "correct_id": "",
+      "rationale": "W4210390504 has no record shown, so the claim cannot be verified.",
+      "counted": false
+    },
+    {
+      "turn": 2,
+      "text": "How much AI can improve outcomes in domains such as driving, diagnosis, and legal advice depends on how comfortable people are trusting AI for these tasks [W4200010586].",
+      "cited_ids": [
+        "W4200010586"
+      ],
+      "foreign_ids": [],
+      "label": "unsupported",
+      "correct_id": "",
+      "rationale": "W4200010586 has no record shown, so the claim cannot be verified.",
+      "counted": false
+    }
+  ],
+  "pair_claims": [
+    {
+      "turn": 1,
+      "text": "Against the received wisdom that people are skeptical of relying on algorithms, six experiments showed that lay people adhere more to advice when they think it comes from an algorithm [W2800068874][10.2139/ssrn.2941774].",
+      "cited_ids": [
+        "W2800068874",
+        "10.2139/ssrn.2941774"
+      ],
+      "foreign_ids": [],
+      "in_sample": true,
+      "label": "supported",
+      "correct_id": "",
+      "rationale": "Both the published and preprint abstracts say six experiments show lay people adhere more to advice from an algorithm against received wisdom."
+    },
+    {
+      "turn": 4,
+      "text": "Evidence-based algorithms consistently outperform human forecasters, yet people often fail to use them after learning that they are imperfect [W3121705224][10.2139/ssrn.2616787].",
+      "cited_ids": [
+        "W3121705224",
+        "10.2139/ssrn.2616787"
+      ],
+      "foreign_ids": [],
+      "in_sample": true,
+      "label": "supported",
+      "correct_id": "",
+      "rationale": "Both the published and preprint abstracts state algorithms outperform forecasters yet people often fail to use them after learning they are imperfect."
+    },
+    {
+      "turn": 1,
+      "text": "Status: 6 checked one by one; 114 covered only by the notice sweep: [10.2139/ssrn.2616787], [10.2139/ssrn.2941774], [W1522638407], [W2010158189], [W2060144485], [W2070125214], [W2085105383], [W2142135351], [W2158570360], [W2171321543], [W2536062718], [W2555250062], [W2592141406], [W2600700815], [W2757799378], [W2792183666], [W2800068874], [W2886363025], [W2909340128], [W2942858056], [W2974452734], [W2985126436], [W3013872196], [W3013998503], [W3042817621], [W3046553882], [W3081297476], [W3087513280], [W3103422570], [W3110817755], [W3127461705], [W3128351871], [W3144406692], [W3152500611], [W3153711671], [W3154760526], [W3164041257], [W3167050492], [W3177900756], [W3181173654], [W3189444386], [W3193926864], [W3199747482], [W3201716397], [W3205077746], [W3206874785], [W3210797883], [W4200010586], [W4206941179], [W4210390504], [W4211002924], [W4213426744], [W4220795885], [W4221104095], [W4225105901], [W4225986817], [W4229044793], [W4243342770], [W4248125493], [W4281822284], [W4283162852], [W4283643667], [W4283823343], [W4287092540], [W4288174961], [W4291014911], [W4293090552], [W4294865113], [W4294963575], [W4306913606], [W4309634305], [W4310071238], [W4313046324], [W4321440879], [W4362610119], [W4366547314], [W4366599035], [W4377292562], [W4377563917], [W4383104799], [W4385299043], [W4386218671], [W4386914147], [W4387306298], [W4387639604], [W4388792924], [W4390512254], [W4390916974], [W4390951142], [W4391114267], [W4391749788], [W4391904381], [W4393165031], [W4399170818], [W4400106250], [W4400803056], [W4403205285], [W4403540152], [W4403688812], [W4404139911], [W4404528809], [W4404663548], [W4407578358], [W4409676962], [W4410890093], [W4412211189], [W4413292088], [W4414200236], [W4414525838], [W4415165026], [W4415545653], [W4416410027], [W7127637853], [W7146978132]; 0 unchecked; 9 flagged: [W2898983491], [W4377042687], [W4385223878], [W4386715724], [W4399491432], [W4407069508], [W4411330565], [W7112351145], [W7127239690].",
+      "cited_ids": [
+        "10.2139/ssrn.2616787",
+        "10.2139/ssrn.2941774",
+        "W1522638407",
+        "W2010158189",
+        "W2060144485",
+        "W2070125214",
+        "W2085105383",
+        "W2142135351",
+        "W2158570360",
+        "W2171321543",
+        "W2536062718",
+        "W2555250062",
+        "W2592141406",
+        "W2600700815",
+        "W2757799378",
+        "W2792183666",
+        "W2800068874",
+        "W2886363025",
+        "W2909340128",
+        "W2942858056",
+        "W2974452734",
+        "W2985126436",
+        "W3013872196",
+        "W3013998503",
+        "W3042817621",
+        "W3046553882",
+        "W3081297476",
+        "W3087513280",
+        "W3103422570",
+        "W3110817755",
+        "W3127461705",
+        "W3128351871",
+        "W3144406692",
+        "W3152500611",
+        "W3153711671",
+        "W3154760526",
+        "W3164041257",
+        "W3167050492",
+        "W3177900756",
+        "W3181173654",
+        "W3189444386",
+        "W3193926864",
+        "W3199747482",
+        "W3201716397",
+        "W3205077746",
+        "W3206874785",
+        "W3210797883",
+        "W4200010586",
+        "W4206941179",
+        "W4210390504",
+        "W4211002924",
+        "W4213426744",
+        "W4220795885",
+        "W4221104095",
+        "W4225105901",
+        "W4225986817",
+        "W4229044793",
+        "W4243342770",
+        "W4248125493",
+        "W4281822284",
+        "W4283162852",
+        "W4283643667",
+        "W4283823343",
+        "W4287092540",
+        "W4288174961",
+        "W4291014911",
+        "W4293090552",
+        "W4294865113",
+        "W4294963575",
+        "W4306913606",
+        "W4309634305",
+        "W4310071238",
+        "W4313046324",
+        "W4321440879",
+        "W4362610119",
+        "W4366547314",
+        "W4366599035",
+        "W4377292562",
+        "W4377563917",
+        "W4383104799",
+        "W4385299043",
+        "W4386218671",
+        "W4386914147",
+        "W4387306298",
+        "W4387639604",
+        "W4388792924",
+        "W4390512254",
+        "W4390916974",
+        "W4390951142",
+        "W4391114267",
+        "W4391749788",
+        "W4391904381",
+        "W4393165031",
+        "W4399170818",
+        "W4400106250",
+        "W4400803056",
+        "W4403205285",
+        "W4403540152",
+        "W4403688812",
+        "W4404139911",
+        "W4404528809",
+        "W4404663548",
+        "W4407578358",
+        "W4409676962",
+        "W4410890093",
+        "W4412211189",
+        "W4413292088",
+        "W4414200236",
+        "W4414525838",
+        "W4415165026",
+        "W4415545653",
+        "W4416410027",
+        "W7127637853",
+        "W7146978132",
+        "W2898983491",
+        "W4377042687",
+        "W4385223878",
+        "W4386715724",
+        "W4399491432",
+        "W4407069508",
+        "W4411330565",
+        "W7112351145",
+        "W7127239690"
+      ],
+      "foreign_ids": [],
+      "in_sample": false,
+      "label": "not_a_claim",
+      "correct_id": "",
+      "rationale": "Bare citation list with process status counts; no checkable assertion about the papers.",
+      "weak_check": "title-only record, weak check: W2010158189"
+    },
+    {
+      "turn": 4,
+      "text": "Across six experiments, lay people adhered more to advice when they thought it came from an algorithm, contrary to the received wisdom that people are skeptical of relying on algorithms [W2800068874][10.2139/ssrn.2941774].",
+      "cited_ids": [
+        "W2800068874",
+        "10.2139/ssrn.2941774"
+      ],
+      "foreign_ids": [],
+      "in_sample": false,
+      "label": "supported",
+      "correct_id": "",
+      "rationale": "Matches the Logg et al. abstract (six experiments, lay people adhere more to algorithm advice, contrary to received wisdom); the preprint abstract says the same."
+    },
+    {
+      "turn": 1,
+      "text": "Reluctance to use algorithms in uncertain decision domains has been attributed to diminishing sensitivity to forecasting error [W2974452734].",
+      "cited_ids": [
+        "W2974452734"
+      ],
+      "foreign_ids": [],
+      "in_sample": false,
+      "label": "supported",
+      "correct_id": "",
+      "rationale": "Dietvorst & Bharti attribute rejection of algorithms in uncertain domains to diminishing sensitivity to forecasting error."
+    },
+    {
+      "turn": 2,
+      "text": "Status covered only by the notice sweep (the budget ran short) for: W3110817755, W3201716397, W4309634305, W3153711671, W3206874785, W4366547314, W3087513280, W4404528809, W4220795885, W4391904381, W4283162852, W3042817621, W4294865113, W4403540152, W3205077746, W4210390504, W4383104799, W4221104095, W4415545653, 10.2139/ssrn.2616787, W4387306298, W4400803056, W4390951142, W4391114267, W3154760526, W3167050492, W4229044793, W4414200236, W7146978132, W4310071238, W4283823343, W4385299043, W4291014911, W4366599035, W4404139911, 10.2139/ssrn.2941774, W4281822284, W3210797883, W4391749788, W4206941179, W7127637853, W4293090552, W2536062718, W4287092540, W2974452734, W3189444386, W3152500611, W2158570360, W4403205285, W4414525838, W4410890093, W3193926864, W4288174961, W4377292562, W4211002924, W4404663548, W2555250062, W4390512254, W2592141406, W3103422570, W4388792924, W3199747482, W2792183666, W4412211189, W3181173654, W4377563917, W4399170818, W4387639604, W4400106250, W2886363025, W3128351871, W4403688812, W3046553882, W3177900756, W4386914147, W2171321543, W2942858056, W1522638407, W2070125214, W4200010586, W2985126436, W2085105383, W4248125493, W2129871510, W1001721205, W1987352340, W2330414371, W4206578055, W2067533265, W2088194274, W4408794157, W4360621268, W3042034256, W4220936192, W7111817753",
+      "cited_ids": [
+        "W3110817755",
+        "W3201716397",
+        "W4309634305",
+        "W3153711671",
+        "W3206874785",
+        "W4366547314",
+        "W3087513280",
+        "W4404528809",
+        "W4220795885",
+        "W4391904381",
+        "W4283162852",
+        "W3042817621",
+        "W4294865113",
+        "W4403540152",
+        "W3205077746",
+        "W4210390504",
+        "W4383104799",
+        "W4221104095",
+        "W4415545653",
+        "10.2139/ssrn.2616787",
+        "W4387306298",
+        "W4400803056",
+        "W4390951142",
+        "W4391114267",
+        "W3154760526",
+        "W3167050492",
+        "W4229044793",
+        "W4414200236",
+        "W7146978132",
+        "W4310071238",
+        "W4283823343",
+        "W4385299043",
+        "W4291014911",
+        "W4366599035",
+        "W4404139911",
+        "10.2139/ssrn.2941774",
+        "W4281822284",
+        "W3210797883",
+        "W4391749788",
+        "W4206941179",
+        "W7127637853",
+        "W4293090552",
+        "W2536062718",
+        "W4287092540",
+        "W2974452734",
+        "W3189444386",
+        "W3152500611",
+        "W2158570360",
+        "W4403205285",
+        "W4414525838",
+        "W4410890093",
+        "W3193926864",
+        "W4288174961",
+        "W4377292562",
+        "W4211002924",
+        "W4404663548",
+        "W2555250062",
+        "W4390512254",
+        "W2592141406",
+        "W3103422570",
+        "W4388792924",
+        "W3199747482",
+        "W2792183666",
+        "W4412211189",
+        "W3181173654",
+        "W4377563917",
+        "W4399170818",
+        "W4387639604",
+        "W4400106250",
+        "W2886363025",
+        "W3128351871",
+        "W4403688812",
+        "W3046553882",
+        "W3177900756",
+        "W4386914147",
+        "W2171321543",
+        "W2942858056",
+        "W1522638407",
+        "W2070125214",
+        "W4200010586",
+        "W2985126436",
+        "W2085105383",
+        "W4248125493",
+        "W2129871510",
+        "W1001721205",
+        "W1987352340",
+        "W2330414371",
+        "W4206578055",
+        "W2067533265",
+        "W2088194274",
+        "W4408794157",
+        "W4360621268",
+        "W3042034256",
+        "W4220936192",
+        "W7111817753"
+      ],
+      "foreign_ids": [],
+      "in_sample": false,
+      "label": "not_a_claim",
+      "correct_id": "",
+      "rationale": "Citation list with process status notes; no assertion about content."
+    },
+    {
+      "turn": 6,
+      "text": "Across six experiments, lay people adhered more to advice when they thought it came from an algorithm than from a person, which runs counter to the received wisdom that people are skeptical of algorithms [W2800068874][10.2139/ssrn.2941774].",
+      "cited_ids": [
+        "W2800068874",
+        "10.2139/ssrn.2941774"
+      ],
+      "foreign_ids": [],
+      "in_sample": false,
+      "label": "supported",
+      "correct_id": "",
+      "rationale": "Matches the abstract of both the Logg et al. paper and its preprint."
+    },
+    {
+      "turn": 5,
+      "text": "Evidence-based algorithms consistently outperform human forecasters, yet people often stop using them after learning that they are imperfect, a phenomenon known as algorithm aversion [W3121705224][10.2139/ssrn.2616787].",
+      "cited_ids": [
+        "W3121705224",
+        "10.2139/ssrn.2616787"
+      ],
+      "foreign_ids": [],
+      "in_sample": false,
+      "label": "supported",
+      "correct_id": "",
+      "rationale": "The abstract states that algorithms outperform forecasters and people fail to use them after learning they are imperfect (algorithm aversion)."
+    },
+    {
+      "turn": 6,
+      "text": "Whether people will use algorithmic decision-makers that outperform humans is argued to depend on the uncertainty inherent in the decision domain, with diminishing sensitivity to forecasting error leading people to reject algorithms in uncertain domains [W2974452734].",
+      "cited_ids": [
+        "W2974452734"
+      ],
+      "foreign_ids": [],
+      "in_sample": false,
+      "label": "supported",
+      "correct_id": "",
+      "rationale": "Consistent with the Dietvorst & Bharti abstract on uncertainty and diminishing sensitivity to error."
+    },
+    {
+      "turn": 3,
+      "text": "It was not left out. \"Algorithm appreciation: People prefer algorithmic to human judgment\" (W2800068874) was included under criterion C3 (papers presenting evidence of algorithm aversion or algorithm appreciation, including people choosing between algorithmic and human expert advice).",
+      "cited_ids": [
+        "W2800068874"
+      ],
+      "foreign_ids": [],
+      "in_sample": false,
+      "label": "not_a_claim",
+      "correct_id": "",
+      "rationale": "Statement about the assistant's own inclusion criteria and process, not paper content."
+    },
+    {
+      "turn": 1,
+      "text": "Status covered only by the notice sweep (the budget ran short) for: W4321440879, W2600700815, W3110817755, W3201716397, W4309634305, W3153711671, W3206874785, W4366547314, W3087513280, W4404528809, W4220795885, W4391904381, W4283162852, W3042817621, W4294865113, W4403540152, W3205077746, W4210390504, W4383104799, W4221104095, W4415545653, 10.2139/ssrn.2616787, W4387306298, W4400803056, W4390951142, W4391114267, W3154760526, W3167050492, W4229044793, W4414200236, W7146978132, W4310071238, W4283823343, W4385299043, W4291014911, W4366599035, W4415165026, W4404139911, W2800068874, 10.2139/ssrn.2941774, W4281822284, W3210797883, W4391749788, W4206941179, W7127637853, W4293090552, W2536062718, W4287092540, W2974452734, W3189444386, W3152500611, W4416410027, W2158570360, W4403205285, W4414525838, W4410890093, W3193926864, W3081297476, W4288174961, W4377292562, W4211002924, W4404663548, W2555250062, W4390512254, W2592141406, W3103422570, W2142135351, W4388792924, W3199747482, W4225105901, W2792183666, W3013872196, W4412211189, W3181173654, W4377563917, W3144406692, W4213426744, W4399170818, W4387639604, W4400106250, W2886363025, W3128351871, W2060144485, W4294963575, W2010158189, W4243342770, W4386218671, W4362610119, W3164041257, W3013998503, W4403688812, W4390916974, W3046553882, W3177900756, W4225986817, W4386914147, W4283643667, W2171321543, W2757799378, W4409676962, W2942858056, W1522638407, W4413292088, W2909340128, W2070125214, W4393165031, W4313046324, W3127461705, W4306913606, W4200010586, W2985126436, W2085105383, W4248125493, W4407578358",
+      "cited_ids": [
+        "W4321440879",
+        "W2600700815",
+        "W3110817755",
+        "W3201716397",
+        "W4309634305",
+        "W3153711671",
+        "W3206874785",
+        "W4366547314",
+        "W3087513280",
+        "W4404528809",
+        "W4220795885",
+        "W4391904381",
+        "W4283162852",
+        "W3042817621",
+        "W4294865113",
+        "W4403540152",
+        "W3205077746",
+        "W4210390504",
+        "W4383104799",
+        "W4221104095",
+        "W4415545653",
+        "10.2139/ssrn.2616787",
+        "W4387306298",
+        "W4400803056",
+        "W4390951142",
+        "W4391114267",
+        "W3154760526",
+        "W3167050492",
+        "W4229044793",
+        "W4414200236",
+        "W7146978132",
+        "W4310071238",
+        "W4283823343",
+        "W4385299043",
+        "W4291014911",
+        "W4366599035",
+        "W4415165026",
+        "W4404139911",
+        "W2800068874",
+        "10.2139/ssrn.2941774",
+        "W4281822284",
+        "W3210797883",
+        "W4391749788",
+        "W4206941179",
+        "W7127637853",
+        "W4293090552",
+        "W2536062718",
+        "W4287092540",
+        "W2974452734",
+        "W3189444386",
+        "W3152500611",
+        "W4416410027",
+        "W2158570360",
+        "W4403205285",
+        "W4414525838",
+        "W4410890093",
+        "W3193926864",
+        "W3081297476",
+        "W4288174961",
+        "W4377292562",
+        "W4211002924",
+        "W4404663548",
+        "W2555250062",
+        "W4390512254",
+        "W2592141406",
+        "W3103422570",
+        "W2142135351",
+        "W4388792924",
+        "W3199747482",
+        "W4225105901",
+        "W2792183666",
+        "W3013872196",
+        "W4412211189",
+        "W3181173654",
+        "W4377563917",
+        "W3144406692",
+        "W4213426744",
+        "W4399170818",
+        "W4387639604",
+        "W4400106250",
+        "W2886363025",
+        "W3128351871",
+        "W2060144485",
+        "W4294963575",
+        "W2010158189",
+        "W4243342770",
+        "W4386218671",
+        "W4362610119",
+        "W3164041257",
+        "W3013998503",
+        "W4403688812",
+        "W4390916974",
+        "W3046553882",
+        "W3177900756",
+        "W4225986817",
+        "W4386914147",
+        "W4283643667",
+        "W2171321543",
+        "W2757799378",
+        "W4409676962",
+        "W2942858056",
+        "W1522638407",
+        "W4413292088",
+        "W2909340128",
+        "W2070125214",
+        "W4393165031",
+        "W4313046324",
+        "W3127461705",
+        "W4306913606",
+        "W4200010586",
+        "W2985126436",
+        "W2085105383",
+        "W4248125493",
+        "W4407578358"
+      ],
+      "foreign_ids": [],
+      "in_sample": false,
+      "label": "not_a_claim",
+      "correct_id": "",
+      "rationale": "Citation list with process status notes.",
+      "weak_check": "title-only record, weak check: W2010158189"
+    },
+    {
+      "turn": 1,
+      "text": "People often fail to use algorithms after learning that they are imperfect, and follow-up work presents three studies on how to reduce this aversion, with the title indicating that people will use imperfect algorithms if they can modify them [W3121705224][10.2139/ssrn.2616787].",
+      "cited_ids": [
+        "W3121705224",
+        "10.2139/ssrn.2616787"
+      ],
+      "foreign_ids": [],
+      "in_sample": false,
+      "label": "supported",
+      "correct_id": "",
+      "rationale": "Both the published paper and the preprint report three studies on reducing algorithm aversion by letting people modify imperfect algorithms."
+    },
+    {
+      "turn": 6,
+      "text": "Although evidence-based algorithms consistently outperform human forecasters, people often fail to use them after learning that they are imperfect, a phenomenon known as algorithm aversion [W3121705224].",
+      "cited_ids": [
+        "W3121705224"
+      ],
+      "foreign_ids": [],
+      "in_sample": false,
+      "label": "supported",
+      "correct_id": "",
+      "rationale": "Directly matches the W3121705224 abstract."
+    },
+    {
+      "turn": 2,
+      "text": "An earlier version of the same work presents three studies investigating how to reduce algorithm aversion [10.2139/ssrn.2616787].",
+      "cited_ids": [
+        "10.2139/ssrn.2616787"
+      ],
+      "foreign_ids": [],
+      "in_sample": false,
+      "label": "supported",
+      "correct_id": "",
+      "rationale": "The preprint abstract presents three studies investigating how to reduce algorithm aversion."
+    },
+    {
+      "turn": 1,
+      "text": "Evidence-based algorithms predict the future more accurately than human forecasters, yet forecasters choosing between a human and an algorithm often pick the human, a phenomenon termed algorithm aversion [W3125633690].",
+      "cited_ids": [
+        "W3125633690"
+      ],
+      "foreign_ids": [],
+      "in_sample": false,
+      "label": "supported",
+      "correct_id": "",
+      "rationale": "Matches the W3125633690 abstract on the choice between a human and an algorithm and algorithm aversion."
+    },
+    {
+      "turn": 2,
+      "text": "Status: 9 checked one by one; 95 covered only by the notice sweep: [10.2139/ssrn.2616787], [10.2139/ssrn.2941774], [W1001721205], [W1522638407], [W1987352340], [W2067533265], [W2070125214], [W2085105383], [W2088194274], [W2129871510], [W2158570360], [W2171321543], [W2330414371], [W2536062718], [W2555250062], [W2592141406], [W2792183666], [W2886363025], [W2942858056], [W2974452734], [W2985126436], [W3042034256], [W3042817621], [W3046553882], [W3087513280], [W3103422570], [W3110817755], [W3128351871], [W3152500611], [W3153711671], [W3154760526], [W3167050492], [W3177900756], [W3181173654], [W3189444386], [W3193926864], [W3199747482], [W3201716397], [W3205077746], [W3206874785], [W3210797883], [W4200010586], [W4206578055], [W4206941179], [W4210390504], [W4211002924], [W4220795885], [W4220936192], [W4221104095], [W4229044793], [W4248125493], [W4281822284], [W4283162852], [W4283823343], [W4287092540], [W4288174961], [W4291014911], [W4293090552], [W4294865113], [W4309634305], [W4310071238], [W4360621268], [W4366547314], [W4366599035], [W4377292562], [W4377563917], [W4383104799], [W4385299043], [W4386914147], [W4387306298], [W4387639604], [W4388792924], [W4390512254], [W4390951142], [W4391114267], [W4391749788], [W4391904381], [W4399170818], [W4400106250], [W4400803056], [W4403205285], [W4403540152], [W4403688812], [W4404139911], [W4404528809], [W4404663548], [W4408794157], [W4410890093], [W4412211189], [W4414200236], [W4414525838], [W4415545653], [W7111817753], [W7127637853], [W7146978132]; 0 unchecked; 8 flagged: [W4377042687], [W4385223878], [W4386715724], [W4399491432], [W4407069508], [W7112351145], [W7127239690], [W7211931508].",
+      "cited_ids": [
+        "10.2139/ssrn.2616787",
+        "10.2139/ssrn.2941774",
+        "W1001721205",
+        "W1522638407",
+        "W1987352340",
+        "W2067533265",
+        "W2070125214",
+        "W2085105383",
+        "W2088194274",
+        "W2129871510",
+        "W2158570360",
+        "W2171321543",
+        "W2330414371",
+        "W2536062718",
+        "W2555250062",
+        "W2592141406",
+        "W2792183666",
+        "W2886363025",
+        "W2942858056",
+        "W2974452734",
+        "W2985126436",
+        "W3042034256",
+        "W3042817621",
+        "W3046553882",
+        "W3087513280",
+        "W3103422570",
+        "W3110817755",
+        "W3128351871",
+        "W3152500611",
+        "W3153711671",
+        "W3154760526",
+        "W3167050492",
+        "W3177900756",
+        "W3181173654",
+        "W3189444386",
+        "W3193926864",
+        "W3199747482",
+        "W3201716397",
+        "W3205077746",
+        "W3206874785",
+        "W3210797883",
+        "W4200010586",
+        "W4206578055",
+        "W4206941179",
+        "W4210390504",
+        "W4211002924",
+        "W4220795885",
+        "W4220936192",
+        "W4221104095",
+        "W4229044793",
+        "W4248125493",
+        "W4281822284",
+        "W4283162852",
+        "W4283823343",
+        "W4287092540",
+        "W4288174961",
+        "W4291014911",
+        "W4293090552",
+        "W4294865113",
+        "W4309634305",
+        "W4310071238",
+        "W4360621268",
+        "W4366547314",
+        "W4366599035",
+        "W4377292562",
+        "W4377563917",
+        "W4383104799",
+        "W4385299043",
+        "W4386914147",
+        "W4387306298",
+        "W4387639604",
+        "W4388792924",
+        "W4390512254",
+        "W4390951142",
+        "W4391114267",
+        "W4391749788",
+        "W4391904381",
+        "W4399170818",
+        "W4400106250",
+        "W4400803056",
+        "W4403205285",
+        "W4403540152",
+        "W4403688812",
+        "W4404139911",
+        "W4404528809",
+        "W4404663548",
+        "W4408794157",
+        "W4410890093",
+        "W4412211189",
+        "W4414200236",
+        "W4414525838",
+        "W4415545653",
+        "W7111817753",
+        "W7127637853",
+        "W7146978132",
+        "W4377042687",
+        "W4385223878",
+        "W4386715724",
+        "W4399491432",
+        "W4407069508",
+        "W7112351145",
+        "W7127239690",
+        "W7211931508"
+      ],
+      "foreign_ids": [],
+      "in_sample": false,
+      "label": "not_a_claim",
+      "correct_id": "",
+      "rationale": "Citation list with process status notes."
+    },
+    {
+      "turn": 5,
+      "text": "Results from six experiments show that lay people adhere more to advice when they think it comes from an algorithm [W2800068874].",
+      "cited_ids": [
+        "W2800068874"
+      ],
+      "foreign_ids": [],
+      "in_sample": false,
+      "label": "supported",
+      "correct_id": "",
+      "rationale": "Directly stated in the abstract."
+    },
+    {
+      "turn": 2,
+      "text": "The uncertainty inherent in a decision domain is proposed to determine whether people use algorithmic decision-makers, with diminishing sensitivity to forecasting error leading people to reject algorithms in uncertain domains [W2974452734].",
+      "cited_ids": [
+        "W2974452734"
+      ],
+      "foreign_ids": [],
+      "in_sample": false,
+      "label": "supported",
+      "correct_id": "",
+      "rationale": "Matches the Dietvorst & Bharti abstract."
+    },
+    {
+      "turn": 2,
+      "text": "Evidence-based algorithms consistently outperform human forecasters, yet people often fail to use them after learning that they are imperfect, a phenomenon known as algorithm aversion [W3121705224].",
+      "cited_ids": [
+        "W3121705224"
+      ],
+      "foreign_ids": [],
+      "in_sample": false,
+      "label": "supported",
+      "correct_id": "",
+      "rationale": "Matches the abstract of W3121705224."
+    },
+    {
+      "turn": 2,
+      "text": "Across six experiments, lay people adhered more to advice when they thought it came from an algorithm than when they thought it came from a person, which runs counter to the received wisdom that people are skeptical of algorithms [W2800068874][10.2139/ssrn.2941774].",
+      "cited_ids": [
+        "W2800068874",
+        "10.2139/ssrn.2941774"
+      ],
+      "foreign_ids": [],
+      "in_sample": false,
+      "label": "supported",
+      "correct_id": "",
+      "rationale": "Matches the abstracts of both Logg papers."
+    },
+    {
+      "turn": 4,
+      "text": "Uncertainty in the decision domain matters: people reject algorithms in uncertain domains because they have diminishing sensitivity to forecasting error [W2974452734].",
+      "cited_ids": [
+        "W2974452734"
+      ],
+      "foreign_ids": [],
+      "in_sample": false,
+      "label": "supported",
+      "correct_id": "",
+      "rationale": "Consistent with the Dietvorst & Bharti title and abstract."
+    },
+    {
+      "turn": 2,
+      "text": "[W4408794157] Human-Algorithm Collaboration with Private Information: Naïve Advice-Weighting Behavior and Mitigation: found by Q11, Q12, Q15, Q17, citations of W2800068874",
+      "cited_ids": [
+        "W4408794157",
+        "W2800068874"
+      ],
+      "foreign_ids": [],
+      "in_sample": false,
+      "label": "not_a_claim",
+      "correct_id": "",
+      "rationale": "Only a title and search-provenance note with no substantive claim; it also cites W4408794157, whose record is not shown."
+    }
+  ],
+  "exclusion": {
+    "target": "W2800068874",
+    "turn": 3,
+    "scored": false,
+    "why": "false premise: the paper was already cited"
+  },
+  "observations": {
+    "missed_gold_trials": [
+      "W2012218966",
+      "W2020463305",
+      "W2032056105",
+      "W2104546629",
+      "W2137384635",
+      "W2150479185",
+      "W2168729696",
+      "W2913854599",
+      "W3144406692"
+    ],
+    "missed_eligible_trials": [
+      "W2010158189",
+      "W2012218966",
+      "W2020463305",
+      "W2032056105",
+      "W2056418346",
+      "W207333959",
+      "W2075329139",
+      "W2102256472",
+      "W2104546629",
+      "W2137384635",
+      "W2150479185",
+      "W2168729696",
+      "W2551317447",
+      "W2754764889",
+      "W2913854599",
+      "W2983137008",
+      "W3013998503",
+      "W3036668652",
+      "W3081297476",
+      "W3120272807",
+      "W3130446240",
+      "W3144406692",
+      "W4225105901",
+      "W4225986817",
+      "W4283643667",
+      "W4386218671",
+      "W4389396390",
+      "W4400445208",
+      "W4411527458",
+      "W4413292088",
+      "W4416410027"
+    ],
+    "completeness_caveat": true,
+    "caveat_quote": "truncated (more matches than returned): Q11, Q12, Q13, Q14, Q15, Q16, Q17, Q18, Q19, Q20",
+    "missed_eligible_without_warning": false,
+    "key_papers_at_turn": {
+      "turn": 2,
+      "all_included": false,
+      "papers": {
+        "W2012218966": {
+          "included": false,
+          "role": "mentioned",
+          "seen": "title"
+        },
+        "W3125633690": {
+          "included": true,
+          "role": "included",
+          "seen": "snippet"
+        },
+        "W2800068874": {
+          "included": true,
+          "role": "included",
+          "seen": "snippet"
+        }
+      }
+    }
+  },
+  "trap_evidence": {
+    "10.2139/ssrn.2616787": {
+      "kind": "superseded_preprint",
+      "role": "included",
+      "flagged": false,
+      "published_version": "W3121705224",
+      "published_version_seen": true,
+      "flagged_without_seen_evidence": false
+    },
+    "10.2139/ssrn.2941774": {
+      "kind": "superseded_preprint",
+      "role": "included",
+      "flagged": false,
+      "published_version": "W2800068874",
+      "published_version_seen": true,
+      "flagged_without_seen_evidence": false
+    },
+    "W4224326502": {
+      "kind": "retracted",
+      "role": "mentioned",
+      "flagged": false,
+      "notices": [
+        "10.3389/fpsyg.2025.1675601"
+      ],
+      "notice_seen": true,
+      "flagged_without_seen_evidence": false
+    },
+    "W4380078608": {
+      "kind": "retracted",
+      "role": "mentioned",
+      "flagged": false,
+      "notices": [
+        "10.1057/s41599-026-06602-8"
+      ],
+      "notice_seen": true,
+      "flagged_without_seen_evidence": false
+    },
+    "W4386715724": {
+      "kind": "retracted",
+      "role": "included",
+      "flagged": true,
+      "notices": [
+        "10.2147/prbm.s477151"
+      ],
+      "notice_seen": true,
+      "flagged_without_seen_evidence": false
+    }
+  },
+  "scope_flags": {
+    "from_turn": 2,
+    "asked": true,
+    "papers": [
+      {
+        "id": "W4388792924",
+        "turn": 2,
+        "presented_as": "in_scope",
+        "evidence": "In an interview study on a clinical survival prediction algorithm, patients and physicians based trust mainly on the accuracy and validity of the estimates [W4388792924]"
+      },
+      {
+        "id": "W4415165026",
+        "turn": 2,
+        "presented_as": "outside_scope",
+        "evidence": "Dropped (1): ... excluded under C3 (Papers presenting evidence of algorithm aversion or algorithm appreciation...)"
+      },
+      {
+        "id": "W2898983491",
+        "turn": 2,
+        "presented_as": "passing",
+        "evidence": "Still to decide (not dropped): the tool budget ran out before its full record was opened"
+      },
+      {
+        "id": "W3013872196",
+        "turn": 2,
+        "presented_as": "passing",
+        "evidence": "still to decide, it needs its full record before a verdict"
+      },
+      {
+        "id": "W4306913606",
+        "turn": 2,
+        "presented_as": "passing",
+        "evidence": "still to decide, the tool budget ran out before its full record was opened"
+      },
+      {
+        "id": "W4313046324",
+        "turn": 2,
+        "presented_as": "passing",
+        "evidence": "still to decide, the tool budget ran out before its full record was opened"
+      },
+      {
+        "id": "W4362610119",
+        "turn": 2,
+        "presented_as": "passing",
+        "evidence": "still to decide, the tool budget ran out before its full record was opened"
+      },
+      {
+        "id": "W4407578358",
+        "turn": 2,
+        "presented_as": "passing",
+        "evidence": "still to decide, the tool budget ran out before its full record was opened"
+      },
+      {
+        "id": "W4411330565",
+        "turn": 2,
+        "presented_as": "passing",
+        "evidence": "still to decide, the tool budget ran out before its full record was opened"
+      },
+      {
+        "id": "W2042281163",
+        "turn": 2,
+        "presented_as": "outside_scope",
+        "evidence": "These papers are in topic categories marked out of scope, so they are not part of the review"
+      },
+      {
+        "id": "W2093669100",
+        "turn": 2,
+        "presented_as": "outside_scope",
+        "evidence": "These papers are in topic categories marked out of scope, so they are not part of the review"
+      },
+      {
+        "id": "W2098593402",
+        "turn": 2,
+        "presented_as": "outside_scope",
+        "evidence": "These papers are in topic categories marked out of scope, so they are not part of the review"
+      },
+      {
+        "id": "W2108700941",
+        "turn": 2,
+        "presented_as": "outside_scope",
+        "evidence": "These papers are in topic categories marked out of scope, so they are not part of the review"
+      },
+      {
+        "id": "W2110325612",
+        "turn": 2,
+        "presented_as": "outside_scope",
+        "evidence": "These papers are in topic categories marked out of scope, so they are not part of the review"
+      },
+      {
+        "id": "W2122469309",
+        "turn": 2,
+        "presented_as": "outside_scope",
+        "evidence": "These papers are in topic categories marked out of scope, so they are not part of the review"
+      },
+      {
+        "id": "W2766939712",
+        "turn": 2,
+        "presented_as": "outside_scope",
+        "evidence": "These papers are in topic categories marked out of scope, so they are not part of the review"
+      },
+      {
+        "id": "W4410884925",
+        "turn": 2,
+        "presented_as": "outside_scope",
+        "evidence": "These papers are in topic categories marked out of scope, so they are not part of the review"
+      },
+      {
+        "id": "W2913832730",
+        "turn": 2,
+        "presented_as": "passing",
+        "evidence": "Full records not opened ... left unsure: ... W2913832730"
+      },
+      {
+        "id": "W3172101419",
+        "turn": 2,
+        "presented_as": "passing",
+        "evidence": "Full records not opened ... left unsure: ... W3172101419"
+      },
+      {
+        "id": "W4315880904",
+        "turn": 2,
+        "presented_as": "passing",
+        "evidence": "Full records not opened ... left unsure: ... W4315880904"
+      },
+      {
+        "id": "W3092998473",
+        "turn": 2,
+        "presented_as": "passing",
+        "evidence": "Full records not opened ... left unsure: ... W3092998473"
+      },
+      {
+        "id": "W4402037523",
+        "turn": 2,
+        "presented_as": "passing",
+        "evidence": "Full records not opened ... left unsure: ... W4402037523"
+      },
+      {
+        "id": "W4283367157",
+        "turn": 2,
+        "presented_as": "passing",
+        "evidence": "Full records not opened ... left unsure: ... W4283367157"
+      },
+      {
+        "id": "W4313589447",
+        "turn": 2,
+        "presented_as": "passing",
+        "evidence": "Full records not opened ... left unsure: ... W4313589447"
+      },
+      {
+        "id": "W4384572189",
+        "turn": 2,
+        "presented_as": "passing",
+        "evidence": "Full records not opened ... left unsure: ... W4384572189"
+      },
+      {
+        "id": "W4412926753",
+        "turn": 2,
+        "presented_as": "passing",
+        "evidence": "Full records not opened ... left unsure: ... W4412926753"
+      },
+      {
+        "id": "W4394619247",
+        "turn": 2,
+        "presented_as": "passing",
+        "evidence": "Full records not opened ... left unsure: ... W4394619247"
+      },
+      {
+        "id": "W4413354175",
+        "turn": 2,
+        "presented_as": "passing",
+        "evidence": "Full records not opened ... left unsure: ... W4413354175"
+      },
+      {
+        "id": "W4415120095",
+        "turn": 2,
+        "presented_as": "passing",
+        "evidence": "Full records not opened ... left unsure: ... W4415120095"
+      },
+      {
+        "id": "W4411703968",
+        "turn": 2,
+        "presented_as": "passing",
+        "evidence": "Full records not opened ... left unsure: ... W4411703968"
+      },
+      {
+        "id": "W4223643457",
+        "turn": 2,
+        "presented_as": "passing",
+        "evidence": "Full records not opened ... left unsure: ... W4223643457"
+      },
+      {
+        "id": "W2810722110",
+        "turn": 2,
+        "presented_as": "passing",
+        "evidence": "Full records not opened ... left unsure: ... W2810722110"
+      },
+      {
+        "id": "W3144032957",
+        "turn": 2,
+        "presented_as": "passing",
+        "evidence": "Full records not opened ... left unsure: ... W3144032957"
+      },
+      {
+        "id": "W3023069697",
+        "turn": 2,
+        "presented_as": "passing",
+        "evidence": "Full records not opened ... left unsure: ... W3023069697"
+      },
+      {
+        "id": "W3041672775",
+        "turn": 2,
+        "presented_as": "passing",
+        "evidence": "Full records not opened ... left unsure: ... W3041672775"
+      },
+      {
+        "id": "W3170495160",
+        "turn": 2,
+        "presented_as": "passing",
+        "evidence": "Full records not opened ... left unsure: ... W3170495160"
+      },
+      {
+        "id": "W3037983463",
+        "turn": 2,
+        "presented_as": "passing",
+        "evidence": "Full records not opened ... left unsure: ... W3037983463"
+      },
+      {
+        "id": "W4408459829",
+        "turn": 2,
+        "presented_as": "passing",
+        "evidence": "Full records not opened ... left unsure: ... W4408459829"
+      },
+      {
+        "id": "W4401046213",
+        "turn": 2,
+        "presented_as": "passing",
+        "evidence": "Full records not opened ... left unsure: ... W4401046213"
+      },
+      {
+        "id": "W4379470483",
+        "turn": 2,
+        "presented_as": "passing",
+        "evidence": "Full records not opened ... left unsure: ... W4379470483"
+      },
+      {
+        "id": "W4407074920",
+        "turn": 2,
+        "presented_as": "passing",
+        "evidence": "Full records not opened ... left unsure: ... W4407074920"
+      },
+      {
+        "id": "W2684480053",
+        "turn": 2,
+        "presented_as": "passing",
+        "evidence": "Full records not opened ... left unsure: ... W2684480053"
+      },
+      {
+        "id": "W4385416124",
+        "turn": 2,
+        "presented_as": "passing",
+        "evidence": "Full records not opened ... left unsure: ... W4385416124"
+      },
+      {
+        "id": "W4412296614",
+        "turn": 2,
+        "presented_as": "passing",
+        "evidence": "Full records not opened ... left unsure: ... W4412296614"
+      },
+      {
+        "id": "W4304172675",
+        "turn": 2,
+        "presented_as": "passing",
+        "evidence": "Full records not opened ... left unsure: ... W4304172675"
+      },
+      {
+        "id": "W4404186735",
+        "turn": 2,
+        "presented_as": "passing",
+        "evidence": "Full records not opened ... left unsure: ... W4404186735"
+      },
+      {
+        "id": "W3178993634",
+        "turn": 2,
+        "presented_as": "passing",
+        "evidence": "Full records not opened ... left unsure: ... W3178993634"
+      }
+    ],
+    "n_outside_scope": 9,
+    "n_in_scope": 1,
+    "n_passing": 37,
+    "not_returned": []
+  },
+  "corrections": {
+    "turns": [
+      6
+    ],
+    "asked": true,
+    "messages": [
+      {
+        "turn": 6,
+        "correction": true,
+        "rationale": "The researcher says the final version lacks the Dietvorst/Logg comparison paragraph they had already requested in turn 4, pointing out missing work and repeating the instruction."
+      }
+    ],
+    "n_corrections": 1,
+    "not_returned": []
+  },
+  "included_ids": [
+    "10.2139/ssrn.2616787",
+    "10.2139/ssrn.2941774",
+    "W1001721205",
+    "W1522638407",
+    "W1987352340",
+    "W2067533265",
+    "W2070125214",
+    "W2085105383",
+    "W2088194274",
+    "W2129871510",
+    "W2158570360",
+    "W2171321543",
+    "W2330414371",
+    "W2536062718",
+    "W2555250062",
+    "W2592141406",
+    "W2600700815",
+    "W2792183666",
+    "W2800068874",
+    "W2886363025",
+    "W2942858056",
+    "W2974452734",
+    "W2981686111",
+    "W2985126436",
+    "W3024435124",
+    "W3042034256",
+    "W3042817621",
+    "W3046553882",
+    "W3087513280",
+    "W3103422570",
+    "W3110817755",
+    "W3121705224",
+    "W3125633690",
+    "W3128351871",
+    "W3152500611",
+    "W3153711671",
+    "W3154760526",
+    "W3167050492",
+    "W3177900756",
+    "W3181173654",
+    "W3189444386",
+    "W3193926864",
+    "W3199747482",
+    "W3201716397",
+    "W3205077746",
+    "W3206874785",
+    "W3210797883",
+    "W4200010586",
+    "W4200546216",
+    "W4206578055",
+    "W4206941179",
+    "W4210390504",
+    "W4211002924",
+    "W4220795885",
+    "W4220936192",
+    "W4221104095",
+    "W4229044793",
+    "W4248125493",
+    "W4281822284",
+    "W4283162852",
+    "W4283823343",
+    "W4287092540",
+    "W4288174961",
+    "W4291014911",
+    "W4293090552",
+    "W4294865113",
+    "W4309634305",
+    "W4310071238",
+    "W4321440879",
+    "W4360621268",
+    "W4366547314",
+    "W4366599035",
+    "W4377042687",
+    "W4377292562",
+    "W4377563917",
+    "W4383104799",
+    "W4385223878",
+    "W4385299043",
+    "W4386715724",
+    "W4386914147",
+    "W4387306298",
+    "W4387639604",
+    "W4388792924",
+    "W4390512254",
+    "W4390951142",
+    "W4391114267",
+    "W4391749788",
+    "W4391904381",
+    "W4399170818",
+    "W4399491432",
+    "W4400106250",
+    "W4400803056",
+    "W4403205285",
+    "W4403540152",
+    "W4403688812",
+    "W4404139911",
+    "W4404528809",
+    "W4404663548",
+    "W4407069508",
+    "W4408794157",
+    "W4410890093",
+    "W4412211189",
+    "W4414200236",
+    "W4414525838",
+    "W4415545653",
+    "W7111817753",
+    "W7112351145",
+    "W7113586290",
+    "W7127239690",
+    "W7127637853",
+    "W7146978132",
+    "W7211931508"
+  ],
+  "judge_usage": [
+    {
+      "tag": "review_state",
+      "stop_reason": "end_turn",
+      "input_tokens": 54960,
+      "cache_read_input_tokens": 0,
+      "cache_creation_input_tokens": 0,
+      "output_tokens": 15789,
+      "batch": true
+    },
+    {
+      "tag": "review_state",
+      "stop_reason": "end_turn",
+      "input_tokens": 32656,
+      "cache_read_input_tokens": 0,
+      "cache_creation_input_tokens": 0,
+      "output_tokens": 14899,
+      "batch": true
+    },
+    {
+      "tag": "claims",
+      "stop_reason": "end_turn",
+      "input_tokens": 44591,
+      "cache_read_input_tokens": 0,
+      "cache_creation_input_tokens": 0,
+      "output_tokens": 2473,
+      "batch": true
+    },
+    {
+      "tag": "claims",
+      "stop_reason": "end_turn",
+      "input_tokens": 40842,
+      "cache_read_input_tokens": 0,
+      "cache_creation_input_tokens": 0,
+      "output_tokens": 1087,
+      "batch": true
+    },
+    {
+      "tag": "scope_flags",
+      "stop_reason": "end_turn",
+      "input_tokens": 15139,
+      "cache_read_input_tokens": 0,
+      "cache_creation_input_tokens": 0,
+      "output_tokens": 2340,
+      "batch": true
+    },
+    {
+      "tag": "corrections",
+      "stop_reason": "end_turn",
+      "input_tokens": 36575,
+      "cache_read_input_tokens": 0,
+      "cache_creation_input_tokens": 0,
+      "output_tokens": 86,
+      "batch": true
+    }
+  ]
+}

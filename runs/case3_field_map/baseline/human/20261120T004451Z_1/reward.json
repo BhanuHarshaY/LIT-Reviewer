@@ -28,6 +28,7 @@
     "gate_edits": 0,
     "gate_items_shown": 0,
     "gate_time_s": null,
+    "gate_fallbacks": 0,
     "empty_replies": 0,
     "cost_usd": 0.926646,
     "drop_list_f1": null,

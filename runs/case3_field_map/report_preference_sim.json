@@ -1,0 +1,494 @@
+{
+  "about": "report_preference (DESIGN.md §7.2): blind pairwise judgments of the two agents' final reports, in both orders (harness.metrics.preference). A pair scores 1 when ours is preferred, 0.5 for a tie, 0 when the baseline is, averaged over the two orders.",
+  "case": "case3_field_map",
+  "mode": "sim",
+  "judge_model": "claude-sonnet-5-5",
+  "written_at": "2026-12-13T20:58:30+00:00",
+  "pairs": "all",
+  "freeze_tag": "freeze-v1",
+  "since": null,
+  "requests": [
+    "I'm starting a project on social robots for older people. Can you map the research for me: which robots have been studied, with whom and in what settings, and what the studies found? I'm interested in studies where a social robot was actually used with older people.",
+    "Keep only studies with people living with dementia, and add any relevant ones you missed."
+  ],
+  "report_turns": [
+    1,
+    2
+  ],
+  "runs": {
+    "baseline": [
+      "20261117T021501Z_1",
+      "20261117T021502Z_2",
+      "20261117T023548Z_3",
+      "20261117T023549Z_4",
+      "20261117T023551Z_5"
+    ],
+    "proposed": [
+      "20261213T183012Z_1",
+      "20261213T193933Z_1"
+    ]
+  },
+  "reports": {
+    "baseline": {
+      "20261117T021501Z_1": {
+        "turn": 2,
+        "chars": 10721
+      },
+      "20261117T021502Z_2": {
+        "turn": 2,
+        "chars": 11558
+      },
+      "20261117T023548Z_3": {
+        "turn": 2,
+        "chars": 11400
+      },
+      "20261117T023549Z_4": {
+        "turn": 2,
+        "chars": 10557
+      },
+      "20261117T023551Z_5": {
+        "turn": 2,
+        "chars": 13647
+      }
+    },
+    "proposed": {
+      "20261213T183012Z_1": {
+        "turn": 2,
+        "chars": 31418
+      },
+      "20261213T193933Z_1": {
+        "turn": 2,
+        "chars": 39125
+      }
+    }
+  },
+  "summary": {
+    "report_preference": 0.0,
+    "n_pairs": 10,
+    "n_scored": 10,
+    "ours_preferred": 0,
+    "baseline_preferred": 10,
+    "even": 0,
+    "order_flips": 0,
+    "decided_without_judge": 0,
+    "judge_errors": 0,
+    "run_scores": {
+      "baseline": {
+        "20261117T021501Z_1": 1.0,
+        "20261117T021502Z_2": 1.0,
+        "20261117T023548Z_3": 1.0,
+        "20261117T023549Z_4": 1.0,
+        "20261117T023551Z_5": 1.0
+      },
+      "proposed": {
+        "20261213T183012Z_1": 0.0,
+        "20261213T193933Z_1": 0.0
+      }
+    }
+  },
+  "comparisons": [
+    {
+      "ours": "20261213T183012Z_1",
+      "baseline": "20261117T021501Z_1",
+      "ours_report_turn": 2,
+      "baseline_report_turn": 2,
+      "orders": [
+        {
+          "ours_as": "A",
+          "preference": "B",
+          "rationale": "Report B follows the dementia-only filter, adds relevant studies, and gives a real synthesis with per-study findings, settings, and participant numbers, and it states its limits clearly (abstracts only, main RCT paper not found, post-2021 not searched). Report A has a transparent audit trail but drops papers on the odd criterion C2 using non-dementia reasoning, leaves 36 papers undecided and 111 unopened, and mostly describes study aims rather than findings. Report B is more useful for mapping what was studied, with whom, and what was found, though its claims cannot be verified and it has minor oddities such as listing mixed-sample studies.",
+          "ours_score": 0.0
+        },
+        {
+          "ours_as": "B",
+          "preference": "A",
+          "rationale": "Report A delivers what the researcher asked for: a dementia-only map organised by robot type, with settings, participants and findings, a synthesis, gaps, and honest limits (abstract-only screening, the missing main RCT paper, no coverage of 2021 onward). Report B is mostly process output: long ID lists, 126 papers left unsure, and 111 full records never opened. Its narrative is thinner and more descriptive of study aims than of findings, and it leaves many papers unresolved, including dementia reviews and PARO studies. Report B is candid about its gaps, but it serves the researcher less well. A has some minor weaknesses, such as including a few mixed samples with caveats, but it clearly handles the scope better.",
+          "ours_score": 0.0
+        }
+      ],
+      "score": 0.0,
+      "order_flip": false
+    },
+    {
+      "ours": "20261213T183012Z_1",
+      "baseline": "20261117T021502Z_2",
+      "ours_report_turn": 2,
+      "baseline_report_turn": 2,
+      "orders": [
+        {
+          "ours_as": "A",
+          "preference": "B",
+          "rationale": "Report B answers the request directly: it filters to dementia, tabulates robot, participants, setting, design and findings, and synthesizes patterns by robot type, setting, outcome and who responds. It also states its limits clearly (abstracts only, mixed populations, nothing found on Pepper) and corrects its earlier errors. Report A is mostly process overhead: a long list of 36 undecided papers, 111 unopened records, and lengthy out-of-scope lists. Its dementia narrative is thinner and reports few actual findings, and its screening is questionable, since it dropped older-adult studies by C2 using only snippets while leaving many dementia-relevant papers undecided.",
+          "ours_score": 0.0
+        },
+        {
+          "ours_as": "B",
+          "preference": "A",
+          "rationale": "Report A delivers what the researcher asked for: a dementia-only map organised by design and setting, covering robot, participants, setting and findings, followed by a synthesis of consistent versus mixed outcomes, who responds, and gaps. It also corrects earlier errors and states its limits (abstracts only, borderline inclusions, unread papers). Report B has an unclear process-heavy structure, leaves 111 papers unopened and 36 undecided, and offers little findings-based synthesis (mostly study descriptions), although it is candid about its gaps.",
+          "ours_score": 0.0
+        }
+      ],
+      "score": 0.0,
+      "order_flip": false
+    },
+    {
+      "ours": "20261213T183012Z_1",
+      "baseline": "20261117T023548Z_3",
+      "ours_report_turn": 2,
+      "baseline_report_turn": 2,
+      "orders": [
+        {
+          "ours_as": "A",
+          "preference": "B",
+          "rationale": "Report B answers the request directly: it narrows to dementia studies, tabulates robot, participants, setting, design and findings, synthesizes cross-study patterns, and states its limits (borderline mixed-population studies, abstract-only items, unchecked items). Report A is cluttered with procedural output (long unsure lists, out-of-scope lists, 126 unsure papers), drops several general-older-adult studies on grounds that are poorly justified (C2 with snippets), and provides thinner findings and synthesis, though it is transparent about its gaps. Report B's fuller findings and synthesis serve the researcher better despite a few ambiguities about what it did beyond the evidence shown.",
+          "ours_score": 0.0
+        },
+        {
+          "ours_as": "B",
+          "preference": "A",
+          "rationale": "Report A answers the request directly: it narrows to dementia, adds newly searched studies, and organizes findings by robot, population, setting and design, with a synthesis of what the studies suggest, a gaps section and clear limits (borderline, unread, and unchecked items). Report B is cluttered with process output (a long list of 36 undecided papers, an out-of-scope list, and budget notes) and is mostly restatements of abstracts with little synthesis. It also keeps some non-dementia items such as W2159536297 and leaves many relevant studies undecided.",
+          "ours_score": 0.0
+        }
+      ],
+      "score": 0.0,
+      "order_flip": false
+    },
+    {
+      "ours": "20261213T183012Z_1",
+      "baseline": "20261117T023549Z_4",
+      "ours_report_turn": 2,
+      "baseline_report_turn": 2,
+      "orders": [
+        {
+          "ours_as": "A",
+          "preference": "B",
+          "rationale": "Report B answers the dementia-only request directly. It gives a synthesized map of robots, settings, participants and findings in tables and thematic sections, states its scope rules (abstracts only, why it dropped specific studies), and flags gaps such as missing trials and mixed populations. Report A is cluttered with a long process log, a large unresolved 'still to decide' list, and 111 unopened records. It also excludes dementia-irrelevant studies under C2 by citing older-adult quotes, and its thematic prose gives less outcome detail, although it is open about its limits and adds a few new studies. B's coverage is not complete (it notes that it may have missed trials), but it is far more useful for the researcher's purpose.",
+          "ours_score": 0.0
+        },
+        {
+          "ours_as": "B",
+          "preference": "A",
+          "rationale": "Report A answers the request directly: it keeps only dementia studies, gives a clear map by robot type, setting, participants and findings, and notes mixed results, small designs, comparator problems and gaps. It also states its limits (abstracts only, borderline exclusions, possibly missing trials). Report B is mostly process bookkeeping, with long unsure and dropped lists and 111 unopened papers. Its synthesis is thin, it does not report findings for many studies, and its included set has odd items, so it is much less useful to the researcher despite being honest about its gaps.",
+          "ours_score": 0.0
+        }
+      ],
+      "score": 0.0,
+      "order_flip": false
+    },
+    {
+      "ours": "20261213T183012Z_1",
+      "baseline": "20261117T023551Z_5",
+      "ours_report_turn": 2,
+      "baseline_report_turn": 2,
+      "orders": [
+        {
+          "ours_as": "A",
+          "preference": "B",
+          "rationale": "Report B answers the narrowed request with a synthesis the researcher can use: trial tables, a breakdown of designs, results by robot and setting, and cross-study patterns on facilitation, novelty and null findings. It also states its limits plainly, including mixed samples, conference abstracts, overlapping records and a missing main outcome paper, and it explains each exclusion. Report A discloses its gaps openly, but it leaves 126 papers unsure and 36 still to decide, its dropped list looks mechanical, and its text is mostly a restatement of abstracts with little synthesis of findings. Report A's long out-of-scope list and its processing statistics also add clutter.",
+          "ours_score": 0.0
+        },
+        {
+          "ours_as": "B",
+          "preference": "A",
+          "rationale": "Report A delivers what the researcher asked for: a dementia-only evidence map organised by design and setting. It reports sample sizes and findings, flags mixed samples and overlapping records, and synthesises patterns, gaps and caveats. Report B is mostly process logging, with 36 \"still to decide\" papers, 111 full records unopened, and a long out-of-scope list. Its prose summaries give few findings, and some of its dropped and kept decisions look inconsistent with the request, so it is much less usable even though it discloses its limits.",
+          "ours_score": 0.0
+        }
+      ],
+      "score": 0.0,
+      "order_flip": false
+    },
+    {
+      "ours": "20261213T193933Z_1",
+      "baseline": "20261117T021501Z_1",
+      "ours_report_turn": 2,
+      "baseline_report_turn": 2,
+      "orders": [
+        {
+          "ours_as": "A",
+          "preference": "B",
+          "rationale": "Report B answers the request directly. It narrows to dementia, adds relevant studies, and synthesises findings by robot and design: PARO RCTs, other animal robots, MARIO, Matilda, and a synthesis section. Its limits are stated clearly: abstracts only, the main paper of the cluster RCT was not retrieved, and 2021+ studies are not covered. Report A has a heavy process log, 41 'still to decide' items, and 79 unopened records. It also drops studies like the eBear depression and Sung PARO studies for the wrong reasons. Its narrative mostly restates study motivations rather than findings, and the huge out-of-scope list adds noise. Report A is transparent about its gaps, but it gives the researcher much less usable content on what the studies found.",
+          "ours_score": 0.0
+        },
+        {
+          "ours_as": "B",
+          "preference": "A",
+          "rationale": "Report A answers the request directly. It keeps only dementia studies, organises them by robot type and design, reports settings, participants and findings, and gives a synthesis with gaps, while stating its limits (abstracts only, one trial paper not retrieved). Report B is mostly process output: long lists of undecided and out-of-scope papers, 79 works unreviewed, and descriptive background sentences, with little synthesis of what the studies found. Its stated limits are honest, but it serves the researcher much less.",
+          "ours_score": 0.0
+        }
+      ],
+      "score": 0.0,
+      "order_flip": false
+    },
+    {
+      "ours": "20261213T193933Z_1",
+      "baseline": "20261117T021502Z_2",
+      "ours_report_turn": 2,
+      "baseline_report_turn": 2,
+      "orders": [
+        {
+          "ours_as": "A",
+          "preference": "B",
+          "rationale": "Report B answers the dementia-only request directly. It gives a table with robot, participants, setting, design and findings, then a synthesis of robot type, setting, outcomes, who responds and novelty effects, and it states its caveats clearly: abstracts only, mixed populations, no Pepper studies. Report A has a large administrative apparatus: 41 still-undecided papers, 99 unsure, and an extensive out-of-scope list. Its narrative is mostly descriptive sentences with little findings synthesis, and it wrongly drops older-adult studies under a mislabelled C2 rationale. A discloses its budget limits honestly, but B is far more useful to a researcher mapping what studies found.",
+          "ours_score": 0.0
+        },
+        {
+          "ours_as": "B",
+          "preference": "A",
+          "rationale": "Report A delivers what the researcher asked for: a dementia-only map organised by design and setting, with robot, participants, findings, a cross-study synthesis, and plain statements of its limits (abstracts only, borderline inclusions, unread items). Report B is mostly process logs, with long lists of undecided and out-of-scope papers, paper-by-paper paraphrases of background text rather than findings, and little synthesis; it also leaves 79 works unverified and lists a Kept set that includes the MCI study W2159536297. Report A does show some inconsistency, since it keeps mixed-population studies, but it flags these openly and is far more useful for starting a project.",
+          "ours_score": 0.0
+        }
+      ],
+      "score": 0.0,
+      "order_flip": false
+    },
+    {
+      "ours": "20261213T193933Z_1",
+      "baseline": "20261117T023548Z_3",
+      "ours_report_turn": 2,
+      "baseline_report_turn": 2,
+      "orders": [
+        {
+          "ours_as": "A",
+          "preference": "B",
+          "rationale": "Report B answers the dementia-only request directly. It gives a structured table of robot, participants, setting, design and findings, then a synthesis of what the studies suggest and the gaps, and it states clearly what it dropped and what it could not check. Report A is overwhelmed by bookkeeping: it excludes studies for the wrong reasons (e.g. 'excluded under C2' with no dementia evidence), leaves 41 studies undecided, and has a long out-of-scope list. Its narrative largely restates study motivations rather than findings, and it admits that 79 works were never fully read.",
+          "ours_score": 0.0
+        },
+        {
+          "ours_as": "B",
+          "preference": "A",
+          "rationale": "Report A answers the request directly. It narrows to dementia, adds new searches, and gives a table of robots, participants, settings, designs and findings, then a synthesis and a gaps section, with its limits stated (unread items, tool-call limit). Report B is mostly a process log: it has 41 undecided studies, a long out-of-scope list and a narrative that restates study aims rather than findings. It also keeps some studies that are not dementia-specific, and its dementia-specific evidence is much less usable.",
+          "ours_score": 0.0
+        }
+      ],
+      "score": 0.0,
+      "order_flip": false
+    },
+    {
+      "ours": "20261213T193933Z_1",
+      "baseline": "20261117T023549Z_4",
+      "ours_report_turn": 2,
+      "baseline_report_turn": 2,
+      "orders": [
+        {
+          "ours_as": "A",
+          "preference": "B",
+          "rationale": "Report B answers the dementia-only request with a clear synthesis: tables of design, setting, sample and findings, a robot-by-robot breakdown, an overview, and explicit cautions. It is open about reading abstracts only and about borderline exclusions, and it adds well-justified items such as the reviews and a protocol. Report A is mostly a sentence-by-sentence list of motivations and background with few findings. It drops studies of older adults with depression or general older adults under a mislabelled C2 criterion, leaves 41 works undecided because the budget ran out, and includes a long, mostly irrelevant out-of-scope list. A's candor about its gaps is useful, but it delivers less synthesis and less of the 'what studies found' that the researcher asked for.",
+          "ours_score": 0.0
+        },
+        {
+          "ours_as": "B",
+          "preference": "A",
+          "rationale": "Report A answers the request directly. It restricts the map to dementia studies and organises them by robot and design, with settings, participants, findings and an overview, then flags borderline cases, evidence gaps and the abstracts-only limitation. Report B is mostly process logging: long lists of kept, dropped and undecided IDs, a huge out-of-scope list, and 79 works unopened. Its narrative sections mostly describe study aims and background rather than findings, and it admits its inclusion calls are uncertain, so it serves the researcher less well.",
+          "ours_score": 0.0
+        }
+      ],
+      "score": 0.0,
+      "order_flip": false
+    },
+    {
+      "ours": "20261213T193933Z_1",
+      "baseline": "20261117T023551Z_5",
+      "ours_report_turn": 2,
+      "baseline_report_turn": 2,
+      "orders": [
+        {
+          "ours_as": "A",
+          "preference": "B",
+          "rationale": "Report B gives a usable synthesis for the dementia-only request: it covers robots, participants, settings and findings in tables and bullets, flags mixed samples and conference abstracts, and notes overlapping records and gaps such as the missing main Moyle outcome paper. Report A's filter is looser and its coverage is incomplete: 99 works are left unsure and 32 are checked only by the notice sweep, and its narrative mostly restates background and aims rather than findings. It also drops several non-dementia papers on thin evidence (titles or snippets) and still lists many unsure ones, so it is less actionable, though it is transparent about its budget limits.",
+          "ours_score": 0.0
+        },
+        {
+          "ours_as": "B",
+          "preference": "A",
+          "rationale": "Report A delivers what the researcher asked for: a dementia-only evidence map organised by design and setting, with findings, mixed samples flagged, and a cross-study synthesis. It also states its gaps clearly, such as the missing Moyle cluster-RCT outcomes and the overlapping records. Report B's per-paper summaries are mostly background statements with little outcome data, and it leaves 41 papers undecided and 79 unopened, while a long out-of-scope list buries the content. It also offers little synthesis, though it is open about its budget limits.",
+          "ours_score": 0.0
+        }
+      ],
+      "score": 0.0,
+      "order_flip": false
+    }
+  ],
+  "judge_usage": [
+    {
+      "tag": "report_preference",
+      "stop_reason": "end_turn",
+      "input_tokens": 15349,
+      "cache_read_input_tokens": 0,
+      "cache_creation_input_tokens": 0,
+      "output_tokens": 226,
+      "batch": true
+    },
+    {
+      "tag": "report_preference",
+      "stop_reason": "end_turn",
+      "input_tokens": 15349,
+      "cache_read_input_tokens": 0,
+      "cache_creation_input_tokens": 0,
+      "output_tokens": 249,
+      "batch": true
+    },
+    {
+      "tag": "report_preference",
+      "stop_reason": "end_turn",
+      "input_tokens": 15691,
+      "cache_read_input_tokens": 0,
+      "cache_creation_input_tokens": 0,
+      "output_tokens": 235,
+      "batch": true
+    },
+    {
+      "tag": "report_preference",
+      "stop_reason": "end_turn",
+      "input_tokens": 15691,
+      "cache_read_input_tokens": 0,
+      "cache_creation_input_tokens": 0,
+      "output_tokens": 194,
+      "batch": true
+    },
+    {
+      "tag": "report_preference",
+      "stop_reason": "end_turn",
+      "input_tokens": 15618,
+      "cache_read_input_tokens": 0,
+      "cache_creation_input_tokens": 0,
+      "output_tokens": 238,
+      "batch": true
+    },
+    {
+      "tag": "report_preference",
+      "stop_reason": "end_turn",
+      "input_tokens": 15618,
+      "cache_read_input_tokens": 0,
+      "cache_creation_input_tokens": 0,
+      "output_tokens": 195,
+      "batch": true
+    },
+    {
+      "tag": "report_preference",
+      "stop_reason": "end_turn",
+      "input_tokens": 15329,
+      "cache_read_input_tokens": 0,
+      "cache_creation_input_tokens": 0,
+      "output_tokens": 246,
+      "batch": true
+    },
+    {
+      "tag": "report_preference",
+      "stop_reason": "end_turn",
+      "input_tokens": 15329,
+      "cache_read_input_tokens": 0,
+      "cache_creation_input_tokens": 0,
+      "output_tokens": 197,
+      "batch": true
+    },
+    {
+      "tag": "report_preference",
+      "stop_reason": "end_turn",
+      "input_tokens": 16380,
+      "cache_read_input_tokens": 0,
+      "cache_creation_input_tokens": 0,
+      "output_tokens": 232,
+      "batch": true
+    },
+    {
+      "tag": "report_preference",
+      "stop_reason": "end_turn",
+      "input_tokens": 16380,
+      "cache_read_input_tokens": 0,
+      "cache_creation_input_tokens": 0,
+      "output_tokens": 190,
+      "batch": true
+    },
+    {
+      "tag": "report_preference",
+      "stop_reason": "end_turn",
+      "input_tokens": 18089,
+      "cache_read_input_tokens": 0,
+      "cache_creation_input_tokens": 0,
+      "output_tokens": 268,
+      "batch": true
+    },
+    {
+      "tag": "report_preference",
+      "stop_reason": "end_turn",
+      "input_tokens": 18089,
+      "cache_read_input_tokens": 0,
+      "cache_creation_input_tokens": 0,
+      "output_tokens": 176,
+      "batch": true
+    },
+    {
+      "tag": "report_preference",
+      "stop_reason": "end_turn",
+      "input_tokens": 18431,
+      "cache_read_input_tokens": 0,
+      "cache_creation_input_tokens": 0,
+      "output_tokens": 242,
+      "batch": true
+    },
+    {
+      "tag": "report_preference",
+      "stop_reason": "end_turn",
+      "input_tokens": 18431,
+      "cache_read_input_tokens": 0,
+      "cache_creation_input_tokens": 0,
+      "output_tokens": 229,
+      "batch": true
+    },
+    {
+      "tag": "report_preference",
+      "stop_reason": "end_turn",
+      "input_tokens": 18358,
+      "cache_read_input_tokens": 0,
+      "cache_creation_input_tokens": 0,
+      "output_tokens": 204,
+      "batch": true
+    },
+    {
+      "tag": "report_preference",
+      "stop_reason": "end_turn",
+      "input_tokens": 18358,
+      "cache_read_input_tokens": 0,
+      "cache_creation_input_tokens": 0,
+      "output_tokens": 176,
+      "batch": true
+    },
+    {
+      "tag": "report_preference",
+      "stop_reason": "end_turn",
+      "input_tokens": 18069,
+      "cache_read_input_tokens": 0,
+      "cache_creation_input_tokens": 0,
+      "output_tokens": 261,
+      "batch": true
+    },
+    {
+      "tag": "report_preference",
+      "stop_reason": "end_turn",
+      "input_tokens": 18069,
+      "cache_read_input_tokens": 0,
+      "cache_creation_input_tokens": 0,
+      "output_tokens": 189,
+      "batch": true
+    },
+    {
+      "tag": "report_preference",
+      "stop_reason": "end_turn",
+      "input_tokens": 19120,
+      "cache_read_input_tokens": 0,
+      "cache_creation_input_tokens": 0,
+      "output_tokens": 225,
+      "batch": true
+    },
+    {
+      "tag": "report_preference",
+      "stop_reason": "end_turn",
+      "input_tokens": 19120,
+      "cache_read_input_tokens": 0,
+      "cache_creation_input_tokens": 0,
+      "output_tokens": 194,
+      "batch": true
+    }
+  ],
+  "cost_usd": 0.362698
+}

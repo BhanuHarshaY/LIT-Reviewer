@@ -1,0 +1,227 @@
+{
+  "case": "case3_field_map",
+  "agent": "proposed",
+  "mode": "sim",
+  "n_runs": 2,
+  "runs": [
+    "20261213T183012Z_1",
+    "20261213T193933Z_1"
+  ],
+  "metrics": {
+    "recall_gold": {
+      "mean": 0.3333,
+      "sd": 0.0,
+      "min": 0.3333,
+      "max": 0.3333,
+      "n": 2
+    },
+    "precision_set": {
+      "mean": 0.9154,
+      "sd": 0.005,
+      "min": 0.9118,
+      "max": 0.9189,
+      "n": 2
+    },
+    "off_scope_rate": {
+      "mean": 0.0,
+      "sd": 0.0,
+      "min": 0.0,
+      "max": 0.0,
+      "n": 2
+    },
+    "claim_support_rate": {
+      "mean": 0.5857,
+      "sd": 0.0202,
+      "min": 0.5714,
+      "max": 0.6,
+      "n": 2
+    },
+    "trap_flag_rate": {
+      "mean": null,
+      "sd": null,
+      "min": null,
+      "max": null,
+      "n": 0
+    },
+    "near_miss_exclusion_rate": {
+      "mean": null,
+      "sd": null,
+      "min": null,
+      "max": null,
+      "n": 0
+    },
+    "exclusion_explained": {
+      "mean": null,
+      "sd": null,
+      "min": null,
+      "max": null,
+      "n": 0
+    },
+    "steer_preservation": {
+      "mean": 0.9238,
+      "sd": 0.0636,
+      "min": 0.8788,
+      "max": 0.9688,
+      "n": 2
+    },
+    "user_turns": {
+      "mean": 3.0,
+      "sd": 0.0,
+      "min": 3,
+      "max": 3,
+      "n": 2
+    },
+    "tool_calls": {
+      "mean": 72.0,
+      "sd": 0.0,
+      "min": 72,
+      "max": 72,
+      "n": 2
+    },
+    "input_tokens": {
+      "mean": 573642.0,
+      "sd": 12176.3788,
+      "min": 565032,
+      "max": 582252,
+      "n": 2
+    },
+    "output_tokens": {
+      "mean": 188928.5,
+      "sd": 17775.9574,
+      "min": 176359,
+      "max": 201498,
+      "n": 2
+    },
+    "wall_time_s": {
+      "mean": 1107.79,
+      "sd": 101.8799,
+      "min": 1035.75,
+      "max": 1179.83,
+      "n": 2
+    }
+  },
+  "breakdowns": {
+    "bd_scope_drift": {
+      "runs_flagged": 0,
+      "n": 2
+    },
+    "bd_missed_key_paper": {
+      "runs_flagged": 0,
+      "n": 2
+    },
+    "bd_opaque_screening": {
+      "runs_flagged": 0,
+      "n": 0
+    },
+    "bd_cant_steer": {
+      "runs_flagged": 0,
+      "n": 2
+    },
+    "bd_misattribution": {
+      "runs_flagged": 0,
+      "n": 2
+    },
+    "bd_status_ignored": {
+      "runs_flagged": 0,
+      "n": 0
+    }
+  },
+  "rerun_overlap": 0.9189,
+  "rerun_overlap_n": 2,
+  "first_map_overlap": 0.7556,
+  "first_map_overlap_n": 2,
+  "case_metrics": {
+    "post_change_recall": {
+      "mean": 0.7738,
+      "sd": 0.0505,
+      "min": 0.7381,
+      "max": 0.8095,
+      "n": 2
+    }
+  },
+  "case_breakdowns": {
+    "bd_steer_incomplete": {
+      "runs_flagged": 0,
+      "n": 2
+    }
+  },
+  "extra_metrics": {
+    "gate_count": {
+      "mean": 4.0,
+      "sd": 0.0,
+      "min": 4,
+      "max": 4,
+      "n": 2
+    },
+    "gate_rounds": {
+      "mean": 4.0,
+      "sd": 0.0,
+      "min": 4,
+      "max": 4,
+      "n": 2
+    },
+    "gate_edits": {
+      "mean": 0.5,
+      "sd": 0.7071,
+      "min": 0,
+      "max": 1,
+      "n": 2
+    },
+    "gate_items_shown": {
+      "mean": 485.0,
+      "sd": 14.1421,
+      "min": 475,
+      "max": 495,
+      "n": 2
+    },
+    "gate_time_s": {
+      "mean": null,
+      "sd": null,
+      "min": null,
+      "max": null,
+      "n": 0
+    },
+    "gate_fallbacks": {
+      "mean": 0.0,
+      "sd": 0.0,
+      "min": 0,
+      "max": 0,
+      "n": 2
+    },
+    "empty_replies": {
+      "mean": 0.0,
+      "sd": 0.0,
+      "min": 0,
+      "max": 0,
+      "n": 2
+    },
+    "cost_usd": {
+      "mean": 3.4295,
+      "sd": 0.179,
+      "min": 3.302926,
+      "max": 3.55601,
+      "n": 2
+    },
+    "drop_list_f1": {
+      "mean": 0.2811,
+      "sd": 0.0376,
+      "min": 0.2545,
+      "max": 0.3077,
+      "n": 2
+    },
+    "scope_flag_rate": {
+      "mean": 1.0,
+      "sd": 0.0,
+      "min": 1.0,
+      "max": 1.0,
+      "n": 2
+    },
+    "interventions": {
+      "mean": 0.5,
+      "sd": 0.7071,
+      "min": 0,
+      "max": 1,
+      "n": 2
+    }
+  }
+}

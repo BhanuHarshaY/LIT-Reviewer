@@ -17,5 +17,18 @@
   "bd_opaque_screening": null,
   "bd_cant_steer": null,
   "bd_misattribution": 0,
-  "bd_status_ignored": 0
+  "bd_status_ignored": 0,
+  "extra_metrics": {
+    "gate_count": 0,
+    "gate_rounds": 0,
+    "gate_edits": 0,
+    "gate_items_shown": 0,
+    "gate_time_s": null,
+    "gate_fallbacks": 0,
+    "empty_replies": 0,
+    "cost_usd": 0.711292,
+    "drop_list_f1": null,
+    "scope_flag_rate": null,
+    "interventions": 0
+  }
 }

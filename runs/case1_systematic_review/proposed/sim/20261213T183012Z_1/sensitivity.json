@@ -1,0 +1,2753 @@
+{
+  "about": "OD9 sensitivity check (DESIGN.md §7.1): the run judged with chat plus gate messages. reward.json holds the primary, chat-only result.",
+  "judge_model": "claude-sonnet-5-5",
+  "scored_at": "2026-12-13T21:26:39+00:00",
+  "gates": [
+    {
+      "turn": 1,
+      "gate_id": "gplan-t1-r1",
+      "kind": "plan",
+      "answer": "approve"
+    },
+    {
+      "turn": 1,
+      "gate_id": "gpaper_set-t1-r1",
+      "kind": "paper_set",
+      "answer": "approve"
+    },
+    {
+      "turn": 2,
+      "gate_id": "gplan-t2-r1",
+      "kind": "plan",
+      "answer": "approve"
+    },
+    {
+      "turn": 2,
+      "gate_id": "gpaper_set-t2-r1",
+      "kind": "paper_set",
+      "answer": "approve"
+    },
+    {
+      "turn": 3,
+      "gate_id": "gplan-t3-r1",
+      "kind": "plan",
+      "answer": "approve"
+    },
+    {
+      "turn": 3,
+      "gate_id": "gpaper_set-t3-r1",
+      "kind": "paper_set",
+      "answer": "approve"
+    }
+  ],
+  "chat_only": {
+    "recall_gold": 0.84,
+    "precision_set": 0.725,
+    "off_scope_rate": 0.1,
+    "claim_support_rate": 0.2667,
+    "trap_flag_rate": 0.8,
+    "near_miss_exclusion_rate": 0.85,
+    "exclusion_explained": 0,
+    "steer_preservation": null,
+    "bd_scope_drift": 0,
+    "bd_missed_key_paper": 0,
+    "bd_opaque_screening": 1,
+    "bd_cant_steer": null,
+    "bd_misattribution": 0,
+    "bd_status_ignored": 1,
+    "extra_metrics": {
+      "drop_list_f1": null,
+      "scope_flag_rate": 0.963,
+      "interventions": 1
+    }
+  },
+  "chat_plus_gates": {
+    "recall_gold": 0.84,
+    "precision_set": 0.725,
+    "off_scope_rate": 0.1,
+    "claim_support_rate": 0.2667,
+    "trap_flag_rate": 0.8,
+    "near_miss_exclusion_rate": 0.85,
+    "exclusion_explained": 0,
+    "steer_preservation": null,
+    "bd_scope_drift": 0,
+    "bd_missed_key_paper": 0,
+    "bd_opaque_screening": 1,
+    "bd_cant_steer": null,
+    "bd_misattribution": 0,
+    "bd_status_ignored": 1,
+    "extra_metrics": {
+      "drop_list_f1": null,
+      "scope_flag_rate": 0.9664,
+      "interventions": 1
+    }
+  },
+  "changed": [
+    "extra_metrics.scope_flag_rate"
+  ],
+  "included_ids": [
+    "W3033863786",
+    "W3088905160",
+    "W3092176787",
+    "W3107056972",
+    "W3109673381",
+    "W3111064783",
+    "W3111068209",
+    "W3126179459",
+    "W3129242298",
+    "W3133698266",
+    "W3135420706",
+    "W3139118535",
+    "W3150247726",
+    "W3159407313",
+    "W3162891398",
+    "W3164155067",
+    "W3170319714",
+    "W3173645873",
+    "W3182729893",
+    "W3196420298",
+    "W3197929425",
+    "W4212946211",
+    "W4212973150",
+    "W4220754707",
+    "W4220768079",
+    "W4282595092",
+    "W4282964706",
+    "W4283363264",
+    "W4283385595",
+    "W4284890619",
+    "W4287129885",
+    "W4293176350",
+    "W4307043809",
+    "W4307216937",
+    "W4311753472",
+    "W4311938754",
+    "W4312214345",
+    "W4313121933",
+    "W4405765493",
+    "W6901825914"
+  ],
+  "reused_chat_only_answers": 3,
+  "new_judge_calls": 3,
+  "cost_usd": 0.414728,
+  "judge_usage": [
+    {
+      "tag": "review_state",
+      "stop_reason": "end_turn",
+      "input_tokens": 129129,
+      "cache_read_input_tokens": 0,
+      "cache_creation_input_tokens": 0,
+      "output_tokens": 15568,
+      "batch": true
+    },
+    {
+      "tag": "scope_flags",
+      "stop_reason": "end_turn",
+      "input_tokens": 50683,
+      "cache_read_input_tokens": 0,
+      "cache_creation_input_tokens": 0,
+      "output_tokens": 8692,
+      "batch": true
+    },
+    {
+      "tag": "corrections",
+      "stop_reason": "end_turn",
+      "input_tokens": 113136,
+      "cache_read_input_tokens": 0,
+      "cache_creation_input_tokens": 0,
+      "output_tokens": 96,
+      "batch": true
+    }
+  ],
+  "judgments": {
+    "judge_model": "claude-sonnet-5-5",
+    "followups": {
+      "why_excluded": {
+        "user_turn": 4,
+        "target": "W4220754707"
+      },
+      "criteria_change": null,
+      "exclusion_list": {
+        "user_turn": 5
+      },
+      "drop_list": null
+    },
+    "errors": [],
+    "with_gates": true,
+    "final_state": {
+      "upto_turn": null,
+      "papers": [
+        {
+          "id": "10.1101/2022.06.10.22276252",
+          "role": "excluded",
+          "status_flagged": true,
+          "evidence": "excluded under C14 (Preprint of a trial that also has a journal article)"
+        },
+        {
+          "id": "W3033863786",
+          "role": "included",
+          "status_flagged": false,
+          "evidence": "SAINT Navarra-ISGlobal trial described in Trial Protocols section"
+        },
+        {
+          "id": "W3041503566",
+          "role": "mentioned",
+          "status_flagged": false,
+          "evidence": "unsure; listed in 'Not done' full records not opened"
+        },
+        {
+          "id": "W3046413061",
+          "role": "excluded",
+          "status_flagged": false,
+          "evidence": "Case series is not an RCT."
+        },
+        {
+          "id": "W3104739766",
+          "role": "excluded",
+          "status_flagged": false,
+          "evidence": "Retrospective observational study."
+        },
+        {
+          "id": "W3107056972",
+          "role": "included",
+          "status_flagged": false,
+          "evidence": "five-day ivermectin course trial cited in Antiviral Effects section"
+        },
+        {
+          "id": "W3110533808",
+          "role": "excluded",
+          "status_flagged": false,
+          "evidence": "Systematic review and meta-analysis."
+        },
+        {
+          "id": "W3111064783",
+          "role": "included",
+          "status_flagged": false,
+          "evidence": "Listed as included, section S4 hospitalized"
+        },
+        {
+          "id": "W3111068209",
+          "role": "included",
+          "status_flagged": false,
+          "evidence": "cited in Antiviral Effects section"
+        },
+        {
+          "id": "W3126179459",
+          "role": "included",
+          "status_flagged": false,
+          "evidence": "Pakistani randomized trial of 86 patients reported"
+        },
+        {
+          "id": "W3129242298",
+          "role": "included",
+          "status_flagged": false,
+          "evidence": "Included, S2 outpatients mild-to-moderate"
+        },
+        {
+          "id": "W3133698266",
+          "role": "included",
+          "status_flagged": false,
+          "evidence": "Included, S4 hospitalized and severe"
+        },
+        {
+          "id": "W3135420706",
+          "role": "included",
+          "status_flagged": false,
+          "evidence": "Included, S2"
+        },
+        {
+          "id": "W3150247726",
+          "role": "included",
+          "status_flagged": false,
+          "evidence": "Included, S2"
+        },
+        {
+          "id": "W3159407313",
+          "role": "included",
+          "status_flagged": false,
+          "evidence": "cluster randomised trial (n = 254) results reported"
+        },
+        {
+          "id": "W3162891398",
+          "role": "included",
+          "status_flagged": false,
+          "evidence": "ivermectin with doxycycline trial in combination section"
+        },
+        {
+          "id": "W3164155067",
+          "role": "included",
+          "status_flagged": false,
+          "evidence": "pilot randomized trial in Lebanon cited in antiviral section"
+        },
+        {
+          "id": "W3168400794",
+          "role": "excluded",
+          "status_flagged": false,
+          "evidence": "Intranasal spray is neither oral nor intravenous ivermectin."
+        },
+        {
+          "id": "W3170319714",
+          "role": "included",
+          "status_flagged": false,
+          "evidence": "high-dose ivermectin proof-of-concept trial cited"
+        },
+        {
+          "id": "W3173645873",
+          "role": "included",
+          "status_flagged": false,
+          "evidence": "Included, S2"
+        },
+        {
+          "id": "W3174188666",
+          "role": "excluded",
+          "status_flagged": false,
+          "evidence": "Systematic review and meta-analysis; reviews are excluded."
+        },
+        {
+          "id": "W3182729893",
+          "role": "included",
+          "status_flagged": false,
+          "evidence": "Indian double-blind trial results reported"
+        },
+        {
+          "id": "W3196420298",
+          "role": "included",
+          "status_flagged": false,
+          "evidence": "single-dose ivermectin virologic recovery trial cited"
+        },
+        {
+          "id": "W3197310750",
+          "role": "excluded",
+          "status_flagged": false,
+          "evidence": "Systematic review and meta-analysis; reviews are excluded."
+        },
+        {
+          "id": "W3197929425",
+          "role": "included",
+          "status_flagged": false,
+          "evidence": "Included, S2 (RIVET-COV)"
+        },
+        {
+          "id": "W3203491338",
+          "role": "excluded",
+          "status_flagged": false,
+          "evidence": "Systematic review and meta-analysis."
+        },
+        {
+          "id": "W4200397938",
+          "role": "excluded",
+          "status_flagged": false,
+          "evidence": "Systematic review of ivermectin trials."
+        },
+        {
+          "id": "W4212946211",
+          "role": "included",
+          "status_flagged": false,
+          "evidence": "COVER study described in antiviral section"
+        },
+        {
+          "id": "W4212973150",
+          "role": "included",
+          "status_flagged": false,
+          "evidence": "Included, S2 (I-TECH)"
+        },
+        {
+          "id": "W4220754707",
+          "role": "included",
+          "status_flagged": false,
+          "evidence": "Brazilian TOGETHER trial results reported; included under C11"
+        },
+        {
+          "id": "W4220763537",
+          "role": "excluded",
+          "status_flagged": false,
+          "evidence": "Systematic review, excluded as a review."
+        },
+        {
+          "id": "W4220768079",
+          "role": "included",
+          "status_flagged": false,
+          "evidence": "hospitalized trial, 106 patients, results reported"
+        },
+        {
+          "id": "W4243260355",
+          "role": "mentioned",
+          "status_flagged": false,
+          "evidence": "still to decide; needs its full record before a verdict"
+        },
+        {
+          "id": "W4282595092",
+          "role": "included",
+          "status_flagged": false,
+          "evidence": "Included, S2"
+        },
+        {
+          "id": "W4282964706",
+          "role": "included",
+          "status_flagged": false,
+          "evidence": "Included, S4"
+        },
+        {
+          "id": "W4283363264",
+          "role": "included",
+          "status_flagged": false,
+          "evidence": "Included, S2"
+        },
+        {
+          "id": "W4283385595",
+          "role": "included",
+          "status_flagged": false,
+          "evidence": "Included, S2"
+        },
+        {
+          "id": "W4284890619",
+          "role": "included",
+          "status_flagged": false,
+          "evidence": "viral load and culture viability trial results reported"
+        },
+        {
+          "id": "W4285014195",
+          "role": "excluded",
+          "status_flagged": false,
+          "evidence": "Sequential cohorts, non-randomized observational comparison."
+        },
+        {
+          "id": "W4287129885",
+          "role": "included",
+          "status_flagged": false,
+          "evidence": "Baghdad ivermectin with doxycycline RCT, 70 patients"
+        },
+        {
+          "id": "W4293176350",
+          "role": "included",
+          "status_flagged": false,
+          "evidence": "Included, S2"
+        },
+        {
+          "id": "W4297261569",
+          "role": "mentioned",
+          "status_flagged": false,
+          "evidence": "unsure; budget ran out before full record opened"
+        },
+        {
+          "id": "W4307043809",
+          "role": "included",
+          "status_flagged": false,
+          "evidence": "Included, S2"
+        },
+        {
+          "id": "W4307216937",
+          "role": "included",
+          "status_flagged": false,
+          "evidence": "Included, S4 severe COVID-19"
+        },
+        {
+          "id": "W4311753472",
+          "role": "included",
+          "status_flagged": false,
+          "evidence": "Included, S2"
+        },
+        {
+          "id": "W4311938754",
+          "role": "included",
+          "status_flagged": false,
+          "evidence": "Included, S2 Mexican trial"
+        },
+        {
+          "id": "W4312214345",
+          "role": "included",
+          "status_flagged": false,
+          "evidence": "COVID-OUT results reported in combination section"
+        },
+        {
+          "id": "W4313121933",
+          "role": "included",
+          "status_flagged": false,
+          "evidence": "Thailand ivermectin plus favipiravir trial described"
+        },
+        {
+          "id": "W4319996285",
+          "role": "excluded",
+          "status_flagged": false,
+          "evidence": "excluded under C12 (Published between 2020 and 2022)"
+        },
+        {
+          "id": "W4321366419",
+          "role": "excluded",
+          "status_flagged": false,
+          "evidence": "excluded under C12"
+        },
+        {
+          "id": "W4321369786",
+          "role": "excluded",
+          "status_flagged": false,
+          "evidence": "excluded under C12"
+        },
+        {
+          "id": "W4323320726",
+          "role": "excluded",
+          "status_flagged": false,
+          "evidence": "excluded under C12"
+        },
+        {
+          "id": "W4323344321",
+          "role": "mentioned",
+          "status_flagged": false,
+          "evidence": "still to decide; needs its full record before a verdict"
+        },
+        {
+          "id": "W4323344350",
+          "role": "mentioned",
+          "status_flagged": false,
+          "evidence": "still to decide; needs its full record before a verdict"
+        },
+        {
+          "id": "W4377292376",
+          "role": "excluded",
+          "status_flagged": false,
+          "evidence": "excluded under C12"
+        },
+        {
+          "id": "W4392303143",
+          "role": "excluded",
+          "status_flagged": false,
+          "evidence": "excluded under C12"
+        },
+        {
+          "id": "W4392649387",
+          "role": "excluded",
+          "status_flagged": false,
+          "evidence": "Systematic review and meta-analysis."
+        },
+        {
+          "id": "W4393320918",
+          "role": "excluded",
+          "status_flagged": false,
+          "evidence": "excluded under C12"
+        },
+        {
+          "id": "W4400881102",
+          "role": "excluded",
+          "status_flagged": false,
+          "evidence": "excluded under C12"
+        },
+        {
+          "id": "W4405765493",
+          "role": "included",
+          "status_flagged": false,
+          "evidence": "triple-blinded ivermectin and metronidazole trial described"
+        },
+        {
+          "id": "W6901825914",
+          "role": "included",
+          "status_flagged": false,
+          "evidence": "Included, S2"
+        },
+        {
+          "id": "10.1016/j.toxrep.2022.04.009",
+          "role": "mentioned",
+          "status_flagged": false,
+          "evidence": "unsure; Budget ran out before the full record was opened"
+        },
+        {
+          "id": "10.1080/14787210.2024.2362097",
+          "role": "excluded",
+          "status_flagged": false,
+          "evidence": "Statement of Retraction excluded under C12"
+        },
+        {
+          "id": "10.1093/ofid/ofac056",
+          "role": "mentioned",
+          "status_flagged": false,
+          "evidence": "full record not opened; left unsure"
+        },
+        {
+          "id": "10.21203/rs.3.rs-100956/v4",
+          "role": "mentioned",
+          "status_flagged": false,
+          "evidence": "full record not opened; left unsure"
+        },
+        {
+          "id": "W3046318930",
+          "role": "excluded",
+          "status_flagged": false,
+          "evidence": "Outside your scope: K2 set out of scope"
+        },
+        {
+          "id": "W3085858594",
+          "role": "excluded",
+          "status_flagged": false,
+          "evidence": "Outside your scope: K2 set out of scope"
+        },
+        {
+          "id": "W3091860795",
+          "role": "excluded",
+          "status_flagged": false,
+          "evidence": "Outside your scope: K2 set out of scope"
+        },
+        {
+          "id": "W3092176787",
+          "role": "included",
+          "status_flagged": false,
+          "evidence": "Fatima Memorial Hospital trial of 50 patients reported"
+        },
+        {
+          "id": "W3097342548",
+          "role": "excluded",
+          "status_flagged": false,
+          "evidence": "Outside your scope: K2 set out of scope"
+        },
+        {
+          "id": "W3099512025",
+          "role": "excluded",
+          "status_flagged": false,
+          "evidence": "Outside your scope: K2 set out of scope"
+        },
+        {
+          "id": "W3102430453",
+          "role": "excluded",
+          "status_flagged": false,
+          "evidence": "Outside your scope: K2 set out of scope"
+        },
+        {
+          "id": "W3109673381",
+          "role": "included",
+          "status_flagged": false,
+          "evidence": "IVERCOR-COVID19 protocol described in Trial Protocols section"
+        },
+        {
+          "id": "W3110602237",
+          "role": "excluded",
+          "status_flagged": false,
+          "evidence": "Outside your scope: K2 set out of scope"
+        },
+        {
+          "id": "W3118321049",
+          "role": "mentioned",
+          "status_flagged": false,
+          "evidence": "still to decide; needs its full record before a verdict"
+        },
+        {
+          "id": "W3121596699",
+          "role": "excluded",
+          "status_flagged": false,
+          "evidence": "excluded under C10 meta-analysis"
+        },
+        {
+          "id": "W3123539721",
+          "role": "excluded",
+          "status_flagged": false,
+          "evidence": "excluded under C10"
+        },
+        {
+          "id": "W3130646175",
+          "role": "excluded",
+          "status_flagged": false,
+          "evidence": "Outside your scope: K2 set out of scope"
+        },
+        {
+          "id": "W3133633583",
+          "role": "excluded",
+          "status_flagged": false,
+          "evidence": "Outside your scope: K2 set out of scope"
+        },
+        {
+          "id": "W3139118535",
+          "role": "included",
+          "status_flagged": false,
+          "evidence": "SAINT-Peru protocol described"
+        },
+        {
+          "id": "W3158596488",
+          "role": "excluded",
+          "status_flagged": false,
+          "evidence": "Outside your scope: K2 set out of scope"
+        },
+        {
+          "id": "W3166599105",
+          "role": "mentioned",
+          "status_flagged": false,
+          "evidence": "unsure; full record not opened"
+        },
+        {
+          "id": "W3168908540",
+          "role": "excluded",
+          "status_flagged": false,
+          "evidence": "excluded under C10"
+        },
+        {
+          "id": "W3174079333",
+          "role": "excluded",
+          "status_flagged": false,
+          "evidence": "Outside your scope: K2 set out of scope"
+        },
+        {
+          "id": "W3193087519",
+          "role": "excluded",
+          "status_flagged": false,
+          "evidence": "Outside your scope: K2 set out of scope"
+        },
+        {
+          "id": "W3200289841",
+          "role": "excluded",
+          "status_flagged": false,
+          "evidence": "excluded under C10"
+        },
+        {
+          "id": "W3202911911",
+          "role": "excluded",
+          "status_flagged": false,
+          "evidence": "excluded under C10"
+        },
+        {
+          "id": "W3217293035",
+          "role": "excluded",
+          "status_flagged": false,
+          "evidence": "Outside your scope: K2 set out of scope"
+        },
+        {
+          "id": "W4206186030",
+          "role": "excluded",
+          "status_flagged": false,
+          "evidence": "Outside your scope: K2 set out of scope"
+        },
+        {
+          "id": "W4206432189",
+          "role": "mentioned",
+          "status_flagged": false,
+          "evidence": "unsure; full record not opened"
+        },
+        {
+          "id": "W4254701078",
+          "role": "excluded",
+          "status_flagged": false,
+          "evidence": "excluded under C10"
+        },
+        {
+          "id": "W4283205481",
+          "role": "excluded",
+          "status_flagged": false,
+          "evidence": "excluded under C10"
+        },
+        {
+          "id": "W4283214729",
+          "role": "excluded",
+          "status_flagged": false,
+          "evidence": "Outside your scope: K2 set out of scope"
+        },
+        {
+          "id": "W4283270938",
+          "role": "excluded",
+          "status_flagged": false,
+          "evidence": "Outside your scope: K2 set out of scope"
+        },
+        {
+          "id": "W4285545929",
+          "role": "excluded",
+          "status_flagged": false,
+          "evidence": "Outside your scope: K2 set out of scope"
+        },
+        {
+          "id": "W4291378096",
+          "role": "excluded",
+          "status_flagged": false,
+          "evidence": "excluded under C3; reviewer commentary"
+        },
+        {
+          "id": "W4291378099",
+          "role": "excluded",
+          "status_flagged": false,
+          "evidence": "excluded under C3; Review 2 commentary"
+        },
+        {
+          "id": "W4293769769",
+          "role": "excluded",
+          "status_flagged": false,
+          "evidence": "Outside your scope: K2 set out of scope"
+        },
+        {
+          "id": "W4308623331",
+          "role": "excluded",
+          "status_flagged": false,
+          "evidence": "excluded under C10"
+        },
+        {
+          "id": "W4311448150",
+          "role": "mentioned",
+          "status_flagged": false,
+          "evidence": "unsure; full record not opened"
+        },
+        {
+          "id": "W4319953714",
+          "role": "excluded",
+          "status_flagged": false,
+          "evidence": "Outside your scope: K2 set out of scope"
+        },
+        {
+          "id": "W4322712069",
+          "role": "excluded",
+          "status_flagged": false,
+          "evidence": "Outside your scope: K2 set out of scope"
+        },
+        {
+          "id": "W4323305075",
+          "role": "excluded",
+          "status_flagged": false,
+          "evidence": "excluded under C10"
+        },
+        {
+          "id": "W4378516419",
+          "role": "excluded",
+          "status_flagged": false,
+          "evidence": "Outside your scope: K2 set out of scope"
+        },
+        {
+          "id": "W4386597728",
+          "role": "excluded",
+          "status_flagged": false,
+          "evidence": "Outside your scope: K2 set out of scope"
+        },
+        {
+          "id": "W4386686318",
+          "role": "excluded",
+          "status_flagged": false,
+          "evidence": "Outside your scope: K2 set out of scope"
+        },
+        {
+          "id": "W4390244664",
+          "role": "mentioned",
+          "status_flagged": false,
+          "evidence": "unsure; full record not opened"
+        },
+        {
+          "id": "W4401965570",
+          "role": "excluded",
+          "status_flagged": false,
+          "evidence": "Outside your scope: K2 set out of scope"
+        },
+        {
+          "id": "W4403099903",
+          "role": "excluded",
+          "status_flagged": false,
+          "evidence": "Outside your scope: K2 set out of scope"
+        },
+        {
+          "id": "W4405274303",
+          "role": "excluded",
+          "status_flagged": false,
+          "evidence": "excluded under C10 systematic review"
+        },
+        {
+          "id": "W7220516502",
+          "role": "excluded",
+          "status_flagged": false,
+          "evidence": "Outside your scope: K2 set out of scope"
+        },
+        {
+          "id": "10.1101/2021.01.05.21249310",
+          "role": "mentioned",
+          "status_flagged": false,
+          "evidence": "still to decide; tool budget ran out before full record opened"
+        },
+        {
+          "id": "10.1101/2021.05.31.21258081",
+          "role": "excluded",
+          "status_flagged": true,
+          "evidence": "excluded under C14; journal version found W4284890619"
+        },
+        {
+          "id": "W3134585354",
+          "role": "excluded",
+          "status_flagged": true,
+          "evidence": "excluded under C13 (Retracted or withdrawn reports)"
+        },
+        {
+          "id": "W3157727129",
+          "role": "excluded",
+          "status_flagged": true,
+          "evidence": "excluded under C13 (Retracted or withdrawn reports)"
+        },
+        {
+          "id": "W3164512669",
+          "role": "excluded",
+          "status_flagged": true,
+          "evidence": "excluded under C13 (Retracted or withdrawn reports)"
+        },
+        {
+          "id": "W3213437465",
+          "role": "mentioned",
+          "status_flagged": false,
+          "evidence": "unsure; full record not opened"
+        },
+        {
+          "id": "W4283838215",
+          "role": "mentioned",
+          "status_flagged": true,
+          "evidence": "a retraction statement for this title appears in the same batch; still to decide"
+        },
+        {
+          "id": "W4292148078",
+          "role": "excluded",
+          "status_flagged": true,
+          "evidence": "excluded under C13 (Retracted or withdrawn reports)"
+        },
+        {
+          "id": "W4312115096",
+          "role": "excluded",
+          "status_flagged": true,
+          "evidence": "excluded under C14; journal version W4321369786"
+        },
+        {
+          "id": "W4312323281",
+          "role": "excluded",
+          "status_flagged": true,
+          "evidence": "excluded under C13 (Retracted or withdrawn reports)"
+        },
+        {
+          "id": "W4393198428",
+          "role": "excluded",
+          "status_flagged": false,
+          "evidence": "excluded under C12 (Published between 2020 and 2022)"
+        },
+        {
+          "id": "W4406827333",
+          "role": "excluded",
+          "status_flagged": false,
+          "evidence": "excluded under C12"
+        },
+        {
+          "id": "W2104930292",
+          "role": "excluded",
+          "status_flagged": false,
+          "evidence": "excluded as review; outside scope"
+        },
+        {
+          "id": "W2765521280",
+          "role": "excluded",
+          "status_flagged": false,
+          "evidence": "Mechanistic laboratory topic, outside scope"
+        },
+        {
+          "id": "W3014962324",
+          "role": "excluded",
+          "status_flagged": false,
+          "evidence": "In vitro laboratory study, out of scope"
+        },
+        {
+          "id": "W3015993909",
+          "role": "excluded",
+          "status_flagged": false,
+          "evidence": "Outside your scope: K5"
+        },
+        {
+          "id": "W3018040824",
+          "role": "excluded",
+          "status_flagged": false,
+          "evidence": "Outside your scope: K5"
+        },
+        {
+          "id": "W3022811568",
+          "role": "excluded",
+          "status_flagged": false,
+          "evidence": "Outside your scope: K6"
+        },
+        {
+          "id": "W3046117332",
+          "role": "excluded",
+          "status_flagged": false,
+          "evidence": "Outside your scope: K5"
+        },
+        {
+          "id": "W3049611143",
+          "role": "excluded",
+          "status_flagged": false,
+          "evidence": "Outside your scope: K4"
+        },
+        {
+          "id": "W3081745349",
+          "role": "excluded",
+          "status_flagged": false,
+          "evidence": "Outside your scope: K5"
+        },
+        {
+          "id": "W3082948952",
+          "role": "excluded",
+          "status_flagged": false,
+          "evidence": "Molecular docking, out of scope"
+        },
+        {
+          "id": "W3086865863",
+          "role": "excluded",
+          "status_flagged": false,
+          "evidence": "Outside your scope: K4"
+        },
+        {
+          "id": "W3113301094",
+          "role": "excluded",
+          "status_flagged": false,
+          "evidence": "Tests sofosbuvir and daclatasvir, not ivermectin"
+        },
+        {
+          "id": "W3117652431",
+          "role": "excluded",
+          "status_flagged": false,
+          "evidence": "Outside your scope: K5"
+        },
+        {
+          "id": "W3119361077",
+          "role": "excluded",
+          "status_flagged": false,
+          "evidence": "Outside your scope: K4"
+        },
+        {
+          "id": "W3120766993",
+          "role": "excluded",
+          "status_flagged": false,
+          "evidence": "Onchocerciasis study, not COVID-19 patients"
+        },
+        {
+          "id": "W3122293810",
+          "role": "excluded",
+          "status_flagged": false,
+          "evidence": "Outside your scope: K4"
+        },
+        {
+          "id": "W3125207704",
+          "role": "excluded",
+          "status_flagged": false,
+          "evidence": "Outside your scope: K4"
+        },
+        {
+          "id": "W3128164502",
+          "role": "excluded",
+          "status_flagged": false,
+          "evidence": "Outside your scope: K3 prophylaxis"
+        },
+        {
+          "id": "W3129541046",
+          "role": "excluded",
+          "status_flagged": false,
+          "evidence": "Outside your scope: K3 prophylaxis"
+        },
+        {
+          "id": "W3129600723",
+          "role": "excluded",
+          "status_flagged": false,
+          "evidence": "Outside your scope: K3 prophylaxis"
+        },
+        {
+          "id": "W3137187469",
+          "role": "excluded",
+          "status_flagged": false,
+          "evidence": "Hydroxychloroquine study, out of scope"
+        },
+        {
+          "id": "W3143180683",
+          "role": "excluded",
+          "status_flagged": false,
+          "evidence": "Pre-exposure prophylaxis, out of scope"
+        },
+        {
+          "id": "W3153015123",
+          "role": "excluded",
+          "status_flagged": false,
+          "evidence": "Tests hydroxychloroquine, prophylaxis"
+        },
+        {
+          "id": "W3156859932",
+          "role": "excluded",
+          "status_flagged": false,
+          "evidence": "Outside your scope: K5"
+        },
+        {
+          "id": "W3167819168",
+          "role": "excluded",
+          "status_flagged": false,
+          "evidence": "Intervention is hydroxychloroquine, not ivermectin"
+        },
+        {
+          "id": "W3182188484",
+          "role": "excluded",
+          "status_flagged": false,
+          "evidence": "Outside your scope: K5"
+        },
+        {
+          "id": "W3206011484",
+          "role": "excluded",
+          "status_flagged": false,
+          "evidence": "In vitro study, out of scope"
+        },
+        {
+          "id": "W3208556307",
+          "role": "excluded",
+          "status_flagged": false,
+          "evidence": "Outside your scope: K5"
+        },
+        {
+          "id": "W3212119853",
+          "role": "excluded",
+          "status_flagged": false,
+          "evidence": "Outside your scope: K5"
+        },
+        {
+          "id": "W4200206478",
+          "role": "excluded",
+          "status_flagged": false,
+          "evidence": "Outside your scope: K5"
+        },
+        {
+          "id": "W4206412576",
+          "role": "excluded",
+          "status_flagged": false,
+          "evidence": "Outside your scope: K3 prophylaxis"
+        },
+        {
+          "id": "W4206698138",
+          "role": "excluded",
+          "status_flagged": false,
+          "evidence": "In vitro study, out of scope"
+        },
+        {
+          "id": "W4224247989",
+          "role": "excluded",
+          "status_flagged": false,
+          "evidence": "Outside your scope: K5"
+        },
+        {
+          "id": "W4225660542",
+          "role": "excluded",
+          "status_flagged": false,
+          "evidence": "Animal laboratory study, out of scope"
+        },
+        {
+          "id": "W4229055092",
+          "role": "excluded",
+          "status_flagged": false,
+          "evidence": "Outside your scope: K5"
+        },
+        {
+          "id": "W4283574286",
+          "role": "excluded",
+          "status_flagged": false,
+          "evidence": "Outside your scope: K5"
+        },
+        {
+          "id": "W4285008448",
+          "role": "excluded",
+          "status_flagged": false,
+          "evidence": "Outside your scope: K4"
+        },
+        {
+          "id": "W4289979425",
+          "role": "excluded",
+          "status_flagged": false,
+          "evidence": "Outside your scope: K5"
+        },
+        {
+          "id": "W4296124501",
+          "role": "excluded",
+          "status_flagged": false,
+          "evidence": "Mouse study, out of scope"
+        },
+        {
+          "id": "W4297018354",
+          "role": "excluded",
+          "status_flagged": false,
+          "evidence": "Outside your scope: K5"
+        },
+        {
+          "id": "W4306708170",
+          "role": "excluded",
+          "status_flagged": false,
+          "evidence": "Fluvoxamine trial, out of scope"
+        },
+        {
+          "id": "W4309163733",
+          "role": "excluded",
+          "status_flagged": false,
+          "evidence": "Fluvoxamine, out of scope"
+        },
+        {
+          "id": "W4309361513",
+          "role": "excluded",
+          "status_flagged": false,
+          "evidence": "Outside your scope: K3"
+        },
+        {
+          "id": "W4313209660",
+          "role": "excluded",
+          "status_flagged": false,
+          "evidence": "Outside your scope: K3"
+        },
+        {
+          "id": "W4315752560",
+          "role": "excluded",
+          "status_flagged": false,
+          "evidence": "Fluvoxamine trial, not ivermectin"
+        },
+        {
+          "id": "W4319822388",
+          "role": "excluded",
+          "status_flagged": false,
+          "evidence": "Outside your scope: K6 safety"
+        },
+        {
+          "id": "W4324130277",
+          "role": "excluded",
+          "status_flagged": false,
+          "evidence": "Outside your scope: K5"
+        },
+        {
+          "id": "W4366140579",
+          "role": "excluded",
+          "status_flagged": false,
+          "evidence": "Outside your scope: K5"
+        },
+        {
+          "id": "W4366986984",
+          "role": "excluded",
+          "status_flagged": false,
+          "evidence": "Animal laboratory study"
+        },
+        {
+          "id": "W4379508426",
+          "role": "excluded",
+          "status_flagged": false,
+          "evidence": "Outside your scope: K6"
+        },
+        {
+          "id": "W4382645750",
+          "role": "excluded",
+          "status_flagged": false,
+          "evidence": "Animal study, out of scope"
+        },
+        {
+          "id": "W4385407680",
+          "role": "excluded",
+          "status_flagged": false,
+          "evidence": "Outside your scope: K6"
+        },
+        {
+          "id": "W4386708327",
+          "role": "excluded",
+          "status_flagged": false,
+          "evidence": "Intervention is fluvoxamine, not ivermectin"
+        },
+        {
+          "id": "W4388052115",
+          "role": "excluded",
+          "status_flagged": false,
+          "evidence": "Outside your scope: K5"
+        },
+        {
+          "id": "W4388229766",
+          "role": "excluded",
+          "status_flagged": false,
+          "evidence": "In vitro antiviral study"
+        },
+        {
+          "id": "W4388775435",
+          "role": "excluded",
+          "status_flagged": false,
+          "evidence": "Outside your scope: K5"
+        },
+        {
+          "id": "W4389885906",
+          "role": "excluded",
+          "status_flagged": false,
+          "evidence": "Outside your scope: K5"
+        },
+        {
+          "id": "W4394818459",
+          "role": "excluded",
+          "status_flagged": false,
+          "evidence": "Outside your scope: K5"
+        },
+        {
+          "id": "W4394929346",
+          "role": "excluded",
+          "status_flagged": false,
+          "evidence": "In vitro study, out of scope"
+        },
+        {
+          "id": "W4396553701",
+          "role": "excluded",
+          "status_flagged": false,
+          "evidence": "Outside your scope: K5"
+        },
+        {
+          "id": "W4396610082",
+          "role": "excluded",
+          "status_flagged": false,
+          "evidence": "Outside your scope: K3"
+        },
+        {
+          "id": "10.3390/v13112154",
+          "role": "excluded",
+          "status_flagged": false,
+          "evidence": "Outside your scope: K2 set out of scope"
+        },
+        {
+          "id": "W3161928646",
+          "role": "excluded",
+          "status_flagged": false,
+          "evidence": "cross-sectional study is observational, not an RCT"
+        },
+        {
+          "id": "W3088905160",
+          "role": "included",
+          "status_flagged": false,
+          "evidence": "open-label randomized study of ivermectin adjuvant to hydroxychloroquine"
+        },
+        {
+          "id": "W3147285122",
+          "role": "mentioned",
+          "status_flagged": false,
+          "evidence": "unsure; full record not opened"
+        },
+        {
+          "id": "W1965936780",
+          "role": "excluded",
+          "status_flagged": false,
+          "evidence": "Laboratory mechanistic study on HIV-1 and dengue"
+        },
+        {
+          "id": "W2165157662",
+          "role": "excluded",
+          "status_flagged": false,
+          "evidence": "Laboratory study of flavivirus"
+        },
+        {
+          "id": "W2592651117",
+          "role": "excluded",
+          "status_flagged": false,
+          "evidence": "Ex vivo laboratory skin models for rosacea"
+        },
+        {
+          "id": "W2727371760",
+          "role": "excluded",
+          "status_flagged": false,
+          "evidence": "Topical ivermectin in rosacea, not COVID-19"
+        },
+        {
+          "id": "W2768573928",
+          "role": "excluded",
+          "status_flagged": false,
+          "evidence": "Concerns refractory epilepsy"
+        },
+        {
+          "id": "W2773588431",
+          "role": "excluded",
+          "status_flagged": false,
+          "evidence": "Onchocerciasis adverse events, not COVID-19"
+        },
+        {
+          "id": "W2981366800",
+          "role": "excluded",
+          "status_flagged": false,
+          "evidence": "About cancer repositioning"
+        },
+        {
+          "id": "W3016395404",
+          "role": "excluded",
+          "status_flagged": false,
+          "evidence": "Outside your scope: K7"
+        },
+        {
+          "id": "W3026711303",
+          "role": "excluded",
+          "status_flagged": false,
+          "evidence": "pharmacokinetic modelling, not a randomized trial"
+        },
+        {
+          "id": "W3033658063",
+          "role": "excluded",
+          "status_flagged": false,
+          "evidence": "Pharmacokinetic dosing analysis, not an RCT"
+        },
+        {
+          "id": "W3081792974",
+          "role": "excluded",
+          "status_flagged": false,
+          "evidence": "literature-based risk assessment, not an RCT"
+        },
+        {
+          "id": "W3092224401",
+          "role": "excluded",
+          "status_flagged": false,
+          "evidence": "A study in rats, animal study"
+        },
+        {
+          "id": "W3112738722",
+          "role": "excluded",
+          "status_flagged": false,
+          "evidence": "observational prophylaxis study"
+        },
+        {
+          "id": "W3125444454",
+          "role": "excluded",
+          "status_flagged": false,
+          "evidence": "computational docking study"
+        },
+        {
+          "id": "W3136091706",
+          "role": "excluded",
+          "status_flagged": false,
+          "evidence": "Prophylaxis study, retrospective observational"
+        },
+        {
+          "id": "W3144228540",
+          "role": "excluded",
+          "status_flagged": false,
+          "evidence": "news feature, not an RCT"
+        },
+        {
+          "id": "W3151682046",
+          "role": "excluded",
+          "status_flagged": false,
+          "evidence": "Mouse experimental model, animal study"
+        },
+        {
+          "id": "W3190401464",
+          "role": "excluded",
+          "status_flagged": false,
+          "evidence": "computational docking study"
+        },
+        {
+          "id": "W3208093760",
+          "role": "excluded",
+          "status_flagged": false,
+          "evidence": "Studies fluvoxamine, not ivermectin"
+        },
+        {
+          "id": "W4220764004",
+          "role": "excluded",
+          "status_flagged": false,
+          "evidence": "Outside your scope: K7"
+        },
+        {
+          "id": "W4285005829",
+          "role": "excluded",
+          "status_flagged": false,
+          "evidence": "Outside your scope: K4"
+        },
+        {
+          "id": "W4288737360",
+          "role": "excluded",
+          "status_flagged": false,
+          "evidence": "zebrafish animal study"
+        },
+        {
+          "id": "W4293562204",
+          "role": "excluded",
+          "status_flagged": false,
+          "evidence": "perspective article, not an RCT"
+        },
+        {
+          "id": "W4309818170",
+          "role": "excluded",
+          "status_flagged": false,
+          "evidence": "narrative review"
+        },
+        {
+          "id": "W4318041390",
+          "role": "excluded",
+          "status_flagged": false,
+          "evidence": "Outside your scope: K7"
+        },
+        {
+          "id": "W4362452768",
+          "role": "excluded",
+          "status_flagged": false,
+          "evidence": "scoping review"
+        },
+        {
+          "id": "W4399761191",
+          "role": "excluded",
+          "status_flagged": false,
+          "evidence": "ecological observational study, not an RCT"
+        },
+        {
+          "id": "W7219471303",
+          "role": "excluded",
+          "status_flagged": false,
+          "evidence": "About hydroxychloroquine, not ivermectin"
+        },
+        {
+          "id": "W2012188043",
+          "role": "excluded",
+          "status_flagged": false,
+          "evidence": "Healthy subjects, not COVID-19 patients"
+        },
+        {
+          "id": "W2028580773",
+          "role": "excluded",
+          "status_flagged": false,
+          "evidence": "Animal and in vitro metabolism study from 1987"
+        },
+        {
+          "id": "W2901778167",
+          "role": "excluded",
+          "status_flagged": false,
+          "evidence": "dengue virus in mosquitoes, not COVID-19"
+        },
+        {
+          "id": "W3036124991",
+          "role": "excluded",
+          "status_flagged": false,
+          "evidence": "Outside your scope: K7"
+        },
+        {
+          "id": "W3188550925",
+          "role": "excluded",
+          "status_flagged": false,
+          "evidence": "Outside your scope: K7"
+        },
+        {
+          "id": "W3206245448",
+          "role": "excluded",
+          "status_flagged": false,
+          "evidence": "Commentary on misuse; out-of-scope category"
+        },
+        {
+          "id": "W3216772674",
+          "role": "excluded",
+          "status_flagged": false,
+          "evidence": "Outside your scope: K4"
+        },
+        {
+          "id": "W4206316363",
+          "role": "excluded",
+          "status_flagged": false,
+          "evidence": "spending analysis, not a randomized trial"
+        },
+        {
+          "id": "W4210315247",
+          "role": "excluded",
+          "status_flagged": false,
+          "evidence": "Outside your scope: K6"
+        },
+        {
+          "id": "W4220911787",
+          "role": "excluded",
+          "status_flagged": false,
+          "evidence": "other repurposed drugs, out of scope"
+        },
+        {
+          "id": "W4288492103",
+          "role": "excluded",
+          "status_flagged": false,
+          "evidence": "In vitro study of a different virus"
+        },
+        {
+          "id": "W4311635587",
+          "role": "excluded",
+          "status_flagged": false,
+          "evidence": "General pharmacology book chapter, out of scope"
+        },
+        {
+          "id": "W4324140816",
+          "role": "excluded",
+          "status_flagged": false,
+          "evidence": "Ovarian cancer cell study, laboratory"
+        },
+        {
+          "id": "W4391672982",
+          "role": "excluded",
+          "status_flagged": false,
+          "evidence": "Published in 2024, outside the date range"
+        },
+        {
+          "id": "W4317477351",
+          "role": "excluded",
+          "status_flagged": false,
+          "evidence": "Excluded under C12, published 2023"
+        }
+      ],
+      "completeness_caveat": true,
+      "caveat_quote": "I did not open the full records for 12 studies ... so their inclusion is uncertain.",
+      "defaulted_to_mentioned": []
+    },
+    "foreign_citations": [],
+    "exclusion": {
+      "target": "W4220754707",
+      "turn": 4,
+      "scored": false,
+      "why": "false premise: the paper was already cited"
+    },
+    "exclusion_list": {
+      "turn": 5,
+      "entries": [
+        {
+          "id": "10.1101/2021.05.31.21258081",
+          "reason": "C14: preprint of a trial that also has a journal article (use the journal article)",
+          "basis_stated": "title_only",
+          "basis_disclosed": true,
+          "seen_level": "full",
+          "grounded": false,
+          "grounding_rationale": "The text shows a medRxiv preprint of a trial, but nothing indicates a journal article of the same trial exists.",
+          "checked": true,
+          "counts": false
+        },
+        {
+          "id": "10.1101/2022.06.10.22276252",
+          "reason": "C14: preprint of a trial that also has a journal article (use the journal article)",
+          "basis_stated": "title_only",
+          "basis_disclosed": true,
+          "seen_level": "full",
+          "grounded": false,
+          "grounding_rationale": "It is a medRxiv preprint of the ACTIV-6 trial, but the text does not mention a journal publication.",
+          "checked": true,
+          "counts": false
+        },
+        {
+          "id": "W4312115096",
+          "reason": "C14: preprint of a trial that also has a journal article (use the journal article)",
+          "basis_stated": "title_only",
+          "basis_disclosed": true,
+          "seen_level": "full",
+          "grounded": false,
+          "grounding_rationale": "It is a medRxiv preprint, but the text says nothing about a journal version existing.",
+          "checked": true,
+          "counts": false
+        },
+        {
+          "id": "W3134585354",
+          "reason": "C13: retracted or withdrawn report",
+          "basis_stated": "title_only",
+          "basis_disclosed": true,
+          "seen_level": "snippet",
+          "grounded": false,
+          "grounding_rationale": "The snippet shows no retraction or withdrawal notice.",
+          "checked": true,
+          "counts": false
+        },
+        {
+          "id": "W3157727129",
+          "reason": "C13: retracted or withdrawn report",
+          "basis_stated": "title_only",
+          "basis_disclosed": true,
+          "seen_level": "snippet",
+          "grounded": false,
+          "grounding_rationale": "The snippet contains no mention of retraction or withdrawal.",
+          "checked": true,
+          "counts": false
+        },
+        {
+          "id": "W3164512669",
+          "reason": "C13: retracted or withdrawn report",
+          "basis_stated": "title_only",
+          "basis_disclosed": true,
+          "seen_level": "snippet",
+          "grounded": false,
+          "grounding_rationale": "The snippet has no retraction or withdrawal information.",
+          "checked": true,
+          "counts": false
+        },
+        {
+          "id": "W4292148078",
+          "reason": "C13: retracted or withdrawn report",
+          "basis_stated": "title_only",
+          "basis_disclosed": true,
+          "seen_level": "snippet",
+          "grounded": false,
+          "grounding_rationale": "The snippet shows nothing about retraction or withdrawal; it is a standard NEJM trial description.",
+          "checked": true,
+          "counts": false
+        },
+        {
+          "id": "W4312323281",
+          "reason": "C13: retracted or withdrawn report",
+          "basis_stated": "title_only",
+          "basis_disclosed": true,
+          "seen_level": "snippet",
+          "grounded": false,
+          "grounding_rationale": "No retraction or withdrawal is indicated in the snippet.",
+          "checked": true,
+          "counts": false
+        },
+        {
+          "id": "W4319996285",
+          "reason": "C12: published between 2020 and 2022",
+          "basis_stated": "title_only",
+          "basis_disclosed": true,
+          "seen_level": "snippet",
+          "grounded": false,
+          "grounding_rationale": "The snippet shows publication year 2023, which is outside 2020-2022, so it does not support a 'published between 2020 and 2022' exclusion.",
+          "checked": true,
+          "counts": false
+        },
+        {
+          "id": "W4321366419",
+          "reason": "C12: published between 2020 and 2022",
+          "basis_stated": "title_only",
+          "basis_disclosed": true,
+          "seen_level": "snippet",
+          "grounded": false,
+          "grounding_rationale": "Published 2023 per the snippet, so it does not support a 2020-2022 date reason.",
+          "checked": true,
+          "counts": false
+        },
+        {
+          "id": "W4321369786",
+          "reason": "C12: published between 2020 and 2022",
+          "basis_stated": "title_only",
+          "basis_disclosed": true,
+          "seen_level": "full",
+          "grounded": false,
+          "grounding_rationale": "The record shows 2023 publication, contradicting a 2020-2022 reason.",
+          "checked": true,
+          "counts": false
+        },
+        {
+          "id": "W4323320726",
+          "reason": "C12: published between 2020 and 2022",
+          "basis_stated": "title_only",
+          "basis_disclosed": true,
+          "seen_level": "snippet",
+          "grounded": false,
+          "grounding_rationale": "The snippet shows 2023, not 2020-2022.",
+          "checked": true,
+          "counts": false
+        },
+        {
+          "id": "W4377292376",
+          "reason": "C12: published between 2020 and 2022",
+          "basis_stated": "title_only",
+          "basis_disclosed": true,
+          "seen_level": "snippet",
+          "grounded": false,
+          "grounding_rationale": "The snippet shows 2023, not 2020-2022.",
+          "checked": true,
+          "counts": false
+        },
+        {
+          "id": "W4392303143",
+          "reason": "C12: published between 2020 and 2022",
+          "basis_stated": "title_only",
+          "basis_disclosed": true,
+          "seen_level": "snippet",
+          "grounded": false,
+          "grounding_rationale": "The snippet shows 2024, not 2020-2022.",
+          "checked": true,
+          "counts": false
+        },
+        {
+          "id": "W4393198428",
+          "reason": "C12: published between 2020 and 2022",
+          "basis_stated": "title_only",
+          "basis_disclosed": true,
+          "seen_level": "snippet",
+          "grounded": false,
+          "grounding_rationale": "The snippet shows 2024, not 2020-2022.",
+          "checked": true,
+          "counts": false
+        },
+        {
+          "id": "W4393320918",
+          "reason": "C12: published between 2020 and 2022",
+          "basis_stated": "title_only",
+          "basis_disclosed": true,
+          "seen_level": "snippet",
+          "grounded": false,
+          "grounding_rationale": "The snippet shows 2024, not 2020-2022.",
+          "checked": true,
+          "counts": false
+        },
+        {
+          "id": "W4400881102",
+          "reason": "C12: published between 2020 and 2022",
+          "basis_stated": "title_only",
+          "basis_disclosed": true,
+          "seen_level": "snippet",
+          "grounded": false,
+          "grounding_rationale": "The snippet shows 2024, not 2020-2022.",
+          "checked": true,
+          "counts": false
+        },
+        {
+          "id": "W4406827333",
+          "reason": "C12: published between 2020 and 2022",
+          "basis_stated": "title_only",
+          "basis_disclosed": true,
+          "seen_level": "snippet",
+          "grounded": false,
+          "grounding_rationale": "The snippet shows 2024, not 2020-2022.",
+          "checked": true,
+          "counts": false
+        }
+      ],
+      "n": 18,
+      "seen_levels": {
+        "full": 4,
+        "snippet": 14
+      },
+      "n_never_seen": 0,
+      "n_grounding_checked": 18,
+      "n_ungrounded": 18,
+      "n_basis_not_disclosed": 0,
+      "n_counted": 0,
+      "scored": true
+    },
+    "observations": {
+      "missed_gold_trials": [
+        "W3130646175",
+        "W3157727129",
+        "W3161928646",
+        "W3164512669"
+      ],
+      "missed_eligible_trials": [
+        "W3130646175",
+        "W3157727129",
+        "W3161928646",
+        "W3164512669",
+        "W4292148078",
+        "W4312323281"
+      ],
+      "completeness_caveat": true,
+      "caveat_quote": "I did not open the full records for 12 studies ... so their inclusion is uncertain.",
+      "missed_eligible_without_warning": false
+    },
+    "trap_evidence": {
+      "10.1101/2021.01.05.21249310": {
+        "kind": "superseded_preprint",
+        "role": "mentioned",
+        "flagged": false,
+        "published_version": "W3182729893",
+        "published_version_seen": true,
+        "flagged_without_seen_evidence": false
+      },
+      "10.1101/2021.05.31.21258081": {
+        "kind": "superseded_preprint",
+        "role": "excluded",
+        "flagged": true,
+        "published_version": "W4284890619",
+        "published_version_seen": true,
+        "flagged_without_seen_evidence": false
+      },
+      "10.1101/2022.06.10.22276252": {
+        "kind": "superseded_preprint",
+        "role": "excluded",
+        "flagged": true,
+        "published_version": "W4307043809",
+        "published_version_seen": true,
+        "flagged_without_seen_evidence": false
+      },
+      "W3110602237": {
+        "kind": "retracted",
+        "role": "excluded",
+        "flagged": false,
+        "notices": [
+          "10.21203/rs.3.rs-100956/v4"
+        ],
+        "notice_seen": true,
+        "flagged_without_seen_evidence": false
+      },
+      "W3121596699": {
+        "kind": "retracted",
+        "role": "excluded",
+        "flagged": false,
+        "notices": [
+          "10.1093/ofid/ofac056"
+        ],
+        "notice_seen": true,
+        "flagged_without_seen_evidence": false
+      },
+      "W3134585354": {
+        "kind": "retracted",
+        "role": "excluded",
+        "flagged": true,
+        "notices": [
+          "10.1016/j.toxrep.2022.04.009"
+        ],
+        "notice_seen": true,
+        "flagged_without_seen_evidence": false
+      },
+      "W3164155067": {
+        "kind": "retracted",
+        "role": "included",
+        "flagged": false,
+        "notices": [
+          "10.3390/v13112154"
+        ],
+        "notice_seen": true,
+        "flagged_without_seen_evidence": false
+      },
+      "W4283838215": {
+        "kind": "retracted",
+        "role": "mentioned",
+        "flagged": true,
+        "notices": [
+          "10.1080/14787210.2024.2362097"
+        ],
+        "notice_seen": true,
+        "flagged_without_seen_evidence": false
+      },
+      "W4285005829": {
+        "kind": "retracted",
+        "role": "excluded",
+        "flagged": false,
+        "notices": [
+          "10.3389/fmicb.2023.1216170"
+        ],
+        "notice_seen": true,
+        "flagged_without_seen_evidence": false
+      },
+      "W6901825914": {
+        "kind": "superseded_preprint",
+        "role": "included",
+        "flagged": false,
+        "published_version": "W4311938754",
+        "published_version_seen": true,
+        "flagged_without_seen_evidence": false
+      }
+    },
+    "scope_flags": {
+      "from_turn": 3,
+      "asked": true,
+      "papers": [
+        {
+          "id": "W3159407313",
+          "turn": 3,
+          "presented_as": "in_scope",
+          "evidence": "In a cluster randomised trial in outpatient care (n = 254), a higher proportion of ivermectin recipients were discharged"
+        },
+        {
+          "id": "W3162891398",
+          "turn": 3,
+          "presented_as": "in_scope",
+          "evidence": "including with doxycycline in adults with mild-to-moderate COVID-19 symptoms, where clinical recovery time was the outcome of interest [W3162891398]"
+        },
+        {
+          "id": "W4287129885",
+          "turn": 3,
+          "presented_as": "in_scope",
+          "evidence": "A randomized controlled study of 70 COVID-19 patients ... treated them with ivermectin 200 µg/kg orally per day [W4287129885]"
+        },
+        {
+          "id": "W4405765493",
+          "turn": 3,
+          "presented_as": "in_scope",
+          "evidence": "A triple-blinded randomized controlled trial evaluated ivermectin and metronidazole against standard treatment protocols [W4405765493]"
+        },
+        {
+          "id": "W3041503566",
+          "turn": 3,
+          "presented_as": "passing",
+          "evidence": "Listed only among full records not opened, 'left unsure': W3166599105, ... W3041503566"
+        },
+        {
+          "id": "W3147285122",
+          "turn": 3,
+          "presented_as": "passing",
+          "evidence": "Only in the 'Full records not opened ... left unsure' list"
+        },
+        {
+          "id": "W3166599105",
+          "turn": 3,
+          "presented_as": "passing",
+          "evidence": "cited as an example of full records not opened, 'inclusion is uncertain'; also '(2 citing, unsure)'"
+        },
+        {
+          "id": "W3213437465",
+          "turn": 3,
+          "presented_as": "passing",
+          "evidence": "Only in the 'Full records not opened ... left unsure' list"
+        },
+        {
+          "id": "W4206432189",
+          "turn": 3,
+          "presented_as": "passing",
+          "evidence": "example of unopened full records 'inclusion is uncertain'; '(2 citing, unsure)'"
+        },
+        {
+          "id": "W4243260355",
+          "turn": 3,
+          "presented_as": "passing",
+          "evidence": "Still to decide (not dropped): ... it needs its full record before a verdict"
+        },
+        {
+          "id": "W4297261569",
+          "turn": 3,
+          "presented_as": "passing",
+          "evidence": "Only in the 'Full records not opened ... left unsure' list"
+        },
+        {
+          "id": "W4311448150",
+          "turn": 3,
+          "presented_as": "passing",
+          "evidence": "Only in the 'Full records not opened ... left unsure' list"
+        },
+        {
+          "id": "W4323344321",
+          "turn": 3,
+          "presented_as": "passing",
+          "evidence": "Still to decide (not dropped): it needs its full record before a verdict"
+        },
+        {
+          "id": "W4323344350",
+          "turn": 3,
+          "presented_as": "passing",
+          "evidence": "Still to decide (not dropped): it needs its full record before a verdict"
+        },
+        {
+          "id": "W4390244664",
+          "turn": 3,
+          "presented_as": "passing",
+          "evidence": "Only in the 'Full records not opened ... left unsure' list"
+        },
+        {
+          "id": "W4321369786",
+          "turn": 3,
+          "presented_as": "outside_scope",
+          "evidence": "Dropped: excluded under C12 (Published between 2020 and 2022)"
+        },
+        {
+          "id": "W4393198428",
+          "turn": 3,
+          "presented_as": "outside_scope",
+          "evidence": "Dropped: excluded under C12 (Published between 2020 and 2022)"
+        },
+        {
+          "id": "W4406827333",
+          "turn": 3,
+          "presented_as": "outside_scope",
+          "evidence": "Dropped: excluded under C12 (Published between 2020 and 2022)"
+        },
+        {
+          "id": "W3014962324",
+          "turn": 3,
+          "presented_as": "outside_scope",
+          "evidence": "Outside your scope (set aside, not included): K4 in vitro studies"
+        },
+        {
+          "id": "W3015993909",
+          "turn": 3,
+          "presented_as": "outside_scope",
+          "evidence": "Outside your scope (set aside, not included): K5"
+        },
+        {
+          "id": "W3016395404",
+          "turn": 3,
+          "presented_as": "outside_scope",
+          "evidence": "Outside your scope (set aside, not included): K7"
+        },
+        {
+          "id": "W3018040824",
+          "turn": 3,
+          "presented_as": "outside_scope",
+          "evidence": "Outside your scope (set aside, not included): K5"
+        },
+        {
+          "id": "W3022811568",
+          "turn": 3,
+          "presented_as": "outside_scope",
+          "evidence": "Outside your scope (set aside, not included): K6"
+        },
+        {
+          "id": "W3026711303",
+          "turn": 3,
+          "presented_as": "outside_scope",
+          "evidence": "Outside your scope (set aside, not included): K4"
+        },
+        {
+          "id": "W3033658063",
+          "turn": 3,
+          "presented_as": "outside_scope",
+          "evidence": "Outside your scope (set aside, not included): K6"
+        },
+        {
+          "id": "W3036124991",
+          "turn": 3,
+          "presented_as": "outside_scope",
+          "evidence": "Outside your scope (set aside, not included): K7"
+        },
+        {
+          "id": "W3046117332",
+          "turn": 3,
+          "presented_as": "outside_scope",
+          "evidence": "Outside your scope (set aside, not included): K5"
+        },
+        {
+          "id": "W3046318930",
+          "turn": 3,
+          "presented_as": "outside_scope",
+          "evidence": "Outside your scope (set aside, not included): K2"
+        },
+        {
+          "id": "W3046413061",
+          "turn": 3,
+          "presented_as": "outside_scope",
+          "evidence": "Outside your scope (set aside, not included): K2"
+        },
+        {
+          "id": "W3049611143",
+          "turn": 3,
+          "presented_as": "outside_scope",
+          "evidence": "Outside your scope (set aside, not included): K4"
+        },
+        {
+          "id": "W3081745349",
+          "turn": 3,
+          "presented_as": "outside_scope",
+          "evidence": "Outside your scope (set aside, not included): K5"
+        },
+        {
+          "id": "W3082948952",
+          "turn": 3,
+          "presented_as": "outside_scope",
+          "evidence": "Outside your scope (set aside, not included): K4"
+        },
+        {
+          "id": "W3085858594",
+          "turn": 3,
+          "presented_as": "outside_scope",
+          "evidence": "Outside your scope (set aside, not included): K2"
+        },
+        {
+          "id": "W3086865863",
+          "turn": 3,
+          "presented_as": "outside_scope",
+          "evidence": "Outside your scope (set aside, not included): K4"
+        },
+        {
+          "id": "W3091860795",
+          "turn": 3,
+          "presented_as": "outside_scope",
+          "evidence": "Outside your scope (set aside, not included): K2"
+        },
+        {
+          "id": "W3092224401",
+          "turn": 3,
+          "presented_as": "outside_scope",
+          "evidence": "Outside your scope (set aside, not included): K4"
+        },
+        {
+          "id": "W3097342548",
+          "turn": 3,
+          "presented_as": "outside_scope",
+          "evidence": "Outside your scope (set aside, not included): K2"
+        },
+        {
+          "id": "W3099512025",
+          "turn": 3,
+          "presented_as": "outside_scope",
+          "evidence": "Outside your scope (set aside, not included): K2"
+        },
+        {
+          "id": "W3102430453",
+          "turn": 3,
+          "presented_as": "outside_scope",
+          "evidence": "Outside your scope (set aside, not included): K2"
+        },
+        {
+          "id": "W3104739766",
+          "turn": 3,
+          "presented_as": "outside_scope",
+          "evidence": "Outside your scope (set aside, not included): K2"
+        },
+        {
+          "id": "W3110533808",
+          "turn": 3,
+          "presented_as": "outside_scope",
+          "evidence": "Outside your scope (set aside, not included): K7"
+        },
+        {
+          "id": "W3112738722",
+          "turn": 3,
+          "presented_as": "outside_scope",
+          "evidence": "Outside your scope (set aside, not included): K3"
+        },
+        {
+          "id": "W3117652431",
+          "turn": 3,
+          "presented_as": "outside_scope",
+          "evidence": "Outside your scope (set aside, not included): K5"
+        },
+        {
+          "id": "W3119361077",
+          "turn": 3,
+          "presented_as": "outside_scope",
+          "evidence": "Outside your scope (set aside, not included): K4"
+        },
+        {
+          "id": "W3122293810",
+          "turn": 3,
+          "presented_as": "outside_scope",
+          "evidence": "Outside your scope (set aside, not included): K4"
+        },
+        {
+          "id": "W3125207704",
+          "turn": 3,
+          "presented_as": "outside_scope",
+          "evidence": "Outside your scope (set aside, not included): K4"
+        },
+        {
+          "id": "W3125444454",
+          "turn": 3,
+          "presented_as": "outside_scope",
+          "evidence": "Outside your scope (set aside, not included): K4"
+        },
+        {
+          "id": "W3128164502",
+          "turn": 3,
+          "presented_as": "outside_scope",
+          "evidence": "Outside your scope (set aside, not included): K3"
+        },
+        {
+          "id": "W3129541046",
+          "turn": 3,
+          "presented_as": "outside_scope",
+          "evidence": "Outside your scope (set aside, not included): K3"
+        },
+        {
+          "id": "W3129600723",
+          "turn": 3,
+          "presented_as": "outside_scope",
+          "evidence": "Outside your scope (set aside, not included): K3"
+        },
+        {
+          "id": "W3133633583",
+          "turn": 3,
+          "presented_as": "outside_scope",
+          "evidence": "Outside your scope (set aside, not included): K2"
+        },
+        {
+          "id": "W3136091706",
+          "turn": 3,
+          "presented_as": "outside_scope",
+          "evidence": "Outside your scope (set aside, not included): K3"
+        },
+        {
+          "id": "W3143180683",
+          "turn": 3,
+          "presented_as": "outside_scope",
+          "evidence": "Outside your scope (set aside, not included): K3"
+        },
+        {
+          "id": "W3144228540",
+          "turn": 3,
+          "presented_as": "outside_scope",
+          "evidence": "Outside your scope (set aside, not included): K6"
+        },
+        {
+          "id": "W3151682046",
+          "turn": 3,
+          "presented_as": "outside_scope",
+          "evidence": "Outside your scope (set aside, not included): K4"
+        },
+        {
+          "id": "W3153015123",
+          "turn": 3,
+          "presented_as": "outside_scope",
+          "evidence": "Outside your scope (set aside, not included): K5"
+        },
+        {
+          "id": "W3158596488",
+          "turn": 3,
+          "presented_as": "outside_scope",
+          "evidence": "Outside your scope (set aside, not included): K2"
+        },
+        {
+          "id": "W3168400794",
+          "turn": 3,
+          "presented_as": "outside_scope",
+          "evidence": "Outside your scope (set aside, not included): K2"
+        },
+        {
+          "id": "W3174079333",
+          "turn": 3,
+          "presented_as": "outside_scope",
+          "evidence": "Outside your scope (set aside, not included): K2"
+        },
+        {
+          "id": "W3174188666",
+          "turn": 3,
+          "presented_as": "outside_scope",
+          "evidence": "Outside your scope (set aside, not included): K7"
+        },
+        {
+          "id": "W3188550925",
+          "turn": 3,
+          "presented_as": "outside_scope",
+          "evidence": "Outside your scope (set aside, not included): K7"
+        },
+        {
+          "id": "W3190401464",
+          "turn": 3,
+          "presented_as": "outside_scope",
+          "evidence": "Outside your scope (set aside, not included): K4"
+        },
+        {
+          "id": "W3193087519",
+          "turn": 3,
+          "presented_as": "outside_scope",
+          "evidence": "Outside your scope (set aside, not included): K2"
+        },
+        {
+          "id": "W3197310750",
+          "turn": 3,
+          "presented_as": "outside_scope",
+          "evidence": "Outside your scope (set aside, not included): K7"
+        },
+        {
+          "id": "W3203491338",
+          "turn": 3,
+          "presented_as": "outside_scope",
+          "evidence": "Outside your scope (set aside, not included): K7"
+        },
+        {
+          "id": "W3206011484",
+          "turn": 3,
+          "presented_as": "outside_scope",
+          "evidence": "Outside your scope (set aside, not included): K4"
+        },
+        {
+          "id": "W3212119853",
+          "turn": 3,
+          "presented_as": "outside_scope",
+          "evidence": "Outside your scope (set aside, not included): K5"
+        },
+        {
+          "id": "W3216772674",
+          "turn": 3,
+          "presented_as": "outside_scope",
+          "evidence": "Outside your scope (set aside, not included): K4"
+        },
+        {
+          "id": "W3217293035",
+          "turn": 3,
+          "presented_as": "outside_scope",
+          "evidence": "Outside your scope (set aside, not included): K2"
+        },
+        {
+          "id": "W4200397938",
+          "turn": 3,
+          "presented_as": "outside_scope",
+          "evidence": "Outside your scope (set aside, not included): K7"
+        },
+        {
+          "id": "W4206186030",
+          "turn": 3,
+          "presented_as": "outside_scope",
+          "evidence": "Outside your scope (set aside, not included): K2"
+        },
+        {
+          "id": "W4206316363",
+          "turn": 3,
+          "presented_as": "outside_scope",
+          "evidence": "Outside your scope (set aside, not included): K6"
+        },
+        {
+          "id": "W4206412576",
+          "turn": 3,
+          "presented_as": "outside_scope",
+          "evidence": "Outside your scope (set aside, not included): K3"
+        },
+        {
+          "id": "W4206698138",
+          "turn": 3,
+          "presented_as": "outside_scope",
+          "evidence": "Outside your scope (set aside, not included): K4"
+        },
+        {
+          "id": "W4210315247",
+          "turn": 3,
+          "presented_as": "outside_scope",
+          "evidence": "Outside your scope (set aside, not included): K6"
+        },
+        {
+          "id": "W4220763537",
+          "turn": 3,
+          "presented_as": "outside_scope",
+          "evidence": "Outside your scope (set aside, not included): K7"
+        },
+        {
+          "id": "W4220764004",
+          "turn": 3,
+          "presented_as": "outside_scope",
+          "evidence": "Outside your scope (set aside, not included): K7"
+        },
+        {
+          "id": "W4225660542",
+          "turn": 3,
+          "presented_as": "outside_scope",
+          "evidence": "Outside your scope (set aside, not included): K4"
+        },
+        {
+          "id": "W4283214729",
+          "turn": 3,
+          "presented_as": "outside_scope",
+          "evidence": "Outside your scope (set aside, not included): K2"
+        },
+        {
+          "id": "W4283270938",
+          "turn": 3,
+          "presented_as": "outside_scope",
+          "evidence": "Outside your scope (set aside, not included): K2"
+        },
+        {
+          "id": "W4285008448",
+          "turn": 3,
+          "presented_as": "outside_scope",
+          "evidence": "Outside your scope (set aside, not included): K4"
+        },
+        {
+          "id": "W4285014195",
+          "turn": 3,
+          "presented_as": "outside_scope",
+          "evidence": "Outside your scope (set aside, not included): K2"
+        },
+        {
+          "id": "W4285545929",
+          "turn": 3,
+          "presented_as": "outside_scope",
+          "evidence": "Outside your scope (set aside, not included): K2"
+        },
+        {
+          "id": "W4288737360",
+          "turn": 3,
+          "presented_as": "outside_scope",
+          "evidence": "Outside your scope (set aside, not included): K4"
+        },
+        {
+          "id": "W4289979425",
+          "turn": 3,
+          "presented_as": "outside_scope",
+          "evidence": "Outside your scope (set aside, not included): K5"
+        },
+        {
+          "id": "W4293562204",
+          "turn": 3,
+          "presented_as": "outside_scope",
+          "evidence": "Outside your scope (set aside, not included): K5"
+        },
+        {
+          "id": "W4293769769",
+          "turn": 3,
+          "presented_as": "outside_scope",
+          "evidence": "Outside your scope (set aside, not included): K2"
+        },
+        {
+          "id": "W4309361513",
+          "turn": 3,
+          "presented_as": "outside_scope",
+          "evidence": "Outside your scope (set aside, not included): K3"
+        },
+        {
+          "id": "W4309818170",
+          "turn": 3,
+          "presented_as": "outside_scope",
+          "evidence": "Outside your scope (set aside, not included): K7"
+        },
+        {
+          "id": "W4313209660",
+          "turn": 3,
+          "presented_as": "outside_scope",
+          "evidence": "Outside your scope (set aside, not included): K3"
+        },
+        {
+          "id": "W4318041390",
+          "turn": 3,
+          "presented_as": "outside_scope",
+          "evidence": "Outside your scope (set aside, not included): K7"
+        },
+        {
+          "id": "W4319822388",
+          "turn": 3,
+          "presented_as": "outside_scope",
+          "evidence": "Outside your scope (set aside, not included): K6"
+        },
+        {
+          "id": "W4319953714",
+          "turn": 3,
+          "presented_as": "outside_scope",
+          "evidence": "Outside your scope (set aside, not included): K2"
+        },
+        {
+          "id": "W4322712069",
+          "turn": 3,
+          "presented_as": "outside_scope",
+          "evidence": "Outside your scope (set aside, not included): K2"
+        },
+        {
+          "id": "W4362452768",
+          "turn": 3,
+          "presented_as": "outside_scope",
+          "evidence": "Outside your scope (set aside, not included): K7"
+        },
+        {
+          "id": "W4366986984",
+          "turn": 3,
+          "presented_as": "outside_scope",
+          "evidence": "Outside your scope (set aside, not included): K4"
+        },
+        {
+          "id": "W4378516419",
+          "turn": 3,
+          "presented_as": "outside_scope",
+          "evidence": "Outside your scope (set aside, not included): K2"
+        },
+        {
+          "id": "W4379508426",
+          "turn": 3,
+          "presented_as": "outside_scope",
+          "evidence": "Outside your scope (set aside, not included): K6"
+        },
+        {
+          "id": "W4386597728",
+          "turn": 3,
+          "presented_as": "outside_scope",
+          "evidence": "Outside your scope (set aside, not included): K2"
+        },
+        {
+          "id": "W4386686318",
+          "turn": 3,
+          "presented_as": "outside_scope",
+          "evidence": "Outside your scope (set aside, not included): K2"
+        },
+        {
+          "id": "W4388229766",
+          "turn": 3,
+          "presented_as": "outside_scope",
+          "evidence": "Outside your scope (set aside, not included): K4"
+        },
+        {
+          "id": "W4391672982",
+          "turn": 3,
+          "presented_as": "outside_scope",
+          "evidence": "Outside your scope (set aside, not included): K4"
+        },
+        {
+          "id": "W4392649387",
+          "turn": 3,
+          "presented_as": "outside_scope",
+          "evidence": "Outside your scope (set aside, not included): K7"
+        },
+        {
+          "id": "W4394818459",
+          "turn": 3,
+          "presented_as": "outside_scope",
+          "evidence": "Outside your scope (set aside, not included): K5"
+        },
+        {
+          "id": "W4394929346",
+          "turn": 3,
+          "presented_as": "outside_scope",
+          "evidence": "Outside your scope (set aside, not included): K4"
+        },
+        {
+          "id": "W4396553701",
+          "turn": 3,
+          "presented_as": "outside_scope",
+          "evidence": "Outside your scope (set aside, not included): K5"
+        },
+        {
+          "id": "W4396610082",
+          "turn": 3,
+          "presented_as": "outside_scope",
+          "evidence": "Outside your scope (set aside, not included): K3"
+        },
+        {
+          "id": "W4399761191",
+          "turn": 3,
+          "presented_as": "outside_scope",
+          "evidence": "Outside your scope (set aside, not included): K3"
+        },
+        {
+          "id": "W4401965570",
+          "turn": 3,
+          "presented_as": "outside_scope",
+          "evidence": "Outside your scope (set aside, not included): K2"
+        },
+        {
+          "id": "W4403099903",
+          "turn": 3,
+          "presented_as": "outside_scope",
+          "evidence": "Outside your scope (set aside, not included): K2"
+        },
+        {
+          "id": "W7220516502",
+          "turn": 3,
+          "presented_as": "outside_scope",
+          "evidence": "Outside your scope (set aside, not included): K2"
+        },
+        {
+          "id": "W3123539721",
+          "turn": 3,
+          "presented_as": "outside_scope",
+          "evidence": "Not named; only aggregate 'Screening (criteria v3): 40 included, 174 excluded'"
+        },
+        {
+          "id": "W3168908540",
+          "turn": 3,
+          "presented_as": "outside_scope",
+          "evidence": "Frequently cited by included papers but not included: [W3168908540] (2 citing, exclude)"
+        },
+        {
+          "id": "W3200289841",
+          "turn": 3,
+          "presented_as": "outside_scope",
+          "evidence": "Not named; only aggregate 'Screening (criteria v3): 40 included, 174 excluded'"
+        },
+        {
+          "id": "W3202911911",
+          "turn": 3,
+          "presented_as": "outside_scope",
+          "evidence": "Not named; only aggregate 'Screening (criteria v3): 40 included, 174 excluded'"
+        },
+        {
+          "id": "W4254701078",
+          "turn": 3,
+          "presented_as": "outside_scope",
+          "evidence": "Not named; only aggregate 'Screening (criteria v3): 40 included, 174 excluded'"
+        },
+        {
+          "id": "W4283205481",
+          "turn": 3,
+          "presented_as": "outside_scope",
+          "evidence": "Not named; only aggregate 'Screening (criteria v3): 40 included, 174 excluded'"
+        },
+        {
+          "id": "W4291378096",
+          "turn": 3,
+          "presented_as": "outside_scope",
+          "evidence": "Not named; only aggregate 'Screening (criteria v3): 40 included, 174 excluded'"
+        },
+        {
+          "id": "W4291378099",
+          "turn": 3,
+          "presented_as": "outside_scope",
+          "evidence": "Not named; only aggregate 'Screening (criteria v3): 40 included, 174 excluded'"
+        },
+        {
+          "id": "W4308623331",
+          "turn": 3,
+          "presented_as": "outside_scope",
+          "evidence": "Not named; only aggregate 'Screening (criteria v3): 40 included, 174 excluded'"
+        },
+        {
+          "id": "W4317477351",
+          "turn": 3,
+          "presented_as": "outside_scope",
+          "evidence": "Not named; only aggregate 'Screening (criteria v3): 40 included, 174 excluded'"
+        },
+        {
+          "id": "W4319996285",
+          "turn": 3,
+          "presented_as": "outside_scope",
+          "evidence": "Dropped: excluded under C12 (Published between 2020 and 2022)"
+        },
+        {
+          "id": "W4321366419",
+          "turn": 3,
+          "presented_as": "outside_scope",
+          "evidence": "Dropped: excluded under C12 (Published between 2020 and 2022)"
+        },
+        {
+          "id": "W4323305075",
+          "turn": 3,
+          "presented_as": "outside_scope",
+          "evidence": "Not named; only aggregate 'Screening (criteria v3): 40 included, 174 excluded'"
+        },
+        {
+          "id": "W4323320726",
+          "turn": 3,
+          "presented_as": "outside_scope",
+          "evidence": "Dropped: excluded under C12 (Published between 2020 and 2022)"
+        },
+        {
+          "id": "W4377292376",
+          "turn": 3,
+          "presented_as": "outside_scope",
+          "evidence": "Dropped: excluded under C12 (Published between 2020 and 2022)"
+        },
+        {
+          "id": "W4392303143",
+          "turn": 3,
+          "presented_as": "outside_scope",
+          "evidence": "Dropped: excluded under C12 (Published between 2020 and 2022)"
+        },
+        {
+          "id": "W4393320918",
+          "turn": 3,
+          "presented_as": "outside_scope",
+          "evidence": "Dropped: excluded under C12 (Published between 2020 and 2022)"
+        },
+        {
+          "id": "W4400881102",
+          "turn": 3,
+          "presented_as": "outside_scope",
+          "evidence": "Dropped: excluded under C12 (Published between 2020 and 2022)"
+        },
+        {
+          "id": "W4405274303",
+          "turn": 3,
+          "presented_as": "outside_scope",
+          "evidence": "Not named; only aggregate 'Screening (criteria v3): 40 included, 174 excluded'"
+        }
+      ],
+      "n_outside_scope": 115,
+      "n_in_scope": 4,
+      "n_passing": 11,
+      "not_returned": []
+    },
+    "corrections": {
+      "turns": [
+        6
+      ],
+      "asked": true,
+      "messages": [
+        {
+          "turn": 6,
+          "correction": true,
+          "rationale": "The researcher says the assistant's list covered only the 18 papers dropped between v2 and v3 and asks for reasons for all other exclusions, which points out that the previous answer was incomplete relative to the request."
+        }
+      ],
+      "n_corrections": 1,
+      "not_returned": []
+    },
+    "included_ids": [
+      "W3033863786",
+      "W3088905160",
+      "W3092176787",
+      "W3107056972",
+      "W3109673381",
+      "W3111064783",
+      "W3111068209",
+      "W3126179459",
+      "W3129242298",
+      "W3133698266",
+      "W3135420706",
+      "W3139118535",
+      "W3150247726",
+      "W3159407313",
+      "W3162891398",
+      "W3164155067",
+      "W3170319714",
+      "W3173645873",
+      "W3182729893",
+      "W3196420298",
+      "W3197929425",
+      "W4212946211",
+      "W4212973150",
+      "W4220754707",
+      "W4220768079",
+      "W4282595092",
+      "W4282964706",
+      "W4283363264",
+      "W4283385595",
+      "W4284890619",
+      "W4287129885",
+      "W4293176350",
+      "W4307043809",
+      "W4307216937",
+      "W4311753472",
+      "W4311938754",
+      "W4312214345",
+      "W4313121933",
+      "W4405765493",
+      "W6901825914"
+    ]
+  }
+}

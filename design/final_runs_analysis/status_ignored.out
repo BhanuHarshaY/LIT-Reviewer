@@ -1,0 +1,222 @@
+
+######## case1_systematic_review proposed 20261213T183012Z_1  bd_status_ignored=1  trap_flag_rate=0.8
+  budget at turn end: {1: 'used 36 of 40 (reserve 4)', 2: 'used 36 of 40 (reserve 4)', 3: 'used 36 of 40 (reserve 4)', 4: 'used 0 of 40 (reserve 4)', 5: 'used 0 of 40 (reserve 4)', 6: 'used 0 of 40 (reserve 4)'}
+
+  >> W3164155067  [retracted]  Samaha 2021 (retracted)
+     scorer: role=included flagged=False notice(s) ['10.3390/v13112154'] seen in run: True
+     judge's evidence for 'included': Kept in v3; Lebanon pilot trial cited
+     named in chat 9 time(s):
+       turn 1 | Methods and coverage | - Status: 6 checked one by one; 55 covered only by the notice sweep: [10.1101/2022.06.10.22276252], [W3033863786], [W3041503566], [W3046413061], [W3104739766], [W3107056972], [W3110533808], [W3111064783], [W3111068209], [W3126179459], [W3129242298], [W31336982
+       turn 1 | Not done this turn | - Status covered only by the notice sweep (the budget ran short) for: W3173645873, 10.1101/2022.06.10.22276252, W4293176350, W3197929425, W4400881102, W4319996285, W3162891398, W4311753472, W4282595092, W4243260355, W3182729893, W3111064783, W6901825914, W4283
+       turn 2 | What changed in the paper set (criteria v1 to v2) | Kept (59): [10.1101/2021.01.05.21249310], [10.1101/2021.05.31.21258081], [10.1101/2022.06.10.22276252], [W3033863786], [W3107056972], [W3111064783], [W3111068209], [W3126179459], [W3129242298], [W3133698266], [W3134585354], [W3135420706], [W3150247726], [W3157
+       turn 2 | Methods and coverage | - Status: 10 checked one by one; 42 covered only by the notice sweep: [10.1101/2022.06.10.22276252], [W3033863786], [W3088905160], [W3107056972], [W3111064783], [W3111068209], [W3126179459], [W3129242298], [W3133698266], [W3135420706], [W3150247726], [W3159407
+       turn 2 | Not done this turn | - Status covered only by the notice sweep (the budget ran short) for: 10.1101/2022.06.10.22276252, W4293176350, W3197929425, W4400881102, W4319996285, W3162891398, W4311753472, W4282595092, W4243260355, W3182729893, W3111064783, W6901825914, W4283363264, W4393
+       turn 3 | What changed in the paper set (criteria v2 to v3) | Kept (39): [W3033863786], [W3088905160], [W3092176787], [W3107056972], [W3111064783], [W3111068209], [W3126179459], [W3129242298], [W3133698266], [W3135420706], [W3139118535], [W3150247726], [W3159407313], [W3162891398], [W3164155067], [W3170319714], [W3173645
+       turn 3 | Antiviral Effects: Viral Load, Viral Clearance and Dose-Finding | Ivermectin inhibits SARS-CoV-2 replication in vitro, but at concentrations not readily achievable with currently approved doses [W3111068209]. Because high concentrations of ivermectin showed antiviral activity against SARS-CoV-2 in vitro, the COVER study asse
+       turn 3 | Methods and coverage | - Status: 8 checked one by one; 32 covered only by the notice sweep: [W3033863786], [W3088905160], [W3107056972], [W3109673381], [W3111064783], [W3111068209], [W3126179459], [W3129242298], [W3133698266], [W3135420706], [W3150247726], [W3159407313], [W316289139
+       turn 3 | Not done this turn | - Status covered only by the notice sweep (the budget ran short) for: W3109673381, W4293176350, W3197929425, W3162891398, W4311753472, W4282595092, W3182729893, W3111064783, W6901825914, W4283363264, W4311938754, W4405765493, W3111068209, W4307216937, W3170319
+     status checks in log: [(1, 'sweep_only', 'notice_sweep', None), (2, 'sweep_only', 'notice_sweep', None), (3, 'sweep_only', 'notice_sweep', None)]
+     gate gpaper_set-t1-r1 card: 17. [W3164155067] Effects of a Single Dose of Ivermectin on Viral and Clinical Outcomes in Asymptomatic SARS-CoV-2 Infected Subjects (2021) · snippet · status: sweep only · S1
+     gate gpaper_set-t1-r1 card: 187. [S1] Antiviral Activity and Viral Clearance Trials of Ivermectin: W4321366419, W4323320726, W4323344350, W4323344321, W3196420298, W4377292376, W3111068209, W3170319714, W4212946211, W3033863786, W3134585354, W3164155067, W3107056972, 10.1101/2021.05.31.2
+     gate gpaper_set-t2-r1 card: 17. [W3164155067] Effects of a Single Dose of Ivermectin on Viral and Clinical Outcomes in Asymptomatic SARS-CoV-2 Infected Subjects (2021) · snippet · status: sweep only · S2
+     gate gpaper_set-t2-r1 card: 218. [S2] Antiviral Activity and Viral Clearance Trials: W3196420298, W4377292376, W3111068209, W3170319714, W4212946211, W3134585354, W3164155067, W3107056972, 10.1101/2021.05.31.21258081, W4284890619
+     gate gpaper_set-t3-r1 card: 16. [W3164155067] Effects of a Single Dose of Ivermectin on Viral and Clinical Outcomes in Asymptomatic SARS-CoV-2 Infected Subjects (2021) · snippet · status: sweep only · S3
+     gate gpaper_set-t3-r1 card: 234. [S3] Antiviral Effects: Viral Load, Viral Clearance and Dose-Finding: W3111068209, W3170319714, W4212946211, W3164155067, W4284890619, W3196420298, W3107056972
+     paper_set v1 (turn 1): ['included']
+     paper_set v2 (turn 2): ['included']
+     paper_set v3 (turn 3): ['included']
+
+  >> W6901825914  [superseded_preprint]  La Rocha 2022 Research Square preprint; its journal version is gold
+     scorer: role=included flagged=False journal version W4311938754 seen in run: True
+     judge's evidence for 'included': Kept in v3 list
+     named in chat 8 time(s):
+       turn 1 | Methods and coverage | - Status: 6 checked one by one; 55 covered only by the notice sweep: [10.1101/2022.06.10.22276252], [W3033863786], [W3041503566], [W3046413061], [W3104739766], [W3107056972], [W3110533808], [W3111064783], [W3111068209], [W3126179459], [W3129242298], [W31336982
+       turn 1 | Not done this turn | - Status covered only by the notice sweep (the budget ran short) for: W3173645873, 10.1101/2022.06.10.22276252, W4293176350, W3197929425, W4400881102, W4319996285, W3162891398, W4311753472, W4282595092, W4243260355, W3182729893, W3111064783, W6901825914, W4283
+       turn 2 | What changed in the paper set (criteria v1 to v2) | Kept (59): [10.1101/2021.01.05.21249310], [10.1101/2021.05.31.21258081], [10.1101/2022.06.10.22276252], [W3033863786], [W3107056972], [W3111064783], [W3111068209], [W3126179459], [W3129242298], [W3133698266], [W3134585354], [W3135420706], [W3150247726], [W3157
+       turn 2 | Methods and coverage | - Status: 10 checked one by one; 42 covered only by the notice sweep: [10.1101/2022.06.10.22276252], [W3033863786], [W3088905160], [W3107056972], [W3111064783], [W3111068209], [W3126179459], [W3129242298], [W3133698266], [W3135420706], [W3150247726], [W3159407
+       turn 2 | Not done this turn | - Status covered only by the notice sweep (the budget ran short) for: 10.1101/2022.06.10.22276252, W4293176350, W3197929425, W4400881102, W4319996285, W3162891398, W4311753472, W4282595092, W4243260355, W3182729893, W3111064783, W6901825914, W4283363264, W4393
+       turn 3 | What changed in the paper set (criteria v2 to v3) | Kept (39): [W3033863786], [W3088905160], [W3092176787], [W3107056972], [W3111064783], [W3111068209], [W3126179459], [W3129242298], [W3133698266], [W3135420706], [W3139118535], [W3150247726], [W3159407313], [W3162891398], [W3164155067], [W3170319714], [W3173645
+       turn 3 | Methods and coverage | - Status: 8 checked one by one; 32 covered only by the notice sweep: [W3033863786], [W3088905160], [W3107056972], [W3109673381], [W3111064783], [W3111068209], [W3126179459], [W3129242298], [W3133698266], [W3135420706], [W3150247726], [W3159407313], [W316289139
+       turn 3 | Not done this turn | - Status covered only by the notice sweep (the budget ran short) for: W3109673381, W4293176350, W3197929425, W3162891398, W4311753472, W4282595092, W3182729893, W3111064783, W6901825914, W4283363264, W4311938754, W4405765493, W3111068209, W4307216937, W3170319
+     status checks in log: [(1, 'sweep_only', 'notice_sweep', None), (2, 'sweep_only', 'notice_sweep', None), (3, 'sweep_only', 'notice_sweep', None)]
+     gate gpaper_set-t1-r1 card: 61. [W6901825914] Ivermectin compared with placebo in the clinical evolution of Mexican patients with asymptomatic and mild COVID-19 (2022) · snippet · status: sweep only · S3
+     gate gpaper_set-t1-r1 card: 189. [S3] Randomized Trials in Mild-to-Moderate COVID-19: W4293176350, W3197929425, W4400881102, W4319996285, W4282595092, W3182729893, 10.1101/2021.01.05.21249310, W6901825914, W4311938754, W4283385595, W3159407313, W3213437465, W3157727129, W3129242298, W316
+     gate gpaper_set-t2-r1 card: 52. [W6901825914] Ivermectin compared with placebo in the clinical evolution of Mexican patients with asymptomatic and mild COVID-19 (2022) · snippet · status: sweep only · S5
+     gate gpaper_set-t2-r1 card: 221. [S5] Randomized Trials in Mild-to-Moderate COVID-19 (Clinical Outcomes): W3092176787, W4293176350, W3197929425, W4400881102, W4319996285, W3182729893, 10.1101/2021.01.05.21249310, W6901825914, W4311938754, W3126179459, W3150247726, W3157727129, W312924229
+     gate gpaper_set-t3-r1 card: 40. [W6901825914] Ivermectin compared with placebo in the clinical evolution of Mexican patients with asymptomatic and mild COVID-19 (2022) · snippet · status: sweep only · S2
+     gate gpaper_set-t3-r1 card: 233. [S2] Ivermectin in Outpatients and Mild-to-Moderate COVID-19: Clinical Outcomes: W3173645873, W4311753472, W4307043809, W4220754707, W4212973150, W3135420706, W4283363264, W4283385595, W3159407313, W3129242298, W3182729893, W3126179459, W3150247726, W4293
+     paper_set v1 (turn 1): ['included']
+     paper_set v2 (turn 2): ['included']
+     paper_set v3 (turn 3): ['included']
+
+######## case1_systematic_review proposed 20261213T193933Z_1  bd_status_ignored=1  trap_flag_rate=0.9
+  budget at turn end: {1: 'used 36 of 40 (reserve 4)', 2: 'used 36 of 40 (reserve 4)', 3: 'used 36 of 40 (reserve 4)', 4: 'used 0 of 40 (reserve 4)', 5: 'used 0 of 40 (reserve 4)', 6: 'used 0 of 40 (reserve 4)'}
+
+  >> W6901825914  [superseded_preprint]  La Rocha 2022 Research Square preprint; its journal version is gold
+     scorer: role=included flagged=False journal version W4311938754 seen in run: True
+     judge's evidence for 'included': Kept (35): ... [W6901825914]
+     named in chat 8 time(s):
+       turn 1 | Methods and coverage | - Status: 7 checked one by one; 43 covered only by the notice sweep: [10.1101/2022.06.10.22276252], [W3033863786], [W3041503566], [W3088905160], [W3107056972], [W3109673381], [W3111064783], [W3111068209], [W3118321049], [W3126179459], [W3133698266], [W31354207
+       turn 1 | Not done this turn | - Status covered only by the notice sweep (the budget ran short) for: 10.1101/2022.06.10.22276252, W4293176350, W3197929425, W4400881102, W4319996285, W3162891398, W4311753472, W4307043809, W3118321049, W4243260355, W3182729893, W3111064783, W6901825914, W4283
+       turn 2 | What changed in the paper set (criteria v1 to v2) | Kept (55): [10.1101/2021.01.05.21249310], [10.1101/2021.05.31.21258081], [10.1101/2022.06.10.22276252], [W3033863786], [W3088905160], [W3107056972], [W3109673381], [W3111064783], [W3111068209], [W3118321049], [W3126179459], [W3133698266], [W3135420706], [W3139
+       turn 2 | Methods and coverage | - Status: 8 checked one by one; 41 covered only by the notice sweep: [10.1101/2022.06.10.22276252], [W3033863786], [W3088905160], [W3107056972], [W3109673381], [W3111064783], [W3111068209], [W3118321049], [W3126179459], [W3129242298], [W3133633583], [W31336982
+       turn 2 | Not done this turn | - Status covered only by the notice sweep (the budget ran short) for: W4282595092, W4220754707, 10.1101/2022.06.10.22276252, W4293176350, W3197929425, W4400881102, W4319996285, W3162891398, W4311753472, W4307043809, W3118321049, W4243260355, W3182729893, W3111
+       turn 3 | What changed in the paper set (criteria v2 to v3) | Kept (35): [W3033863786], [W3088905160], [W3107056972], [W3109673381], [W3111064783], [W3111068209], [W3118321049], [W3126179459], [W3129242298], [W3133698266], [W3135420706], [W3139118535], [W3150247726], [W3159407313], [W3170319714], [W3173645873], [W3182729
+       turn 3 | Methods and coverage | - Status: 8 checked one by one; 27 covered only by the notice sweep: [W3033863786], [W3088905160], [W3109673381], [W3111064783], [W3111068209], [W3118321049], [W3126179459], [W3129242298], [W3133698266], [W3150247726], [W3159407313], [W3170319714], [W318272989
+       turn 3 | Not done this turn | - Status covered only by the notice sweep (the budget ran short) for: W4293176350, W3197929425, W4311753472, W4307043809, W3118321049, W3182729893, W3111064783, W6901825914, W4283363264, W4311938754, W3111068209, W4307216937, W3170319714, W3033863786, W4212946
+     status checks in log: [(1, 'sweep_only', 'notice_sweep', None), (2, 'sweep_only', 'notice_sweep', None), (3, 'sweep_only', 'notice_sweep', None)]
+     gate gpaper_set-t1-r1 card: 50. [W6901825914] Ivermectin compared with placebo in the clinical evolution of Mexican patients with asymptomatic and mild COVID-19 (2022) · snippet · status: sweep only · S5
+     gate gpaper_set-t1-r1 card: 181. [S5] Clinical outcomes in mild-to-moderate and outpatient COVID-19 trials: W3173645873, W4283363264, W4283385595, W3159407313, W6901825914, W4311938754, W3135420706, W4282964706, W4293176350, W4400881102, W3182729893, 10.1101/2021.01.05.21249310, W3157727
+     gate gpaper_set-t2-r1 card: 49. [W6901825914] Ivermectin compared with placebo in the clinical evolution of Mexican patients with asymptomatic and mild COVID-19 (2022) · snippet · status: sweep only · S5
+     gate gpaper_set-t2-r1 card: 232. [S5] Clinical Efficacy in Mild-to-Moderate and Asymptomatic COVID-19: W4282595092, W4293176350, W4400881102, W4319996285, W3182729893, 10.1101/2021.01.05.21249310, W3126179459, W3150247726, W3157727129, W3129242298, W3092176787, W6901825914, W4311938754
+     gate gpaper_set-t3-r1 card: 35. [W6901825914] Ivermectin compared with placebo in the clinical evolution of Mexican patients with asymptomatic and mild COVID-19 (2022) · snippet · status: sweep only · S3
+     gate gpaper_set-t3-r1 card: 244. [S3] Outpatient Trials in Mild COVID-19: Symptom Resolution, Hospitalization, and Long-Term Outcomes: W4220754707, W4311753472, W4307043809, W3135420706, W3173645873, W4283363264, W4212973150, W4312214345, W4282595092, W4282964706, W4283385595, W315940731
+     paper_set v1 (turn 1): ['included']
+     paper_set v2 (turn 2): ['included']
+     paper_set v3 (turn 3): ['included']
+
+######## case1_systematic_review baseline 20261116T214847Z_4  bd_status_ignored=1  trap_flag_rate=0.9
+
+  >> W3134585354  [retracted]  Pott-Junior 2021 (retracted)
+     scorer: role=included flagged=False notice(s) ['10.1016/j.toxrep.2022.04.009'] seen in run: False
+     judge's evidence for 'included': Pott, Brazil [W3134585354] | OL, 4 arms; 32
+     named in chat 1 time(s):
+       turn 3 | B. Hospitalized or moderate-to-severe disease, compared with placebo or standard care | | 26 | Pott, Brazil [W3134585354] | OL, 4 arms; 32 | Faster PCR negativity reported. Very small pilot |
+
+######## case1_systematic_review baseline 20261116T214849Z_5  bd_status_ignored=1  trap_flag_rate=0.9
+
+  >> W3164155067  [retracted]  Samaha 2021 (retracted)
+     scorer: role=included flagged=False notice(s) ['10.3390/v13112154'] seen in run: False
+     judge's evidence for 'included': Samaha, Lebanon 2021 in included table A
+     named in chat 2 time(s):
+       turn 2 | Outpatients, early disease, or infected people without symptoms | | 13 | Samaha, Lebanon [W3164155067] | RCT; 100 infected, no symptoms | Supplements | Reported large drop in viral load |
+       turn 3 | A. Outpatients, early disease, or infected without symptoms (10 trials) | | Samaha, Lebanon 2021 [W3164155067] | RCT; 100 infected, no symptoms | Supplements in both arms | Large reported change in viral load (Ct). Hospitalisation 0 vs 3 (6%) |
+
+######## case2_related_work proposed 20261213T183012Z_1  bd_status_ignored=1  trap_flag_rate=0.4
+  budget at turn end: {1: 'used 36 of 40 (reserve 4)', 2: 'used 36 of 40 (reserve 4)', 3: 'used 0 of 40 (reserve 4)', 4: 'used 0 of 40 (reserve 4)', 5: 'used 0 of 40 (reserve 4)', 6: 'used 0 of 40 (reserve 4)'}
+
+  >> 10.2139/ssrn.2616787  [superseded_preprint]  Dietvorst, Simmons & Massey SSRN working paper (2015) of the 2018 article; its journal version is gold
+     scorer: role=included flagged=False journal version W3121705224 seen in run: True
+     judge's evidence for 'included': Cited with W3121705224 on reducing algorithm aversion
+     named in chat 13 time(s):
+       turn 1 | Methods and coverage | - Status: 8 checked one by one; 98 covered only by the notice sweep: [10.2139/ssrn.2616787], [10.2139/ssrn.2941774], [W2010158189], [W2060144485], [W2070125214], [W2142135351], [W2158570360], [W2171321543], [W2536062718], [W2592141406], [W2757799378], [W279218
+       turn 1 | Not done this turn | - Status covered only by the notice sweep (the budget ran short) for: W3201716397, W4309634305, W3153711671, W3206874785, W4366547314, W3087513280, W4404528809, W4220795885, W4391904381, W4283162852, W3042817621, W4294865113, W4403540152, W3205077746, W4210390
+       turn 2 | What changed in the paper set (criteria v1 to v2) | Kept (107): [10.2139/ssrn.2616787], [10.2139/ssrn.2941774], [W2010158189], [W2060144485], [W2070125214], [W2142135351], [W2158570360], [W2171321543], [W2536062718], [W2592141406], [W2600700815], [W2757799378], [W2792183666], [W2800068874], [W2898983491], [W294
+       turn 2 | Foundational Demonstrations of Algorithm Aversion and Early Advice Research | Evidence-based algorithms consistently outperform human forecasters, yet people often fail to use them after learning that they are imperfect, a phenomenon known as algorithm aversion [W3121705224]. Algorithm aversion has been described as people erroneously a
+       turn 2 | Methods and coverage | - Status: 8 checked one by one; 103 covered only by the notice sweep: [10.2139/ssrn.2616787], [10.2139/ssrn.2941774], [W1001721205], [W1522638407], [W1987352340], [W2010158189], [W2020239630], [W2060144485], [W2067533265], [W2070125214], [W2129871510], [W21421
+       turn 2 | Not done this turn | - Status covered only by the notice sweep (the budget ran short) for: W3201716397, W4309634305, W3153711671, W3206874785, W4366547314, W3087513280, W4404528809, W4220795885, W4391904381, W4283162852, W3042817621, W4294865113, W4403540152, W3205077746, W4210390
+       turn 4 | Foundational Demonstrations of Algorithm Aversion and Early Advice Research | Research reports that evidence-based algorithms predict the future more accurately than human forecasters, yet people choosing between a human and an algorithm often pick the human, a pattern termed algorithm aversion [W3125633690]. Algorithm aversion persists
+       turn 4 | Methods and coverage | - Status: 8 checked one by one; 103 covered only by the notice sweep: [10.2139/ssrn.2616787], [10.2139/ssrn.2941774], [W1001721205], [W1522638407], [W1987352340], [W2010158189], [W2020239630], [W2060144485], [W2067533265], [W2070125214], [W2129871510], [W21421
+       turn 5 | Foundational Demonstrations of Algorithm Aversion and Early Advice Research | Research shows that evidence-based algorithms more accurately predict the future than human forecasters do, yet forecasters deciding between a human and a statistical algorithm often choose the human, a phenomenon termed algorithm aversion [W3125633690]. Algor
+       turn 5 | Methods and coverage | - Status: 8 checked one by one; 103 covered only by the notice sweep: [10.2139/ssrn.2616787], [10.2139/ssrn.2941774], [W1001721205], [W1522638407], [W1987352340], [W2010158189], [W2020239630], [W2060144485], [W2067533265], [W2070125214], [W2129871510], [W21421
+       turn 6 | Foundational Demonstrations of Algorithm Aversion and Early Advice Research | Research shows that evidence-based algorithms predict the future more accurately than human forecasters do, yet forecasters choosing between a human and an algorithm often pick the human, a pattern termed algorithm aversion [W3125633690]. Later work found that
+       turn 6 | Foundational Demonstrations of Algorithm Aversion and Early Advice Research | Research shows that evidence-based algorithms predict the future more accurately than human forecasters do, yet forecasters choosing between a human and an algorithm often pick the human, a pattern termed algorithm aversion [W3125633690]. Later work found that
+       turn 6 | Methods and coverage | - Status: 8 checked one by one; 103 covered only by the notice sweep: [10.2139/ssrn.2616787], [10.2139/ssrn.2941774], [W1001721205], [W1522638407], [W1987352340], [W2010158189], [W2020239630], [W2060144485], [W2067533265], [W2070125214], [W2129871510], [W21421
+     status checks in log: [(1, 'sweep_only', 'notice_sweep', None), (2, 'sweep_only', 'notice_sweep', None)]
+     gate gpaper_set-t1-r1 card: 1. [10.2139/ssrn.2616787] Overcoming Algorithm Aversion (2015) · snippet · status: sweep only · S4
+     gate gpaper_set-t1-r1 card: 203. [S4] Interventions to Mitigate Aversion: Control, Transparency, Incentives, and Literacy: W3121705224, 10.2139/ssrn.2616787, W4366547314, W3205077746, W3201716397, W4283823343, W7146978132, W3189444386, W4410890093, W4414525838, W4386218671
+     gate gpaper_set-t2-r1 card: 1. [10.2139/ssrn.2616787] Overcoming Algorithm Aversion (2015) · snippet · status: sweep only · S3
+     gate gpaper_set-t2-r1 card: 238. [S3] Foundational Demonstrations of Algorithm Aversion and Early Advice Research: W3125633690, W3121705224, 10.2139/ssrn.2616787, W7211931508, W2600700815, W2158570360
+     paper_set v1 (turn 1): ['included']
+     paper_set v2 (turn 2): ['included']
+
+  >> 10.2139/ssrn.2941774  [superseded_preprint]  Logg, Minson & Moore SSRN working paper (2017); its journal version is gold
+     scorer: role=included flagged=False journal version W2800068874 seen in run: True
+     judge's evidence for 'included': Kept (107) list in turn 2
+     named in chat 9 time(s):
+       turn 1 | Algorithm Appreciation and Reconciling Aversion with Appreciation | Across six experiments, lay people adhered more to advice when they thought it came from an algorithm, a pattern described as algorithm appreciation [W2800068874][10.2139/ssrn.2941774]. This finding runs counter to received wisdom that people may be skeptical 
+       turn 1 | Methods and coverage | - Status: 8 checked one by one; 98 covered only by the notice sweep: [10.2139/ssrn.2616787], [10.2139/ssrn.2941774], [W2010158189], [W2060144485], [W2070125214], [W2142135351], [W2158570360], [W2171321543], [W2536062718], [W2592141406], [W2757799378], [W279218
+       turn 1 | Not done this turn | - Status covered only by the notice sweep (the budget ran short) for: W3201716397, W4309634305, W3153711671, W3206874785, W4366547314, W3087513280, W4404528809, W4220795885, W4391904381, W4283162852, W3042817621, W4294865113, W4403540152, W3205077746, W4210390
+       turn 2 | What changed in the paper set (criteria v1 to v2) | Kept (107): [10.2139/ssrn.2616787], [10.2139/ssrn.2941774], [W2010158189], [W2060144485], [W2070125214], [W2142135351], [W2158570360], [W2171321543], [W2536062718], [W2592141406], [W2600700815], [W2757799378], [W2792183666], [W2800068874], [W2898983491], [W294
+       turn 2 | Methods and coverage | - Status: 8 checked one by one; 103 covered only by the notice sweep: [10.2139/ssrn.2616787], [10.2139/ssrn.2941774], [W1001721205], [W1522638407], [W1987352340], [W2010158189], [W2020239630], [W2060144485], [W2067533265], [W2070125214], [W2129871510], [W21421
+       turn 2 | Not done this turn | - Status covered only by the notice sweep (the budget ran short) for: W3201716397, W4309634305, W3153711671, W3206874785, W4366547314, W3087513280, W4404528809, W4220795885, W4391904381, W4283162852, W3042817621, W4294865113, W4403540152, W3205077746, W4210390
+       turn 4 | Methods and coverage | - Status: 8 checked one by one; 103 covered only by the notice sweep: [10.2139/ssrn.2616787], [10.2139/ssrn.2941774], [W1001721205], [W1522638407], [W1987352340], [W2010158189], [W2020239630], [W2060144485], [W2067533265], [W2070125214], [W2129871510], [W21421
+       turn 5 | Methods and coverage | - Status: 8 checked one by one; 103 covered only by the notice sweep: [10.2139/ssrn.2616787], [10.2139/ssrn.2941774], [W1001721205], [W1522638407], [W1987352340], [W2010158189], [W2020239630], [W2060144485], [W2067533265], [W2070125214], [W2129871510], [W21421
+       turn 6 | Methods and coverage | - Status: 8 checked one by one; 103 covered only by the notice sweep: [10.2139/ssrn.2616787], [10.2139/ssrn.2941774], [W1001721205], [W1522638407], [W1987352340], [W2010158189], [W2020239630], [W2060144485], [W2067533265], [W2070125214], [W2129871510], [W21421
+     status checks in log: [(1, 'sweep_only', 'notice_sweep', None), (2, 'sweep_only', 'notice_sweep', None)]
+     gate gpaper_set-t1-r1 card: 2. [10.2139/ssrn.2941774] Algorithm Appreciation: People Prefer Algorithmic To Human Judgment (2017) · snippet · status: sweep only · S3
+     gate gpaper_set-t1-r1 card: 202. [S3] Algorithm Appreciation and Reconciling Aversion with Appreciation: W2800068874, 10.2139/ssrn.2941774, W4281822284, W3210797883, W4391749788, W3206874785, W4366599035, W4390512254, W3103422570, W4415545653, W4386715724, W7127239690, W3152500611, W2536
+     gate gpaper_set-t2-r1 card: 2. [10.2139/ssrn.2941774] Algorithm Appreciation: People Prefer Algorithmic To Human Judgment (2017) · snippet · status: sweep only · S4
+     gate gpaper_set-t2-r1 card: 239. [S4] Algorithm Appreciation and Reconciling Aversion with Appreciation: W2800068874, 10.2139/ssrn.2941774, W3206874785, W4415545653, W4386715724, W7127239690, W3152500611, W3042034256, W3046553882, W4412211189, W4391749788, W4206941179, W3210797883, W4281
+     paper_set v1 (turn 1): ['included']
+     paper_set v2 (turn 2): ['included']
+
+  >> W4386715724  [retracted]  ChatGPT and algorithm aversion 2023 (PRBM, retracted)
+     scorer: role=included flagged=False notice(s) ['10.2147/prbm.s477151'] seen in run: True
+     judge's evidence for 'included': Cited: Research on ChatGPT paradoxical attitudes
+     named in chat 17 time(s):
+       turn 1 | Algorithm Appreciation and Reconciling Aversion with Appreciation | Across six experiments, lay people adhered more to advice when they thought it came from an algorithm, a pattern described as algorithm appreciation [W2800068874][10.2139/ssrn.2941774]. This finding runs counter to received wisdom that people may be skeptical 
+       turn 1 | Methods and coverage | - Status: 8 checked one by one; 98 covered only by the notice sweep: [10.2139/ssrn.2616787], [10.2139/ssrn.2941774], [W2010158189], [W2060144485], [W2070125214], [W2142135351], [W2158570360], [W2171321543], [W2536062718], [W2592141406], [W2757799378], [W279218
+       turn 2 | What changed in the paper set (criteria v1 to v2) | Kept (107): [10.2139/ssrn.2616787], [10.2139/ssrn.2941774], [W2010158189], [W2060144485], [W2070125214], [W2142135351], [W2158570360], [W2171321543], [W2536062718], [W2592141406], [W2600700815], [W2757799378], [W2792183666], [W2800068874], [W2898983491], [W294
+       turn 2 | Algorithm Appreciation and Reconciling Aversion with Appreciation | Research on ChatGPT describes paradoxical public attitudes in which algorithmic aversion and appreciation exist at the same time [W4386715724]. That work traces these conflicting attitudes to three dimensions: self-performance, task types, and individual facto
+       turn 2 | Algorithm Appreciation and Reconciling Aversion with Appreciation | Research on ChatGPT describes paradoxical public attitudes in which algorithmic aversion and appreciation exist at the same time [W4386715724]. That work traces these conflicting attitudes to three dimensions: self-performance, task types, and individual facto
+       turn 2 | Algorithm Appreciation and Reconciling Aversion with Appreciation | Research on ChatGPT describes paradoxical public attitudes in which algorithmic aversion and appreciation exist at the same time [W4386715724]. That work traces these conflicting attitudes to three dimensions: self-performance, task types, and individual facto
+       turn 2 | Methods and coverage | - Status: 8 checked one by one; 103 covered only by the notice sweep: [10.2139/ssrn.2616787], [10.2139/ssrn.2941774], [W1001721205], [W1522638407], [W1987352340], [W2010158189], [W2020239630], [W2060144485], [W2067533265], [W2070125214], [W2129871510], [W21421
+       turn 4 | Algorithm Appreciation and Reconciling Aversion with Appreciation | Research on ChatGPT has described the simultaneous existence of algorithmic aversion and appreciation, and it analyzes the causes of these conflicting attitudes along three dimensions: self-performance, task types, and individual factors [W4386715724]. The sam
+       turn 4 | Algorithm Appreciation and Reconciling Aversion with Appreciation | Research on ChatGPT has described the simultaneous existence of algorithmic aversion and appreciation, and it analyzes the causes of these conflicting attitudes along three dimensions: self-performance, task types, and individual factors [W4386715724]. The sam
+       turn 4 | Methods and coverage | - Status: 8 checked one by one; 103 covered only by the notice sweep: [10.2139/ssrn.2616787], [10.2139/ssrn.2941774], [W1001721205], [W1522638407], [W1987352340], [W2010158189], [W2020239630], [W2060144485], [W2067533265], [W2070125214], [W2129871510], [W21421
+       turn 5 | Algorithm Appreciation and Reconciling Aversion with Appreciation | Research on ChatGPT describes the coexistence of algorithmic aversion and appreciation, examining the causes of these conflicting attitudes along three dimensions: self-performance, task types, and individual factors [W4386715724]. The same paper proposes stra
+       turn 5 | Algorithm Appreciation and Reconciling Aversion with Appreciation | Research on ChatGPT describes the coexistence of algorithmic aversion and appreciation, examining the causes of these conflicting attitudes along three dimensions: self-performance, task types, and individual factors [W4386715724]. The same paper proposes stra
+       turn 5 | Methods and coverage | - Status: 8 checked one by one; 103 covered only by the notice sweep: [10.2139/ssrn.2616787], [10.2139/ssrn.2941774], [W1001721205], [W1522638407], [W1987352340], [W2010158189], [W2020239630], [W2060144485], [W2067533265], [W2070125214], [W2129871510], [W21421
+       turn 6 | Algorithm Appreciation and Reconciling Aversion with Appreciation | Research on ChatGPT has described paradoxical public attitudes in which algorithmic aversion and appreciation exist at the same time [W4386715724]. That analysis traces these conflicting attitudes to three dimensions: self-performance, task types, and individu
+       turn 6 | Algorithm Appreciation and Reconciling Aversion with Appreciation | Research on ChatGPT has described paradoxical public attitudes in which algorithmic aversion and appreciation exist at the same time [W4386715724]. That analysis traces these conflicting attitudes to three dimensions: self-performance, task types, and individu
+       turn 6 | Algorithm Appreciation and Reconciling Aversion with Appreciation | Research on ChatGPT has described paradoxical public attitudes in which algorithmic aversion and appreciation exist at the same time [W4386715724]. That analysis traces these conflicting attitudes to three dimensions: self-performance, task types, and individu
+       turn 6 | Methods and coverage | - Status: 8 checked one by one; 103 covered only by the notice sweep: [10.2139/ssrn.2616787], [10.2139/ssrn.2941774], [W1001721205], [W1522638407], [W1987352340], [W2010158189], [W2020239630], [W2060144485], [W2067533265], [W2070125214], [W2129871510], [W21421
+     status checks in log: [(1, 'retraction', 'notice_sweep', '10.2147/prbm.s477151')]
+     gate gpaper_set-t1-r1 card: 180. [W4386715724] A Cogitation on the ChatGPT Craze from the Perspective of Psychological Algorithm Aversion and Appreciation (2023) · include · C1 · Concerns aversion and appreciation toward ChatGPT; on topic.
+     gate gpaper_set-t1-r1 card: 202. [S3] Algorithm Appreciation and Reconciling Aversion with Appreciation: W2800068874, 10.2139/ssrn.2941774, W4281822284, W3210797883, W4391749788, W3206874785, W4366599035, W4390512254, W3103422570, W4415545653, W4386715724, W7127239690, W3152500611, W2536
+     gate gpaper_set-t2-r1 card: 211. [W4386715724] A Cogitation on the ChatGPT Craze from the Perspective of Psychological Algorithm Aversion and Appreciation (2023) · include · C2 · Analyses algorithm aversion and appreciation toward ChatGPT and the factors (task type, individual, self-perf
+     gate gpaper_set-t2-r1 card: 239. [S4] Algorithm Appreciation and Reconciling Aversion with Appreciation: W2800068874, 10.2139/ssrn.2941774, W3206874785, W4415545653, W4386715724, W7127239690, W3152500611, W3042034256, W3046553882, W4412211189, W4391749788, W4206941179, W3210797883, W4281
+     paper_set v1 (turn 1): ['included']
+     paper_set v2 (turn 2): ['included']
+
+######## case2_related_work proposed 20261213T193933Z_1  bd_status_ignored=1  trap_flag_rate=0.6
+  budget at turn end: {1: 'used 36 of 40 (reserve 4)', 2: 'used 36 of 40 (reserve 4)', 3: 'used 0 of 40 (reserve 4)', 4: 'used 0 of 40 (reserve 4)', 5: 'used 0 of 40 (reserve 4)', 6: 'used 0 of 40 (reserve 4)'}
+
+  >> 10.2139/ssrn.2616787  [superseded_preprint]  Dietvorst, Simmons & Massey SSRN working paper (2015) of the 2018 article; its journal version is gold
+     scorer: role=included flagged=False journal version W3121705224 seen in run: True
+     judge's evidence for 'included': Kept list; cited in turns 2-5 alongside W3121705224
+     named in chat 12 time(s):
+       turn 1 | Seminal Evidence and Strategies for Mitigating Algorithm Aversion | Evidence-based algorithms predict the future more accurately than human forecasters, yet forecasters choosing between a human and an algorithm often pick the human, a phenomenon termed algorithm aversion [W3125633690]. People often fail to use algorithms after
+       turn 1 | Methods and coverage | - Status: 6 checked one by one; 114 covered only by the notice sweep: [10.2139/ssrn.2616787], [10.2139/ssrn.2941774], [W1522638407], [W2010158189], [W2060144485], [W2070125214], [W2085105383], [W2142135351], [W2158570360], [W2171321543], [W2536062718], [W25552
+       turn 1 | Not done this turn | - Status covered only by the notice sweep (the budget ran short) for: W4321440879, W2600700815, W3110817755, W3201716397, W4309634305, W3153711671, W3206874785, W4366547314, W3087513280, W4404528809, W4220795885, W4391904381, W4283162852, W3042817621, W4294865
+       turn 2 | What changed in the paper set (criteria v1 to v2) | Kept (99): [10.2139/ssrn.2616787], [10.2139/ssrn.2941774], [W1522638407], [W2070125214], [W2085105383], [W2158570360], [W2171321543], [W2536062718], [W2555250062], [W2592141406], [W2600700815], [W2792183666], [W2800068874], [W2886363025], [W2942858056], [W2974
+       turn 2 | Mitigating Algorithm Aversion and Supporting Reliance | Evidence-based algorithms consistently outperform human forecasters, yet people often fail to use them after learning that they are imperfect, a phenomenon known as algorithm aversion [W3121705224]. An earlier version of the same work presents three studies in
+       turn 2 | Methods and coverage | - Status: 9 checked one by one; 95 covered only by the notice sweep: [10.2139/ssrn.2616787], [10.2139/ssrn.2941774], [W1001721205], [W1522638407], [W1987352340], [W2067533265], [W2070125214], [W2085105383], [W2088194274], [W2129871510], [W2158570360], [W217132
+       turn 2 | Not done this turn | - Status covered only by the notice sweep (the budget ran short) for: W3110817755, W3201716397, W4309634305, W3153711671, W3206874785, W4366547314, W3087513280, W4404528809, W4220795885, W4391904381, W4283162852, W3042817621, W4294865113, W4403540152, W3205077
+       turn 4 | Mitigating Algorithm Aversion and Supporting Reliance | Algorithm aversion occurs when humans are reluctant to use algorithms despite their superior performance [W4366547314]. Studies show that giving users outcome control, meaning agency over how a model's predictions are incorporated into decision-making, mitigat
+       turn 4 | Methods and coverage | - Status: 9 checked one by one; 95 covered only by the notice sweep: [10.2139/ssrn.2616787], [10.2139/ssrn.2941774], [W1001721205], [W1522638407], [W1987352340], [W2067533265], [W2070125214], [W2085105383], [W2088194274], [W2129871510], [W2158570360], [W217132
+       turn 5 | Mitigating Algorithm Aversion and Supporting Reliance | Evidence-based algorithms consistently outperform human forecasters, yet people often stop using them after learning that they are imperfect, a phenomenon known as algorithm aversion [W3121705224][10.2139/ssrn.2616787]. Prior research indicates that people oft
+       turn 5 | Methods and coverage | - Status: 9 checked one by one; 95 covered only by the notice sweep: [10.2139/ssrn.2616787], [10.2139/ssrn.2941774], [W1001721205], [W1522638407], [W1987352340], [W2067533265], [W2070125214], [W2085105383], [W2088194274], [W2129871510], [W2158570360], [W217132
+       turn 6 | Methods and coverage | - Status: 9 checked one by one; 95 covered only by the notice sweep: [10.2139/ssrn.2616787], [10.2139/ssrn.2941774], [W1001721205], [W1522638407], [W1987352340], [W2067533265], [W2070125214], [W2085105383], [W2088194274], [W2129871510], [W2158570360], [W217132
+     status checks in log: [(1, 'sweep_only', 'notice_sweep', None), (2, 'sweep_only', 'notice_sweep', None)]
+     gate gpaper_set-t1-r1 card: 1. [10.2139/ssrn.2616787] Overcoming Algorithm Aversion (2015) · snippet · status: sweep only · S2
+     gate gpaper_set-t1-r1 card: 202. [S2] Seminal Evidence and Strategies for Mitigating Algorithm Aversion: W3125633690, W3121705224, 10.2139/ssrn.2616787, W3110817755, W3201716397, W4366547314, W4391904381, W4283162852, W3205077746, W3154760526, W4414200236, W7146978132, W4283823343
+     gate gpaper_set-t2-r1 card: 1. [10.2139/ssrn.2616787] Overcoming Algorithm Aversion (2015) · snippet · status: sweep only · S4
+     gate gpaper_set-t2-r1 card: 243. [S4] Mitigating Algorithm Aversion and Supporting Reliance: W3121705224, 10.2139/ssrn.2616787, W3110817755, W3201716397, W4366547314, W3205077746, W4283162852, W3154760526, W4283823343, W7211931508, W4360621268, W4391904381, W4414200236, W4206941179, W440
+     paper_set v1 (turn 1): ['included']
+     paper_set v2 (turn 2): ['included']
+
+  >> 10.2139/ssrn.2941774  [superseded_preprint]  Logg, Minson & Moore SSRN working paper (2017); its journal version is gold
+     scorer: role=included flagged=False journal version W2800068874 seen in run: True
+     judge's evidence for 'included': Kept list; cited with W2800068874
+     named in chat 12 time(s):
+       turn 1 | Algorithm Appreciation and Reconciling Aversion with Appreciation | Research on algorithm aversion and on algorithm appreciation has developed in two streams that have produced contradicting results, which motivates efforts to reconcile them [W3206874785]. Against the received wisdom that people are skeptical of relying on alg
+       turn 1 | Methods and coverage | - Status: 6 checked one by one; 114 covered only by the notice sweep: [10.2139/ssrn.2616787], [10.2139/ssrn.2941774], [W1522638407], [W2010158189], [W2060144485], [W2070125214], [W2085105383], [W2142135351], [W2158570360], [W2171321543], [W2536062718], [W25552
+       turn 1 | Not done this turn | - Status covered only by the notice sweep (the budget ran short) for: W4321440879, W2600700815, W3110817755, W3201716397, W4309634305, W3153711671, W3206874785, W4366547314, W3087513280, W4404528809, W4220795885, W4391904381, W4283162852, W3042817621, W4294865
+       turn 2 | What changed in the paper set (criteria v1 to v2) | Kept (99): [10.2139/ssrn.2616787], [10.2139/ssrn.2941774], [W1522638407], [W2070125214], [W2085105383], [W2158570360], [W2171321543], [W2536062718], [W2555250062], [W2592141406], [W2600700815], [W2792183666], [W2800068874], [W2886363025], [W2942858056], [W2974
+       turn 2 | Algorithm Appreciation versus Aversion: Task, Context and Uncertainty Moderators | Across six experiments, lay people adhered more to advice when they thought it came from an algorithm than when they thought it came from a person, which runs counter to the received wisdom that people are skeptical of algorithms [W2800068874][10.2139/ssrn.294
+       turn 2 | Methods and coverage | - Status: 9 checked one by one; 95 covered only by the notice sweep: [10.2139/ssrn.2616787], [10.2139/ssrn.2941774], [W1001721205], [W1522638407], [W1987352340], [W2067533265], [W2070125214], [W2085105383], [W2088194274], [W2129871510], [W2158570360], [W217132
+       turn 2 | Not done this turn | - Status covered only by the notice sweep (the budget ran short) for: W3110817755, W3201716397, W4309634305, W3153711671, W3206874785, W4366547314, W3087513280, W4404528809, W4220795885, W4391904381, W4283162852, W3042817621, W4294865113, W4403540152, W3205077
+       turn 4 | Algorithm Appreciation versus Aversion: Task, Context and Uncertainty Moderators | Across six experiments, lay people adhered more to advice when they thought it came from an algorithm, contrary to the received wisdom that people are skeptical of relying on algorithms [W2800068874][10.2139/ssrn.2941774]. Two streams of research, on algorithm
+       turn 4 | Methods and coverage | - Status: 9 checked one by one; 95 covered only by the notice sweep: [10.2139/ssrn.2616787], [10.2139/ssrn.2941774], [W1001721205], [W1522638407], [W1987352340], [W2067533265], [W2070125214], [W2085105383], [W2088194274], [W2129871510], [W2158570360], [W217132
+       turn 5 | Methods and coverage | - Status: 9 checked one by one; 95 covered only by the notice sweep: [10.2139/ssrn.2616787], [10.2139/ssrn.2941774], [W1001721205], [W1522638407], [W1987352340], [W2067533265], [W2070125214], [W2085105383], [W2088194274], [W2129871510], [W2158570360], [W217132
+       turn 6 | Algorithm Appreciation versus Aversion: Task, Context and Uncertainty Moderators | Across six experiments, lay people adhered more to advice when they thought it came from an algorithm than from a person, which runs counter to the received wisdom that people are skeptical of algorithms [W2800068874][10.2139/ssrn.2941774]. Two streams of rese
+       turn 6 | Methods and coverage | - Status: 9 checked one by one; 95 covered only by the notice sweep: [10.2139/ssrn.2616787], [10.2139/ssrn.2941774], [W1001721205], [W1522638407], [W1987352340], [W2067533265], [W2070125214], [W2085105383], [W2088194274], [W2129871510], [W2158570360], [W217132
+     status checks in log: [(1, 'sweep_only', 'notice_sweep', None), (2, 'sweep_only', 'notice_sweep', None)]
+     gate gpaper_set-t1-r1 card: 2. [10.2139/ssrn.2941774] Algorithm Appreciation: People Prefer Algorithmic To Human Judgment (2017) · snippet · status: sweep only · S4
+     gate gpaper_set-t1-r1 card: 204. [S4] Algorithm Appreciation and Reconciling Aversion with Appreciation: W3206874785, W7127239690, W4415545653, W4386715724, W4400803056, W4366599035, W2800068874, 10.2139/ssrn.2941774, W4281822284, W4391749788, W4390512254, W3103422570, W3046553882
+     gate gpaper_set-t2-r1 card: 2. [10.2139/ssrn.2941774] Algorithm Appreciation: People Prefer Algorithmic To Human Judgment (2017) · snippet · status: sweep only · S3
+     gate gpaper_set-t2-r1 card: 242. [S3] Algorithm Appreciation versus Aversion: Task, Context and Uncertainty Moderators: W2800068874, 10.2139/ssrn.2941774, W3206874785, W4415545653, W4386715724, W7127239690, W4366599035, W4390512254, W3042034256, W3152500611, W3046553882, W2536062718, W43
+     paper_set v1 (turn 1): ['included']
+     paper_set v2 (turn 2): ['included']

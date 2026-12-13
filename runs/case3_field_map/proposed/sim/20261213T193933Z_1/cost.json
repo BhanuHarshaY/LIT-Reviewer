@@ -1,9 +1,9 @@
 {
-  "cost_usd": 2.851027,
+  "cost_usd": 3.302926,
   "by_role": {
     "agent": 2.536311,
     "sim_user": 0.314716,
-    "judge": 0.0
+    "judge": 0.451899
   },
   "missing_prices": [],
   "unverified_prices": []
