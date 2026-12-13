@@ -236,6 +236,7 @@ baseline has no gates, so its gate metrics are 0.
 | `gate_edits` | Gate answers that changed something (action `edit`), outline edits included |
 | `gate_items_shown` | Items shown across gates: criteria, categories, queries, papers and outline sections (reading load) |
 | `gate_time_s` | Time a person spent answering gates; `null` when no person answered (sim mode) |
+| `gate_fallbacks` | Sim user gate answers replaced by the fallback, a plain approve (`sim_gate_fallback` events, all reasons: `invalid`, `rules`, `api_error`). 0 in human mode and for the baseline. A high count means the run's gate behaviour wasn't the sim user's |
 | `empty_replies` | Agent messages with no text |
 | `cost_usd` | Agent + sim user + judge, from token usage × `prices_usd_per_mtok`; the same total as `cost.json`. `null` when a model has no price |
 | `drop_list_f1` | F1 between the papers the agent says it dropped, in its answer to the scripted drop question, and the papers it actually dropped. `null` when the case has no drop question, the run didn't answer it, or there was no first map |

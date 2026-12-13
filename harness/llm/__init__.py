@@ -11,7 +11,7 @@ Anthropic SDK directly, unchanged.
 """
 from __future__ import annotations
 
-from ..config import AGENT_MAX_TOKENS, SIM_USER_MAX_TOKENS
+from ..config import AGENT_MAX_TOKENS, EFFORT_NODES, SIM_USER_MAX_TOKENS
 from .base import (
     FORBIDDEN_REQUEST_FIELDS, LLMClient, LLMError, LLMRefusal, LLMResult, LLMSchemaError, LLMStopped, LLMTruncated,
     RetryableError, RetryPolicy, Usage, request_hash,
@@ -28,6 +28,8 @@ def make_client(role: str, models: dict, **kw) -> LLMClient:
     kw.setdefault("max_tokens", ROLE_MAX_TOKENS[role])
     if provider == "anthropic":
         from .anthropic_client import AnthropicClient
+        if role == "agent" and models.get("screen_effort"):     # OD7 as amended 12 Dec: the screeners only
+            kw.setdefault("node_effort", {node: models["screen_effort"] for node in EFFORT_NODES})
         return AnthropicClient(model, **kw)
     if provider == "gemini":
         from .gemini_client import GeminiClient

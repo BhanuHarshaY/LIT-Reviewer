@@ -7,7 +7,7 @@ from pathlib import Path
 from harness.config import REPO_ROOT, RUNS_DIR
 from harness.contracts.gates import GATE_ADAPTER, GateResponse
 from harness.llm.pricing import run_cost
-from harness.metrics.extra import empty_replies, extra_metrics, gate_metrics, run_cost_usd
+from harness.metrics.extra import empty_replies, extra_metrics, gate_fallbacks_by_reason, gate_metrics, run_cost_usd
 from harness.metrics.names import EXTRA_METRICS
 from harness.metrics.score import score_run
 from harness.metrics.summarize import summarize, to_markdown
@@ -37,7 +37,8 @@ class TestGateMetrics(unittest.TestCase):
     def test_recorded_gates(self):
         # 11 plan items (criteria, categories, queries) + 12 paper-set items (papers, sections).
         self.assertEqual(gate_metrics(recorded_gates()), {
-            "gate_count": 2, "gate_rounds": 2, "gate_edits": 1, "gate_items_shown": 23, "gate_time_s": 46.0})
+            "gate_count": 2, "gate_rounds": 2, "gate_edits": 1, "gate_items_shown": 23, "gate_time_s": 46.0,
+            "gate_fallbacks": 0})
 
     def test_sim_answers_have_no_gate_time(self):
         events = [{**e, "responder": "sim"} if e["type"] == "gate_response" else e for e in recorded_gates()]
@@ -45,7 +46,16 @@ class TestGateMetrics(unittest.TestCase):
 
     def test_the_baseline_has_no_gates(self):
         self.assertEqual(gate_metrics([{"type": "agent_message", "text": "hi"}]), {
-            "gate_count": 0, "gate_rounds": 0, "gate_edits": 0, "gate_items_shown": 0, "gate_time_s": None})
+            "gate_count": 0, "gate_rounds": 0, "gate_edits": 0, "gate_items_shown": 0, "gate_time_s": None,
+            "gate_fallbacks": 0})
+
+    def test_sim_gate_fallbacks_are_counted(self):
+        """Each fallback approved a gate automatically, so it is counted next to gate_rounds (12 Dec)."""
+        fallbacks = [{"type": "sim_gate_fallback", "reason": r} for r in ("api_error", "invalid", "api_error")]
+        events = recorded_gates() + fallbacks
+        self.assertEqual(gate_metrics(events)["gate_fallbacks"], 3)
+        self.assertEqual(gate_fallbacks_by_reason(events), {"api_error": 2, "invalid": 1})
+        self.assertEqual(gate_fallbacks_by_reason(recorded_gates()), {})
 
 
 class TestEmptyRepliesAndCost(unittest.TestCase):

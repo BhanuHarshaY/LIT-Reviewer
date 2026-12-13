@@ -213,6 +213,17 @@ def resolve_order(todo: list[str], latest: dict[str, dict], papers: dict, cited:
     return sorted(todo, key=rank)
 
 
+def split_ab(a: dict, b: dict, out_of_scope: set[str]) -> bool:
+    """Whether screeners A and B split on a paper, so that C screens it as the tie-breaker (OD5/OD6, 12 Dec):
+    their verdicts differ, or they include it (or leave it unsure) and only one of them files it under an
+    out-of-scope category, since one screener alone never puts a paper out of scope (combined_category)."""
+    if a["verdict"] != b["verdict"]:
+        return True
+    if a["verdict"] == "exclude":            # an exclude keeps its decider's category: B's
+        return False
+    return (a.get("category_id") in out_of_scope) != (b.get("category_id") in out_of_scope)
+
+
 def combined_category(categories: dict[str, str | None], out_of_scope: set[str]) -> str | None:
     """The category of a combined decision, from the screeners' categories (A, B, C): the one at least two
     of them chose; if they all differ, the first in-scope one in the order A, B, C, else A's. One screener
@@ -1004,9 +1015,12 @@ class Pipeline:
         return c
 
     def _screen_ids(self, s, ids, crit, decisions, papers, batch_prefix, node="screen", was_included=()):
-        """Screen ids in batches (A, then B and C under OD6's adaptive rule) and combine. An exclude by A goes to
-        B outside the 20% sample too when A made it from a title alone, or when the paper is in was_included
-        (the partial re-screen: papers the previous version included, which the researcher saw in the set)."""
+        """Screen ids in batches and combine (§4.2; OD6, and C as the tie-breaker since 12 Dec). A screens every
+        paper. B screens A's includes and unsures, a seeded 20% of A's excludes, and every other exclude A made
+        from a title alone or of a paper in was_included (the partial re-screen: papers the previous version
+        included, which the researcher saw in the set); when B doubts a sampled exclude, B screens the rest of
+        A's excludes too. C screens only the papers A and B split on (split_ab), and the three votes combine, so
+        a split goes to resolve. Where A and B agree, B's verdict is the decision."""
         version, out_of_scope = crit["version"], self.out_of_scope(crit)
         was_included = set(was_included)
         for b in range(0, len(ids), BATCH_SIZE):
@@ -1015,32 +1029,30 @@ class Pipeline:
             votes = {"A": self._screener(s, node, "A", batch, crit, batch_id, papers)}
             for pid, v in votes["A"].items():
                 self._log_verdict(s, decisions, pid, v, version, "A")
-            # adaptive sampling (OD6): B and C see A's includes and unsures plus a seeded 20% of its excludes.
-            # Every other exclude A made from a title alone (titles are the weakest evidence and cheap to screen),
-            # or of a paper the previous version included (dropping a paper the researcher saw in the set
-            # shouldn't rest on one screener), also goes to B; C sees it too only when B doesn't also exclude
-            # it, and then the three combine.
+            # Adaptive sampling (OD6): B sees A's includes and unsures plus a seeded 20% of its excludes. Every
+            # other exclude A made from a title alone (titles are the weakest evidence and cheap to screen), or of
+            # a paper the previous version included (dropping a paper the researcher saw in the set shouldn't rest
+            # on one screener), also goes to B.
             excl = [p for p in batch if votes["A"][p]["verdict"] == "exclude"]
             sample = random.Random(batch_id).sample(excl, round(len(excl) * SAMPLE_EXCLUDES)) if excl else []
             second = [p for p in batch if votes["A"][p]["verdict"] != "exclude"] + sample
             to_b = [p for p in excl if p not in sample and (papers[p]["seen_level"] == "title" or p in was_included)]
             votes["B"] = self._screener(s, node, "B", second + to_b, crit, batch_id, papers) \
                 if second or to_b else {}
-            to_c = second + [p for p in to_b if votes["B"][p]["verdict"] != "exclude"]
+            if any(votes["B"][p]["verdict"] != "exclude" for p in sample):     # B doubts a sampled exclude
+                more = [p for p in excl if p not in votes["B"]]
+                if more:
+                    votes["B"].update(self._screener(s, node, "B", more, crit, batch_id, papers))
+            # C breaks ties (OD5/OD6, 12 Dec): it screens only the papers A and B split on.
+            to_c = [p for p in batch if p in votes["B"] and split_ab(votes["A"][p], votes["B"][p], out_of_scope)]
             votes["C"] = self._screener(s, node, "C", to_c, crit, batch_id, papers) if to_c else {}
-            if any(votes[w][p]["verdict"] != "exclude" for w in ("B", "C") for p in sample):
-                rest = [p for p in excl if p not in sample]
-                for who in ("B", "C"):
-                    more = [p for p in rest if p not in votes[who]]
-                    if more:
-                        votes[who].update(self._screener(s, node, who, more, crit, batch_id, papers))
             for pid in batch:
-                if pid in votes["B"] and pid in votes["C"]:
+                if pid in votes["C"]:
                     for who in ("B", "C"):
                         self._log_verdict(s, decisions, pid, votes[who][pid], version, who)
                     self._combine(s, decisions, pid, {w: votes[w][pid] for w in ("A", "B", "C")}, version,
                                   out_of_scope)
-                elif pid in votes["B"]:                 # an exclude B also made (title-only or was included)
+                elif pid in votes["B"]:                 # A and B agree: B's verdict is the decision
                     self._log_verdict(s, decisions, pid, votes["B"][pid], version, "B")
         return decisions
 
@@ -1133,8 +1145,9 @@ class Pipeline:
         exhausted = s["budget_exhausted"]
         decisions = self.apply_scope(s, decisions, crit, notes)     # no record is opened for an out-of-scope paper
         latest = latest_decisions(decisions, version)
-        todo = [p for p, d in latest.items()
-                if d["verdict"] == "unsure" and d["actor"] in ("combiner", "screener:A", "carried") and not d.get("reason")]
+        # screener:B: an unsure A and B agreed on (C screens only their splits, OD5/OD6 since 12 Dec).
+        todo = [p for p, d in latest.items() if d["verdict"] == "unsure" and not d.get("reason")
+                and d["actor"] in ("combiner", "screener:A", "screener:B", "carried")]
         todo = resolve_order(todo, latest, papers, cited_by_included(s["chased"], included_ids(decisions, version)))
         # The status floor: the sweep and the included papers' preprint checks. A queued paper's own check joins
         # it only when the paper is opened, and the paper is opened only if its check still fits after it.

@@ -1,0 +1,13 @@
+# LF line endings in every checkout. harness.freeze hashes the frozen files' raw bytes, so a checkout with
+# CRLF endings (Git for Windows' default, core.autocrlf=true) would fail every hash against the manifest and
+# refuse every proposed session on a test case. Every committed text file is LF already (12 Dec 2026).
+* text=auto eol=lf
+
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.pdf binary
+*.zip binary
+*.sqlite binary
+*.db binary

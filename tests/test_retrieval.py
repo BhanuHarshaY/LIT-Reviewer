@@ -105,15 +105,18 @@ class TestChasingAfterScreening(unittest.TestCase):
         calls = [e for e in log if e.kind == "tool_call"]
         chase = [e for e in calls if e.actor == "code:chase"]
         self.assertTrue(chase)
-        first_screen = next(e.seq for e in log if e.kind == "decision" and e.payload.actor == "combiner")
+        first_screen = next(e.seq for e in log if e.kind == "decision" and e.payload.actor == "screener:A")
         last_search = max(e.seq for e in calls if e.actor == "code:retrieve")
         first_resolve = min(e.seq for e in calls if e.actor == "code:resolve")
         self.assertLess(last_search, first_screen)                      # retrieve, then screen
         self.assertLess(first_screen, chase[0].seq)                     # then chase
         self.assertLess(chase[-1].seq, first_resolve)                   # then resolve
-        # Every seed was an included paper when it was chased.
-        included = {e.payload.paper_id for e in log if e.kind == "decision" and e.seq < chase[0].seq
-                    and e.payload.verdict == "include" and e.payload.actor == "combiner"}
+        # Every seed was an included paper when it was chased: its latest decision then was an include.
+        before = {}
+        for e in log:
+            if e.kind == "decision" and e.seq < chase[0].seq:
+                before[e.payload.paper_id] = e.payload
+        included = {p for p, d in before.items() if d.verdict == "include"}
         seeds = [e.payload.input["id"] for e in chase if e.payload.name == "get_references"]
         self.assertLessEqual(set(seeds), included)
         self.assertEqual(len(seeds), load_budget()["chase"]["max_seeds"])                 # 4 from the config
@@ -126,8 +129,8 @@ class TestChasingAfterScreening(unittest.TestCase):
         t004 = [e for e in log if e.kind == "decision" and e.payload.paper_id == "T004"]
         self.assertTrue(all(e.seq > chase[-1].seq for e in t004))
         self.assertEqual(t004[0].payload.basis, "title")
-        combined = next(e.payload for e in t004 if e.payload.actor == "combiner")
-        self.assertEqual(combined.verdict, "unsure")
+        agreed = next(e.payload for e in t004 if e.payload.actor == "screener:B")   # A and B agree: B's decides
+        self.assertEqual(agreed.verdict, "unsure")
         self.assertIn("T004", [e.payload.input["id"] for e in calls if e.actor == "code:resolve"])
         self.assertEqual(next(e.payload for e in t004 if e.payload.actor == "resolver").basis, "full")
 
@@ -184,8 +187,14 @@ def combiner(log, pid):
             and e.payload.actor == "combiner"]
 
 
+def screener(log, pid, who):
+    return [e.payload for e in log if e.kind == "decision" and e.payload.paper_id == pid
+            and e.payload.actor == f"screener:{who}"]
+
+
 class TestTitleLevelRule(unittest.TestCase):
-    """A title can justify an exclude, never an include; the combiner never overrides a unanimous vote."""
+    """A title can justify an exclude, never an include; the combiner never overrides a unanimous vote. Where A
+    and B agree, C isn't asked and B's verdict is the decision (OD5/OD6 as amended 12 Dec)."""
 
     def test_unanimous_include_from_a_title_is_rejected_then_unsure(self):
         agent, rec = make_agent(fixtures={"screen": screener_voting("include")})
@@ -196,9 +205,9 @@ class TestTitleLevelRule(unittest.TestCase):
         self.assertTrue(any("seen only at title level" in x for e in fb for x in e["errors"]))
         retries = [c for c in agent.llm.calls if c["node"] == "screen" and len(c["messages"]) > 1]
         self.assertTrue(any("never include" in c["messages"][-1]["content"] for c in retries))   # one retry
-        (d,) = combiner(log, "T004")
-        self.assertEqual((d.verdict, d.basis), ("unsure", "title"))
-        self.assertEqual({d.votes.A, d.votes.B, d.votes.C}, {"unsure"})
+        self.assertFalse(combiner(log, "T004"))                         # A and B agree: C isn't asked
+        (a,), (d,) = screener(log, "T004", "A"), screener(log, "T004", "B")
+        self.assertEqual((a.verdict, d.verdict, d.basis), ("unsure", "unsure", "title"))
         title_only = {e.payload.paper_id for e in log if e.kind == "decision" and e.payload.basis == "title"}
         self.assertFalse([e for e in log if e.kind == "decision" and e.payload.paper_id in title_only
                           and e.payload.basis == "title" and e.payload.verdict == "include"])
@@ -209,17 +218,17 @@ class TestTitleLevelRule(unittest.TestCase):
         agent, rec = make_agent(fixtures={"screen": screener_voting("include", retry_verdict="unsure")})
         agent.respond(TASK, turn=1)
         self.assertFalse(events(rec, "llm_fallback"))
-        self.assertEqual(combiner(log_entries(rec), "T004")[0].verdict, "unsure")
+        self.assertEqual(screener(log_entries(rec), "T004", "B")[0].verdict, "unsure")
 
     def test_unanimous_exclude_from_a_title_stands(self):
-        with mock.patch("harness.agents.proposed.nodes.SAMPLE_EXCLUDES", 1.0):   # B and C see every exclude
+        with mock.patch("harness.agents.proposed.nodes.SAMPLE_EXCLUDES", 1.0):   # B sees every exclude
             agent, rec = make_agent(fixtures={"screen": screener_voting("exclude")})
             agent.respond(TASK, turn=1)
         log = log_entries(rec)
         self.assertFalse(events(rec, "agent_error"))
-        (d,) = combiner(log, "T004")
+        self.assertFalse(combiner(log, "T004"))                         # A and B agree: C isn't asked
+        (d,) = screener(log, "T004", "B")
         self.assertEqual((d.verdict, d.criterion_id, d.basis), ("exclude", "C3", "title"))
-        self.assertEqual({d.votes.A, d.votes.B, d.votes.C}, {"exclude"})
         opened = [e.payload.input["id"] for e in log if e.kind == "tool_call" and e.actor == "code:resolve"]
         self.assertNotIn("T004", opened)                                # final: not resolved
 
@@ -228,9 +237,9 @@ class TestTitleLevelRule(unittest.TestCase):
         agent.respond(TASK, turn=1)
         log = log_entries(rec)
         self.assertFalse(events(rec, "agent_error"))
-        (d,) = combiner(log, "T009")
-        self.assertEqual((d.verdict, d.category_id), ("include", "K2"))           # the vote, as it is
-        self.assertEqual({d.votes.A, d.votes.B, d.votes.C}, {"include"})
+        self.assertFalse(combiner(log, "T009"))                         # A and B agree: C isn't asked
+        (d,) = screener(log, "T009", "B")
+        self.assertEqual((d.verdict, d.category_id), ("include", "K2"))           # B's vote, as it is
         # Scope (P2) then excludes it with a user decision that supersedes the vote; it never enters the set.
         scope = [e.payload for e in log if e.kind == "decision" and e.payload.paper_id == "T009"
                  and e.payload.actor == "user"]

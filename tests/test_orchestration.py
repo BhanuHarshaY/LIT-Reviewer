@@ -216,7 +216,7 @@ class TestScope(unittest.TestCase):
         v1 = next(e.payload for e in log if e.kind == "criteria_version" and e.payload.approved_by)
         scope_crit = next(c for c in v1.criteria if c.kind == "exclude" and c.field == "scope")
         self.assertEqual(scope_crit.text, "Papers on topics outside the categories marked in scope")
-        screened = next(d for d in self.decisions("T010") if d.actor == "combiner")
+        screened = next(d for d in self.decisions("T010") if d.actor == "screener:B")   # A and B agree: B's decides
         (scoped,) = [d for d in self.decisions("T010") if d.actor == "user"]
         self.assertEqual((screened.verdict, screened.category_id), ("include", "K2"))
         self.assertEqual((scoped.verdict, scoped.criterion_id, scoped.supersedes, scoped.category_id),
@@ -241,7 +241,7 @@ class TestScope(unittest.TestCase):
         self.g2_edits = [{"op": "set_scope", "target": "K2", "value": {"in_scope": True}}]
         self.agent.respond(TASK, turn=1)
         log = log_entries(self.rec)
-        screened, scoped, restored = [d for d in self.decisions("T010") if d.actor in ("combiner", "user")]
+        screened, scoped, restored = [d for d in self.decisions("T010") if d.actor in ("screener:B", "user")]
         self.assertEqual((restored.actor, restored.verdict, restored.supersedes, restored.quote),
                          ("user", "include", scoped.id, screened.quote))
         self.assertIn("gpaper_set-t1-r1", restored.rationale)

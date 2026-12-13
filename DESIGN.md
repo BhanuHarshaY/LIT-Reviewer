@@ -1357,6 +1357,9 @@ to an old one. Until Dec 2, owners may adjust their "owner default" decisions
 | 12 Dec 2026 | Report preference (§7.2, §7.3): `python -m harness.metrics.preference` (`--dry-run` is free) writes `runs/<case>/report_preference_sim.json`, and `harness.metrics.compare` adds a `report_preference` row to the case table. How it reads §7.2: sim mode only. The final report is the agent's last non-empty chat reply to a request for the report (the opening request, or a followup of kind `criteria_reveal`, `criteria_change` or `final_section`), never a reply to a probe. The judge sees the script's requests (no probes) and the two reports as A and B, and never which agent wrote which. Every report of ours is compared with every baseline report (`--pairs matched`: run i with run i), in both orders. A pair scores 1, 0.5 or 0 for ours, averaged over the two orders, so an order flip is a tie. Each run's score is its mean over its pairs, so the two agents' means add up to 1. A run without a report loses without a judge call. About $1.30 for the three cases through the Batch API with reports as long as the stored baselines' ($0.26 matched) | §7.3: a quality measure where the baseline could win | Pending team review |
 | 12 Dec 2026 | Cost dashboard (§9, OD22): `python -m harness.metrics.cost_dashboard`, free. How it reads the budgets: a call counts against the budget of its model; runs that started before 1 Dec were paid for before the budgets, except their Batch judge calls (the judge additions for stored runs); after that, the run gives the item (a proposed sim run on Claude is a final run on a test case and a calibration run elsewhere; a human session on Claude on a test case is the user study, and on Gemini the interface pilot; anything else is checks and other, or development). The projection prices the rest of the Claude plan from measured runs, with §9's estimates where nothing is measured yet, and applies the cut order. The consoles stay the full record (`--claude-spent`, `--gemini-spent`) | The cost dashboard (Phase 2): spending against both budgets, and numbers for the decision after calibration | Pending team review |
 | 12 Dec 2026 | Connection errors retried, and the agent's cache breakpoint after the fixed prefix (below): both clients retry connection errors and timeouts; on anthropic the proposed agent's input puts the criteria first and the cache breakpoint after them (or after the system prompt), instead of top-level auto caching. The sim user and the baseline are unchanged | Claude calibration run 1: a connection error ended turn 1 after $1.11 of screening, and each screening call wrote its whole prompt to the cache, which was almost never read | Pending team review |
+| 12 Dec 2026 | OD7 amended (below): the screeners' calls (A, B and C, node `screen`) send `output_config.effort: medium`, set by `screen_effort` in `config/models.yaml` and sent on anthropic only. Every other call, `resolve` included, still sends no effort parameter, so it runs at the API default. `config.json` gains `screen_effort`. The OD7 row and §6 are unchanged | Calibration run 1: a full dev1 run costs about $5–7, not the ~$1.80 §9 planned, so 15 final runs would cost more than the whole $55 budget. Screening is 93% of it, mostly thinking output at the API-default effort | Pending team sign-off before freeze-v1 |
+| 12 Dec 2026 | OD5 and OD6 amended (below): C screens only the papers A and B split on. Where A and B agree, B's verdict is the decision. A split is two different verdicts, or an include or unsure that only one of them files under an out-of-scope category. Only B's disagreement on a sampled exclude sends A's other excludes in the batch to B, and on to C if they split. `resolve` also takes an unsure A and B agree on. The OD5 and OD6 rows and §4.2 are unchanged | Same calibration finding: C screened nearly every paper B screened, repeating A's prompt | Pending team sign-off before freeze-v1 |
+| 12 Dec 2026 | Pre-freeze fixes (below): only a temporary API error on a sim user gate call becomes a `sim_gate_fallback` (`api_error`). Any other 4xx is raised, so the turn ends as an `agent_error`. `extra_metrics` gains `gate_fallbacks`, and `run.py` prints the fallbacks by reason at the end of each run. `.gitattributes` keeps line endings LF in every checkout. This amends the 11 Dec sim user entry, which is unchanged | Bhanu's pre-freeze review: a 4xx means our request is wrong, and approving the gate would hide it in a run that looks normal. `freeze.py` hashes file bytes, so a checkout with CRLF line endings would fail every hash | Pending team sign-off before freeze-v1 |
 
 ### 2 Dec 2026: Contracts v1 clarifications
 
@@ -2267,3 +2270,150 @@ problems.
      $0.37 over its 55 calls, about 12% of screening's $2.81. Output tokens,
      mostly thinking at the API-default effort (OD7, unchanged), are the rest
      of the cost.
+
+### 12 Dec 2026: OD7 amended: medium effort for the screeners
+
+**Status: pending team sign-off** (`feat/agents-pre-freeze`). The OD7 row in
+§11 and §6's effort paragraph are unchanged. This entry overrides them for the
+screeners' calls only.
+
+**Why.** Calibration run 1 on Claude (Bhanu, 12 Dec) found these figures:
+- A full dev1 run costs about $5–7, not the ~$1.80 §9 planned, so 15 final
+  runs would cost $75–100.
+- Screening is 93% of that cost. Most of it is thinking output at the
+  API-default effort (`high` on Sonnet 5.5), across 20–35 screening calls per
+  working turn.
+- The cache fix (the entry above) saves about 12% of screening; output tokens
+  are the rest.
+- Quality was good: 26 of 28 gold papers were kept at turn 2.
+
+**The change.**
+- `config/models.yaml` gains `screen_effort: medium`. `resolve_models` checks
+  it against the API's levels (`low`, `medium`, `high`, `xhigh`, `max`).
+- On anthropic, the proposed agent's client sends `output_config.effort` on
+  the node `screen` only. A, B (with the `screen_recall` prompt) and C all
+  call that node. The check that no request carries `effort` or `thinking`
+  (`check_no_forbidden_fields`) still runs on every request, and the effort is
+  added after it, for this node only.
+- **Unchanged:**
+  - `resolve`, drafting, the claim checker and every other node still send no
+    effort parameter.
+  - The sim user, the judge and the baseline send none either.
+  - Gemini and fake requests don't change.
+- `config.json` gains `screen_effort`: `"medium"` on anthropic, else `null`.
+  `effort: "api_default"` now describes every other call.
+- The cached prefix stays the same. The cache entry above measured calls at
+  other effort levels reading the same prefix.
+
+**What it changes in the comparison.** OD7 kept every node at the baseline's
+setting. The screeners now think less than the baseline does, while the steps
+that write and check the report keep the baseline's setting. The report states
+this difference alongside the cost results.
+
+**Checked.**
+- **Unit tests:** the effort goes on the screeners' calls only, and on
+  anthropic only. An unknown node or level is refused.
+- **Still to come:** the confirming calibration run measures the cost and
+  holds screening to its bar:
+  - at least 24 of 28 gold papers at turn 2;
+  - at least 18 of 21 expected papers at turn 4;
+  - G2's "needs your call" items no more than double run 1's.
+
+### 12 Dec 2026: OD5 and OD6 amended: C as the tie-breaker
+
+**Status: pending team sign-off** (`feat/agents-pre-freeze`). The OD5 and OD6
+rows, §4.2 and the contracts are unchanged. A combined decision still has
+three votes.
+
+**Why.** The same calibration finding. C screened nearly every paper B
+screened, with A's prompt: A's includes and unsures, the 20% sample, and the
+excludes from 11 Dec items 7 and 8 that B didn't also make. Where A and B
+agreed, the only thing C's vote could do was turn their verdict into a 2–1
+split for `resolve`.
+
+**The rule** (`Pipeline._screen_ids`, `split_ab`):
+1. A screens every paper. B screens what it screened before:
+   - A's includes and unsures;
+   - a seeded 20% of A's excludes;
+   - every other exclude A made from a title alone, or of a paper the previous
+     version included (11 Dec items 7 and 8).
+2. If B doesn't also exclude a sampled paper, B screens A's other excludes in
+   the batch. Before, a disagreement by B or C sent them to both.
+3. C screens only the papers A and B split on. It uses one call per batch,
+   with A's prompt and the papers in a seeded order (OD5). A paper is a split
+   in either of two cases:
+   - A and B gave different verdicts.
+   - Both include it, or both leave it unsure, but only one of them files it
+     under an out-of-scope category. One screener alone never puts a paper out
+     of scope (11 Dec item 4), so this case also takes a third vote.
+4. On a split, the three votes combine as §4.2 says: a unanimous verdict is
+   final, and a 2–1 split goes to `resolve`.
+5. Where A and B agree, B's verdict is the decision:
+   - B's decision is logged as `screener:B`, with B's category.
+   - C isn't called, and there is no combiner decision.
+   - 11 Dec items 7 and 8 already worked this way for an exclude B also made.
+6. `resolve` takes an unsure that A and B agree on, as it takes a unanimous
+   unsure. There is no majority to overrule, so `resolve` decides it (11 Dec
+   item 5). It is opened after the splits (11 Dec item 3).
+
+**How the gate and interface show it.** G2 shows B's decision as the
+combiner's, with no votes, as it already did for B's excludes. The interface
+shows a paper that only screeners decided by its latest proposal, which is
+B's.
+
+**What it gives up.** C on its own can no longer send a paper that A and B
+agree on to `resolve`. The confirming calibration run checks that recall holds,
+against the bar in the entry above.
+
+**Checked.** Unit tests on the fake provider:
+- When A and B agree, C isn't called, and B's verdict decides.
+- A split goes to C alone, and then to `resolve`.
+- A scope split goes to C, so one screener can't set the scope.
+- An unsure that A and B agree on goes to `resolve`.
+- When B agrees on the sample, A's other excludes are left alone.
+- When B disagrees on the sample, all of A's excludes go to B, and only the
+  splits go to C.
+
+The tests that assumed C screens every paper B screens now either make B
+dissent or read B's decision.
+
+### 12 Dec 2026: Pre-freeze fixes: gate fallbacks only for temporary errors, and LF line endings
+
+**Status: pending team sign-off** (`feat/agents-pre-freeze`). These come from
+Bhanu's review before the freeze. Item 1 amends item 2 of the 11 Dec sim user
+entry, which itself is unchanged. The gate rules (`shared/sim_gate_rules.md`)
+are unchanged too.
+
+1. **Only temporary API errors fall back** (`harness/users/sim_user.py`).
+   - **Before:** the 11 Dec entry turned any API error on a gate call into a
+     `sim_gate_fallback` with reason `api_error`, which is an approval. That
+     included a 4xx.
+   - **The problem:** a 4xx means our own request is wrong, such as a schema
+     the API rejects (the 400 the 11 Dec smoke test found), a bad key or a
+     wrong model name. Approving every gate would hide it in a run that looks
+     normal.
+   - **Now falls back:**
+     - a connection error or timeout;
+     - a 408, 429 or 5xx, including 529 overloaded;
+     - retries used up (`RetryableError`).
+
+     This holds on anthropic and Gemini alike.
+   - **Now raised:** any other error, including every other 4xx. The agent's
+     turn ends as an `agent_error`, so the run fails loudly. A cost stop
+     (`CostLimitReached`) still stops the run, as before.
+2. **Fallbacks are counted** (§7.2).
+   - `extra_metrics` gains `gate_fallbacks`: the run's `sim_gate_fallback`
+     events, for every reason (`invalid`, `rules`, `api_error`). It is 0 in
+     human mode and for the baseline.
+   - `run.py` prints the fallbacks by reason at the end of each run, and
+     prints each `agent_error` as it happens.
+   - The stored baselines' `reward.json` files don't have the key until they
+     are replayed (`harness.metrics.replay --write`, free). Until then,
+     `summarize` shows it as n/a.
+3. **`.gitattributes`** sets `* text=auto eol=lf` and marks images, PDFs,
+   archives and databases as binary.
+   - **Why:** `freeze.py` hashes each file's bytes. A checkout that converts
+     line endings, as Git for Windows does by default, would fail every hash
+     in the freeze check.
+   - **Effect on the repo:** every committed file is already LF, so
+     renormalizing changes none of them.

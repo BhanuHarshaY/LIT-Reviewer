@@ -3,6 +3,8 @@ agent_model: claude-sonnet-5-5   # proposed agent (all cases); case 3 and user-s
 sim_user_model: claude-sonnet-5-5 # simulated user
 judge_model: claude-sonnet-5-5   # claim-support judging in metrics
 temperature: 1.0                 # recorded in config.json; never sent (the API rejects sampling params)
+screen_effort: medium            # OD7 as amended 12 Dec: output_config.effort on screeners A, B and C's calls only
+                                 # (provider anthropic); every other call sends no effort, so the API default
 # The case 1-2 final baselines ran on claude-opus-5-5 (their config.json files say so) and are
 # never rerun (OD1). Don't change agent_model to reproduce them.
 

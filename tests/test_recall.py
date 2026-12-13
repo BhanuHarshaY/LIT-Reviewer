@@ -101,7 +101,7 @@ class TestPaperByPaperValidation(unittest.TestCase):
         self.assertFalse(events(rec, "llm_fallback"))
         self.assertFalse([c for c in agent.llm.calls if c["node"] == "screen" and len(c["messages"]) > 1])  # no retry
         fixes = [e for e in events(rec, "screener_fix") if e["paper_id"] == "L1"]
-        self.assertEqual({(e["screener"], e["fix"]) for e in fixes}, {(w, "trimmed quote") for w in "ABC"})
+        self.assertEqual({(e["screener"], e["fix"]) for e in fixes}, {(w, "trimmed quote") for w in "AB"})  # no split
         log = log_entries(rec)
         (a,) = [e.payload for e in log if e.kind == "decision" and e.payload.paper_id == "L1"
                 and e.payload.actor == "screener:A"]
@@ -148,7 +148,7 @@ class TestFullRecordsUseSpareCalls(unittest.TestCase):
 
         def screen(req):                                                # every snippet paper splits 2-1
             out = FIXTURES["screen"](req)
-            if payload(req)["screener"] == "C":
+            if payload(req)["screener"] == "B":                         # B dissents, so C breaks the tie
                 for d in out["decisions"]:
                     if d["verdict"] == "include":
                         d.update(verdict="unsure", criterion_id=None)
