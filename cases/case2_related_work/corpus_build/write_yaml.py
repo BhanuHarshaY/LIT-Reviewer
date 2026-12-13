@@ -1,6 +1,6 @@
 """Dev-time: write cases/case2_related_work/case.yaml from corpus/labels.json.
 
-  python3 cases/case2_related_work/build/label.py && python3 cases/case2_related_work/build/write_yaml.py
+  python3 cases/case2_related_work/corpus_build/label.py && python3 cases/case2_related_work/corpus_build/write_yaml.py
 
 Prose (goal, prompt, criteria, script) lives here; id lists come from
 labels.json so the two never drift apart (corpus_tools/validate.py checks it).
@@ -101,7 +101,7 @@ def main() -> None:
 
     text = f"""# Case 2: related-work section (when people rely on algorithms vs human judgment).
 # Gold set: the source paper's references on that topic, resolved in OpenAlex (corpus/labels.json).
-# Written by build/write_yaml.py from corpus/labels.json; edit those, not this file.
+# Written by corpus_build/write_yaml.py from corpus/labels.json; edit those, not this file.
 id: case2_related_work
 task_type: related_work
 search_ranking: bm25_citations   # BM25 plus a small log-citations boost (harness/tools/mock_search.py)

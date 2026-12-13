@@ -165,7 +165,7 @@ run's `config.json` records the models it used.
 ```
 harness/        run.py (entry point), chat channel, recorder, agents, users, mock search, metrics, survey
 corpus_tools/   dev-time corpus builder (OpenAlex / PubMed / Crossref) and validator
-cases/          one folder per case: case.yaml, frozen corpus, persona, protocol, DOC.md, REJECTED.md
+cases/          one folder per case: case.yaml, frozen corpus, corpus_build/ scripts, persona, protocol, DOC.md, REJECTED.md
 shared/         metrics and survey documents shared by all cases
 config/         pinned model names
 runs/           committed baseline runs (runs/pilots/ holds the pilots cited by REJECTED.md)

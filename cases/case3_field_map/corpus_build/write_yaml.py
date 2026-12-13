@@ -1,13 +1,13 @@
 """Dev-time: write cases/case3_field_map/case.yaml from corpus/labels.json.
 
-  python3 -m corpus_tools.label_case3 && python3 -m corpus_tools.write_case3_yaml
+  python3 cases/case3_field_map/corpus_build/label.py && python3 cases/case3_field_map/corpus_build/write_yaml.py
 """
 from __future__ import annotations
 
 import json
 from pathlib import Path
 
-C = Path("cases/case3_field_map")
+C = Path(__file__).resolve().parents[1]
 
 GOAL = """\
 Get a map of the research on social robots used with older people, then narrow
@@ -48,7 +48,7 @@ def main() -> None:
 
     text = f"""# Case 3: map a field (social robots for older people), then steer it to dementia.
 # Gold set: the 33 studies included by the scoping review below, resolved in OpenAlex.
-# Written by corpus_tools/write_case3_yaml.py from corpus/labels.json; edit those, not this file.
+# Written by corpus_build/write_yaml.py from corpus/labels.json; edit those, not this file.
 id: case3_field_map
 task_type: field_map
 # Search ranking: BM25 with a small boost for papers cited more often (see harness/tools/mock_search.py).

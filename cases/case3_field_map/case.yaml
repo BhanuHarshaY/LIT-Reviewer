@@ -1,6 +1,6 @@
 # Case 3: map a field (social robots for older people), then steer it to dementia.
 # Gold set: the 33 studies included by the scoping review below, resolved in OpenAlex.
-# Written by corpus_tools/write_case3_yaml.py from corpus/labels.json; edit those, not this file.
+# Written by corpus_build/write_yaml.py from corpus/labels.json; edit those, not this file.
 id: case3_field_map
 task_type: field_map
 # Search ranking: BM25 with a small boost for papers cited more often (see harness/tools/mock_search.py).

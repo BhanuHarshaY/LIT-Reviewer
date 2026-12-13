@@ -50,7 +50,7 @@ cases 1–3 gives the same notices.
 corpus/labels.json gives every paper's label and reason. The criteria follow the
 review's PICO-C criteria and its format rule. Ten labels were marked `unsure` for
 a second check, which was done on 11 Dec; none is left
-(`python3 -m corpus_tools.label_dev1` prints any). Two changed:
+(`corpus_build/label.py` prints any). Two changed:
 - Cafeteria Power Plus (`W2147377838`) is now relevant, not neutral. The record
   describes a cafeteria-only programme (availability, attractiveness, staff
   encouragement, promotion events), with fruit and vegetable intake observed at
@@ -72,7 +72,8 @@ relevant studies joined it (`W2147377838`, `W2149338237`).
 
 ```
 python3 -m corpus_tools.snapshot cases/dev1_school_meal_nudges/corpus/snapshot.json
-python3 -m corpus_tools.label_dev1 && python3 -m corpus_tools.write_dev1_yaml
+python3 cases/dev1_school_meal_nudges/corpus_build/label.py
+python3 cases/dev1_school_meal_nudges/corpus_build/write_yaml.py
 docker compose run --rm harness python -m corpus_tools.validate dev1_school_meal_nudges
 ```
 

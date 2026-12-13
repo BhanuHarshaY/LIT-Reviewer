@@ -1,13 +1,13 @@
 """Dev-time: label the dev case corpus (gold / relevant / near-miss / off-scope / trap / neutral)
 and the post-change set for its scripted criteria change ("consumption or plate waste only").
 
-  python3 -m corpus_tools.label_dev1
+  python3 cases/dev1_school_meal_nudges/corpus_build/label.py
 
 Reads cases/dev1_school_meal_nudges/corpus/{papers.jsonl,resolved_ids.json} and
 writes corpus/labels.json: every paper's label, a one-line reason, and an
 `unsure` flag for decisions a second person should check. It also prints the
 unsure labels and a fixed-seed random sample of 15 labels for spot-checking.
-case.yaml's id lists are written from labels.json by write_dev1_yaml.py.
+case.yaml's id lists are written from labels.json by corpus_build/write_yaml.py.
 
 Gold source: Metcalfe et al. 2020 (Int J Behav Nutr Phys Act 17:77), 29 studies
 quality-assessed. Conklin 2005 (J Child Nutr Manag) has no DOI and is not in
@@ -44,7 +44,7 @@ import json
 import random
 from pathlib import Path
 
-CORPUS = Path("cases/dev1_school_meal_nudges/corpus")
+CORPUS = Path(__file__).resolve().parents[1] / "corpus"
 
 # Key papers stay valid after the criteria change: the review's only Strong-rated study with a
 # consumption outcome, the two largest cluster RCTs with one (by reported n), and the hidden paper.
@@ -314,7 +314,7 @@ def ids_with_label(labels: dict, *wanted: str) -> list[str]:
 
 
 def build_output(labels: dict, res: dict, report_of: dict) -> dict:
-    """The labels.json structure that write_dev1_yaml.py and validate.py read."""
+    """The labels.json structure that write_yaml.py and validate.py read."""
     post_change = sorted(k for k, v in labels.items()
                          if v["label"] in ("gold", "relevant") and v.get("cw") and not v.get("unsure"))
     return {

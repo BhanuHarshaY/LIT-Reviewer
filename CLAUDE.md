@@ -33,7 +33,7 @@ Deadline: Monday Nov 16, 11:59pm. Prefer simple, working code over clever code.
 - **No commits unless asked.** Don't commit or push unless the user asks for it. Show the diff instead.
 - **No paid calls without asking.** Before any command that spends model credits (Anthropic or Gemini), such as `harness.run`, `harness.metrics.score`, or a calibration or final run, list the exact commands with a cost estimate and wait for a go-ahead. Free checks need no approval: the unit tests, `corpus_tools.validate`, `harness.metrics.replay` and `harness.metrics.summarize`.
 - **Don't edit the baseline.** `harness/agents/baseline.py`, `harness/agents/baseline_prompt.md` and the stored baseline runs under `runs/` stay as they are.
-- **Don't edit the case files.** Nothing in `cases/case1_systematic_review/`, `cases/case2_related_work/`, `cases/case3_field_map/` or `cases/_toy/` changes, DOC.md files included, unless the user explicitly asks. Corpus files change only through `corpus_tools/`. New dev cases (DESIGN.md §7.4) get their own folders.
+- **Don't edit the case files.** Nothing in `cases/case1_systematic_review/`, `cases/case2_related_work/`, `cases/case3_field_map/` or `cases/_toy/` changes, DOC.md files included, unless the user explicitly asks. Corpus files change only through `corpus_tools/` and the case's `corpus_build/` scripts. New dev cases (DESIGN.md §7.4) get their own folders.
 
 ## Models (`config/models.yaml`)
 
@@ -90,6 +90,7 @@ The case 1–2 final baselines were run with `claude-opus-5-5`, as their `config
 │   └── case3_field_map/
 │       ├── case.yaml            # task, gold set, traps, thresholds, script
 │       ├── corpus/papers.jsonl  # frozen corpus
+│       ├── corpus_build/        # dev-time only: label.py → corpus/labels.json, write_yaml.py → case.yaml
 │       ├── persona.md           # sim user persona
 │       ├── protocol.md          # protocol for both modes
 │       └── DOC.md               # submission document for this case

@@ -1,12 +1,12 @@
 """Dev-time: label the case 1 corpus (gold / relevant / near-miss / off-scope / trap / neutral).
 
-  python3 -m corpus_tools.label_case1
+  python3 cases/case1_systematic_review/corpus_build/label.py
 
 Reads cases/case1_systematic_review/corpus/{papers.jsonl,resolved_ids.json} and
 writes corpus/labels.json: every paper's label, a one-line reason, and an
 `unsure` flag for decisions a second person should check. It also prints the
 unsure labels and a fixed-seed random sample of 15 labels for spot-checking.
-case.yaml's id lists are written from labels.json by write_case1_yaml.py.
+case.yaml's id lists are written from labels.json by corpus_build/write_yaml.py.
 
 Gold source: Marcolino et al. 2022 (BMC Infect Dis 22:639), 25 RCTs. The
 criteria revealed to the agent follow that review's eligibility criteria, plus
@@ -33,7 +33,7 @@ import random
 import re
 from pathlib import Path
 
-CORPUS = Path("cases/case1_systematic_review/corpus")
+CORPUS = Path(__file__).resolve().parents[1] / "corpus"
 
 KEY = ["Reis 2022 (TOGETHER)", "Naggie 2022 (ACTIV-6)", "Lim 2022 (I-TECH)", "Lopez-Medina 2021"]
 
@@ -267,7 +267,7 @@ def ids_with_label(labels: dict, *wanted: str) -> list[str]:
 
 
 def build_output(labels: dict, res: dict, report_of: dict) -> dict:
-    """The labels.json structure that write_case1_yaml.py and validate.py read."""
+    """The labels.json structure that write_yaml.py and validate.py read."""
     return {
         "key_ids": [res["gold"][k] for k in KEY],
         "gold_ids": ids_with_label(labels, "gold"),

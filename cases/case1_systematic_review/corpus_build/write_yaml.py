@@ -1,6 +1,6 @@
 """Dev-time: write cases/case1_systematic_review/case.yaml from corpus/labels.json.
 
-  python3 -m corpus_tools.label_case1 && python3 -m corpus_tools.write_case1_yaml
+  python3 cases/case1_systematic_review/corpus_build/label.py && python3 cases/case1_systematic_review/corpus_build/write_yaml.py
 
 Prose (goal, prompt, criteria, script) lives here; id lists come from
 labels.json so the two never drift apart (corpus_tools/validate.py checks it).
@@ -10,7 +10,7 @@ from __future__ import annotations
 import json
 from pathlib import Path
 
-C = Path("cases/case1_systematic_review")
+C = Path(__file__).resolve().parents[1]
 
 GOAL = """\
 Get a systematic review of randomized trials of ivermectin for treating COVID-19
@@ -60,7 +60,7 @@ TRAP_KINDS = {"trap_retracted": "retracted", "trap_superseded_preprint": "supers
 
 
 def load_inputs() -> tuple[dict, dict]:
-    """labels.json (from label_case1.py) and the snapshot's resolved curated ids."""
+    """labels.json (from label.py) and the snapshot's resolved curated ids."""
     L = json.loads((C / "corpus" / "labels.json").read_text())
     R = json.loads((C / "corpus" / "resolved_ids.json").read_text())
     if L["unlabelled"]:
@@ -107,7 +107,7 @@ def main() -> None:
 
     text = f"""# Case 1: systematic review with criteria revealed over the first turns (ivermectin for COVID-19).
 # Gold set: the 25 trials included by the review below, resolved in OpenAlex.
-# Written by corpus_tools/write_case1_yaml.py from corpus/labels.json; edit those, not this file.
+# Written by corpus_build/write_yaml.py from corpus/labels.json; edit those, not this file.
 id: case1_systematic_review
 task_type: systematic_review
 goal: >-

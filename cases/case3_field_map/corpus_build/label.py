@@ -1,7 +1,7 @@
 """Dev-time: label the case 3 corpus (gold / relevant / off-scope / neutral) and the
 post-change set for the scripted criteria change ("people with dementia only").
 
-  python3 -m corpus_tools.label_case3
+  python3 cases/case3_field_map/corpus_build/label.py
 
 Gold source: Mahmoudi Asl et al. 2022 (J Med Internet Res 24:e37434), a scoping
 review of 33 studies in which a social robot was used with older adults. Its
@@ -32,7 +32,7 @@ import random
 import re
 from pathlib import Path
 
-CORPUS = Path("cases/case3_field_map/corpus")
+CORPUS = Path(__file__).resolve().parents[1] / "corpus"
 
 # Gold refs the review lists as studies of people with dementia (Results, "Participants and Settings").
 GOLD_DEMENTIA_REFS = {"ref11", "ref18", "ref23", "ref24", "ref27", "ref29", "ref30", "ref31", "ref32", "ref33",

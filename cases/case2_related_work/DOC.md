@@ -320,8 +320,8 @@ Full log: [REJECTED.md](REJECTED.md).
 
 ```
 python3 -m corpus_tools.snapshot cases/case2_related_work/corpus/snapshot.json
-python3 cases/case2_related_work/build/label.py
-python3 cases/case2_related_work/build/write_yaml.py
+python3 cases/case2_related_work/corpus_build/label.py
+python3 cases/case2_related_work/corpus_build/write_yaml.py
 docker compose run --rm harness python -m corpus_tools.validate case2_related_work
 ```
 
