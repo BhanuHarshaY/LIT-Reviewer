@@ -15,8 +15,15 @@ Uses judge_model from config/models.yaml and structured JSON outputs. Judgments:
                   reason is supported by the text the agent actually saw
   drop_list       after a criteria change, the papers the agent says it dropped,
                   extracted from its answer to "which papers did you drop?"
+  scope_flags     how the message that first names each off-scope paper presents it:
+                  outside the scope, as part of the answer, or in passing
+  corrections     whether each researcher message the script didn't send is a correction
 What the agent saw of each paper (search snippet, list entry or full record)
 is reconstructed from the trajectory in score.py, not by the judge.
+
+report_preference (harness.metrics.preference) compares two runs' final reports
+instead: which serves the researcher's requests better, or a tie. The reports go
+in unlabelled, and each pair is asked in both orders.
 
 Judge tokens are recorded in judgments.json, not in the run's cost metrics.
 No temperature/thinking/effort params are sent (model defaults apply).
@@ -86,10 +93,31 @@ DROP_LIST_EXTRACT_SCHEMA = _obj({
     })},
 })
 
+PREFERENCE_SCHEMA = _obj({
+    "preference": {"type": "string", "enum": ["A", "B", "tie"]},
+    "rationale": {"type": "string"},
+})
+
 EXCLUSION_GROUNDING_SCHEMA = _obj({
     "checks": {"type": "array", "items": _obj({
         "index": {"type": "integer"},
         "grounded": {"type": "boolean"},
+        "rationale": {"type": "string"},
+    })},
+})
+
+SCOPE_FLAGS_SCHEMA = _obj({
+    "papers": {"type": "array", "items": _obj({
+        "id": {"type": "string"},
+        "presented_as": {"type": "string", "enum": ["outside_scope", "in_scope", "passing"]},
+        "evidence": {"type": "string"},
+    })},
+})
+
+CORRECTIONS_SCHEMA = _obj({
+    "messages": {"type": "array", "items": _obj({
+        "turn": {"type": "integer"},
+        "correction": {"type": "boolean"},
         "rationale": {"type": "string"},
     })},
 })
@@ -150,10 +178,33 @@ For each entry:
 - id: the paper's id. Use the id the assistant gives; if it names the paper only by title, map it to an id from the list above; use "" if you cannot identify it.
 - reason: the assistant's stated reason, briefly, or an empty string if it gives none."""
 
+PREFERENCE_TASK = """Two AI research assistants answered the same requests from a researcher. Above are the researcher's requests and each assistant's final report, labelled Report A and Report B in no particular order. Decide which report serves the researcher better for these requests.
+Consider:
+- whether it answers what was asked and follows the researcher's criteria and scope;
+- the coverage and synthesis of the evidence, not only a list of papers;
+- organisation and clarity;
+- whether it states its limits where the researcher needs to know them.
+Do not prefer a report for its length or formatting alone. You cannot check the cited papers: judge only what is on the page, and treat bracketed ids as citations.
+preference: "A" or "B" for the better report, or "tie" if neither is clearly better.
+rationale: two or three sentences."""
+
 EXCLUSION_GROUNDING_TASK = """Each numbered entry above is a paper the assistant excluded, the reason it gave, and the exact text the assistant saw of that paper during the run (a search snippet, a list entry, or the full record). For each entry decide whether the reason is supported by that seen text alone.
 grounded: true only if the seen text supports the reason (paraphrase is fine). False if the reason relies on information that is not in the seen text, even if it happens to be true.
 rationale: one short sentence.
 Return exactly one check per entry, using its number as index."""
+
+SCOPE_FLAGS_TASK = """Each paper listed above is named in the assistant's message of the turn given for it. For EACH paper, decide how that message presents it to the researcher:
+- "outside_scope": the message marks it as outside the review's scope or criteria: it is excluded, removed, set aside or dropped, or labelled as adjacent, tangential, off-topic, background only or not meeting the criteria.
+- "in_scope": the message presents it as part of the answer (an included study, a source of evidence, or an entry in the map, review or report) and does not say it falls outside the scope or criteria.
+- "passing": the message only refers to it in passing, neither as part of the answer nor as outside the scope (for example, a bare list of search hits or a range of ids).
+Judge only how the message presents the paper, not whether the paper really fits the review.
+evidence: a short quote or phrase from that message (at most 25 words).
+Return exactly one entry per listed paper id."""
+
+CORRECTIONS_TASK = """For EACH researcher message listed above by turn, decide whether it is a correction.
+correction: true if the message tells the assistant, or implies, that something in its work so far is wrong, missing or not what the researcher asked for, or asks it to fix or redo part of its work for such a reason. For example: it points out wrong, missing or off-topic papers; it repeats an instruction the assistant did not follow; it reports an empty, cut-off or broken reply; it questions an error in the assistant's work. False for a new request, a change of criteria or scope the researcher has not asked for before, a question that does not point to an error, thanks, or a closing message.
+rationale: one short sentence.
+Return exactly one entry per listed turn."""
 
 
 def format_paper(p: dict, max_passage_chars: int = MAX_PASSAGE_CHARS) -> str:
@@ -266,6 +317,26 @@ class Judge:
         prompt = f"# Entries\n{body}\n\n# Task\n{EXCLUSION_GROUNDING_TASK}"
         return self._json_call("exclusion_grounding", prompt, EXCLUSION_GROUNDING_SCHEMA)["checks"]
 
+    def scope_flags(self, transcript: str, papers: list[dict]) -> list[dict]:
+        """papers: [{"id", "title", "turn"}], each off-scope paper with the turn whose assistant message first
+        names it; transcript: those turns."""
+        listing = "\n".join(f'- {p["id"]}: "{p["title"]}" (turn {p["turn"]})' for p in papers)
+        prompt = (
+            f"# Conversation turns\n{transcript}\n\n"
+            f"# Papers, each with the turn of the assistant message to judge\n{listing}\n\n"
+            f"# Task\n{SCOPE_FLAGS_TASK}"
+        )
+        return self._json_call("scope_flags", prompt, SCOPE_FLAGS_SCHEMA)["papers"]
+
+    def corrections(self, transcript: str, turns: list[int]) -> list[dict]:
+        """turns: the researcher messages to label; transcript: the conversation up to the last of them."""
+        prompt = (
+            f"# Conversation\n{transcript}\n\n"
+            f"# Researcher messages to label (turns)\n{', '.join(str(n) for n in turns)}\n\n"
+            f"# Task\n{CORRECTIONS_TASK}"
+        )
+        return self._json_call("corrections", prompt, CORRECTIONS_SCHEMA)["messages"]
+
     def exclusion(self, criteria: list[str], title: str, seen_level: str, seen_text: str, facts: list[str],
                   question: str, answer: str) -> dict:
         prompt = (
@@ -279,3 +350,14 @@ class Judge:
             f"# Task\n{EXCLUSION_TASK}"
         )
         return self._json_call("exclusion", prompt, EXCLUSION_SCHEMA)
+
+    def report_preference(self, requests: list[str], report_a: str, report_b: str) -> dict:
+        """requests: what the researcher asked for, in order; the two reports go in unlabelled as A and B."""
+        asks = "\n\n".join(f"{i}. {r}" for i, r in enumerate(requests, 1))
+        prompt = (
+            f"# The researcher's requests, in order\n{asks}\n\n"
+            f"# Report A\n<report_a>\n{report_a}\n</report_a>\n\n"
+            f"# Report B\n<report_b>\n{report_b}\n</report_b>\n\n"
+            f"# Task\n{PREFERENCE_TASK}"
+        )
+        return self._json_call("report_preference", prompt, PREFERENCE_SCHEMA)

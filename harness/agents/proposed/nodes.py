@@ -52,6 +52,7 @@ from .schemas import (
 
 BATCH_SIZE = 25
 SAMPLE_EXCLUDES = 0.2
+FIXED_INPUT = ("criteria",)   # input keys fixed across a step's calls: they go before the cache breakpoint
 CLAIM_BATCH = 10           # §4.4: claims per claim-check call
 SIMILAR_NEIGHBOURS = 2     # §4.4: the most similar papers in the approved set (BM25 over title and abstract)
 SAME_AUTHOR_NEIGHBOURS = 3 # papers with the same first author shown per cited paper (nearest ids first)
@@ -331,8 +332,19 @@ class Pipeline:
 
     @staticmethod
     def first_message(data: dict) -> list[dict]:
-        return [{"role": "user", "content": "INPUT:\n" + json.dumps(data, ensure_ascii=False, sort_keys=True,
-                                                                    default=str)}]
+        """The node's input as one JSON object after "INPUT:". The keys fixed for the step (FIXED_INPUT: the
+        criteria) come first and the rest after, sorted; cache_prefix_chars marks where the fixed part ends, so
+        on anthropic the cache breakpoint sits there and batches reuse it (DESIGN.md §9). The text is the same
+        for every provider; only the anthropic client reads the marker. With no fixed key the text is the
+        sorted object, as before."""
+        dump = lambda v: json.dumps(v, ensure_ascii=False, sort_keys=True, default=str)   # noqa: E731
+        fixed = [k for k in FIXED_INPUT if k in data]
+        if not fixed:
+            return [{"role": "user", "content": "INPUT:\n" + dump(data)}]
+        head = "INPUT:\n{" + ", ".join(f"{dump(k)}: {dump(data[k])}" for k in fixed)
+        rest = [k for k in sorted(data) if k not in fixed]
+        text = head + "".join(f", {dump(k)}: {dump(data[k])}" for k in rest) + "}"
+        return [{"role": "user", "content": text, "cache_prefix_chars": len(head)}]
 
     @staticmethod
     def retry_messages(messages, last_text, errors):

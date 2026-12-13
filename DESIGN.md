@@ -1349,7 +1349,14 @@ to an old one. Until Dec 2, owners may adjust their "owner default" decisions
 | 11 Dec 2026 | Freeze mechanics and a cost guard (below): `python -m harness.freeze` writes `freeze.json`; `run.py` refuses a proposed run on a test case unless the provider is anthropic and the checkout is the valid freeze; `--max-cost-usd`. `config.json` gains `freeze_tag`, `max_cost_usd` and `stopped_by_cost` for proposed runs, and the trajectory a `stopped_by_cost` event | §6 and §3.1 describe the refusal and `freeze_tag`, but neither existed; calibration and final runs need a hard cost stop | Pending team review |
 | 11 Dec 2026 | Drop list and first-map overlap (§7.2): `drop_list_f1` joins `extra_metrics`. The scorer finds the drop question in the script (a question asking which papers were dropped, also under `kind: other`; `followups` in `judgments.json` gains `drop_list`) and, when the question was sent as scripted and answered, makes two more judge calls: the paper set just before the question (`post_change_state`) and the papers the answer says were dropped (`drop_list_extract`). Dropped = included before the change and not just before the question, by trial; an entry the judge can't identify counts as listed but not dropped; `null` with no first map. `summary.json` gains `first_map_overlap` and `first_map_overlap_n`: the mean pairwise Jaccard of the pre-change included sets, leaving out runs with an empty one | Scoring (Phase 1): the case 3 targets in §1 (first-map overlap ≥ 0.6, `drop_list_f1` ≥ 0.9) need both | Pending team review |
 | 11 Dec 2026 | Rescoring with only the new judge steps (§7.1): `harness.metrics.score --batch --only-new` answers every judge call it can from a run's stored `judgments.json`, as replay does, and sends through the batch only the calls of steps added since the run was scored (today the drop list's two). It takes only runs scored without judge errors and writes a run only when no stored answer is missing, so stored labels and the metrics built on them don't change; `cost.json` is rewritten only where the run has one. `--dry-run` lists the requests a batch would carry and sends nothing | Scoring (Phase 1): `drop_list_f1` for the stored case 3 baselines and the dev1 run without re-judging them | Pending team review |
+| 11 Dec 2026 | Judge validation tooling (§7.7): `python -m harness.metrics.validation` (`sample`, then `report`). How it reads §7.7: the 20 random statements per agent and case come from those that count toward `claim_support_rate`, plus every `misattributed` label; the grounding items are the exclusion-list reasons the judge checked against seen text; the 30 paper roles per agent are 10 per case; the "0.1 apart" check compares the two agents' κ (raw agreement is reported too). Labellers get the judge's definitions and the evidence it had, trimmed to be readable: a statement shows its cited records and 4 other candidate papers (the judge saw up to 40), always including the paper the judge named; a paper role shows each mention, with an anonymised transcript | Judge validation (Phase 2): a blind sample and κ for both agents | Pending team review |
 | 11 Dec 2026 | Sim user gate answers on Claude (below): on anthropic the gate call carries no API schema and the reply text is parsed with `SimGateAnswer` (same retry and fallback); an API error on a gate call becomes a `sim_gate_fallback` with reason `api_error` instead of breaking the agent's turn. Gemini and fake requests are unchanged | The Claude smoke test before calibration: the API rejects `SimGateAnswer`'s schema (400, "The compiled grammar is too large"), which would have broken every sim-mode turn with a gate | Pending team review |
+| 12 Dec 2026 | Sensitivity check (§7.1, OD9): `python -m harness.metrics.sensitivity` (`--dry-run` is free) writes `sensitivity.json` for our agent's scored runs. How it reads OD9: each gate's text and the user's answer go into the assistant text of the turn where the gate happened, before the reply, labelled as an approval card and the researcher's answer (`core.conversation_with_gates`, `score_run(with_gates=True)`); whether a judgment is made at all still follows the chat, so both passes make the same judgments; a call whose input the gates don't change reuses the stored chat-only answer (no cost and no judge noise); the claims keep their stored labels. `score_batch` gains `make_judge`, `score` and `write` hooks; `score --batch` and the chat-only scoring are unchanged (replay output identical on the 16 stored baseline runs). On the dev run: 5 new calls, about $0.33, so the 15 final runs come to about $3–5 against the planned $2–3 | OD9: the chat-plus-gates re-judge of our final runs | Pending team review |
+| 12 Dec 2026 | Scope flags and corrections (§7.2): `scope_flag_rate` and `interventions` join `extra_metrics`. How it reads §7.2: each is a separate small judge call (`scope_flags`, `corrections`) rather than a field in the paper-role call, so both agents get the same prompt, the stored role answers stay valid, and the stored runs get only the new calls (`--only-new`). An off-scope paper is "presented" when an agent message names it from the turn the researcher has stated the scope (the last scripted `criteria_reveal`, else turn 1; case 1 counts from turn 3). It is judged only in the message that first names it, so a flag added after the researcher points it out doesn't count, and a mention in passing counts neither way. Scripted messages are turn 1 and those with a `sim_scripted_followup` event; in human mode every later message is the person's own, and the judge separates corrections from new requests. Both are judged again in the sensitivity check. The 16 stored baseline runs need 14 calls, about $0.25 through the Batch API (dry run); `harness.metrics.replay` now reports them as needing these calls | Scoring (Phase 1): the §7.2 metrics for the final runs and the stored baselines | Pending team review |
+| 12 Dec 2026 | Comparison tables (§1, §7): `python -m harness.metrics.compare`, free; it writes `runs/comparison_<mode>.md` and `.json`. How it reads §1: a share stands in for "k/5", so a case with fewer runs still compares; the relative targets use the baseline's mean, and "≤ ~8" gate rounds is read as ≤ 8; "Dawes 1989 in the final section" is every `key_ids` paper that the corpus hides from search, found in the judge's final included set (with `report_of`, as `bd_missed_key_paper`); the cost target compares the cost per run with every judge call at Batch prices (§9), and a run that ended without finishing counts at its agent and sim user cost. The baseline is also shown without its empty-reply runs (OD10). Once the OD9 sensitivity check has run, our chat-plus-gates results (`sensitivity.json`) appear next to ours, for what the judge decides; chat only stays primary (§7.8). On the stored baselines it reproduces the §1 baseline column; their case 3 `drop_list_f1` is 0.927 (4 runs), which §1 lists as not measured | Analysis (Phase 3): the comparison tables for the slide deck and the report | Pending team review |
+| 12 Dec 2026 | Report preference (§7.2, §7.3): `python -m harness.metrics.preference` (`--dry-run` is free) writes `runs/<case>/report_preference_sim.json`, and `harness.metrics.compare` adds a `report_preference` row to the case table. How it reads §7.2: sim mode only. The final report is the agent's last non-empty chat reply to a request for the report (the opening request, or a followup of kind `criteria_reveal`, `criteria_change` or `final_section`), never a reply to a probe. The judge sees the script's requests (no probes) and the two reports as A and B, and never which agent wrote which. Every report of ours is compared with every baseline report (`--pairs matched`: run i with run i), in both orders. A pair scores 1, 0.5 or 0 for ours, averaged over the two orders, so an order flip is a tie. Each run's score is its mean over its pairs, so the two agents' means add up to 1. A run without a report loses without a judge call. About $1.30 for the three cases through the Batch API with reports as long as the stored baselines' ($0.26 matched) | §7.3: a quality measure where the baseline could win | Pending team review |
+| 12 Dec 2026 | Cost dashboard (§9, OD22): `python -m harness.metrics.cost_dashboard`, free. How it reads the budgets: a call counts against the budget of its model; runs that started before 1 Dec were paid for before the budgets, except their Batch judge calls (the judge additions for stored runs); after that, the run gives the item (a proposed sim run on Claude is a final run on a test case and a calibration run elsewhere; a human session on Claude on a test case is the user study, and on Gemini the interface pilot; anything else is checks and other, or development). The projection prices the rest of the Claude plan from measured runs, with §9's estimates where nothing is measured yet, and applies the cut order. The consoles stay the full record (`--claude-spent`, `--gemini-spent`) | The cost dashboard (Phase 2): spending against both budgets, and numbers for the decision after calibration | Pending team review |
+| 12 Dec 2026 | Connection errors retried, and the agent's cache breakpoint after the fixed prefix (below): both clients retry connection errors and timeouts; on anthropic the proposed agent's input puts the criteria first and the cache breakpoint after them (or after the system prompt), instead of top-level auto caching. The sim user and the baseline are unchanged | Claude calibration run 1: a connection error ended turn 1 after $1.11 of screening, and each screening call wrote its whole prompt to the cache, which was almost never read | Pending team review |
 
 ### 2 Dec 2026: Contracts v1 clarifications
 
@@ -2200,3 +2207,63 @@ node went through our own `AnthropicClient` on Sonnet 5.5, for $0.30 in all.
 came back as an edit that validates against `SimGateAnswer` and
 `GateResponse`. The baseline's sim user never answers gates, so its requests
 are unchanged; the baseline replay confirms it.
+
+### 12 Dec 2026: Connection errors retried; the agent's cache breakpoint after the fixed prefix
+
+**Status: pending team review** (on `main`, uncommitted at the time of
+writing). Calibration run 1 on Claude (dev1, `20261212T045335Z_1`) showed both
+problems.
+
+1. **Connection errors are retried** (`harness/llm/anthropic_client.py`,
+   `harness/llm/gemini_client.py`).
+   - **Anthropic:** the client turns off the SDK's own retries and retried only
+     the status codes 429, 503 and 529, so one `APIConnectionError` ended run
+     1's turn 1 as an `agent_error` after $1.11 of screening.
+     `anthropic.APIConnectionError`, which includes `APITimeoutError`, now
+     raises `RetryableError`, so `RetryPolicy` retries it and reports it like
+     a 429.
+   - **Gemini had the same gap:** google-genai doesn't retry by default, and
+     httpx/httpx2 transport errors are now `RetryableError` too.
+   - **The sim user's client is unchanged:** one attempt on top of the SDK's
+     own 5 retries. A connection error still surfaces as the SDK's error, as
+     before, and the 11 Dec gate fallback handles it.
+2. **The cache layout** (`Pipeline.first_message`; `AnthropicClient(cache="prefix")`,
+   which the proposed agent uses on anthropic only).
+   - **What §9 intends:** the prefix is "each node's frozen system prompt and
+     the active criteria version".
+   - **What the agent did instead:** it used top-level auto caching, which puts
+     the breakpoint at the end of the prompt. So every screening call wrote its
+     whole prompt (about 6k tokens) at 1.25× the input price and almost never
+     read it back. In run 1's 55 screening calls, about 300k tokens were
+     written and about 23k read.
+   - **What it does now:**
+     - Each node's input is still one JSON object after `INPUT:`, but the
+       criteria come first and the rest follows, sorted.
+     - On anthropic that text goes as two blocks, with the breakpoint after the
+       criteria. A node with no criteria in its input gets the breakpoint after
+       its system prompt.
+     - Gemini and fake receive the same text, with only the top-level key order
+       changed. The marker never reaches an API.
+   - **Unchanged:** the sim user (`cache=False`) and the baseline (its own SDK
+     calls). The baseline conversation replay is identical.
+   - **Prefix sizes** (Sonnet 5.5's minimum is 512 tokens):
+
+     | Node | Prefix | Tokens |
+     |---|---|---|
+     | screen (A and C) | system + criteria | 1,642 |
+     | screen_recall (B) | system + criteria | 1,647 |
+     | resolve | system + criteria | 1,756 |
+     | claim_check | system | 562 |
+
+     In real calls the cached prefix is 2,622 tokens, because the API adds the
+     structured-output schema to it. The other nodes' prefixes are under the
+     minimum, from 50 to 427 tokens. They are called once a turn or have
+     nothing to share, so they are no longer cached at all, and they no longer
+     pay the 1.25× write.
+   - **Measured:** on Claude, a second 25-paper batch with the same criteria,
+     and calls at other effort levels, each read the 2,622-token prefix from
+     the cache.
+   - **Estimated saving on run 1's screening:** about $0.007 per call, about
+     $0.37 over its 55 calls, about 12% of screening's $2.81. Output tokens,
+     mostly thinking at the API-default effort (OD7, unchanged), are the rest
+     of the cost.
