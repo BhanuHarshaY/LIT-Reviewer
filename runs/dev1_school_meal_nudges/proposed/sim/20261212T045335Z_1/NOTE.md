@@ -1,0 +1,1 @@
+Calibration run 1 (Claude, all screeners at default effort). Turn 1 lost to a connection error (retry bug fixed in 3a6215a); stopped by the $3 cost guard on turn 2, before the paper-set card. Not a complete run.
