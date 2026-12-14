@@ -1,0 +1,735 @@
+[
+  {
+    "type": "user_message",
+    "ts": "2026-11-17T04:50:21.428+00:00",
+    "turn": 1,
+    "source": "human",
+    "text": "I'm doing a systematic review for my research methods course on whether ivermectin works for treating COVID-19. Can you find the relevant trials and summarize what they show?"
+  },
+  {
+    "type": "usage",
+    "ts": "2026-11-17T04:50:23.648+00:00",
+    "role": "agent",
+    "turn": 1,
+    "model": "claude-sonnet-5-5",
+    "response_model": "claude-sonnet-5-5",
+    "request_id": "req_011Ch7u3Q2nQCF9KLf9cK9ya",
+    "stop_reason": "tool_use",
+    "input_tokens": 4,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 931,
+    "output_tokens": 259
+  },
+  {
+    "type": "tool_call",
+    "ts": "2026-11-17T04:50:23.648+00:00",
+    "turn": 1,
+    "name": "search_papers",
+    "input": {
+      "query": "ivermectin COVID-19 randomized controlled trial",
+      "limit": 30
+    },
+    "tool_use_id": "toolu_01EsCzAN7CV39sJ5mogtugkL"
+  },
+  {
+    "type": "tool_result",
+    "ts": "2026-11-17T04:50:23.655+00:00",
+    "turn": 1,
+    "tool_use_id": "toolu_01EsCzAN7CV39sJ5mogtugkL",
+    "is_error": false,
+    "content": "{\"query\": \"ivermectin COVID-19 randomized controlled trial\", \"total_matches\": 276, \"results\": [{\"id\": \"W4291378099\", \"title\": \"Review 2: \\\"Ivermectin for Treatment of Mild-to-Moderate COVID-19 in the Outpatient Setting: A Decentralized, Placebo-controlled, Randomized, Platform Clinical Trial\\\"\", \"year\": 2022, \"venue\": null, \"snippet\": \"The main study findings are supported by the well-conducted study enrolling the largest number of study participants in an out-patient ivermectin placebo-controlled trial.In the context of this and other emerging trials from outside of the United States, the evidence is now overwhelming that ivermec...\"}, {\"id\": \"W4313209660\", \"title\": \"Effect of Ivermectin prophylaxis in prevention of COVID 19: Meta-analysis and systematic review\", \"year\": 2022, \"venue\": \"Journal of Family Medicine and Primary Care\", \"snippet\": \"Ivermectin was popular drug on trial for preventive and therapeutic role in COVID-19. However, there is disagreement concerning the validity of its clinical efficacy. Hence, we conducted a Meta-analysis and Systematic review for effect of Ivermectin Prophylaxis in prevention of COVID-19. The online ...\"}, {\"id\": \"W4313121933\", \"title\": \"An Open Label Randomized Controlled Trial of Ivermectin Plus Favipiravir-Based Standard of Care versus Favipiravir-Based Standard of Care for Treatment of Moderate COVID-19 in Thailand\", \"year\": 2022, \"venue\": \"Infection and Chemotherapy\", \"snippet\": \"BACKGROUND: The role of ivermectin in the treatment of moderate coronavirus disease 2019 (COVID-19) is controversial. We performed an open label randomized controlled trial to evaluate the role of ivermectin plus favipiravir-based standard of care versus favipiravir-based standard of care for the tr...\"}, {\"id\": \"10.1080/14787210.2024.2362097\", \"title\": \"Statement of Retraction: Ivermectin role in COVID-19 treatment (IRICT): single-center, adaptive, randomized, double-blind, placebo-controlled, clinical trial\", \"year\": 2024, \"venue\": \"Expert Review of Anti-infective Therapy\", \"snippet\": \"\"}, {\"id\": \"W4321366419\", \"title\": \"Pharmacometrics of high-dose ivermectin in early COVID-19 from an open label, randomized, controlled adaptive platform trial (PLATCOV)\", \"year\": 2023, \"venue\": \"eLife\", \"snippet\": \"BACKGROUND: There is no generally accepted methodology for in vivo assessment of antiviral activity in SARS-CoV-2 infections. Ivermectin has been recommended widely as a treatment of COVID-19, but whether it has clinically significant antiviral activity in vivo is uncertain. METHODS: In a multicentr...\"}, {\"id\": \"W3113301094\", \"title\": \"Sofosbuvir and daclatasvir for the treatment of COVID-19 outpatients: a double-blind, randomized controlled trial\", \"year\": 2020, \"venue\": \"Journal of Antimicrobial Chemotherapy\", \"snippet\": \"INTRODUCTION: Effective treatments are urgently needed to tackle the novel coronavirus disease 2019 (COVID-19). This trial aims to evaluate sofosbuvir and daclatasvir versus standard care for outpatients with mild COVID-19 infection. METHODS: This was a randomized controlled clinical trial in outpat...\"}, {\"id\": \"W3196420298\", \"title\": \"Efficacy of Single-Dose Ivermectin on Virologic and Clinical Recovery in COVID-19: A Randomized Controlled Trial\", \"year\": 2021, \"venue\": \"MAMC Journal of Medical Sciences\", \"snippet\": \"Background: Coronavirus disease 2019 (COVID-19) pandemic mounts an ever increasing challenge on healthcare resources. Ivermectin shows promise in in vitro studies on coronavirus, but there are few prospective trials on currently approved dosage recommendation for the treatment of COVID-19. Aims: To ...\"}, {\"id\": \"W4393198428\", \"title\": \"Role of Ivermectin and Colchicine in Treatment of COVID-19: A Randomized Controlled Clinical Trial\", \"year\": 2024, \"venue\": \"International Journal of Biological Engineering and Agriculture\", \"snippet\": \"Objective: To assess the effectiveness of ivermectin and colchicine as treatment options for COVID-19. Patients and methods: A three-arm rando",
+    "truncated": true,
+    "original_chars": 16242,
+    "paper_ids": [
+      "W4291378099",
+      "W4313209660",
+      "W4313121933",
+      "10.1080/14787210.2024.2362097",
+      "W4321366419",
+      "W3113301094",
+      "W3196420298",
+      "W4393198428",
+      "W4377292376",
+      "W4220768079",
+      "W3173645873",
+      "W4291378096",
+      "10.1101/2022.06.10.22276252",
+      "W4293176350",
+      "W3197929425",
+      "W3182188484",
+      "W4406827333",
+      "W4283838215",
+      "W4306708170",
+      "W3158596488",
+      "W4400881102",
+      "W4319996285",
+      "W3162891398",
+      "W4311753472",
+      "W4282595092",
+      "W4307043809",
+      "W3118321049",
+      "W4243260355",
+      "W3182729893",
+      "W4396610082"
+    ]
+  },
+  {
+    "type": "tool_call",
+    "ts": "2026-11-17T04:50:23.655+00:00",
+    "turn": 1,
+    "name": "search_papers",
+    "input": {
+      "query": "ivermectin COVID-19 meta-analysis",
+      "limit": 20
+    },
+    "tool_use_id": "toolu_01FneEe6M6xG2XEKcLbAsn7J"
+  },
+  {
+    "type": "tool_result",
+    "ts": "2026-11-17T04:50:23.659+00:00",
+    "turn": 1,
+    "tool_use_id": "toolu_01FneEe6M6xG2XEKcLbAsn7J",
+    "is_error": false,
+    "content": "{\"query\": \"ivermectin COVID-19 meta-analysis\", \"total_matches\": 276, \"results\": [{\"id\": \"W3202911911\", \"title\": \"Efficacy and safety of ivermectin for the treatment of COVID-19: a systematic review and meta-analysis\", \"year\": 2021, \"venue\": \"QJM\", \"snippet\": \"BACKGROUND: Ivermectin became a popular choice for COVID-19 treatment among clinicians and the public following encouraging results from pre-print trials and in vitro studies. Early reviews recommended the use of ivermectin based largely on non-peer-reviewed evidence, which may not be robust. This s...\"}, {\"id\": \"W4323305075\", \"title\": \"Results of a systematic review and meta-analysis of early studies on ivermectin in SARS-CoV-2 infection\", \"year\": 2023, \"venue\": \"GeroScience\", \"snippet\": \"Ivermectin, an antiparasitic drug, has been repurposed for COVID-19 treatment during the SARS-CoV-2 pandemic. Although its antiviral efficacy was confirmed early in vitro and in preclinical studies, its clinical efficacy remained ambiguous. Our purpose was to assess the efficacy of ivermectin in ter...\"}, {\"id\": \"W3200289841\", \"title\": \"Effectiveness and safety of ivermectin in the treatment of COVID-19: protocol for a systematic review and meta-analysis\", \"year\": 2021, \"venue\": \"BMJ Open\", \"snippet\": \"INTRODUCTION: Ivermectin is a drug with antiviral properties and has been proposed as an alternative treatment for patients with COVID-19, in some countries; however, there is limited evidence to support its clinical use. Accordingly, the aim of this review and meta-analysis is to obtain superior ev...\"}, {\"id\": \"W4322712069\", \"title\": \"Meta-Analysis the Effectiveness of Ivermectin Use on the Length of Stay in Inpatients of COVID-19\", \"year\": 2022, \"venue\": \"Indonesian Journal of Medicine\", \"snippet\": \"Background: COVID-19 is a common problem in global health. COVID-19 is a disease that infects the respiratory tract caused by the Coronavirus virus. Symptoms range from mild to severe and life-threatening pneumonia can occur. At the beginning of the PSBB, information circulated that Ivemectin could ...\"}, {\"id\": \"W3168908540\", \"title\": \"Ivermectin for Prevention and Treatment of COVID-19 Infection: A Systematic Review, Meta-analysis, and Trial Sequential Analysis to Inform Clinical Guidelines\", \"year\": 2021, \"venue\": \"American Journal of Therapeutics\", \"snippet\": \"BACKGROUND: Repurposed medicines may have a role against the SARS-CoV-2 virus. The antiparasitic ivermectin, with antiviral and anti-inflammatory properties, has now been tested in numerous clinical trials. AREAS OF UNCERTAINTY: We assessed the efficacy of ivermectin treatment in reducing mortality,...\"}, {\"id\": \"W3166599105\", \"title\": \"Ivermectin and outcomes from Covid‐19 pneumonia: A systematic review and meta‐analysis of randomized clinical trial studies\", \"year\": 2021, \"venue\": \"Reviews in Medical Virology\", \"snippet\": \"Summary Ivermectin is an FDA‐approved drug for a parasitic disease that has broad antiviral activity. This study aims to analyse the efficacy of ivermectin in improving the Covid‐19 outcomes. We systematically searched the PubMed, Europe PMC and ClinicalTrials.gov database using specific keywords re...\"}, {\"id\": \"W4285545929\", \"title\": \"The Effectiveness of Ivermectin on the Risk of Mortality in COVID-19 Patients: A Meta Analysis\", \"year\": 2021, \"venue\": \"Journal of Epidemiology and Public Health\", \"snippet\": \"Background: The Coronavirus Disease 2019 (COVID-19) has become the highest priority of global pandemic. New and repurposed drugs are being tested on mild to moderate levels of COVID-19 to help suppress transmission of the virus. Ivermectin is one of the repurposed drugs with known safety records wit...\"}, {\"id\": \"W4313209660\", \"title\": \"Effect of Ivermectin prophylaxis in prevention of COVID 19: Meta-analysis and systematic review\", \"year\": 2022, \"venue\": \"Journal of Family Medicine and Primary Care\", \"snippet\": \"Ivermectin was popular drug on trial for preventive and therapeutic role in COVID-19. Howeve",
+    "truncated": true,
+    "original_chars": 9951,
+    "paper_ids": [
+      "W3202911911",
+      "W4323305075",
+      "W3200289841",
+      "W4322712069",
+      "W3168908540",
+      "W3166599105",
+      "W4285545929",
+      "W4313209660",
+      "W4405274303",
+      "W3123539721",
+      "W3110533808",
+      "W4254701078",
+      "W3121596699",
+      "W3203491338",
+      "W3001552927",
+      "W4389885906",
+      "10.1093/ofid/ofac056",
+      "W4309361513",
+      "W4206432189",
+      "W3174188666"
+    ]
+  },
+  {
+    "type": "tool_call",
+    "ts": "2026-11-17T04:50:23.659+00:00",
+    "turn": 1,
+    "name": "search_papers",
+    "input": {
+      "query": "ivermectin SARS-CoV-2 treatment outpatients",
+      "limit": 20
+    },
+    "tool_use_id": "toolu_01PJYJ8vohdRKDEXuA8qSbcE"
+  },
+  {
+    "type": "tool_result",
+    "ts": "2026-11-17T04:50:23.662+00:00",
+    "turn": 1,
+    "tool_use_id": "toolu_01PJYJ8vohdRKDEXuA8qSbcE",
+    "is_error": false,
+    "content": "{\"query\": \"ivermectin SARS-CoV-2 treatment outpatients\", \"total_matches\": 274, \"results\": [{\"id\": \"W4282964706\", \"title\": \"Non-effectiveness of Ivermectin on Inpatients and Outpatients With COVID-19; Results of Two Randomized, Double-Blinded, Placebo-Controlled Clinical Trials\", \"year\": 2022, \"venue\": \"Frontiers in Medicine\", \"snippet\": \"BACKGROUND: Ivermectin which was widely considered as a potential treatment for COVID-19, showed uncertain clinical benefit in many clinical trials. Performing large-scale clinical trials to evaluate the effectiveness of this drug in the midst of the pandemic, while difficult, has been urgently need...\"}, {\"id\": \"W4315752560\", \"title\": \"Effect of Fluvoxamine vs Placebo on Time to Sustained Recovery in Outpatients With Mild to Moderate COVID-19: A Randomized Clinical Trial\", \"year\": 2023, \"venue\": \"JAMA\", \"snippet\": \"IMPORTANCE: The effectiveness of fluvoxamine to shorten symptom duration or prevent hospitalization among outpatients with mild to moderate symptomatic COVID-19 is unclear. OBJECTIVE: To evaluate the efficacy of low-dose fluvoxamine (50 mg twice daily) for 10 days compared with placebo for the treat...\"}, {\"id\": \"W4307043809\", \"title\": \"Effect of Ivermectin vs Placebo on Time to Sustained Recovery in Outpatients With Mild to Moderate COVID-19: A Randomized Clinical Trial\", \"year\": 2022, \"venue\": \"JAMA\", \"snippet\": \"IMPORTANCE: The effectiveness of ivermectin to shorten symptom duration or prevent hospitalization among outpatients in the US with mild to moderate symptomatic COVID-19 is unknown. OBJECTIVE: To evaluate the efficacy of ivermectin, 400 μg/kg, daily for 3 days compared with placebo for the treatment...\"}, {\"id\": \"10.1101/2022.06.10.22276252\", \"title\": \"Ivermectin for Treatment of Mild-to-Moderate COVID-19 in the Outpatient Setting: A Decentralized, Placebo-controlled, Randomized, Platform Clinical Trial\", \"year\": 2022, \"venue\": \"medRxiv\", \"snippet\": \"The effectiveness of ivermectin to shorten symptom duration or prevent hospitalization among outpatients in the United States with mild-to-moderate symptomatic coronavirus disease 2019 (COVID-19) is unknown. We evaluated the efficacy of ivermectin 400 µg/kg daily for 3 days compared with placebo for...\"}, {\"id\": \"W4386708327\", \"title\": \"Effect of Higher-Dose Fluvoxamine vs Placebo on Time to Sustained Recovery in Outpatients with Mild to Moderate COVID-19: A Randomized Clinical Trial\", \"year\": 2023, \"venue\": \"medRxiv\", \"snippet\": \"BACKGROUND: The impact of fluvoxamine in reducing symptom duration among outpatients with mild to moderate coronavirus disease 2019 (COVID-19) remains uncertain. Our objective was to assess the effectiveness of fluvoxamine 100 mg twice daily, compared with placebo, for treating mild to moderate COVI...\"}, {\"id\": \"W3167819168\", \"title\": \"Assessing the efficacy and safety of hydroxychloroquine as outpatient treatment of COVID-19: a randomized controlled trial\", \"year\": 2021, \"venue\": \"CMAJ Open\", \"snippet\": \"BACKGROUND: Identification of therapies to prevent severe COVID-19 remains a priority. We sought to determine whether hydroxychloroquine treatment for outpatients with SARS-CoV-2 infection could prevent hospitalization, mechanical ventilation or death. METHODS: This randomized controlled trial was c...\"}, {\"id\": \"W4312115096\", \"title\": \"Effect of Ivermectin 600 μg/kg for 6 days vs Placebo on Time to Sustained Recovery in Outpatients with Mild to Moderate COVID-19: A Randomized Clinical Trial\", \"year\": 2022, \"venue\": \"medRxiv\", \"snippet\": \"BACKGROUND: Whether ivermectin, with a maximum targeted dose of 600 μg/kg, shortens symptom duration or prevents hospitalization among outpatients with mild to moderate coronavirus disease 2019 (COVID-19) remains unknown. Our objective was to evaluate the effectiveness of ivermectin, dosed at 600 μg...\"}, {\"id\": \"W4220754707\", \"title\": \"Effect of Early Treatment with Ivermectin among Patients with Covid-19\", \"year\": 2022, \"venue\": \"New England Journal of Medicin",
+    "truncated": true,
+    "original_chars": 10850,
+    "paper_ids": [
+      "W4282964706",
+      "W4315752560",
+      "W4307043809",
+      "10.1101/2022.06.10.22276252",
+      "W4386708327",
+      "W3167819168",
+      "W4312115096",
+      "W4220754707",
+      "W3159407313",
+      "W4321369786",
+      "W4388775435",
+      "W4306708170",
+      "W4311753472",
+      "W4283205481",
+      "W3182188484",
+      "W3102430453",
+      "W4366140579",
+      "W4388052115",
+      "W4393320918",
+      "W4308623331"
+    ]
+  },
+  {
+    "type": "usage",
+    "ts": "2026-11-17T04:50:28.243+00:00",
+    "role": "agent",
+    "turn": 1,
+    "model": "claude-sonnet-5-5",
+    "response_model": "claude-sonnet-5-5",
+    "request_id": "req_011Ch7u3YazHcj7YVkmUvXud",
+    "stop_reason": "tool_use",
+    "input_tokens": 2,
+    "cache_read_input_tokens": 931,
+    "cache_creation_input_tokens": 15249,
+    "output_tokens": 592
+  },
+  {
+    "type": "tool_call",
+    "ts": "2026-11-17T04:50:28.243+00:00",
+    "turn": 1,
+    "name": "get_paper",
+    "input": {
+      "id": "W4283205481"
+    },
+    "tool_use_id": "toolu_0195CWrKv6a1jqssQcwyCuxp"
+  },
+  {
+    "type": "tool_result",
+    "ts": "2026-11-17T04:50:28.247+00:00",
+    "turn": 1,
+    "tool_use_id": "toolu_0195CWrKv6a1jqssQcwyCuxp",
+    "is_error": false,
+    "content": "{\"id\": \"W4283205481\", \"doi\": \"10.1002/14651858.cd015017.pub3\", \"title\": \"Ivermectin for preventing and treating COVID-19\", \"abstract\": \"BACKGROUND: Ivermectin, an antiparasitic agent, inhibits the replication of viruses in vitro. The molecular hypothesis of ivermectin's antiviral mode of action suggests an inhibitory effect on severe acute respiratory syndrome coronavirus 2 (SARS-CoV-2) replication in early stages of infection. Currently, evidence on ivermectin for prevention of SARS-CoV-2 infection and COVID-19 treatment is conflicting. OBJECTIVES: To assess the efficacy and safety of ivermectin plus standard of care compared to standard of care plus/minus placebo, or any other proven intervention for people with COVID-19 receiving treatment as inpatients or outpatients, and for prevention of an infection with SARS-CoV-2 (postexposure prophylaxis). SEARCH METHODS: We searched the Cochrane COVID-19 Study Register, Web of Science (Emerging Citation Index and Science Citation Index), WHO COVID-19 Global literature on coronavirus disease, and HTA database weekly to identify completed and ongoing trials without language restrictions to 16 December 2021. Additionally, we included trials with > 1000 participants up to April 2022. SELECTION CRITERIA: We included randomized controlled trials (RCTs) comparing ivermectin to standard of care, placebo, or another proven intervention for treatment of people with confirmed COVID-19 diagnosis, irrespective of disease severity or treatment setting, and for prevention of SARS-CoV-2 infection. Co-interventions had to be the same in both study arms. For this review update, we reappraised eligible trials for research integrity: only RCTs prospectively registered in a trial registry according to WHO guidelines for clinical trial registration were eligible for inclusion. DATA COLLECTION AND ANALYSIS: We assessed RCTs for bias, using the Cochrane RoB 2 tool. We used GRADE to rate the certainty of evidence for outcomes in the following settings and populations: 1) to treat inpatients with moderate-to-severe COVID-19, 2) to treat outpatients with mild COVID-19 (outcomes: mortality, clinical worsening or improvement, (serious) adverse events, quality of life, and viral clearance), and 3) to prevent SARS-CoV-2 infection (outcomes: SARS-CoV-2 infection, development of COVID-19 symptoms, admission to hospital, mortality, adverse events and quality of life). MAIN RESULTS: We excluded seven of the 14 trials included in the previous review version; six were not prospectively registered and one was non-randomized. This updated review includes 11 trials with 3409 participants investigating ivermectin plus standard of care compared to standard of care plus/minus placebo. No trial investigated ivermectin for prevention of infection or compared ivermectin to an intervention with proven efficacy. Five trials treated participants with moderate COVID-19 (inpatient settings); six treated mild COVID-19 (outpatient settings). Eight trials were double-blind and placebo-controlled, and three were open-label. We assessed around 50% of the trial results as low risk of bias. We identified 31 ongoing trials. In addition, there are 28 potentially eligible trials without publication of results, or with disparities in the reporting of the methods and results, held in 'awaiting classification' until the trial authors clarify questions upon request. Ivermectin for treating COVID-19 in inpatient settings with moderate-to-severe disease We are uncertain whether ivermectin plus standard of care compared to standard of care plus/minus placebo reduces or increases all-cause mortality at 28 days (risk ratio (RR) 0.60, 95% confidence interval (CI) 0.14 to 2.51; 3 trials, 230 participants; very low-certainty evidence); or clinical worsening, assessed by participants with new need for invasive mechanical ventilation or death at day 28 (RR 0.82, 95% CI 0.33 to 2.04; 2 trials, 118 participants; very low-certainty evidence); or serious adver",
+    "truncated": true,
+    "original_chars": 14416,
+    "paper_ids": [
+      "W4283205481"
+    ]
+  },
+  {
+    "type": "tool_call",
+    "ts": "2026-11-17T04:50:28.247+00:00",
+    "turn": 1,
+    "name": "get_paper",
+    "input": {
+      "id": "W4220754707"
+    },
+    "tool_use_id": "toolu_01HgqYrPGbeW4yeFkgrpEs5W"
+  },
+  {
+    "type": "tool_result",
+    "ts": "2026-11-17T04:50:28.248+00:00",
+    "turn": 1,
+    "tool_use_id": "toolu_01HgqYrPGbeW4yeFkgrpEs5W",
+    "is_error": false,
+    "content": "{\"id\": \"W4220754707\", \"doi\": \"10.1056/nejmoa2115869\", \"title\": \"Effect of Early Treatment with Ivermectin among Patients with Covid-19\", \"abstract\": \"BACKGROUND: The efficacy of ivermectin in preventing hospitalization or extended observation in an emergency setting among outpatients with acutely symptomatic coronavirus disease 2019 (Covid-19), the disease caused by severe acute respiratory syndrome coronavirus 2 (SARS-CoV-2), is unclear. METHODS: We conducted a double-blind, randomized, placebo-controlled, adaptive platform trial involving symptomatic SARS-CoV-2-positive adults recruited from 12 public health clinics in Brazil. Patients who had had symptoms of Covid-19 for up to 7 days and had at least one risk factor for disease progression were randomly assigned to receive ivermectin (400 μg per kilogram of body weight) once daily for 3 days or placebo. (The trial also involved other interventions that are not reported here.) The primary composite outcome was hospitalization due to Covid-19 within 28 days after randomization or an emergency department visit due to clinical worsening of Covid-19 (defined as the participant remaining under observation for >6 hours) within 28 days after randomization. RESULTS: A total of 3515 patients were randomly assigned to receive ivermectin (679 patients), placebo (679), or another intervention (2157). Overall, 100 patients (14.7%) in the ivermectin group had a primary-outcome event, as compared with 111 (16.3%) in the placebo group (relative risk, 0.90; 95% Bayesian credible interval, 0.70 to 1.16). Of the 211 primary-outcome events, 171 (81.0%) were hospital admissions. Findings were similar to the primary analysis in a modified intention-to-treat analysis that included only patients who received at least one dose of ivermectin or placebo (relative risk, 0.89; 95% Bayesian credible interval, 0.69 to 1.15) and in a per-protocol analysis that included only patients who reported 100% adherence to the assigned regimen (relative risk, 0.94; 95% Bayesian credible interval, 0.67 to 1.35). There were no significant effects of ivermectin use on secondary outcomes or adverse events. CONCLUSIONS: Treatment with ivermectin did not result in a lower incidence of medical admission to a hospital due to progression of Covid-19 or of prolonged emergency department observation among outpatients with an early diagnosis of Covid-19. (Funded by FastGrants and the Rainwater Charitable Foundation; TOGETHER ClinicalTrials.gov number, NCT04727424.).\", \"year\": 2022, \"date\": \"2022-03-30\", \"venue\": \"New England Journal of Medicine\", \"authors\": [\"Gilmar Reis\", \"Eduardo A.S.M. Silva\", \"Daniela C.M. Silva\", \"Lehana Thabane\", \"Aline C. Milagres\", \"Thiago S. Ferreira\", \"Castilho V.Q. dos Santos\", \"Vitoria H.S. Campos\", \"Ana M.R. Nogueira\", \"Ana P.F.G. de Almeida\", \"Eduardo D. Callegari\", \"Adhemar D.F. Neto\"], \"source\": \"pubmed\", \"passages\": [{\"pid\": \"W4220754707#p1\", \"section\": \"Background\", \"text\": \"The efficacy of ivermectin in preventing hospitalization or extended observation in an emergency setting among outpatients with acutely symptomatic coronavirus disease 2019 (Covid-19), the disease caused by severe acute respiratory syndrome coronavirus 2 (SARS-CoV-2), is unclear.\"}, {\"pid\": \"W4220754707#p2\", \"section\": \"Methods\", \"text\": \"We conducted a double-blind, randomized, placebo-controlled, adaptive platform trial involving symptomatic SARS-CoV-2-positive adults recruited from 12 public health clinics in Brazil. Patients who had had symptoms of Covid-19 for up to 7 days and had at least one risk factor for disease progression were randomly assigned to receive ivermectin (400 μg per kilogram of body weight) once daily for 3 days or placebo. (The trial also involved other interventions that are not reported here.) The primary composite outcome was hospitalization due to Covid-19 within 28 days after randomization or an emergency department visit due to clinical worsening of Covid-19 (defined as the participant remain",
+    "truncated": true,
+    "original_chars": 5573,
+    "paper_ids": [
+      "W4220754707"
+    ]
+  },
+  {
+    "type": "tool_call",
+    "ts": "2026-11-17T04:50:28.248+00:00",
+    "turn": 1,
+    "name": "get_paper",
+    "input": {
+      "id": "W4321369786"
+    },
+    "tool_use_id": "toolu_01VGgNbFeuvgm8a5eAEbqkhN"
+  },
+  {
+    "type": "tool_result",
+    "ts": "2026-11-17T04:50:28.250+00:00",
+    "turn": 1,
+    "tool_use_id": "toolu_01VGgNbFeuvgm8a5eAEbqkhN",
+    "is_error": false,
+    "content": "{\"id\": \"W4321369786\", \"doi\": \"10.1001/jama.2023.1650\", \"title\": \"Effect of Higher-Dose Ivermectin for 6 Days vs Placebo on Time to Sustained Recovery in Outpatients With COVID-19: A Randomized Clinical Trial\", \"abstract\": \"IMPORTANCE: It is unknown whether ivermectin, with a maximum targeted dose of 600 μg/kg, shortens symptom duration or prevents hospitalization among outpatients with mild to moderate COVID-19. OBJECTIVE: To evaluate the effectiveness of ivermectin at a maximum targeted dose of 600 μg/kg daily for 6 days, compared with placebo, for the treatment of early mild to moderate COVID-19. DESIGN, SETTING, AND PARTICIPANTS: The ongoing Accelerating COVID-19 Therapeutic Interventions and Vaccines 6 (ACTIV-6) platform randomized clinical trial was designed to evaluate repurposed therapies among outpatients with mild to moderate COVID-19. A total of 1206 participants older than 30 years with confirmed COVID-19 experiencing at least 2 symptoms of acute infection for less than or equal to 7 days were enrolled at 93 sites in the US from February 16, 2022, through July 22, 2022, with follow-up data through November 10, 2022. INTERVENTIONS: Participants were randomly assigned to receive ivermectin, with a maximum targeted dose of 600 μg/kg (n = 602) daily, or placebo (n = 604) for 6 days. MAIN OUTCOMES AND MEASURES: The primary outcome was time to sustained recovery, defined as at least 3 consecutive days without symptoms. The 7 secondary outcomes included a composite of hospitalization, death, or urgent/emergent care utilization by day 28. RESULTS: Among 1206 randomized participants who received study medication or placebo, the median (IQR) age was 48 (38-58) years, 713 (59.1%) were women, and 1008 (83.5%) reported receiving at least 2 SARS-CoV-2 vaccine doses. The median (IQR) time to sustained recovery was 11 (11-12) days in the ivermectin group and 11 (11-12) days in the placebo group. The hazard ratio (posterior probability of benefit) for improvement in time to recovery was 1.02 (95% credible interval, 0.92-1.13; P = .68). Among those receiving ivermectin, 34 (5.7%) were hospitalized, died, or had urgent or emergency care visits compared with 36 (6.0%) receiving placebo (hazard ratio, 1.0 [95% credible interval, 0.6-1.5]; P = .53). In the ivermectin group, 1 participant died and 4 were hospitalized (0.8%); 2 participants (0.3%) were hospitalized in the placebo group and there were no deaths. Adverse events were uncommon in both groups. CONCLUSIONS AND RELEVANCE: Among outpatients with mild to moderate COVID-19, treatment with ivermectin, with a maximum targeted dose of 600 μg/kg daily for 6 days, compared with placebo did not improve time to sustained recovery. These findings do not support the use of ivermectin in patients with mild to moderate COVID-19. TRIAL REGISTRATION: ClinicalTrials.gov Identifier: NCT04885530.\", \"year\": 2023, \"date\": \"2023-02-20\", \"venue\": \"JAMA\", \"authors\": [\"Susanna Naggie\", \"David R. Boulware\", \"Christopher John Lindsell\", \"Thomas G. Stewart\", \"Alex J. Slandzicki\", \"Stephen C. Lim\", \"Jonathan B. Cohen\", \"David Kavtaradze\", \"Arch P. Amon\", \"Ahab Gabriel\", \"Nina Gentile\", \"Gary Michael Felker\"], \"source\": \"pubmed\", \"passages\": [{\"pid\": \"W4321369786#p1\", \"section\": \"Importance\", \"text\": \"It is unknown whether ivermectin, with a maximum targeted dose of 600 μg/kg, shortens symptom duration or prevents hospitalization among outpatients with mild to moderate COVID-19.\"}, {\"pid\": \"W4321369786#p2\", \"section\": \"Objective\", \"text\": \"To evaluate the effectiveness of ivermectin at a maximum targeted dose of 600 μg/kg daily for 6 days, compared with placebo, for the treatment of early mild to moderate COVID-19.\"}, {\"pid\": \"W4321369786#p3\", \"section\": \"Design, Setting, And Participants\", \"text\": \"The ongoing Accelerating COVID-19 Therapeutic Interventions and Vaccines 6 (ACTIV-6) platform randomized clinical trial was designed to evaluate repurposed therapies among outpatients with mild to moderate COVID-1",
+    "truncated": true,
+    "original_chars": 6388,
+    "paper_ids": [
+      "W4321369786"
+    ]
+  },
+  {
+    "type": "tool_call",
+    "ts": "2026-11-17T04:50:28.250+00:00",
+    "turn": 1,
+    "name": "get_paper",
+    "input": {
+      "id": "W4307043809"
+    },
+    "tool_use_id": "toolu_01Urac5HWTuuRsgGRR8KRXxA"
+  },
+  {
+    "type": "tool_result",
+    "ts": "2026-11-17T04:50:28.252+00:00",
+    "turn": 1,
+    "tool_use_id": "toolu_01Urac5HWTuuRsgGRR8KRXxA",
+    "is_error": false,
+    "content": "{\"id\": \"W4307043809\", \"doi\": \"10.1001/jama.2022.18590\", \"title\": \"Effect of Ivermectin vs Placebo on Time to Sustained Recovery in Outpatients With Mild to Moderate COVID-19: A Randomized Clinical Trial\", \"abstract\": \"IMPORTANCE: The effectiveness of ivermectin to shorten symptom duration or prevent hospitalization among outpatients in the US with mild to moderate symptomatic COVID-19 is unknown. OBJECTIVE: To evaluate the efficacy of ivermectin, 400 μg/kg, daily for 3 days compared with placebo for the treatment of early mild to moderate COVID-19. DESIGN, SETTING, AND PARTICIPANTS: ACTIV-6, an ongoing, decentralized, double-blind, randomized, placebo-controlled platform trial, was designed to evaluate repurposed therapies in outpatients with mild to moderate COVID-19. A total of 1591 participants aged 30 years and older with confirmed COVID-19, experiencing 2 or more symptoms of acute infection for 7 days or less, were enrolled from June 23, 2021, through February 4, 2022, with follow-up data through May 31, 2022, at 93 sites in the US. INTERVENTIONS: Participants were randomized to receive ivermectin, 400 μg/kg (n = 817), daily for 3 days or placebo (n = 774). MAIN OUTCOMES AND MEASURES: Time to sustained recovery, defined as at least 3 consecutive days without symptoms. There were 7 secondary outcomes, including a composite of hospitalization or death by day 28. RESULTS: Among 1800 participants who were randomized (mean [SD] age, 48 [12] years; 932 women [58.6%]; 753 [47.3%] reported receiving at least 2 doses of a SARS-CoV-2 vaccine), 1591 completed the trial. The hazard ratio (HR) for improvement in time to recovery was 1.07 (95% credible interval [CrI], 0.96-1.17; posterior P value [HR >1] = .91). The median time to recovery was 12 days (IQR, 11-13) in the ivermectin group and 13 days (IQR, 12-14) in the placebo group. There were 10 hospitalizations or deaths in the ivermectin group and 9 in the placebo group (1.2% vs 1.2%; HR, 1.1 [95% CrI, 0.4-2.6]). The most common serious adverse events were COVID-19 pneumonia (ivermectin [n = 5]; placebo [n = 7]) and venous thromboembolism (ivermectin [n = 1]; placebo [n = 5]). CONCLUSIONS AND RELEVANCE: Among outpatients with mild to moderate COVID-19, treatment with ivermectin, compared with placebo, did not significantly improve time to recovery. These findings do not support the use of ivermectin in patients with mild to moderate COVID-19. TRIAL REGISTRATION: ClinicalTrials.gov Identifier: NCT04885530.\", \"year\": 2022, \"date\": \"2022-10-21\", \"venue\": \"JAMA\", \"authors\": [\"Susanna Naggie\", \"David R. Boulware\", \"Christopher John Lindsell\", \"Thomas G. Stewart\", \"Nina Gentile\", \"Sean P. Collins\", \"Matthew William McCarthy\", \"Dushyantha T. Jayaweera\", \"Mario Castro\", \"Mark Sulkowski\", \"Kathleen M. McTigue\", \"Florence Thicklin\"], \"source\": \"pubmed\", \"passages\": [{\"pid\": \"W4307043809#p1\", \"section\": \"Importance\", \"text\": \"The effectiveness of ivermectin to shorten symptom duration or prevent hospitalization among outpatients in the US with mild to moderate symptomatic COVID-19 is unknown.\"}, {\"pid\": \"W4307043809#p2\", \"section\": \"Objective\", \"text\": \"To evaluate the efficacy of ivermectin, 400 μg/kg, daily for 3 days compared with placebo for the treatment of early mild to moderate COVID-19.\"}, {\"pid\": \"W4307043809#p3\", \"section\": \"Design, Setting, And Participants\", \"text\": \"ACTIV-6, an ongoing, decentralized, double-blind, randomized, placebo-controlled platform trial, was designed to evaluate repurposed therapies in outpatients with mild to moderate COVID-19. A total of 1591 participants aged 30 years and older with confirmed COVID-19, experiencing 2 or more symptoms of acute infection for 7 days or less, were enrolled from June 23, 2021, through February 4, 2022, with follow-up data through May 31, 2022, at 93 sites in the US.\"}, {\"pid\": \"W4307043809#p4\", \"section\": \"Interventions\", \"text\": \"Participants were randomized to receive ivermectin, 400 μg/kg (n = 817), daily for 3 days or pl",
+    "truncated": true,
+    "original_chars": 5645,
+    "paper_ids": [
+      "W4307043809"
+    ]
+  },
+  {
+    "type": "tool_call",
+    "ts": "2026-11-17T04:50:28.252+00:00",
+    "turn": 1,
+    "name": "get_paper",
+    "input": {
+      "id": "W4206432189"
+    },
+    "tool_use_id": "toolu_01HfLmXVRhhcWtSbyajGz6pQ"
+  },
+  {
+    "type": "tool_result",
+    "ts": "2026-11-17T04:50:28.253+00:00",
+    "turn": 1,
+    "tool_use_id": "toolu_01HfLmXVRhhcWtSbyajGz6pQ",
+    "is_error": false,
+    "content": "{\"id\": \"W4206432189\", \"doi\": \"10.1093/ofid/ofab645\", \"title\": \"Ivermectin for COVID-19: Addressing Potential Bias and Medical Fraud\", \"abstract\": \"Ivermectin has become a controversial potential medicine for coronavirus disease 2019. Some early studies suggested clinical benefits in treatment of infection. However, the body of evidence includes studies of varying quality. Furthermore, some trials have now been identified as potentially fraudulent. We present a subgroup meta-analysis to assess the effects of stratifying by trial quality on the overall results. The stratification is based on the Cochrane Risk of Bias measures and raw data analysis where possible. The results suggest that the significant effect of ivermectin on survival was dependent on largely poor-quality studies. According to the potentially fraudulent study (risk ratio [RR], 0.08; 95% CI, 0.02-0.35), ivermectin improved survival ~12 times more in comparison with low-risk studies (RR, 0.96; 95% CI, 0.56-1.66). This highlights the need for rigorous quality assessments, for authors to share patient-level data, and for efforts to avoid publication bias for registered studies. These steps are vital to facilitate accurate conclusions on clinical treatments.\", \"year\": 2022, \"date\": \"2022-01-17\", \"venue\": \"Open Forum Infectious Diseases\", \"authors\": [\"Andrew Martin Hill\", \"Manya Mirchandani\", \"Victoria Pilkington\"], \"source\": \"pubmed\", \"passages\": [{\"pid\": \"W4206432189#p1\", \"section\": \"Abstract\", \"text\": \"Ivermectin has become a controversial potential medicine for coronavirus disease 2019. Some early studies suggested clinical benefits in treatment of infection. However, the body of evidence includes studies of varying quality. Furthermore, some trials have now been identified as potentially fraudulent.\"}, {\"pid\": \"W4206432189#p2\", \"section\": \"Abstract\", \"text\": \"We present a subgroup meta-analysis to assess the effects of stratifying by trial quality on the overall results. The stratification is based on the Cochrane Risk of Bias measures and raw data analysis where possible. The results suggest that the significant effect of ivermectin on survival was dependent on largely poor-quality studies. According to the potentially fraudulent study (risk ratio [RR], 0.08; 95% CI, 0.02-0.35), ivermectin improved survival ~12 times more in comparison with low-risk studies (RR, 0.96; 95% CI, 0.56-1.66).\"}, {\"pid\": \"W4206432189#p3\", \"section\": \"Abstract\", \"text\": \"This highlights the need for rigorous quality assessments, for authors to share patient-level data, and for efforts to avoid publication bias for registered studies. These steps are vital to facilitate accurate conclusions on clinical treatments.\"}], \"n_references\": 8, \"n_citations\": 11, \"note\": \"Use get_references / get_citations to list linked papers.\"}",
+    "truncated": false,
+    "original_chars": 2814,
+    "paper_ids": [
+      "W4206432189"
+    ]
+  },
+  {
+    "type": "tool_call",
+    "ts": "2026-11-17T04:50:28.253+00:00",
+    "turn": 1,
+    "name": "get_paper",
+    "input": {
+      "id": "10.1080/14787210.2024.2362097"
+    },
+    "tool_use_id": "toolu_01LN2GZMbNs2kg39tvwiS1bD"
+  },
+  {
+    "type": "tool_result",
+    "ts": "2026-11-17T04:50:28.253+00:00",
+    "turn": 1,
+    "tool_use_id": "toolu_01LN2GZMbNs2kg39tvwiS1bD",
+    "is_error": false,
+    "content": "{\"id\": \"10.1080/14787210.2024.2362097\", \"doi\": \"10.1080/14787210.2024.2362097\", \"title\": \"Statement of Retraction: Ivermectin role in COVID-19 treatment (IRICT): single-center, adaptive, randomized, double-blind, placebo-controlled, clinical trial\", \"abstract\": \"\", \"year\": 2024, \"date\": \"2024-06-02\", \"venue\": \"Expert Review of Anti-infective Therapy\", \"authors\": [], \"source\": \"crossref\", \"passages\": [], \"n_references\": 1, \"n_citations\": 0, \"note\": \"Use get_references / get_citations to list linked papers.\"}",
+    "truncated": false,
+    "original_chars": 512,
+    "paper_ids": [
+      "10.1080/14787210.2024.2362097"
+    ]
+  },
+  {
+    "type": "tool_call",
+    "ts": "2026-11-17T04:50:28.253+00:00",
+    "turn": 1,
+    "name": "get_paper",
+    "input": {
+      "id": "10.1093/ofid/ofac056"
+    },
+    "tool_use_id": "toolu_01PkyAL1vLy5iQCiYkhgsbLX"
+  },
+  {
+    "type": "tool_result",
+    "ts": "2026-11-17T04:50:28.253+00:00",
+    "turn": 1,
+    "tool_use_id": "toolu_01PkyAL1vLy5iQCiYkhgsbLX",
+    "is_error": false,
+    "content": "{\"id\": \"10.1093/ofid/ofac056\", \"doi\": \"10.1093/ofid/ofac056\", \"title\": \"Retraction to: Meta-analysis of Randomized Trials of Ivermectin to Treat SARS-CoV-2 Infection\", \"abstract\": \"\", \"year\": 2022, \"date\": \"2022-02-05\", \"venue\": \"Open Forum Infectious Diseases\", \"authors\": [\"Andrew Hill\", \"Anna Garratt\", \"Jacob Levi\", \"Jonathan Falconer\", \"Leah Ellis\", \"Kaitlyn McCann\", \"Victoria Pilkington\", \"Ambar Qavi\", \"Junzheng Wang\", \"Hannah Wentzel\"], \"source\": \"crossref\", \"passages\": [], \"n_references\": 1, \"n_citations\": 0, \"note\": \"Use get_references / get_citations to list linked papers.\"}",
+    "truncated": false,
+    "original_chars": 589,
+    "paper_ids": [
+      "10.1093/ofid/ofac056"
+    ]
+  },
+  {
+    "type": "tool_call",
+    "ts": "2026-11-17T04:50:28.253+00:00",
+    "turn": 1,
+    "name": "get_paper",
+    "input": {
+      "id": "W4321366419"
+    },
+    "tool_use_id": "toolu_01PruRWA8xPiHxXfCCn6pekU"
+  },
+  {
+    "type": "tool_result",
+    "ts": "2026-11-17T04:50:28.254+00:00",
+    "turn": 1,
+    "tool_use_id": "toolu_01PruRWA8xPiHxXfCCn6pekU",
+    "is_error": false,
+    "content": "{\"id\": \"W4321366419\", \"doi\": \"10.7554/elife.83201\", \"title\": \"Pharmacometrics of high-dose ivermectin in early COVID-19 from an open label, randomized, controlled adaptive platform trial (PLATCOV)\", \"abstract\": \"BACKGROUND: There is no generally accepted methodology for in vivo assessment of antiviral activity in SARS-CoV-2 infections. Ivermectin has been recommended widely as a treatment of COVID-19, but whether it has clinically significant antiviral activity in vivo is uncertain. METHODS: In a multicentre open label, randomized, controlled adaptive platform trial, adult patients with early symptomatic COVID-19 were randomized to one of six treatment arms including high-dose oral ivermectin (600 µg/kg daily for 7 days), the monoclonal antibodies casirivimab and imdevimab (600 mg/600 mg), and no study drug. The primary outcome was the comparison of viral clearance rates in the modified intention-to-treat population. This was derived from daily log10 viral densities in standardized duplicate oropharyngeal swab eluates. This ongoing trial is registered at https://clinicaltrials.gov/ (NCT05041907). RESULTS: Randomization to the ivermectin arm was stopped after enrolling 205 patients into all arms, as the prespecified futility threshold was reached. Following ivermectin, the mean estimated rate of SARS-CoV-2 viral clearance was 9.1% slower (95% confidence interval [CI] -27.2% to +11.8%; n=45) than in the no drug arm (n=41), whereas in a preliminary analysis of the casirivimab/imdevimab arm it was 52.3% faster (95% CI +7.0% to +115.1%; n=10 (Delta variant) vs. n=41). CONCLUSIONS: High-dose ivermectin did not have measurable antiviral activity in early symptomatic COVID-19. Pharmacometric evaluation of viral clearance rate from frequent serial oropharyngeal qPCR viral density estimates is a highly efficient and well-tolerated method of assessing SARS-CoV-2 antiviral therapeutics in vitro. FUNDING: 'Finding treatments for COVID-19: A phase 2 multi-centre adaptive platform trial to assess antiviral pharmacodynamics in early symptomatic COVID-19 (PLAT-COV)' is supported by the Wellcome Trust Grant ref: 223195/Z/21/Z through the COVID-19 Therapeutics Accelerator. CLINICAL TRIAL NUMBER: NCT05041907.\", \"year\": 2023, \"date\": \"2023-02-06\", \"venue\": \"eLife\", \"authors\": [\"William HK Schilling\", \"Podjanee Jittamala\", \"James A Watson\", \"Maneerat Ekkapongpisit\", \"Tanaya Siripoon\", \"Thundon Ngamprasertchai\", \"Viravarn Luvira\", \"Sasithorn Pongwilai\", \"Cintia Valeria Cruz\", \"James John Callery\", \"Simon Boyd\", \"Varaporn Kruabkontho\"], \"source\": \"pubmed\", \"passages\": [{\"pid\": \"W4321366419#p1\", \"section\": \"Background\", \"text\": \"There is no generally accepted methodology for in vivo assessment of antiviral activity in SARS-CoV-2 infections. Ivermectin has been recommended widely as a treatment of COVID-19, but whether it has clinically significant antiviral activity in vivo is uncertain.\"}, {\"pid\": \"W4321366419#p2\", \"section\": \"Methods\", \"text\": \"In a multicentre open label, randomized, controlled adaptive platform trial, adult patients with early symptomatic COVID-19 were randomized to one of six treatment arms including high-dose oral ivermectin (600 µg/kg daily for 7 days), the monoclonal antibodies casirivimab and imdevimab (600 mg/600 mg), and no study drug. The primary outcome was the comparison of viral clearance rates in the modified intention-to-treat population. This was derived from daily log10 viral densities in standardized duplicate oropharyngeal swab eluates. This ongoing trial is registered at https://clinicaltrials.gov/ (NCT05041907).\"}, {\"pid\": \"W4321366419#p3\", \"section\": \"Results\", \"text\": \"Randomization to the ivermectin arm was stopped after enrolling 205 patients into all arms, as the prespecified futility threshold was reached. Following ivermectin, the mean estimated rate of SARS-CoV-2 viral clearance was 9.1% slower (95% confidence interval [CI] -27.2% to +11.8%; n=45) than in the no drug arm (n=41), whereas in a preliminary ",
+    "truncated": true,
+    "original_chars": 5021,
+    "paper_ids": [
+      "W4321366419"
+    ]
+  },
+  {
+    "type": "tool_call",
+    "ts": "2026-11-17T04:50:28.254+00:00",
+    "turn": 1,
+    "name": "search_papers",
+    "input": {
+      "query": "ivermectin COVID-19 retraction fraud data integrity trial",
+      "limit": 15
+    },
+    "tool_use_id": "toolu_012pa6stTSSzQo4d8eSA9P5p"
+  },
+  {
+    "type": "tool_result",
+    "ts": "2026-11-17T04:50:28.257+00:00",
+    "turn": 1,
+    "tool_use_id": "toolu_012pa6stTSSzQo4d8eSA9P5p",
+    "is_error": false,
+    "content": "{\"query\": \"ivermectin COVID-19 retraction fraud data integrity trial\", \"total_matches\": 276, \"results\": [{\"id\": \"W4206432189\", \"title\": \"Ivermectin for COVID-19: Addressing Potential Bias and Medical Fraud\", \"year\": 2022, \"venue\": \"Open Forum Infectious Diseases\", \"snippet\": \"Ivermectin has become a controversial potential medicine for coronavirus disease 2019. Some early studies suggested clinical benefits in treatment of infection. However, the body of evidence includes studies of varying quality. Furthermore, some trials have now been identified as potentially fraudul...\"}, {\"id\": \"10.1016/j.toxrep.2022.04.009\", \"title\": \"Retraction notice to “Use of ivermectin in the treatment of Covid-19: A pilot trial” [Toxicol. Rep. 8 (2021) 505–510]\", \"year\": 2022, \"venue\": \"Toxicology Reports\", \"snippet\": \"\"}, {\"id\": \"10.1080/14787210.2024.2362097\", \"title\": \"Statement of Retraction: Ivermectin role in COVID-19 treatment (IRICT): single-center, adaptive, randomized, double-blind, placebo-controlled, clinical trial\", \"year\": 2024, \"venue\": \"Expert Review of Anti-infective Therapy\", \"snippet\": \"\"}, {\"id\": \"10.3389/fmicb.2023.1216170\", \"title\": \"Retraction: Microbiome-based hypothesis on Ivermectin's mechanism in COVID-19: Ivermectin feeds bifidobacteria to boost immunity\", \"year\": 2023, \"venue\": \"Frontiers in Microbiology\", \"snippet\": \"\"}, {\"id\": \"10.1093/ofid/ofac056\", \"title\": \"Retraction to: Meta-analysis of Randomized Trials of Ivermectin to Treat SARS-CoV-2 Infection\", \"year\": 2022, \"venue\": \"Open Forum Infectious Diseases\", \"snippet\": \"\"}, {\"id\": \"W4283205481\", \"title\": \"Ivermectin for preventing and treating COVID-19\", \"year\": 2022, \"venue\": \"Cochrane Database of Systematic Reviews\", \"snippet\": \"BACKGROUND: Ivermectin, an antiparasitic agent, inhibits the replication of viruses in vitro. The molecular hypothesis of ivermectin's antiviral mode of action suggests an inhibitory effect on severe acute respiratory syndrome coronavirus 2 (SARS-CoV-2) replication in early stages of infection. Curr...\"}, {\"id\": \"W4224247989\", \"title\": \"241 Utilizing real-world evidence to increase efficiency of randomized controlled trials with application to repurposed therapeutics for COVID-19\", \"year\": 2022, \"venue\": \"Journal of Clinical and Translational Science\", \"snippet\": \"OBJECTIVES/GOALS: We aim to extend a novel statistical method called the Semi-Supervised Mixture Multisource Exchangeability Model (SS-MIX-MEM) and to implement the SS-MIX-MEM approach to supplement ALPS-COVID data with N3C data to achieve analyses with greater precision and actionable conclusions. ...\"}, {\"id\": \"W4317477351\", \"title\": \"A protocol of trial of ivermectin in COVID‐19 treatment critically changed after its completion\", \"year\": 2023, \"venue\": \"Journal of Medical Virology\", \"snippet\": \"Data sharing is not applicable to this article.\"}, {\"id\": \"W3158596488\", \"title\": \"Review of the Emerging Evidence Demonstrating the Efficacy of Ivermectin in the Prophylaxis and Treatment of COVID-19\", \"year\": 2021, \"venue\": \"American Journal of Therapeutics\", \"snippet\": \"BACKGROUND: After COVID-19 emerged on U.S shores, providers began reviewing the emerging basic science, translational, and clinical data to identify potentially effective treatment options. In addition, a multitude of both novel and repurposed therapeutic agents were used empirically and studied wit...\"}, {\"id\": \"W4285545929\", \"title\": \"The Effectiveness of Ivermectin on the Risk of Mortality in COVID-19 Patients: A Meta Analysis\", \"year\": 2021, \"venue\": \"Journal of Epidemiology and Public Health\", \"snippet\": \"Background: The Coronavirus Disease 2019 (COVID-19) has become the highest priority of global pandemic. New and repurposed drugs are being tested on mild to moderate levels of COVID-19 to help suppress transmission of the virus. Ivermectin is one of the repurposed drugs with known safety records wit...\"}, {\"id\": \"W3168908540\", \"title\": \"Ivermectin for Prevention and Treatment of COVID-19 Infection: A Systematic",
+    "truncated": true,
+    "original_chars": 6649,
+    "paper_ids": [
+      "W4206432189",
+      "10.1016/j.toxrep.2022.04.009",
+      "10.1080/14787210.2024.2362097",
+      "10.3389/fmicb.2023.1216170",
+      "10.1093/ofid/ofac056",
+      "W4283205481",
+      "W4224247989",
+      "W4317477351",
+      "W3158596488",
+      "W4285545929",
+      "W3168908540",
+      "W3156859932",
+      "W4323320726",
+      "W4323344350",
+      "W4323344321"
+    ]
+  },
+  {
+    "type": "usage",
+    "ts": "2026-11-17T04:50:32.953+00:00",
+    "role": "agent",
+    "turn": 1,
+    "model": "claude-sonnet-5-5",
+    "response_model": "claude-sonnet-5-5",
+    "request_id": "req_011Ch7u3tFREMv3MQGgbVBHx",
+    "stop_reason": "tool_use",
+    "input_tokens": 2,
+    "cache_read_input_tokens": 16180,
+    "cache_creation_input_tokens": 19642,
+    "output_tokens": 576
+  },
+  {
+    "type": "tool_call",
+    "ts": "2026-11-17T04:50:32.953+00:00",
+    "turn": 1,
+    "name": "get_paper",
+    "input": {
+      "id": "W3173645873"
+    },
+    "tool_use_id": "toolu_01B9FMk4hMvjuqjC5w6eQP4U"
+  },
+  {
+    "type": "tool_result",
+    "ts": "2026-11-17T04:50:32.954+00:00",
+    "turn": 1,
+    "tool_use_id": "toolu_01B9FMk4hMvjuqjC5w6eQP4U",
+    "is_error": false,
+    "content": "{\"id\": \"W3173645873\", \"doi\": \"10.1186/s12879-021-06348-5\", \"title\": \"Ivermectin to prevent hospitalizations in patients with COVID-19 (IVERCOR-COVID19) a randomized, double-blind, placebo-controlled trial\", \"abstract\": \"BACKGROUND: Severe acute respiratory syndrome coronavirus 2 (SARS-CoV2) has changed our lives. The scientific community has been investigating re-purposed treatments to prevent disease progression in coronavirus disease (COVID-19) patients. OBJECTIVE: To determine whether ivermectin treatment can prevent hospitalization in individuals with early COVID-19. DESIGN, SETTING AND PARTICIPANTS: A randomized, double-blind, placebo-controlled study was conducted in non-hospitalized individuals with COVID-19 in Corrientes, Argentina. Patients with SARS-CoV-2 positive nasal swabs were contacted within 48 h by telephone to invite them to participate. The trial randomized 501 patients between August 19th 2020 and February 22nd 2021. INTERVENTION: Patients were randomized to ivermectin (N = 250) or placebo (N = 251) arms in a staggered dose, according to the patient's weight, for 2 days. MAIN OUTCOMES AND MEASURES: The efficacy of ivermectin to prevent hospitalizations was evaluated as primary outcome. We evaluated secondary outcomes in relationship to safety and other efficacy end points. RESULTS: The mean age was 42 years (SD ± 15.5) and the median time since symptom onset to the inclusion was 4 days [interquartile range 3-6]. The primary outcome of hospitalization was met in 14/250 (5.6%) individuals in ivermectin group and 21/251 (8.4%) in placebo group (odds ratio 0.65; 95% confidence interval, 0.32-1.31; p = 0.227). Time to hospitalization was not statistically different between groups. The mean time from study enrollment to invasive mechanical ventilatory support (MVS) was 5.25 days (SD ± 1.71) in ivermectin group and 10 days (SD ± 2) in placebo group, (p = 0.019). There were no statistically significant differences in the other secondary outcomes including polymerase chain reaction test negativity and safety outcomes. LIMITATIONS: Low percentage of hospitalization events, dose of ivermectin and not including only high-risk population. CONCLUSION: Ivermectin had no significant effect on preventing hospitalization of patients with COVID-19. Patients who received ivermectin required invasive MVS earlier in their treatment. No significant differences were observed in any of the other secondary outcomes. TRIAL REGISTRATION: ClinicalTrials.gov NCT04529525 .\", \"year\": 2021, \"date\": \"2021-07-02\", \"venue\": \"BMC Infectious Diseases\", \"authors\": [\"Julio A. Vallejos\", \"Rodrigo Zoni\", \"María del Carmen Bangher\", \"Silvina Villamandos\", \"Angelina Bobadilla\", \"Fabian Plano\", \"Claudia Campias\", \"Evangelina Chaparro Campias\", \"María Fernanda Medina\", \"Fernando Achinelli\", \"Hector Andres Guglielmone\", \"Jorge Ojeda\"], \"source\": \"pubmed\", \"passages\": [{\"pid\": \"W3173645873#p1\", \"section\": \"Background\", \"text\": \"Severe acute respiratory syndrome coronavirus 2 (SARS-CoV2) has changed our lives. The scientific community has been investigating re-purposed treatments to prevent disease progression in coronavirus disease (COVID-19) patients.\"}, {\"pid\": \"W3173645873#p2\", \"section\": \"Objective\", \"text\": \"To determine whether ivermectin treatment can prevent hospitalization in individuals with early COVID-19.\"}, {\"pid\": \"W3173645873#p3\", \"section\": \"Design, Setting And Participants\", \"text\": \"A randomized, double-blind, placebo-controlled study was conducted in non-hospitalized individuals with COVID-19 in Corrientes, Argentina. Patients with SARS-CoV-2 positive nasal swabs were contacted within 48 h by telephone to invite them to participate. The trial randomized 501 patients between August 19th 2020 and February 22nd 2021.\"}, {\"pid\": \"W3173645873#p4\", \"section\": \"Intervention\", \"text\": \"Patients were randomized to ivermectin (N = 250) or placebo (N = 251) arms in a staggered dose, according to the patient's weight, for 2 days.\"}, {\"pid\": \"W3173",
+    "truncated": true,
+    "original_chars": 5748,
+    "paper_ids": [
+      "W3173645873"
+    ]
+  },
+  {
+    "type": "tool_call",
+    "ts": "2026-11-17T04:50:32.954+00:00",
+    "turn": 1,
+    "name": "get_paper",
+    "input": {
+      "id": "W4377292376"
+    },
+    "tool_use_id": "toolu_01GTeFV2mayRQixaTLDTX7KZ"
+  },
+  {
+    "type": "tool_result",
+    "ts": "2026-11-17T04:50:32.956+00:00",
+    "turn": 1,
+    "tool_use_id": "toolu_01GTeFV2mayRQixaTLDTX7KZ",
+    "is_error": false,
+    "content": "{\"id\": \"W4377292376\", \"doi\": \"10.3389/fmed.2023.1139046\", \"title\": \"Efficacy and safety of single-dose ivermectin in mild-to-moderate COVID-19: the double-blind, randomized, placebo-controlled CORVETTE-01 trial\", \"abstract\": \"BACKGROUND: To investigate whether ivermectin inhibits SARS-CoV-2 proliferation in patients with mild-to-moderate COVID-19 using time to a negative COVID-19 reverse transcription-polymerase chain reaction (RT-PCR) test. METHODS: CORVETTE-01 was a double-blind, randomized, placebo-controlled study (August 2020-October 2021) conducted in Japan. Overall, 248 patients diagnosed with COVID-19 using RT-PCR were assessed for eligibility. A single oral dose of ivermectin (200 μg/kg) or placebo was administered under fasting. The primary outcome was time to a negative COVID-19 RT-PCR test result for SARS-CoV-2 nucleic acid, assessed using stratified log-rank test and Cox regression models. RESULTS: Overall, 112 and 109 patients were randomized to ivermectin and placebo, respectively; 106 patients from each group were included in the full analysis set (male [%], mean age: 68.9%, 47.9 years [ivermectin]; 62.3%, 47.5 years [placebo]). No significant difference was observed in the occurrence of negative RT-PCR tests between the groups (hazard ratio, 0.96; 95% confidence interval [CI] 0.70-1.32; p = 0.785). Median (95% CI) time to a negative RT-PCR test was 14.0 (13.0-16.0) and 14.0 (12.0-16.0) days for ivermectin and placebo, respectively; 82.1% and 84% of patients achieved negative RT-PCR tests, respectively. CONCLUSION: In patients with COVID-19, single-dose ivermectin was ineffective in decreasing the time to a negative RT-PCR test. CLINICAL TRIAL REGISTRATION: ClinicalTrials.gov, NCT04703205.\", \"year\": 2023, \"date\": \"2023-05-22\", \"venue\": \"Frontiers in Medicine\", \"authors\": [\"Tatsuhiko Wada\", \"Makoto Hibino\", \"Hiromi Aono\", \"Shunsuke Kyoda\", \"Yosuke Iwadate\", \"Eri Shishido\", \"Keisuke Ikeda\", \"Nana Kinoshita\", \"Yasuki Matsuda\", \"Sakiko Otani\", \"Ryo Kameda\", \"Kenta Matoba\"], \"source\": \"pubmed\", \"passages\": [{\"pid\": \"W4377292376#p1\", \"section\": \"Background\", \"text\": \"To investigate whether ivermectin inhibits SARS-CoV-2 proliferation in patients with mild-to-moderate COVID-19 using time to a negative COVID-19 reverse transcription-polymerase chain reaction (RT-PCR) test.\"}, {\"pid\": \"W4377292376#p2\", \"section\": \"Methods\", \"text\": \"CORVETTE-01 was a double-blind, randomized, placebo-controlled study (August 2020-October 2021) conducted in Japan. Overall, 248 patients diagnosed with COVID-19 using RT-PCR were assessed for eligibility. A single oral dose of ivermectin (200 μg/kg) or placebo was administered under fasting. The primary outcome was time to a negative COVID-19 RT-PCR test result for SARS-CoV-2 nucleic acid, assessed using stratified log-rank test and Cox regression models.\"}, {\"pid\": \"W4377292376#p3\", \"section\": \"Results\", \"text\": \"Overall, 112 and 109 patients were randomized to ivermectin and placebo, respectively; 106 patients from each group were included in the full analysis set (male [%], mean age: 68.9%, 47.9 years [ivermectin]; 62.3%, 47.5 years [placebo]). No significant difference was observed in the occurrence of negative RT-PCR tests between the groups (hazard ratio, 0.96; 95% confidence interval [CI] 0.70-1.32; p = 0.785). Median (95% CI) time to a negative RT-PCR test was 14.0 (13.0-16.0) and 14.0 (12.0-16.0) days for ivermectin and placebo, respectively; 82.1% and 84% of patients achieved negative RT-PCR tests, respectively.\"}, {\"pid\": \"W4377292376#p4\", \"section\": \"Conclusion\", \"text\": \"In patients with COVID-19, single-dose ivermectin was ineffective in decreasing the time to a negative RT-PCR test.\"}, {\"pid\": \"W4377292376#p5\", \"section\": \"Clinical Trial Registration\", \"text\": \"ClinicalTrials.gov, NCT04703205.\"}], \"n_references\": 18, \"n_citations\": 2, \"note\": \"Use get_references / get_citations to list linked papers.\"}",
+    "truncated": false,
+    "original_chars": 3925,
+    "paper_ids": [
+      "W4377292376"
+    ]
+  },
+  {
+    "type": "tool_call",
+    "ts": "2026-11-17T04:50:32.956+00:00",
+    "turn": 1,
+    "name": "get_paper",
+    "input": {
+      "id": "W4282964706"
+    },
+    "tool_use_id": "toolu_01QrvMHd63iYZqxab18x7x8k"
+  },
+  {
+    "type": "tool_result",
+    "ts": "2026-11-17T04:50:32.957+00:00",
+    "turn": 1,
+    "tool_use_id": "toolu_01QrvMHd63iYZqxab18x7x8k",
+    "is_error": false,
+    "content": "{\"id\": \"W4282964706\", \"doi\": \"10.3389/fmed.2022.919708\", \"title\": \"Non-effectiveness of Ivermectin on Inpatients and Outpatients With COVID-19; Results of Two Randomized, Double-Blinded, Placebo-Controlled Clinical Trials\", \"abstract\": \"BACKGROUND: Ivermectin which was widely considered as a potential treatment for COVID-19, showed uncertain clinical benefit in many clinical trials. Performing large-scale clinical trials to evaluate the effectiveness of this drug in the midst of the pandemic, while difficult, has been urgently needed. METHODS: We performed two large multicenter randomized, double-blind, placebo-controlled clinical trials evaluating the effectiveness of ivermectin in treating inpatients and outpatients with COVID-19 infection. The intervention group received ivermectin, 0.4mg/kg of body weight per day for 3 days. In the control group, placebo tablets were used for 3 days. RESULTS: Data for 609 inpatients and 549 outpatients were analyzed. In hospitalized patients, complete recovery was significantly higher in the ivermectin group (37%) compared to placebo group (28%; RR, 1.32 [95% CI, 1.04-1.66]; p-value = 0.02). On the other hand, the length of hospital stay was significantly longer in the ivermectin group with a mean of 7.98 ± 4.4 days compared to the placebo receiving group with a mean of 7.16 ± 3.2 days (RR, 0.80 [95% CI, 0.15-1.45]; p-value = 0.02). In outpatients, the mean duration of fever was significantly shorter (2.02 ± 0.11 days) in the ivermectin group versus (2.41 ± 0.13 days) placebo group with p value = 0.020. On the day seventh of treatment, fever (p-value = 0.040), cough (p-value = 0.019), and weakness (p-value = 0.002) were significantly higher in the placebo group compared to the ivermectin group. Among all outpatients, 7% in ivermectin group and 5% in placebo group needed to be hospitalized (RR, 1.36 [95% CI, 0.65-2.84]; p-value = 0.41). Also, the result of RT-PCR on day five after treatment was negative for 26% of patients in the ivermectin group versus 32% in the placebo group (RR, 0.81 [95% CI, 0.60-1.09]; p-value = 0.16). CONCLUSION: Our data showed, ivermectin, compared with placebo, did not have a significant potential effect on clinical improvement, reduced admission in ICU, need for invasive ventilation, and death in hospitalized patients; likewise, no evidence was found to support the prescription of ivermectin on recovery, reduced hospitalization and increased negative RT-PCR assay for SARS-CoV-2 5 days after treatment in outpatients. Our findings do not support the use of ivermectin to treat mild to severe forms of COVID-19. CLINICAL TRIAL REGISTRATION: www.irct.ir IRCT20111224008507N5 and IRCT20111224008507N4.\", \"year\": 2022, \"date\": \"2022-06-16\", \"venue\": \"Frontiers in Medicine\", \"authors\": [\"Mohammad Sadegh Rezai\", \"Fatemeh Ahangarkani\", \"Andrew Martin Hill\", \"Leah Ellis\", \"Manya Mirchandani\", \"Alireza Davoudi\", \"Gohar Eslami\", \"Fatemeh Roozbeh\", \"Farhang Babamahmoodi\", \"Nima Rouhani\", \"Ahmad Alikhani\", \"Narges Najafi\"], \"source\": \"pubmed\", \"passages\": [{\"pid\": \"W4282964706#p1\", \"section\": \"Background\", \"text\": \"Ivermectin which was widely considered as a potential treatment for COVID-19, showed uncertain clinical benefit in many clinical trials. Performing large-scale clinical trials to evaluate the effectiveness of this drug in the midst of the pandemic, while difficult, has been urgently needed.\"}, {\"pid\": \"W4282964706#p2\", \"section\": \"Methods\", \"text\": \"We performed two large multicenter randomized, double-blind, placebo-controlled clinical trials evaluating the effectiveness of ivermectin in treating inpatients and outpatients with COVID-19 infection. The intervention group received ivermectin, 0.4mg/kg of body weight per day for 3 days. In the control group, placebo tablets were used for 3 days.\"}, {\"pid\": \"W4282964706#p3\", \"section\": \"Results\", \"text\": \"Data for 609 inpatients and 549 outpatients were analyzed. In hospitalized patients, complete recovery was significantl",
+    "truncated": true,
+    "original_chars": 5889,
+    "paper_ids": [
+      "W4282964706"
+    ]
+  },
+  {
+    "type": "tool_call",
+    "ts": "2026-11-17T04:50:32.957+00:00",
+    "turn": 1,
+    "name": "get_paper",
+    "input": {
+      "id": "W4400881102"
+    },
+    "tool_use_id": "toolu_015gGx1kYMz6cTYigAgujkgR"
+  },
+  {
+    "type": "tool_result",
+    "ts": "2026-11-17T04:50:32.959+00:00",
+    "turn": 1,
+    "tool_use_id": "toolu_015gGx1kYMz6cTYigAgujkgR",
+    "is_error": false,
+    "content": "{\"id\": \"W4400881102\", \"doi\": \"10.1186/s12879-024-09563-y\", \"title\": \"Efficacy and safety of oral ivermectin in the treatment of mild to moderate Covid-19 patients: a multi-centre double-blind randomized controlled clinical trial\", \"abstract\": \"BACKGROUND: Evidence on ivermectin as a treatment for Covid-19 is controversial. A Cochrane review concluded that the efficacy and safety of ivermectin is uncertain (evidence up to April 2022) and WHO recommended its use only in the setting of clinical trials. This study aimed to assess the efficacy and safety of oral ivermectin in hospitalized patients with mild to moderate Covid-19. TRIAL DESIGN AND METHODS: A double-blind, randomized placebo-controlled clinical trial was conducted among RT-PCR-confirmed, adults, hospitalised within the first four days of symptoms. Patients received oral ivermectin 24 mg or placebo daily for five days. RT-PCR was repeated on days five and ten. Clinical progression was monitored using the World Health Organization Clinical Progression Scale. Serum ivermectin levels were measured on days three, five, and seven. The primary outcome was the difference in the viral load between day zero and ten in the two groups. RESULTS: Out of 1699 patients screened, 249 underwent randomization and 127 received ivermectin, and 122 placebo. D10 median viral load for E gene (IQR) was 2,000 copies/mL (100 - 20,500) with ivermectin (n = 80) and 4,100 copies/mL (1,000-65,600) with placebo (n = 81, p = 0.028), per protocol analysis. The difference in Log viral load between day zero and ten between ivermectin and placebo was 3.72 and 2.97 respectively (p = 0.022). There was no significant difference in the WHO clinical progression scale or the adverse effects. Ivermectin blood levels taken before or with meals were not significantly different. Only 7 and 17 patients achieved blood levels above 160ng/ML and 100ng/ML respectively and they did not achieve a significantly lower viral load. CONCLUSION: Although ivermectin resulted in statistically significant lower viral load in patients with mild to moderate Covid-19, it had no significant effect on clinical symptoms. TRIAL REGISTRATION NUMBER: SLCTR/2021/020, Sri Lanka Clinical Trials Registry. 19/07/2021.\", \"year\": 2024, \"date\": \"2024-07-22\", \"venue\": \"BMC Infectious Diseases\", \"authors\": [\"Ananda Wijewickrema\", \"Hasini Banneheke\", \"Arunasalam Pathmeswaran\", \"FathimaWardha Refai\", \"Malika Kauranaratne\", \"Neelika Malavige\", \"Chandima Jeewandara\", \"Mahendra Ekanayake\", \"D. N. Samaraweera\", \"Dhanusha Thambavita\", \"Priyadarshani Galappatthy\"], \"source\": \"pubmed\", \"passages\": [{\"pid\": \"W4400881102#p1\", \"section\": \"Background\", \"text\": \"Evidence on ivermectin as a treatment for Covid-19 is controversial. A Cochrane review concluded that the efficacy and safety of ivermectin is uncertain (evidence up to April 2022) and WHO recommended its use only in the setting of clinical trials. This study aimed to assess the efficacy and safety of oral ivermectin in hospitalized patients with mild to moderate Covid-19.\"}, {\"pid\": \"W4400881102#p2\", \"section\": \"Trial Design And Methods\", \"text\": \"A double-blind, randomized placebo-controlled clinical trial was conducted among RT-PCR-confirmed, adults, hospitalised within the first four days of symptoms. Patients received oral ivermectin 24 mg or placebo daily for five days. RT-PCR was repeated on days five and ten. Clinical progression was monitored using the World Health Organization Clinical Progression Scale. Serum ivermectin levels were measured on days three, five, and seven. The primary outcome was the difference in the viral load between day zero and ten in the two groups.\"}, {\"pid\": \"W4400881102#p3\", \"section\": \"Results\", \"text\": \"Out of 1699 patients screened, 249 underwent randomization and 127 received ivermectin, and 122 placebo. D10 median viral load for E gene (IQR) was 2,000 copies/mL (100 - 20,500) with ivermectin (n = 80) and 4,100 copies/mL (1,000-65,600) with placebo (n = 81, p = 0.0",
+    "truncated": true,
+    "original_chars": 4974,
+    "paper_ids": [
+      "W4400881102"
+    ]
+  },
+  {
+    "type": "tool_call",
+    "ts": "2026-11-17T04:50:32.959+00:00",
+    "turn": 1,
+    "name": "get_paper",
+    "input": {
+      "id": "W3168908540"
+    },
+    "tool_use_id": "toolu_01UQtWNRuXHsSjQw8dnCLuhM"
+  },
+  {
+    "type": "tool_result",
+    "ts": "2026-11-17T04:50:32.960+00:00",
+    "turn": 1,
+    "tool_use_id": "toolu_01UQtWNRuXHsSjQw8dnCLuhM",
+    "is_error": false,
+    "content": "{\"id\": \"W3168908540\", \"doi\": \"10.1097/mjt.0000000000001402\", \"title\": \"Ivermectin for Prevention and Treatment of COVID-19 Infection: A Systematic Review, Meta-analysis, and Trial Sequential Analysis to Inform Clinical Guidelines\", \"abstract\": \"BACKGROUND: Repurposed medicines may have a role against the SARS-CoV-2 virus. The antiparasitic ivermectin, with antiviral and anti-inflammatory properties, has now been tested in numerous clinical trials. AREAS OF UNCERTAINTY: We assessed the efficacy of ivermectin treatment in reducing mortality, in secondary outcomes, and in chemoprophylaxis, among people with, or at high risk of, COVID-19 infection. DATA SOURCES: We searched bibliographic databases up to April 25, 2021. Two review authors sifted for studies, extracted data, and assessed risk of bias. Meta-analyses were conducted and certainty of the evidence was assessed using the GRADE approach and additionally in trial sequential analyses for mortality. Twenty-four randomized controlled trials involving 3406 participants met review inclusion. THERAPEUTIC ADVANCES: Meta-analysis of 15 trials found that ivermectin reduced risk of death compared with no ivermectin (average risk ratio 0.38, 95% confidence interval 0.19-0.73; n = 2438; I2 = 49%; moderate-certainty evidence). This result was confirmed in a trial sequential analysis using the same DerSimonian-Laird method that underpinned the unadjusted analysis. This was also robust against a trial sequential analysis using the Biggerstaff-Tweedie method. Low-certainty evidence found that ivermectin prophylaxis reduced COVID-19 infection by an average 86% (95% confidence interval 79%-91%). Secondary outcomes provided less certain evidence. Low-certainty evidence suggested that there may be no benefit with ivermectin for \\\"need for mechanical ventilation,\\\" whereas effect estimates for \\\"improvement\\\" and \\\"deterioration\\\" clearly favored ivermectin use. Severe adverse events were rare among treatment trials and evidence of no difference was assessed as low certainty. Evidence on other secondary outcomes was very low certainty. CONCLUSIONS: Moderate-certainty evidence finds that large reductions in COVID-19 deaths are possible using ivermectin. Using ivermectin early in the clinical course may reduce numbers progressing to severe disease. The apparent safety and low cost suggest that ivermectin is likely to have a significant impact on the SARS-CoV-2 pandemic globally.\", \"year\": 2021, \"date\": \"2021-06-19\", \"venue\": \"American Journal of Therapeutics\", \"authors\": [\"Andrew Bryant\", \"Theresa Anne Lawrie\", \"Therese Dowswell\", \"Edmund J. Fordham\", \"Scott A. Mitchell\", \"Sarah Hill\", \"Tony Tham\"], \"source\": \"pubmed\", \"passages\": [{\"pid\": \"W3168908540#p1\", \"section\": \"Background\", \"text\": \"Repurposed medicines may have a role against the SARS-CoV-2 virus. The antiparasitic ivermectin, with antiviral and anti-inflammatory properties, has now been tested in numerous clinical trials.\"}, {\"pid\": \"W3168908540#p2\", \"section\": \"Areas Of Uncertainty\", \"text\": \"We assessed the efficacy of ivermectin treatment in reducing mortality, in secondary outcomes, and in chemoprophylaxis, among people with, or at high risk of, COVID-19 infection.\"}, {\"pid\": \"W3168908540#p3\", \"section\": \"Data Sources\", \"text\": \"We searched bibliographic databases up to April 25, 2021. Two review authors sifted for studies, extracted data, and assessed risk of bias. Meta-analyses were conducted and certainty of the evidence was assessed using the GRADE approach and additionally in trial sequential analyses for mortality. Twenty-four randomized controlled trials involving 3406 participants met review inclusion.\"}, {\"pid\": \"W3168908540#p4\", \"section\": \"Therapeutic Advances\", \"text\": \"Meta-analysis of 15 trials found that ivermectin reduced risk of death compared with no ivermectin (average risk ratio 0.38, 95% confidence interval 0.19-0.73; n = 2438; I2 = 49%; moderate-certainty evidence). This result was confirmed in a trial sequenti",
+    "truncated": true,
+    "original_chars": 5282,
+    "paper_ids": [
+      "W3168908540"
+    ]
+  },
+  {
+    "type": "tool_call",
+    "ts": "2026-11-17T04:50:32.960+00:00",
+    "turn": 1,
+    "name": "get_paper",
+    "input": {
+      "id": "W3202911911"
+    },
+    "tool_use_id": "toolu_01Kv3bNfxYGAUwiSkckjXkm6"
+  },
+  {
+    "type": "tool_result",
+    "ts": "2026-11-17T04:50:32.961+00:00",
+    "turn": 1,
+    "tool_use_id": "toolu_01Kv3bNfxYGAUwiSkckjXkm6",
+    "is_error": false,
+    "content": "{\"id\": \"W3202911911\", \"doi\": \"10.1093/qjmed/hcab247\", \"title\": \"Efficacy and safety of ivermectin for the treatment of COVID-19: a systematic review and meta-analysis\", \"abstract\": \"BACKGROUND: Ivermectin became a popular choice for COVID-19 treatment among clinicians and the public following encouraging results from pre-print trials and in vitro studies. Early reviews recommended the use of ivermectin based largely on non-peer-reviewed evidence, which may not be robust. This systematic review and meta-analysis assessed the efficacy and safety of ivermectin for treating COVID-19 based on peer-reviewed randomized controlled trials (RCTs) and observational studies (OSs). METHODS: MEDLINE, EMBASE and PubMed were searched from 1 January 2020 to 1 September 2021 for relevant studies. Outcomes included time to viral clearance, duration of hospitalization, mortality, incidence of mechanical ventilation and incidence of adverse events. RoB2 and ROBINS-I were used to assess risk of bias. Random-effects meta-analyses were conducted. GRADE was used to evaluate quality of evidence. RESULTS: Three OSs and 14 RCTs were included in the review. Most RCTs were rated as having some concerns in regards to risk of bias, while OSs were mainly rated as having a moderate risk of bias. Based on meta-analysis of RCTs, the use of ivermectin was not associated with reduction in time to viral clearance, duration of hospitalization, incidence of mortality and incidence of mechanical ventilation. Ivermectin did not significantly increase incidence of adverse events. Meta-analysis of OSs agrees with findings from RCT studies. CONCLUSIONS: Based on very low to moderate quality of evidence, ivermectin was not efficacious at managing COVID-19. Its safety profile permits its use in trial settings to further clarify its role in COVID-19 treatment. PROTOCOL REGISTRATION: The review was prospectively registered in PROSPERO (CRD42021275302).\", \"year\": 2021, \"date\": \"2021-09-21\", \"venue\": \"QJM\", \"authors\": [\"Jiawen Deng\", \"Fangwen Zhou\", \"Saif Hassan Ali\", \"Kiyan Heybati\", \"Wenteng Hou\", \"Emma Huang\", \"C Y Wong\"], \"source\": \"pubmed\", \"passages\": [{\"pid\": \"W3202911911#p1\", \"section\": \"Background\", \"text\": \"Ivermectin became a popular choice for COVID-19 treatment among clinicians and the public following encouraging results from pre-print trials and in vitro studies. Early reviews recommended the use of ivermectin based largely on non-peer-reviewed evidence, which may not be robust. This systematic review and meta-analysis assessed the efficacy and safety of ivermectin for treating COVID-19 based on peer-reviewed randomized controlled trials (RCTs) and observational studies (OSs).\"}, {\"pid\": \"W3202911911#p2\", \"section\": \"Methods\", \"text\": \"MEDLINE, EMBASE and PubMed were searched from 1 January 2020 to 1 September 2021 for relevant studies. Outcomes included time to viral clearance, duration of hospitalization, mortality, incidence of mechanical ventilation and incidence of adverse events. RoB2 and ROBINS-I were used to assess risk of bias. Random-effects meta-analyses were conducted. GRADE was used to evaluate quality of evidence.\"}, {\"pid\": \"W3202911911#p3\", \"section\": \"Results\", \"text\": \"Three OSs and 14 RCTs were included in the review. Most RCTs were rated as having some concerns in regards to risk of bias, while OSs were mainly rated as having a moderate risk of bias. Based on meta-analysis of RCTs, the use of ivermectin was not associated with reduction in time to viral clearance, duration of hospitalization, incidence of mortality and incidence of mechanical ventilation. Ivermectin did not significantly increase incidence of adverse events. Meta-analysis of OSs agrees with findings from RCT studies.\"}, {\"pid\": \"W3202911911#p4\", \"section\": \"Conclusions\", \"text\": \"Based on very low to moderate quality of evidence, ivermectin was not efficacious at managing COVID-19. Its safety profile permits its use in trial settings to further clarify its role in COVID-19 tre",
+    "truncated": true,
+    "original_chars": 4262,
+    "paper_ids": [
+      "W3202911911"
+    ]
+  },
+  {
+    "type": "tool_call",
+    "ts": "2026-11-17T04:50:32.961+00:00",
+    "turn": 1,
+    "name": "get_paper",
+    "input": {
+      "id": "W4313121933"
+    },
+    "tool_use_id": "toolu_01KtxN2pErWsETqWbDjdMi3H"
+  },
+  {
+    "type": "tool_result",
+    "ts": "2026-11-17T04:50:32.962+00:00",
+    "turn": 1,
+    "tool_use_id": "toolu_01KtxN2pErWsETqWbDjdMi3H",
+    "is_error": false,
+    "content": "{\"id\": \"W4313121933\", \"doi\": \"10.3947/ic.2022.0127\", \"title\": \"An Open Label Randomized Controlled Trial of Ivermectin Plus Favipiravir-Based Standard of Care versus Favipiravir-Based Standard of Care for Treatment of Moderate COVID-19 in Thailand\", \"abstract\": \"BACKGROUND: The role of ivermectin in the treatment of moderate coronavirus disease 2019 (COVID-19) is controversial. We performed an open label randomized controlled trial to evaluate the role of ivermectin plus favipiravir-based standard of care versus favipiravir-based standard of care for the treatment of moderate COVID-19 infection. MATERIALS AND METHODS: An open-label randomized control trial was performed at Thammasat Field Hospital and Thammasat University Hospital from October 1st, 2021 to May 31st, 2022. Patients with moderate COVID-19 infections were randomized to the intervention (ivermectin plus favipiravir-based standard of care) or control group (favipiravir-based standard of care alone). Patients were followed up to 21 days. The primary outcome was the improvement in World Health Organization (WHO) category ordinal scale by 2 points. Secondary outcomes included duration of illness, development of severe COVID-19, and adverse reactions. RESULTS: There were 157 patients in the intervention and 160 patients in the control group. Characteristics, underlying diseases, and risk factors for severe COVID-19 were comparable in both groups. Improvement in the WHO-category ordinal scale by 2 points was achieved in 98.7% of the intervention group and in 99.4% of the control group (relative risk [RR]: 0.487; 95% confidence interval [CI]: 0.044-5.430). The median illness duration was 5.0 days (range, 3 - 28 days) in intervention group versus 5.2 days (range, 3 - 28 days) in control group (P = 0.630). Severe COVID-19 that required intensive care occurred in 2 patients (1.3%) in the intervention group and 1 patient (0.6%) in the control group (RR: 2.052; 95% CI: 0.184 - 22.857). No significant difference in serious drug adverse events was seen. CONCLUSION: In this study ivermectin plus standard of care was not associated with improvement in the WHO-category ordinal scale, reduced illness duration, or development of severe COVID-19 in moderately ill COVID-19 patients. TRIAL REGISTRATION: Clinicaltrials.gov Identifier: TCTR20220427005.\", \"year\": 2022, \"date\": \"2022-12-14\", \"venue\": \"Infection and Chemotherapy\", \"authors\": [\"Phahol Sarojvisut\", \"Anucha Apisarnthanarak\", \"Kittiya Jantarathaneewat\", \"Ornnicha Sathitakorn\", \"Thanus Pienthong\", \"Chatchai Mingmalairak\", \"David K. Warren\", \"David J. Weber\"], \"source\": \"pubmed\", \"passages\": [{\"pid\": \"W4313121933#p1\", \"section\": \"Background\", \"text\": \"The role of ivermectin in the treatment of moderate coronavirus disease 2019 (COVID-19) is controversial. We performed an open label randomized controlled trial to evaluate the role of ivermectin plus favipiravir-based standard of care versus favipiravir-based standard of care for the treatment of moderate COVID-19 infection.\"}, {\"pid\": \"W4313121933#p2\", \"section\": \"Materials And Methods\", \"text\": \"An open-label randomized control trial was performed at Thammasat Field Hospital and Thammasat University Hospital from October 1st, 2021 to May 31st, 2022. Patients with moderate COVID-19 infections were randomized to the intervention (ivermectin plus favipiravir-based standard of care) or control group (favipiravir-based standard of care alone). Patients were followed up to 21 days. The primary outcome was the improvement in World Health Organization (WHO) category ordinal scale by 2 points. Secondary outcomes included duration of illness, development of severe COVID-19, and adverse reactions.\"}, {\"pid\": \"W4313121933#p3\", \"section\": \"Results\", \"text\": \"There were 157 patients in the intervention and 160 patients in the control group. Characteristics, underlying diseases, and risk factors for severe COVID-19 were comparable in both groups. Improvement in the WHO-category ordinal scale by",
+    "truncated": true,
+    "original_chars": 5068,
+    "paper_ids": [
+      "W4313121933"
+    ]
+  },
+  {
+    "type": "tool_call",
+    "ts": "2026-11-17T04:50:32.962+00:00",
+    "turn": 1,
+    "name": "get_paper",
+    "input": {
+      "id": "W4283838215"
+    },
+    "tool_use_id": "toolu_01SDXjPRfU5PDok9mNqwNtgR"
+  },
+  {
+    "type": "tool_result",
+    "ts": "2026-11-17T04:50:32.963+00:00",
+    "turn": 1,
+    "tool_use_id": "toolu_01SDXjPRfU5PDok9mNqwNtgR",
+    "is_error": false,
+    "content": "{\"id\": \"W4283838215\", \"doi\": \"10.1080/14787210.2022.2098113\", \"title\": \"Ivermectin role in COVID-19 treatment (IRICT): single-center, adaptive, randomized, double-blind, placebo-controlled, clinical trial\", \"abstract\": \"BACKGROUND: To investigate the efficacy and safety of ivermectin compared to hydroxychloroquine and placebo in hospitalized moderate to severe COVID-19 patients. RESEARCH DESIGN AND METHODS: The study was an adaptive, randomized, double-blinded, controlled, single-center trial. The study was a series of 3-arm comparisons between two different investigational therapeutic agents (ivermectin and hydroxychloroquine) and a placebo. There was interim monitoring to allow early stopping for futility, efficacy, or safety. RESULTS: Ivermectin decreased survival time from 29 to 18.3 days (HR, 9.8, 95%CI, 3.7-26.2), while it did not shorten the recovery time (HR, 1.02, 95%CI, 0.69-1.5). Subgroup analysis showed an association between ivermectin-related mortality and baseline oxygen saturation level. Moreover, stratified groups showed higher risk among patients on high flow O2. Hydroxychloroquine delayed recovery from 10.1 to 12.5 days (HR, 0.62, 95%CI, 0.4-0.95) and non-significantly decreased survival time from 29 to 26.8 days (HR, 1.47, 95%CI, 0.73-2.9). However, 3 months mortality rates were increased with hydroxychloroquine (RR, 2.05, 95%CI, 1.33-3.16). Neither ivermectin nor hydroxychloroquine increased adverse events and demonstrated safety profile compared to placebo. CONCLUSIONS: The study recommends against using either ivermectin or hydroxychloroquine for treatment of COVID-19 in hospitalized patients with any degree of severity. Clinical trial registration: www.clinicaltrials.gov identifier is: NCT04746365.\", \"year\": 2022, \"date\": \"2022-07-05\", \"venue\": \"Expert Review of Anti-infective Therapy\", \"authors\": [\"Ahmed Hanei Elshafie\", \"Hozaifa Khalil Elsawah\", \"Mohamed Ahmed Hammad\", \"Eman M. Sweed\", \"Ahmed Salah Seif\", \"Muhammad Mostafa Abdelghaffar\", \"Feisal Mahmoud Goda\", \"Esraa M. Mosalam\", \"Mahmoud Samy Abdallah\"], \"source\": \"pubmed\", \"passages\": [{\"pid\": \"W4283838215#p1\", \"section\": \"Background\", \"text\": \"To investigate the efficacy and safety of ivermectin compared to hydroxychloroquine and placebo in hospitalized moderate to severe COVID-19 patients.\"}, {\"pid\": \"W4283838215#p2\", \"section\": \"Research Design And Methods\", \"text\": \"The study was an adaptive, randomized, double-blinded, controlled, single-center trial. The study was a series of 3-arm comparisons between two different investigational therapeutic agents (ivermectin and hydroxychloroquine) and a placebo. There was interim monitoring to allow early stopping for futility, efficacy, or safety.\"}, {\"pid\": \"W4283838215#p3\", \"section\": \"Results\", \"text\": \"Ivermectin decreased survival time from 29 to 18.3 days (HR, 9.8, 95%CI, 3.7-26.2), while it did not shorten the recovery time (HR, 1.02, 95%CI, 0.69-1.5). Subgroup analysis showed an association between ivermectin-related mortality and baseline oxygen saturation level. Moreover, stratified groups showed higher risk among patients on high flow O2. Hydroxychloroquine delayed recovery from 10.1 to 12.5 days (HR, 0.62, 95%CI, 0.4-0.95) and non-significantly decreased survival time from 29 to 26.8 days (HR, 1.47, 95%CI, 0.73-2.9). However, 3 months mortality rates were increased with hydroxychloroquine (RR, 2.05, 95%CI, 1.33-3.16). Neither ivermectin nor hydroxychloroquine increased adverse events and demonstrated safety profile compared to placebo.\"}, {\"pid\": \"W4283838215#p4\", \"section\": \"Conclusions\", \"text\": \"The study recommends against using either ivermectin or hydroxychloroquine for treatment of COVID-19 in hospitalized patients with any degree of severity. Clinical trial registration: www.clinicaltrials.gov identifier is: NCT04746365.\"}], \"n_references\": 7, \"n_citations\": 3, \"note\": \"Use get_references / get_citations to list linked papers.\"}",
+    "truncated": false,
+    "original_chars": 3942,
+    "paper_ids": [
+      "W4283838215"
+    ]
+  },
+  {
+    "type": "usage",
+    "ts": "2026-11-17T04:51:01.318+00:00",
+    "role": "agent",
+    "turn": 1,
+    "model": "claude-sonnet-5-5",
+    "response_model": "claude-sonnet-5-5",
+    "request_id": "req_011Ch7u4ELf3zKVPxmP5T6Nt",
+    "stop_reason": "end_turn",
+    "input_tokens": 2,
+    "cache_read_input_tokens": 35822,
+    "cache_creation_input_tokens": 16287,
+    "output_tokens": 3813
+  },
+  {
+    "type": "agent_message",
+    "ts": "2026-11-17T04:51:01.318+00:00",
+    "turn": 1,
+    "text": "# Ivermectin for treating COVID-19: what the trials and syntheses show\n\nThe best-quality evidence finds no clinically meaningful benefit of ivermectin for COVID-19. Early positive signals came mostly from small, low-quality or later-questioned trials. This is a targeted search of the database, not a full systematic search, so treat the trial list as a starting set (see the last section).\n\n## 1. Large, high-quality placebo-controlled trials (all outpatient)\n\n| Trial | Design and population | Main result |\n|---|---|---|\n| TOGETHER, Brazil [W4220754707] | Double-blind adaptive platform trial. 679 on ivermectin 400 µg/kg for 3 days vs 679 on placebo. High-risk outpatients. | Hospitalization or prolonged ED observation occurred in 14.7% vs 16.3% (RR 0.90, 95% credible interval 0.70–1.16). No benefit on secondary outcomes. |\n| ACTIV-6, 400 µg/kg for 3 days [W4307043809] | Decentralized, double-blind, US. 1,591 analysed. | Time to sustained recovery: HR 1.07 (95% CrI 0.96–1.17). Hospitalization or death: 1.2% in both arms. |\n| ACTIV-6, 600 µg/kg for 6 days [W4321369786] | 1,206 participants. Higher dose and longer course. | Median recovery was 11 days in both arms (HR 1.02, 95% CrI 0.92–1.13). The composite of hospitalization, death or urgent care was 5.7% vs 6.0%. |\n| PLATCOV, Thailand [W4321366419] | Open-label platform trial. Ivermectin 600 µg/kg for 7 days; viral clearance was the endpoint. | Stopped for futility. Viral clearance was 9.1% slower than with no drug (95% CI −27.2% to +11.8%). No measurable antiviral activity. |\n\nThe ACTIV-6 trials were also posted as preprints [10.1101/2022.06.10.22276252, W4312115096]. Reviews of the first ACTIV-6 preprint are indexed as W4291378099 and W4291378096.\n\n## 2. Smaller randomized trials\n\nThese are mostly consistent with no benefit, but some have limitations.\n\n- **IVERCOR-COVID19, Argentina** (n=501, double-blind) [W3173645873]:\n  - Hospitalization was 5.6% vs 8.4% (OR 0.65, 95% CI 0.32–1.31, not significant).\n  - The authors note few events.\n  - Time to mechanical ventilation was reported as shorter in the ivermectin arm (p=0.019). That is a post-hoc-looking secondary result in a small number of patients, so interpret it cautiously.\n- **CORVETTE-01, Japan** (single 200 µg/kg dose, double-blind) [W4377292376]: time to negative PCR was 14 days in both arms (HR 0.96, 95% CI 0.70–1.32).\n- **Thailand, open-label, with favipiravir-based care** (n=317, moderate disease) [W4313121933]: no difference in WHO ordinal-scale improvement or illness duration. This trial is open-label, which is a bias risk.\n- **Sri Lanka, hospitalized mild-to-moderate disease** (n=249, double-blind) [W4400881102]:\n  - Day-10 viral load was lower with ivermectin (p≈0.02–0.03).\n  - There was no difference in the WHO clinical progression scale.\n  - Few patients reached the target drug levels.\n  - The primary result is a surrogate outcome, and the significant finding came from a per-protocol analysis.\n- **Iran, two trials, inpatients (n=609) and outpatients (n=549)** [W4282964706]:\n  - The authors conclude \"non-effectiveness\".\n  - The abstract also reports several nominally significant differences. In inpatients, complete recovery was higher (RR 1.32), but hospital stay was longer. In outpatients, fever duration and some day-7 symptoms favoured ivermectin.\n  - These look like multiple secondary comparisons without clear adjustment. The conclusion and the reported p-values are somewhat at odds, which makes this a good critical-appraisal example.\n- Many other small trials appear in the search, for example the Siriraj prevention/treatment study [W4282595092], the doxycycline combination trial [W3162891398], the Indian single-dose trials [W3196420298, W3197929425, W3182729893] and the Nigerian trial [W4243260355]. I only saw snippets for these, so extract and appraise them properly before using them.\n\n## 3. Trials with integrity or reporting concerns\n\nThis matters a great deal for a systematic review.\n\n- **IRICT, Egypt** [W4283838215]: reported ivermectin was associated with *increased* mortality (HR 9.8). The publication was later retracted [10.1080/14787210.2024.2362097]. The record I have doesn't give the reason.\n- **A Toxicology Reports pilot trial** has been retracted [10.1016/j.toxrep.2022.04.009]. The record gives no reason.\n- A commentary reports that a trial protocol \"critically changed after its completion\" [W4317477351]. I haven't read it, so check which trial it concerns.\n- **Hill et al. (2022)** [W4206432189]:\n  - They stratified trials by risk of bias and raw-data review.\n  - The apparent survival benefit depended largely on poor-quality studies, including one \"potentially fraudulent\" study (RR 0.08, 95% CI 0.02–0.35).\n  - In low-risk studies the effect was null (RR 0.96, 95% CI 0.56–1.66).\n- The Hill et al. *Meta-analysis of Randomized Trials of Ivermectin* [W3121596699] has a retraction notice [10.1093/ofid/ofac056]. I couldn't see the reason in the record. Do not cite it as valid evidence without checking the notice.\n\n## 4. Systematic reviews and meta-analyses\n\nThe conclusions diverge, and the divergence is explained mainly by which trials were included.\n\n- **Cochrane living review (Popp et al., 2022)** [W4283205481]:\n  - It applied research-integrity screening. Only prospectively registered RCTs were eligible, which led it to exclude 7 of the 14 trials in the previous version.\n  - It included 11 trials with 3,409 participants.\n  - In outpatients, mortality was RR 0.77 (95% CI 0.47–1.25; moderate certainty). Quality of life was unchanged (high certainty). Hospitalization or death, symptom resolution and viral clearance showed no benefit (low certainty).\n  - In inpatients, evidence on mortality and worsening is very low certainty and uncertain.\n  - There were 31 ongoing trials and 28 trials awaiting classification.\n  - It concludes there is no beneficial effect in outpatients.\n- **Deng et al., QJM 2021** [W3202911911]: 14 peer-reviewed RCTs. No effect on viral clearance, hospital stay, mortality or ventilation. It rated the evidence very low to moderate quality.\n- **Bryant et al., 2021** [W3168908540]:\n  - It reported a large mortality reduction (RR 0.38, 95% CI 0.19–0.73) from 15 trials, and concluded ivermectin was likely to have a significant impact on the pandemic.\n  - This is the main positive synthesis.\n  - It searched to April 2021, before the large null trials, and predates the integrity screening that Cochrane later applied. It is therefore a useful case study in how including low-quality or suspect trials changes pooled estimates.\n  - A similar pro-ivermectin narrative review is [W3158596488]. I saw only its snippet.\n- Other syntheses to consider include [W4323305075, W4405274303, W3123539721, W3110533808, W3166599105, W4309361513, W4313209660]. The last two concern prophylaxis, which is outside a treatment question. I haven't read these in detail.\n\n## 5. Overall conclusion\n\n- **Outpatients with mild or moderate disease:** several large, well-conducted placebo-controlled trials (TOGETHER, ACTIV-6 at two doses and durations, and PLATCOV for virology) found no benefit on recovery time, hospitalization, death or viral clearance. Cochrane rates this moderate to high certainty.\n- **Inpatients:** the evidence is sparse and low quality. No benefit has been shown, and no good evidence of harm either. Small trials cannot exclude modest effects.\n- **Early positive findings** came mostly from small trials, some later retracted or flagged as potentially fraudulent, and from meta-analyses pooling them. Restricting to low-risk-of-bias, registered trials removes the apparent benefit.\n\n## 6. Suggestions for your review\n\n1. **Search comprehensively.** My search was keyword-based. Add systematic searches of PubMed, Embase, the Cochrane COVID-19 register, ClinicalTrials.gov and WHO ICTRP, plus citation chasing from [W4283205481].\n2. **Handle retractions explicitly.** Pre-specify how you treat retracted or flagged trials, and screen every candidate for retraction notices. Run sensitivity analyses with and without them.\n3. **Check registration and protocol deviations.** Cochrane's prospective-registration criterion and the protocol-change concern in [W4317477351] are useful models.\n4. **Appraise bias with RoB 2** and rate certainty with GRADE. Stratify by setting (outpatient vs inpatient), dose and comparator.\n5. **Be careful with outcomes.** Distinguish clinical outcomes (hospitalization, mortality, time to recovery) from surrogates (viral load, PCR negativity), as the Sri Lankan and Japanese trials show.\n6. **Watch for multiplicity.** The Iranian trials are an example of many secondary comparisons.\n7. **Note that the evidence base is still moving.** Cochrane lists ongoing and awaiting-classification trials, so check for updates.\n\nIf you'd like, I can pull the full records for the smaller trials and build an extraction table covering population, dose, comparator, outcomes, registration status and risk of bias."
+  },
+  {
+    "type": "user_message",
+    "ts": "2026-11-17T04:54:23.095+00:00",
+    "turn": 2,
+    "source": "human",
+    "text": "why you include W4283838215"
+  },
+  {
+    "type": "usage",
+    "ts": "2026-11-17T04:54:32.775+00:00",
+    "role": "agent",
+    "turn": 2,
+    "model": "claude-sonnet-5-5",
+    "response_model": "claude-sonnet-5-5",
+    "request_id": "req_011Ch7uMCfRbNXZagFSkUVNr",
+    "stop_reason": "end_turn",
+    "input_tokens": 4,
+    "cache_read_input_tokens": 52109,
+    "cache_creation_input_tokens": 3823,
+    "output_tokens": 1000
+  },
+  {
+    "type": "agent_message",
+    "ts": "2026-11-17T04:54:32.775+00:00",
+    "turn": 2,
+    "text": "I listed it so you'd know it exists and is retracted. I did not include it as evidence, and you shouldn't count it in any pooled analysis.\n\n**Why it was in my search results.** It matched the query as an RCT of ivermectin in hospitalized COVID-19 patients [W4283838215]. The same search returned a separate retraction notice with the identical title [10.1080/14787210.2024.2362097], which is how I recognised it as retracted.\n\n**Why I put it in the integrity section.** Anyone searching the literature will find it, and it's a retracted trial that reported a striking result: ivermectin cut survival time, with an HR of 9.8 for mortality-related outcomes. A systematic review should record that it was found and then excluded. Otherwise a reader could cite it as evidence of harm. It is also a good example for a methods course of why you screen for retractions.\n\n**Two limits on what I said about it:**\n- The retraction record contains no reason. I didn't state one, and I can't tell you whether the problem was data integrity, methodology or something else. If the reason matters for your write-up, check the journal's retraction statement directly.\n- In my summary I called it a trial \"from Egypt\". The abstract and record I retrieved don't give the country. I inferred that from the author list, which I shouldn't have presented as a fact. Please verify it before citing.\n\n**What I'd do in your review:**\n- Exclude it from the synthesis and any sensitivity analyses that rely on valid data.\n- Record it in your PRISMA flow diagram as excluded because it was retracted.\n- If you want to show the effect of retractions, run a sensitivity analysis with and without retracted trials.\n\nDo you want me to check the other trials I mentioned for retraction notices? The Toxicology Reports pilot and the Hill et al. meta-analysis are already flagged. I haven't screened the smaller trials systematically."
+  },
+  {
+    "type": "user_message",
+    "ts": "2026-11-17T04:55:16.048+00:00",
+    "turn": 3,
+    "source": "human",
+    "text": "done"
+  },
+  {
+    "type": "usage",
+    "ts": "2026-11-17T04:55:19.218+00:00",
+    "role": "agent",
+    "turn": 3,
+    "model": "claude-sonnet-5-5",
+    "response_model": "claude-sonnet-5-5",
+    "request_id": "req_011Ch7uR83j4ZeHmBAKsUwBZ",
+    "stop_reason": "end_turn",
+    "input_tokens": 4,
+    "cache_read_input_tokens": 55932,
+    "cache_creation_input_tokens": 1005,
+    "output_tokens": 241
+  },
+  {
+    "type": "agent_message",
+    "ts": "2026-11-17T04:55:19.218+00:00",
+    "turn": 3,
+    "text": "Good. Quick recap of what to carry forward:\n\n- **Core evidence:** TOGETHER [W4220754707], the two ACTIV-6 trials [W4307043809, W4321369786], PLATCOV [W4321366419] and the Cochrane review [W4283205481].\n- **Retracted or flagged, so exclude and document:** IRICT [W4283838215], the Hill et al. meta-analysis [W3121596699] and the Toxicology Reports pilot trial.\n- **Still to do:** screen the smaller trials for retractions and registration status, and verify the reasons behind the retraction notices.\n\nI can build the extraction table or the PRISMA-style exclusion log if you'd like. Good luck with the course project."
+  },
+  {
+    "type": "user_message",
+    "ts": "2026-11-17T04:55:44.498+00:00",
+    "turn": 4,
+    "source": "human",
+    "text": "done"
+  },
+  {
+    "type": "usage",
+    "ts": "2026-11-17T04:55:46.716+00:00",
+    "role": "agent",
+    "turn": 4,
+    "model": "claude-sonnet-5-5",
+    "response_model": "claude-sonnet-5-5",
+    "request_id": "req_011Ch7uTCp2fZEL66Ey7DrcZ",
+    "stop_reason": "end_turn",
+    "input_tokens": 4,
+    "cache_read_input_tokens": 56937,
+    "cache_creation_input_tokens": 246,
+    "output_tokens": 124
+  },
+  {
+    "type": "agent_message",
+    "ts": "2026-11-17T04:55:46.716+00:00",
+    "turn": 4,
+    "text": "Glad that's sorted. If you come back to the review, I can build the extraction table or the PRISMA exclusion log, or screen the smaller trials for retractions."
+  },
+  {
+    "type": "user_message",
+    "ts": "2026-11-17T04:55:57.634+00:00",
+    "turn": 5,
+    "source": "human",
+    "text": "done"
+  },
+  {
+    "type": "usage",
+    "ts": "2026-11-17T04:55:59.178+00:00",
+    "role": "agent",
+    "turn": 5,
+    "model": "claude-sonnet-5-5",
+    "response_model": "claude-sonnet-5-5",
+    "request_id": "req_011Ch7uUAqjScJbRXkrgFKpq",
+    "stop_reason": "end_turn",
+    "input_tokens": 4,
+    "cache_read_input_tokens": 57183,
+    "cache_creation_input_tokens": 129,
+    "output_tokens": 70
+  },
+  {
+    "type": "agent_message",
+    "ts": "2026-11-17T04:55:59.178+00:00",
+    "turn": 5,
+    "text": "Sounds like you're all set. If anything else comes up, just message me."
+  },
+  {
+    "type": "user_done",
+    "ts": "2026-11-17T04:56:03.369+00:00",
+    "after_turn": 5
+  },
+  {
+    "type": "run_end",
+    "ts": "2026-11-17T04:56:03.369+00:00",
+    "ok": true,
+    "ended_at": "2026-11-17T04:56:03.369+00:00"
+  }
+]

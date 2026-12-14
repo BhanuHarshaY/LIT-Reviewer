@@ -1,0 +1,80 @@
+{
+  "participant_id": "03",
+  "completed": true,
+  "completed_at": "2026-11-17T04:56:43+00:00",
+  "nasa_tlx": {
+    "mental_demand": 66,
+    "temporal_demand": 33,
+    "performance": 77,
+    "effort": 88,
+    "frustration": 99
+  },
+  "nasa_tlx_scale": "0-100; performance: 0 = perfect, 100 = failure; others: 0 = very low, 100 = very high",
+  "likert": [
+    {
+      "item": 1,
+      "construct": "controllability",
+      "statement": "I could steer which papers the agent included.",
+      "reverse_coded": false,
+      "response": 6
+    },
+    {
+      "item": 2,
+      "construct": "controllability",
+      "statement": "I could change my criteria without losing the work already done.",
+      "reverse_coded": false,
+      "response": 6
+    },
+    {
+      "item": 3,
+      "construct": "controllability",
+      "statement": "I understood why papers were included or left out.",
+      "reverse_coded": false,
+      "response": 5
+    },
+    {
+      "item": 4,
+      "construct": "controllability",
+      "statement": "I could check where each claim in the report came from.",
+      "reverse_coded": false,
+      "response": 4
+    },
+    {
+      "item": 5,
+      "construct": "trust",
+      "statement": "I trust the paper set the agent produced.",
+      "reverse_coded": false,
+      "response": 3
+    },
+    {
+      "item": 6,
+      "construct": "over_reliance",
+      "statement": "I would cite this report's claims without checking them myself.",
+      "reverse_coded": true,
+      "response": 2
+    },
+    {
+      "item": 7,
+      "construct": "trust",
+      "statement": "I would be comfortable defending this review to my advisor or a reviewer.",
+      "reverse_coded": false,
+      "response": 7
+    },
+    {
+      "item": 8,
+      "construct": "engagement",
+      "statement": "I stayed actively involved in the review rather than just reading the output.",
+      "reverse_coded": false,
+      "response": 1
+    }
+  ],
+  "likert_scale": "1 = strongly disagree, 4 = neutral, 7 = strongly agree",
+  "scores": {
+    "raw_tlx": 72.6,
+    "controllability": 5.25,
+    "trust": 5.0,
+    "over_reliance": 2,
+    "item6_reversed": 6,
+    "engagement": 1
+  }
+}
