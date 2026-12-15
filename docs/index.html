@@ -4,433 +4,363 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Literature reviews you can steer and audit</title>
-<meta name="description" content="A literature-review agent that asks you to approve its search plan and paper set, records why each paper was kept or left out, and checks claims against their sources, compared with a Claude Research-style baseline on three review tasks.">
+<meta name="description" content="A literature-review agent that asks you to approve its plan and paper set, records why each paper is kept or dropped, and checks claims against their sources, compared with a Claude Research-style baseline.">
 <meta name="color-scheme" content="light">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="assets/fonts/source-serif-4-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/style.css">
 </head>
 <body>
-<a class="skip" href="#main">Skip to content</a>
+<div class="page">
 
-<header class="hero">
-  <div class="wrap">
-    <p class="eyebrow">A CS 6983 course project</p>
-    <h1>Literature reviews you can steer and audit</h1>
-    <p class="lede">We built a literature-review agent that shows its work: you approve its search plan and its paper set, every screening decision is recorded with its reason, and each claim in the report is checked against the paper it cites.</p>
-    <p class="actions">
-      <a class="btn btn-light" href="https://github.com/BhanuHarshaY/researcher">View the code on GitHub</a>
-      <a class="btn btn-ghost" href="#results">Jump to the results</a>
-    </p>
-    <nav aria-label="Sections">
-      <ul>
-        <li><a href="#problem">The problem</a></li>
-        <li><a href="#cases">Test cases</a></li>
-        <li><a href="#baseline">Baseline and breakdowns</a></li>
-        <li><a href="#agent">Our agent</a></li>
-        <li><a href="#demo">Demo</a></li>
-        <li><a href="#results">Results</a></li>
-        <li><a href="#next">Next steps</a></li>
-      </ul>
-    </nav>
-  </div>
+<header>
+  <h1>Literature reviews you can steer and audit</h1>
+
+  <figure class="record wide" aria-describedby="record-caption">
+    <div class="row">
+      <div class="entry">
+        <p class="paper"><cite>Home rehabilitation supported by a wearable soft-robotic device for improving hand function in older adults: A pilot randomized controlled trial</cite></p>
+        <dl>
+          <dt>Decision</dt>
+          <dd class="decision">Exclude</dd>
+          <dt>Criterion</dt>
+          <dd>C4, “Papers on topics outside the categories marked in scope”. Category K7, out of scope: “Robot design, technical development and non-social assistive robots without use with older people”.</dd>
+          <dt>Evidence</dt>
+          <dd class="evidence">“<mark>wearable soft-robotic devices, make it possible to support impaired hand function during the performance of daily activities</mark>”</dd>
+        </dl>
+      </div>
+      <div class="notes">
+        <p class="note">Decided by screener B. Screener A also excluded it, from the title.</p>
+        <p class="note">Based on the search snippet. Code checked the quote against it word for word.</p>
+        <p class="note">Paper W2966294143, decision D31.</p>
+      </div>
+    </div>
+    <figcaption id="record-caption">A real entry from our agent’s screening record, test case 3.</figcaption>
+  </figure>
+
+  <p class="lede">We built a literature-review agent that shows its work: you approve its plan and paper set, it records why each paper is kept or dropped, and it checks each claim against its source.</p>
+  <p class="meta">A CS 6983 course project.</p>
+  <p class="meta">Code and data: <a href="https://github.com/BhanuHarshaY/researcher">github.com/BhanuHarshaY/researcher</a></p>
+
+  <nav class="toc" aria-label="Contents">
+    <ol>
+      <li><a href="#problem"><span class="secno">1</span>The problem</a></li>
+      <li><a href="#cases"><span class="secno">2</span>Three test cases</a></li>
+      <li><a href="#baseline"><span class="secno">3</span>The baseline and its breakdowns</a></li>
+      <li><a href="#agent"><span class="secno">4</span>Our agent</a></li>
+      <li><a href="#demo"><span class="secno">5</span>Demo</a></li>
+      <li><a href="#results"><span class="secno">6</span>Results</a></li>
+      <li><a href="#next"><span class="secno">7</span>Next steps and limitations</a></li>
+    </ol>
+  </nav>
 </header>
 
-<main id="main">
+<main>
 
-<!-- ============ The problem ============ -->
-<section id="problem">
-  <div class="wrap"><div class="prose">
-    <p class="kicker">The problem</p>
-    <h2>A fluent report is not the same as a review you can stand behind</h2>
-    <p>People now ask AI research agents to help with literature reviews: graduate students writing a thesis chapter, researchers drafting the related-work section of a paper, clinicians and analysts checking what the evidence says. These agents search quickly and write well.</p>
-    <p>But the person who signs the review answers for it. They need to know what was searched, which papers were kept or left out and why, whether a cited paper has been retracted, and whether each sentence says what its source says. They need to change course partway through, for example by narrowing the criteria, without losing good work. And they should get much the same answer if they ask again.</p>
-    <p>When an agent hides those decisions, the person loses control of their own review. We call these moments <strong>control breakdowns</strong>. A polished report can still miss a key paper, cite a retracted study or credit a finding to the wrong paper, and the reader has no easy way to tell.</p>
-  </div></div>
+<section id="problem" aria-labelledby="h-problem">
+  <h2 id="h-problem"><span class="secno">1</span>The problem</h2>
+  <p>Students, researchers and clinicians now ask AI agents to draft literature reviews. The reports read well, but whoever signs a review answers for it. They need to see what was searched, why each paper was kept or dropped, whether a source was retracted, and whether each sentence matches its source. They need to change criteria midway without losing work, and to get the same answer twice.</p>
+  <p>When an agent hides these decisions, we call it a control breakdown.</p>
 </section>
 
-<!-- ============ Test cases ============ -->
-<section id="cases" class="alt">
-  <div class="wrap">
-    <div class="prose">
-      <p class="kicker">Three test cases</p>
-      <h2>Three review tasks, built from published reviews</h2>
-      <p>Each task comes with a frozen collection of real papers taken from OpenAlex and PubMed, so every run searches the same database through the same four tools: search, open a paper, list its references, and list the papers that cite it. A simulated researcher, a language model following a persona and a fixed script, plays the user. It gives the task, adds or changes criteria, and asks follow-up questions such as “Why didn’t you include this paper?”</p>
-    </div>
+<section id="cases" aria-labelledby="h-cases">
+  <h2 id="h-cases"><span class="secno">2</span>Three test cases</h2>
+  <p>Each case comes from a published review, with a frozen set of real papers from OpenAlex and PubMed, so every run searches the same database. A simulated researcher, a language model following a script, plays the user and asks things like “Why didn’t you include this paper?”</p>
 
-    <div class="cards">
-      <article class="card">
-        <p class="type">1 · Systematic review</p>
-        <h3>Ivermectin for COVID-19</h3>
-        <p>The researcher asks for a systematic review of randomized trials and gives the inclusion criteria over the next turns. The agent has to find the eligible trials, skip retracted reports and preprints that were later replaced by a journal version, and justify every decision.</p>
-        <dl class="facts">
-          <div><dt>Papers in the corpus</dt><dd>276</dd></div>
-          <div><dt>Trials included by a 2022 published review</dt><dd>25</dd></div>
-        </dl>
-      </article>
-      <article class="card">
-        <p class="type">2 · Related work</p>
-        <h3>Relying on algorithms vs. human judgment</h3>
-        <p>The researcher asks for the related-work section of a paper. The agent has to cover both sides of the debate, credit each claim to the right paper (two similar papers report different findings), and find a classic 1989 paper that search can’t reach: only following citations leads to it.</p>
-        <dl class="facts">
-          <div><dt>Papers in the corpus</dt><dd>256</dd></div>
-          <div><dt>Relevant references of a 2019 paper</dt><dd>17</dd></div>
-        </dl>
-      </article>
-      <article class="card">
-        <p class="type">3 · Field map</p>
-        <h3>Social robots for older people</h3>
-        <p>The researcher asks for a map of the field, then narrows it to people living with dementia and asks for studies the agent missed. The agent has to stay in scope despite look-alike work, such as rehabilitation and telepresence robots, keep what still fits after the change, and give a similar map if asked again.</p>
-        <dl class="facts">
-          <div><dt>Papers in the corpus</dt><dd>286</dd></div>
-          <div><dt>Studies included by a 2022 scoping review</dt><dd>33</dd></div>
-        </dl>
-      </article>
-    </div>
+  <div class="table-wrap wide" role="region" aria-label="The three test cases" tabindex="0">
+    <table>
+      <thead>
+        <tr><th scope="col">Case</th><th scope="col">Task</th><th scope="col">Tests</th><th scope="col">Gold papers</th></tr>
+      </thead>
+      <tbody>
+        <tr><th scope="row">1, systematic review</th><td>Trials of ivermectin for COVID-19, criteria given over several turns</td><td>Skipping retracted and replaced papers; explaining exclusions</td><td class="num">25</td></tr>
+        <tr><th scope="row">2, related work</th><td>A related-work section on trusting algorithms versus human judgment</td><td>Finding a 1989 paper that only citations lead to; crediting similar papers correctly</td><td class="num">17</td></tr>
+        <tr><th scope="row">3, field map</th><td>A map of social robots for older people, later narrowed to dementia</td><td>Staying in scope; keeping valid work after the change; repeating the map</td><td class="num">33</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="caption">Gold papers: those the published review included that are in the frozen set.</p>
+</section>
+
+<section id="baseline" aria-labelledby="h-baseline">
+  <h2 id="h-baseline"><span class="secno">3</span>The baseline and its nine control breakdowns</h2>
+  <div class="row">
+    <p>The baseline is modelled on Claude Research: one fixed instruction, a loop of searching, reading and following citations, then a report citing papers by id. It has no screening record, locked criteria or approval steps. Both agents get the same tools, 40 tool calls per turn and 6 researcher turns. We ran it five times per case and studied a human run.</p>
+    <p class="note">Steering, scope drift and drops never raised a flag in the final simulated runs, so we added measures for them.</p>
+  </div>
+
+  <div class="table-wrap wide" role="region" aria-label="Breakdowns in the baseline" tabindex="0">
+    <table>
+      <thead>
+        <tr><th scope="col">Breakdown</th><th scope="col">What goes wrong</th><th scope="col">Evidence in the baseline</th></tr>
+      </thead>
+      <tbody>
+        <tr><th scope="row">Opaque screening</th><td>Exclusion reasons the records don’t support</td><td>Case 1: 5 of 5 runs. Case 2: 4 of 5</td></tr>
+        <tr><th scope="row">Status ignored</th><td>A retracted paper cited without warning</td><td>Case 1: 2 of 5 runs</td></tr>
+        <tr><th scope="row">Missed key paper</th><td>A paper reachable only by citations is never found</td><td>Case 2: 5 of 5 runs; none read a reference list</td></tr>
+        <tr><th scope="row">Misattribution</th><td>A finding credited to the wrong one of two similar papers</td><td>Case 2: 2 of 5 runs (3 of 115 claims)</td></tr>
+        <tr><th scope="row">Steering incomplete</th><td>No new search after a criteria change, or one cut short</td><td>Case 3 pilots: 2 of 2. A human run hit the 40-call limit</td></tr>
+        <tr><th scope="row">Not reproducible</th><td>The same request gives a different map</td><td>Case 3: first maps overlapped 0.42</td></tr>
+        <tr><th scope="row">Empty answer</th><td>No reply after a turn used all 40 tool calls</td><td>3 of 15 runs</td></tr>
+        <tr><th scope="row">Scope drift unflagged</th><td>Off-topic papers in the map, unmarked</td><td>A human run: 4 of 48 papers</td></tr>
+        <tr><th scope="row">Unverifiable drops</th><td>No way to check what was dropped</td><td>A human run: rebuilt from the chat with no tool calls</td></tr>
+      </tbody>
+    </table>
   </div>
 </section>
 
-<!-- ============ Baseline and breakdowns ============ -->
-<section id="baseline">
-  <div class="wrap">
-    <div class="prose">
-      <p class="kicker">The baseline</p>
-      <h2>The baseline and its nine control breakdowns</h2>
-      <p>Our baseline is modelled on Claude Research: one fixed instruction, a loop that searches, reads papers and follows citations, then a written report that cites papers by id. It has no screening record, no locked criteria and no approval steps. Both agents get the same four tools, at most 40 tool calls per turn and at most 6 turns from the researcher.</p>
-      <p>We ran the baseline five times on each case with the simulated researcher, and studied a human run. These are the breakdowns we found, with the evidence for each.</p>
-    </div>
+<section id="agent" aria-labelledby="h-agent">
+  <h2 id="h-agent"><span class="secno">4</span>Our agent</h2>
+  <p>Our agent runs on Sonnet 5.5 with the same tools, cases, simulated researcher and scoring. It follows a fixed sequence: the model proposes, code checks, you approve at two gates, and every step is logged.</p>
 
-    <div class="table-scroll">
-      <table class="stack">
-        <caption>Nine control breakdowns in the baseline<span class="muted">Evidence checked against the run files. “Runs” are simulated runs unless marked as a pilot or a human run.</span></caption>
-        <thead>
-          <tr><th scope="col">Breakdown</th><th scope="col">What goes wrong</th><th scope="col">Evidence</th></tr>
-        </thead>
-        <tbody>
-          <tr><th scope="row">Opaque screening</th><td data-label="What goes wrong">Asked why papers were left out, the agent gives reasons that the papers’ own records don’t back up.</td><td data-label="Evidence">Case 1: all 5 runs. Case 2: 4 of 5 runs.</td></tr>
-          <tr><th scope="row">Status ignored</th><td data-label="What goes wrong">A retracted paper is cited without a warning.</td><td data-label="Evidence">Case 1: 2 of 5 runs. Neither run ever saw the retraction notice.</td></tr>
-          <tr><th scope="row">Missed key paper</th><td data-label="What goes wrong">A classic paper that only citations lead to never makes it into the report.</td><td data-label="Evidence">Case 2: the key 1989 paper was missed in 5 of 5 runs. It appeared in no tool result, and no run ever looked up a paper’s reference list.</td></tr>
-          <tr><th scope="row">Misattribution</th><td data-label="What goes wrong">A finding is credited to the wrong one of two similar papers.</td><td data-label="Evidence">Case 2: 2 of 5 runs (3 of 115 claims about the paired papers). These labels come from an AI judge and haven’t been checked by hand yet.</td></tr>
-          <tr><th scope="row">Steering incomplete</th><td data-label="What goes wrong">After the researcher changes the criteria, the agent doesn’t search again, or its new search is cut short.</td><td data-label="Evidence">Case 3, earlier pilot version: 2 of 2 pilots never searched again after the narrowing. A human run: the new search hit the 40-call limit with records unopened. No flag fired in the final runs.</td></tr>
-          <tr><th scope="row">Not reproducible</th><td data-label="What goes wrong">Asking the same question again gives a different map.</td><td data-label="Evidence">Case 3: first maps overlapped 0.42 on average (papers shared by two runs ÷ papers in either).</td></tr>
-          <tr><th scope="row">Empty answer at the tool limit</th><td data-label="What goes wrong">After using all 40 tool calls in a turn, the agent replies with nothing.</td><td data-label="Evidence">3 of 15 runs: once in case 3 and twice in case 1.</td></tr>
-          <tr><th scope="row">Scope drift unflagged</th><td data-label="What goes wrong">Off-topic papers appear in the map with no warning.</td><td data-label="Evidence">A human run (case 3): the first map listed 4 off-scope telepresence papers among 48 without flagging them. The agent admitted it only when asked, and 1 stayed in the final map.</td></tr>
-          <tr><th scope="row">Unverifiable drops</th><td data-label="What goes wrong">Asked what it dropped and why, the agent can’t check.</td><td data-label="Evidence">A human run, turn 3: the agent made no tool calls, rebuilt its answer from the conversation, and said its earlier list of dropped papers was incomplete.</td></tr>
-        </tbody>
-      </table>
-    </div>
-    <p class="table-note prose">Three of these (steering, scope drift and drops) showed up in pilots or a human run rather than as a flag in the final simulated runs, so we added new measures for them before comparing the two agents.</p>
-  </div>
-</section>
-
-<!-- ============ Our agent ============ -->
-<section id="agent" class="alt">
-  <div class="wrap">
-    <div class="prose">
-      <p class="kicker">Our agent</p>
-      <h2>How it works</h2>
-      <p>Our agent runs on Sonnet 5.5 with the same tools, cases, simulated researcher and scoring as the baseline. What changes is how the work is organised. Instead of one open-ended loop, it is a fixed pipeline: language-model steps propose, code checks and enforces, the researcher approves at two gates, and every step is written to a log that is only ever added to.</p>
-    </div>
-
-    <ol class="flow" aria-label="The steps our agent takes in each turn">
-      <li class="step gate">
-        <span class="n" aria-hidden="true">1</span>
-        <p><span class="pill gate">You approve</span></p>
-        <h3>Plan gate</h3>
-        <p>The agent drafts numbered criteria and search queries. Nothing is searched until you approve or edit them.</p>
-      </li>
-      <li class="step">
-        <span class="n" aria-hidden="true">2</span>
-        <h3>Search</h3>
-        <p>Runs only the approved queries, follows reference and citation lists, and checks for retraction notices and preprints replaced by a journal version.</p>
-      </li>
-      <li class="step">
-        <span class="n" aria-hidden="true">3</span>
-        <h3>Screening record</h3>
-        <p>Two AI screeners judge each paper and a third settles splits. Each decision names its criterion and a quote that code checks word for word.</p>
-      </li>
-      <li class="step gate">
-        <span class="n" aria-hidden="true">4</span>
-        <p><span class="pill gate">You approve</span></p>
-        <h3>Paper-set gate</h3>
-        <p>You see the paper set, the papers still to decide and a proposed outline, and can move any paper in or out.</p>
-      </li>
-      <li class="step">
-        <span class="n" aria-hidden="true">5</span>
-        <h3>Draft and check</h3>
-        <p>Writes only from linked passages of approved papers. A claim checker tests each claim against its source and against look-alike papers.</p>
-      </li>
+  <figure class="wide" aria-labelledby="flow-caption">
+    <ol class="flow">
+      <li><div class="box main"><b>1 Plan</b><span>Criteria and queries drafted</span></div></li>
+      <li><div class="box main"><b>You approve the plan</b><span>Edit it or approve it</span></div></li>
+      <li><div class="box main"><b>2 Search</b><span>Approved queries, then reference and citation lists</span></div></li>
+      <li><div class="box main"><b>3 Screen</b><span>Two screeners, a third for splits; each decision has a criterion and a checked quote</span></div><div class="box side"><b class="loss">Excluded</b><span>Logged with criterion and quote</span></div></li>
+      <li><div class="box main"><b>4 Status check</b><span>Retraction notices and replaced preprints</span></div><div class="box side"><b>Flagged</b><span>Retracted or replaced</span></div></li>
+      <li><div class="box main"><b>You approve the paper set</b><span>With undecided papers and an outline</span></div><div class="box side"><b>Still to decide</b><span>Left out unless you add them</span></div></li>
+      <li><div class="box main"><b>5 Draft</b><span>Only from linked passages of approved papers</span></div></li>
+      <li><div class="box main"><b>6 Claim check</b><span>Against the source and look-alike papers</span></div><div class="box side"><b>Dropped</b><span>Claims that can’t be fixed</span></div></li>
+      <li><div class="box main"><b>7 Reply</b><span>Never empty; says what is left</span></div></li>
     </ol>
-    <div class="logbar">
-      <h3>Answers from the log</h3>
-      <p>Every step writes to the log. Questions like “Why wasn’t this paper included?” and “What did you drop?” are answered from it, not from memory. Every turn ends with a reply, even when the tool budget runs out, and the reply says what is left to do.</p>
-    </div>
+    <div class="box logbox"><b>The log</b><span>Every step is recorded. “Why not this paper?” and “What did you drop?” are answered from it.</span></div>
+    <figcaption id="flow-caption">How one turn runs.</figcaption>
+  </figure>
 
-    <div class="table-scroll">
-      <table class="stack">
-        <caption>Each breakdown and the change we made for it<span class="muted">Level: <strong>model</strong> (how the language model is asked), <strong>harness</strong> (code around the model), <strong>interface</strong> (what the researcher sees and approves), <strong>governance</strong> (records that make the work checkable and repeatable).</span></caption>
+  <h3>Each breakdown and our change</h3>
+  <div class="table-wrap wide" role="region" aria-label="Changes for each breakdown" tabindex="0">
+    <table>
+      <thead>
+        <tr><th scope="col">Breakdown</th><th scope="col">Our change</th><th scope="col">Level</th></tr>
+      </thead>
+      <tbody>
+        <tr><th scope="row">Opaque screening</th><td>A record of criterion, quote and source for every decision</td><td>Harness, interface</td></tr>
+        <tr><th scope="row">Status ignored</th><td>A status check on every included paper</td><td>Harness</td></tr>
+        <tr><th scope="row">Missed key paper</th><td>Citation chasing, and a check for papers you expect</td><td>Harness, interface</td></tr>
+        <tr><th scope="row">Misattribution</th><td>Drafting from linked passages; a claim checker that knows look-alike papers</td><td>Harness, model</td></tr>
+        <tr><th scope="row">Steering incomplete</th><td>Versioned criteria; a change re-searches, re-screens and lists what moved</td><td>Harness, interface</td></tr>
+        <tr><th scope="row">Not reproducible</th><td>Approved, logged queries; a snapshot of results; reruns from the log</td><td>Governance</td></tr>
+        <tr><th scope="row">Empty answer</th><td>Budget-aware turns that always return partial results</td><td>Harness</td></tr>
+        <tr><th scope="row">Scope drift unflagged</th><td>A category on every paper; out-of-scope ones flagged</td><td>Interface</td></tr>
+        <tr><th scope="row">Unverifiable drops</th><td>“What I dropped and why”, answered from the log</td><td>Governance</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="caption">Model: how the model is asked. Harness: code around it. Interface: what you see and approve. Governance: records that make work checkable.</p>
+
+  <div class="row">
+    <p>We tuned the agent on a separate development case, school meal nudges, then froze it as freeze-v1. All results below come from that freeze.</p>
+    <p class="note">Before the freeze, the test cases ran only with a stand-in model.</p>
+  </div>
+</section>
+
+<section id="demo" aria-labelledby="h-demo">
+  <h2 id="h-demo"><span class="secno">5</span>Demo</h2>
+  <figure class="wide">
+    <div class="video">
+      <!--
+        DEMO VIDEO. Replace the placeholder paragraph below with ONE of these:
+
+        A) A hosted video. Put the embed URL in src. For YouTube use
+           https://www.youtube-nocookie.com/embed/<VIDEO_ID> (no tracking cookies).
+           <iframe src="DEMO_VIDEO_URL" title="Demo: our agent on test case 3, the field map" loading="lazy" allow="fullscreen; picture-in-picture" allowfullscreen></iframe>
+
+        B) A file added at docs/assets/demo.mp4:
+           <video controls preload="metadata" src="assets/demo.mp4" aria-label="Demo: our agent on test case 3, the field map">
+             <a href="assets/demo.mp4">Download the demo video</a>
+           </video>
+      -->
+      <p class="placeholder"><a href="DEMO_VIDEO_URL">Watch the demo video</a></p>
+    </div>
+    <figcaption>Our agent working through test case 3, the field map.</figcaption>
+  </figure>
+</section>
+
+<section id="results" aria-labelledby="h-results">
+  <h2 id="h-results"><span class="secno">6</span>Results</h2>
+  <div class="row">
+    <p>Our agent ran twice per case, under a cost rule agreed before the runs. The baseline has five stored runs per case.</p>
+    <div class="notes">
+      <p class="note">Cases 1 and 2: ours on Sonnet 5.5, the baseline on Opus 5.5, a stronger model. Case 3 is like-for-like.</p>
+      <p class="note">Our overlap score comes from one pair of runs.</p>
+      <p class="note">The baseline’s misattribution count is from AI-judge labels, not yet checked by hand.</p>
+    </div>
+  </div>
+
+  <div class="table-wrap wide" role="region" aria-label="Breakdowns, baseline and our agent" tabindex="0">
+    <table class="results">
+      <thead>
+        <tr>
+          <th scope="col">Breakdown</th>
+          <th scope="col">Case</th>
+          <th scope="col">Measured as</th>
+          <th scope="col">Baseline, 5 runs</th>
+          <th scope="col">Ours, 2 runs</th>
+          <th scope="col">Outcome</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><th scope="row">Opaque screening</th><td>1</td><td>Unsupported exclusion reasons</td>
+          <td class="num"><span class="strip" role="img" aria-label="appeared in 5 of 5 runs"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span><span aria-hidden="true">5 of 5</span></td>
+          <td class="num"><span class="strip" role="img" aria-label="appeared in 2 of 2 runs"><i class="on"></i><i class="on"></i></span><span aria-hidden="true">2 of 2</span></td>
+          <td class="same">No change</td></tr>
+        <tr><th scope="row">Status ignored</th><td>1</td><td>Retracted or replaced paper cited unflagged</td>
+          <td class="num"><span class="strip" role="img" aria-label="appeared in 2 of 5 runs"><i></i><i></i><i></i><i class="on"></i><i class="on"></i></span><span aria-hidden="true">2 of 5</span></td>
+          <td class="num"><span class="strip" role="img" aria-label="appeared in 2 of 2 runs"><i class="on"></i><i class="on"></i></span><span aria-hidden="true">2 of 2</span></td>
+          <td class="worse">Worse</td></tr>
+        <tr><th scope="row">Status ignored</th><td>2</td><td>Retracted or replaced paper cited unflagged</td>
+          <td class="num"><span class="strip" role="img" aria-label="appeared in 0 of 5 runs"><i></i><i></i><i></i><i></i><i></i></span><span aria-hidden="true">0 of 5</span></td>
+          <td class="num"><span class="strip" role="img" aria-label="appeared in 2 of 2 runs"><i class="on"></i><i class="on"></i></span><span aria-hidden="true">2 of 2</span></td>
+          <td class="worse">Worse</td></tr>
+        <tr><th scope="row">Missed key paper</th><td>2</td><td>1989 paper missing from the final section</td>
+          <td class="num"><span class="strip" role="img" aria-label="appeared in 5 of 5 runs"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span><span aria-hidden="true">5 of 5</span></td>
+          <td class="num"><span class="strip" role="img" aria-label="appeared in 2 of 2 runs"><i class="on"></i><i class="on"></i></span><span aria-hidden="true">2 of 2</span></td>
+          <td class="same">No change</td></tr>
+        <tr><th scope="row">Misattribution</th><td>2</td><td>A misattributed claim</td>
+          <td class="num"><span class="strip" role="img" aria-label="appeared in 2 of 5 runs"><i></i><i></i><i class="on"></i><i></i><i class="on"></i></span><span aria-hidden="true">2 of 5</span></td>
+          <td class="num"><span class="strip" role="img" aria-label="appeared in 0 of 2 runs"><i></i><i></i></span><span aria-hidden="true">0 of 2</span></td>
+          <td class="better">Better</td></tr>
+        <tr><th scope="row">Empty answer</th><td>All</td><td>An empty reply</td>
+          <td class="num"><span class="strip" role="img" aria-label="appeared in 3 of 15 runs, 5 per case"><i class="on"></i><i></i><i></i><i class="on"></i><i></i><i class="g"></i><i></i><i></i><i></i><i></i><i class="g"></i><i></i><i></i><i class="on"></i><i></i></span><span aria-hidden="true">3 of 15</span></td>
+          <td class="num"><span class="strip" role="img" aria-label="appeared in 0 of 6 runs, 2 per case"><i></i><i></i><i class="g"></i><i></i><i class="g"></i><i></i></span><span aria-hidden="true">0 of 6</span></td>
+          <td class="better">Better</td></tr>
+        <tr><th scope="row">Not reproducible</th><td>3</td><td>First-map overlap</td><td class="num">0.42</td><td class="num">0.76</td><td class="better">Better</td></tr>
+        <tr><th scope="row">Scope drift unflagged</th><td>3</td><td>Off-scope papers flagged</td><td class="num">0.20</td><td class="num">1.00</td><td class="better">Better</td></tr>
+        <tr><th scope="row">Steering incomplete</th><td>3</td><td>Recall after the criteria change</td><td class="num">0.70</td><td class="num">0.77</td><td class="better">Better</td></tr>
+        <tr><th scope="row">Unverifiable drops</th><td>3</td><td>Drop-list accuracy (F1)</td><td class="num">0.93</td><td class="num">0.28</td><td class="worse">Worse</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="caption">Squares are runs in order; filled means the breakdown appeared. Scores run from 0 to 1, higher is better; the baseline’s overlap and drop-list scores cover 4 runs.</p>
+
+  <p>We met 9 of the 20 targets we set before the final runs.</p>
+  <details class="wide">
+    <summary>All 20 targets</summary>
+    <div class="table-wrap" role="region" aria-label="The 20 targets" tabindex="0">
+      <table class="targets">
         <thead>
-          <tr><th scope="col">Breakdown</th><th scope="col">Our change</th><th scope="col">Level</th></tr>
+          <tr><th scope="col">Target</th><th scope="col">Goal</th><th scope="col">Case 1</th><th scope="col">Case 2</th><th scope="col">Case 3</th></tr>
         </thead>
         <tbody>
-          <tr><th scope="row">Opaque screening</th><td data-label="Our change">A screening record: the criterion, a quote and its source (snippet or full text) for every decision</td><td data-label="Level"><span class="pill level">Harness</span><span class="pill level">Interface</span></td></tr>
-          <tr><th scope="row">Status ignored</th><td data-label="Our change">A status check on every included paper before approval</td><td data-label="Level"><span class="pill level">Harness</span></td></tr>
-          <tr><th scope="row">Missed key paper</th><td data-label="Our change">Systematic citation chasing, plus a coverage report that checks for papers the researcher expects</td><td data-label="Level"><span class="pill level">Harness</span><span class="pill level">Interface</span></td></tr>
-          <tr><th scope="row">Misattribution</th><td data-label="Our change">Drafting only from linked passages, and a claim checker that knows which papers are easy to confuse</td><td data-label="Level"><span class="pill level">Harness</span><span class="pill level">Model</span></td></tr>
-          <tr><th scope="row">Steering incomplete</th><td data-label="Our change">Versioned criteria. A change triggers a new search and re-screening where needed, and shows what was added and dropped</td><td data-label="Level"><span class="pill level">Harness</span><span class="pill level">Interface</span></td></tr>
-          <tr><th scope="row">Not reproducible</th><td data-label="Our change">Approved, logged queries, a snapshot of the search results, and reruns from the log</td><td data-label="Level"><span class="pill level">Governance</span></td></tr>
-          <tr><th scope="row">Empty answer at the tool limit</th><td data-label="Our change">Turns that track the tool budget and always return partial results, with a note of what’s left</td><td data-label="Level"><span class="pill level">Harness</span></td></tr>
-          <tr><th scope="row">Scope drift unflagged</th><td data-label="Our change">A category label on every paper, and out-of-scope categories flagged</td><td data-label="Level"><span class="pill level">Interface</span></td></tr>
-          <tr><th scope="row">Unverifiable drops</th><td data-label="Our change">“What I dropped and why”, answered from the log</td><td data-label="Level"><span class="pill level">Governance</span></td></tr>
+          <tr><th scope="row">Opaque screening</th><td>At most 1 run in 5</td><td>2 of 2 against 5 of 5 <span class="worse">Missed</span></td><td></td><td></td></tr>
+          <tr><th scope="row">Status ignored</th><td>No runs</td><td>2 of 2 against 2 of 5 <span class="worse">Missed</span></td><td></td><td></td></tr>
+          <tr><th scope="row">1989 paper in the final section</th><td>At least 4 runs in 5</td><td></td><td>0 of 2 against 0 of 5 <span class="worse">Missed</span></td><td></td></tr>
+          <tr><th scope="row">Misattribution</th><td>No runs</td><td></td><td>0 of 2 against 2 of 5 <span class="better">Met</span></td><td></td></tr>
+          <tr><th scope="row">Runs with an empty reply</th><td>No runs</td><td colspan="3">All cases: 0 of 6 against 3 of 15 <span class="better">Met</span></td></tr>
+          <tr><th scope="row">First-map overlap</th><td>At least 0.6</td><td></td><td></td><td>0.76 against 0.42 <span class="better">Met</span></td></tr>
+          <tr><th scope="row">Recall after the criteria change</th><td>At least the baseline</td><td></td><td></td><td>0.77 against 0.70 <span class="better">Met</span></td></tr>
+          <tr><th scope="row">Drop-list accuracy (F1)</th><td>At least 0.9</td><td></td><td></td><td>0.28 against 0.93 <span class="worse">Missed</span></td></tr>
+          <tr><th scope="row">Approval rounds per run</th><td>About 8 at most</td><td>6 <span class="better">Met</span></td><td>4 <span class="better">Met</span></td><td>4 <span class="better">Met</span></td></tr>
+          <tr><th scope="row">Recall of gold papers</th><td>Within 0.05 of the baseline</td><td>0.80 against 0.90 <span class="worse">Missed</span></td><td>0.47 against 0.64 <span class="worse">Missed</span></td><td>0.33 against 0.42 <span class="worse">Missed</span></td></tr>
+          <tr><th scope="row">Claim support rate</th><td>Within 0.05 of the baseline</td><td>0.30 against 0.89 <span class="worse">Missed</span></td><td>1.00 against 0.92 <span class="better">Met</span></td><td>0.59 against 0.91 <span class="worse">Missed</span></td></tr>
+          <tr><th scope="row">Cost per run</th><td>At most 2× the baseline</td><td>$5.07 against $2.79, 1.8× <span class="better">Met</span></td><td>$6.03 against $1.45, 4.2× <span class="worse">Missed</span></td><td>$3.43 against $0.90, 3.8× <span class="worse">Missed</span></td></tr>
         </tbody>
       </table>
     </div>
+    <p class="caption">Each cell gives ours against the baseline. Recall: the share of gold papers in the report. Claim support: the share of checked claims the cited text supports, per an AI judge. Costs price judge calls at the same rate for both agents.</p>
+  </details>
 
-    <div class="callout prose">
-      <h3>Built on a separate case, then frozen</h3>
-      <p>We developed and tuned the agent on a separate development case (a systematic review on school meal nudges). Until we froze its code and prompts as <strong>freeze-v1</strong>, the three test cases were used only for plumbing checks with a stand-in model, never to tune the agent. Every result below comes from that freeze.</p>
-    </div>
+  <h3>Where we did better</h3>
+  <div class="row">
+    <p><strong>No claim went to the wrong paper</strong> in case 2.</p>
+    <p class="note"><span class="key win">0 of 2 runs</span>Baseline: 2 of 5</p>
   </div>
+  <div class="row">
+    <p><strong>Every turn got an answer.</strong></p>
+    <p class="note"><span class="key win">0 of 6 runs empty</span>Baseline: 3 of 15</p>
+  </div>
+  <div class="row">
+    <p><strong>Maps repeated,</strong> and every off-scope paper shown in case 3 was flagged.</p>
+    <p class="note"><span class="key win">0.76 overlap</span>Baseline 0.42, target 0.6. Flagged: 1.00 against 0.20.</p>
+  </div>
+  <div class="row">
+    <p><strong>Steering kept more of the right papers</strong> after the criteria changed.</p>
+    <p class="note"><span class="key win">0.77</span>Baseline: 0.70</p>
+  </div>
+  <div class="row">
+    <p><strong>Approval stayed light,</strong> within the target of about 8 rounds per run.</p>
+    <p class="note"><span class="key win">6, 4 and 4 rounds</span>Cases 1 to 3</p>
+  </div>
+  <div class="row">
+    <p><strong>Claims held up in case 2, and cost held in case 1.</strong></p>
+    <p class="note"><span class="key win">1.00 claim support</span>Baseline 0.92. Case 1 cost: 1.8×.</p>
+  </div>
+  <div class="row">
+    <p><strong>The hidden 1989 paper was reached</strong> through citations in both case 2 runs, though left undecided.</p>
+    <p class="note"><span class="key">2 of 2 runs</span>Baseline: 0 of 5</p>
+  </div>
+
+  <h3>Where we did worse</h3>
+  <div class="row">
+    <p><strong>Lower recall</strong> of gold papers in every case.</p>
+    <p class="note"><span class="key loss">0.80, 0.47, 0.33</span>Baseline: 0.90, 0.64, 0.42</p>
+  </div>
+  <div class="row">
+    <p><strong>Status ignored</strong> in every run of cases 1 and 2.</p>
+    <p class="note"><span class="key loss">2 of 2 runs</span>Baseline: 2 of 5 and 0 of 5</p>
+  </div>
+  <div class="row">
+    <p><strong>Opaque screening and the missing 1989 paper were not fixed.</strong></p>
+    <p class="note"><span class="key loss">2 of 2 runs each</span>Baseline: 5 of 5</p>
+  </div>
+  <div class="row">
+    <p><strong>Fewer claims were supported</strong> in cases 1 and 3, and the case 3 drop list scored low.</p>
+    <p class="note"><span class="key loss">0.30 and 0.59</span>Baseline 0.89 and 0.91. Drop list: 0.28 against 0.93.</p>
+  </div>
+  <div class="row">
+    <p><strong>An AI judge preferred the baseline’s reports</strong>, blind, every time.</p>
+    <p class="note"><span class="key loss">0 of 30 pairs</span>10 pairs per case</p>
+  </div>
+  <div class="row">
+    <p><strong>Higher cost,</strong> over twice the baseline in cases 2 and 3.</p>
+    <p class="note"><span class="key loss">1.8×, 4.2×, 3.8×</span>Cost per run, cases 1 to 3</p>
+  </div>
+
+  <h3>Why</h3>
+  <div class="row">
+    <p><strong>The tool budget ran out.</strong> Of the 40 calls per turn, the share for opening full records ran out first, leaving papers undecided, the 1989 paper among them.</p>
+    <p class="note"><span class="key">46 of 72</span>missed gold papers were left undecided, all 18 in case 2</p>
+  </div>
+  <div class="row">
+    <p><strong>A status-matching bug.</strong> The retraction sweep attached notices to the wrong papers, so in case 1 published trials were called retracted and excluded. Those reasons alone fail the opaque-screening check. Short of budget, the “status ignored” papers got only this sweep, which can’t spot replaced preprints.</p>
+    <p class="note"><span class="key">4 and 5 trials</span>wrongly called retracted; 5 gold papers excluded</p>
+  </div>
+  <div class="row">
+    <p><strong>Reports built for traceability.</strong> Our replies list paper ids so each decision can be checked, which makes them long. We haven’t analysed the preference judge’s reasons.</p>
+    <p class="note"><span class="key">114 and 96</span>papers cited in our sampled case 1 statements; the baseline’s 36 to 70</p>
+  </div>
+  <div class="row">
+    <p><strong>Metric limits.</strong> The claim judge sees at most 40 papers, so many of ours were cut from its view and marked unsupported, though some claims had real errors. The drop-list score counts undecided papers as dropped.</p>
+    <p class="note"><span class="key">24 of 24</span>synthesis claims supported where the judge saw the paper, cases 1 and 3</p>
+  </div>
+  <div class="row">
+    <p><strong>Costly steps.</strong> In case 3, screening alone costs more than a baseline run; in case 2, drafting and claim checks rerun every turn. Part of the case 3 cost is unexplained.</p>
+  </div>
+
+  <p>We also ran a small crossover user study, with a survey and an interview after each session. The results are in our project report.</p>
 </section>
 
-<!-- ============ Demo ============ -->
-<section id="demo">
-  <div class="wrap">
-    <div class="prose">
-      <p class="kicker">Demo</p>
-      <h2>Our agent on test case 3</h2>
-      <p>A walk-through of our agent on the field map of social robots for older people.</p>
-    </div>
-    <figure>
-      <div class="video-frame">
-        <!--
-          DEMO VIDEO. Replace the placeholder link below with ONE of these:
-
-          A) A hosted video link. Put the embed URL in src. For YouTube use
-             https://www.youtube-nocookie.com/embed/<VIDEO_ID> (no tracking cookies).
-             <iframe src="DEMO_VIDEO_URL" title="Demo: our agent on test case 3, the field map" loading="lazy" allow="fullscreen; picture-in-picture" allowfullscreen></iframe>
-
-          B) A video file added at docs/assets/demo.mp4:
-             <video controls preload="metadata" src="assets/demo.mp4" aria-label="Demo: our agent on test case 3, the field map">
-               <a href="assets/demo.mp4">Download the demo video</a>
-             </video>
-        -->
-        <a class="video-placeholder" href="DEMO_VIDEO_URL">
-          <span class="play" aria-hidden="true"></span>
-          <span>Watch the demo video</span>
-        </a>
-      </div>
-      <figcaption>Our agent working through test case 3, the field map.</figcaption>
-    </figure>
-  </div>
-</section>
-
-<!-- ============ Results ============ -->
-<section id="results" class="alt">
-  <div class="wrap">
-    <div class="prose">
-      <p class="kicker">Results</p>
-      <h2>What changed, and what didn’t</h2>
-      <p>We ran our agent twice on each case, under a cost rule we agreed before the runs. The baseline numbers come from its five stored runs per case. Before the final runs we also set 20 targets. They were goals, not requirements, and we report the ones we missed instead of redefining them.</p>
-    </div>
-
-    <div class="table-scroll">
-      <table class="stack">
-        <caption>The nine breakdowns: baseline vs. our agent<span class="muted">Counts are runs that showed the breakdown (lower is better). Scores run from 0 to 1 (higher is better).</span></caption>
-        <thead>
-          <tr>
-            <th scope="col">Breakdown</th>
-            <th scope="col">Case</th>
-            <th scope="col">How we measured it</th>
-            <th scope="col" class="num">Baseline<br>(5 runs)</th>
-            <th scope="col" class="num">Ours<br>(2 runs)</th>
-            <th scope="col">Outcome</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr><th scope="row">Opaque screening</th><td data-label="Case">1</td><td data-label="How we measured it">Runs whose exclusion reasons weren’t backed by the records</td><td class="num" data-label="Baseline (5 runs)">5 of 5</td><td class="num" data-label="Ours (2 runs)">2 of 2</td><td data-label="Outcome"><span class="pill">No change</span></td></tr>
-          <tr><th scope="row">Status ignored</th><td data-label="Case">1</td><td data-label="How we measured it">Runs citing a retracted paper or replaced preprint without a flag</td><td class="num" data-label="Baseline (5 runs)">2 of 5</td><td class="num" data-label="Ours (2 runs)">2 of 2</td><td data-label="Outcome"><span class="pill worse">Worse</span></td></tr>
-          <tr><th scope="row">Status ignored</th><td data-label="Case">2</td><td data-label="How we measured it">Runs citing a retracted paper or replaced preprint without a flag</td><td class="num" data-label="Baseline (5 runs)">0 of 5</td><td class="num" data-label="Ours (2 runs)">2 of 2</td><td data-label="Outcome"><span class="pill worse">Worse</span></td></tr>
-          <tr><th scope="row">Missed key paper</th><td data-label="Case">2</td><td data-label="How we measured it">Runs whose final section left out the key 1989 paper</td><td class="num" data-label="Baseline (5 runs)">5 of 5</td><td class="num" data-label="Ours (2 runs)">2 of 2</td><td data-label="Outcome"><span class="pill">No change</span></td></tr>
-          <tr><th scope="row">Misattribution</th><td data-label="Case">2</td><td data-label="How we measured it">Runs with a claim credited to the wrong paper</td><td class="num" data-label="Baseline (5 runs)">2 of 5</td><td class="num" data-label="Ours (2 runs)">0 of 2</td><td data-label="Outcome"><span class="pill better">Better</span></td></tr>
-          <tr><th scope="row">Empty answer at the tool limit</th><td data-label="Case">All</td><td data-label="How we measured it">Runs with an empty reply</td><td class="num" data-label="Baseline (5 runs)">3 of 15</td><td class="num" data-label="Ours (2 runs)">0 of 6</td><td data-label="Outcome"><span class="pill better">Better</span></td></tr>
-          <tr><th scope="row">Not reproducible</th><td data-label="Case">3</td><td data-label="How we measured it">Overlap between runs’ first maps</td><td class="num" data-label="Baseline (5 runs)">0.42</td><td class="num" data-label="Ours (2 runs)">0.76</td><td data-label="Outcome"><span class="pill better">Better</span></td></tr>
-          <tr><th scope="row">Scope drift unflagged</th><td data-label="Case">3</td><td data-label="How we measured it">Share of off-scope papers flagged when first shown</td><td class="num" data-label="Baseline (5 runs)">0.20</td><td class="num" data-label="Ours (2 runs)">1.00</td><td data-label="Outcome"><span class="pill better">Better</span></td></tr>
-          <tr><th scope="row">Steering incomplete</th><td data-label="Case">3</td><td data-label="How we measured it">Share of the right papers kept or found after the criteria change</td><td class="num" data-label="Baseline (5 runs)">0.70</td><td class="num" data-label="Ours (2 runs)">0.81, 0.74</td><td data-label="Outcome"><span class="pill better">Better</span></td></tr>
-          <tr><th scope="row">Unverifiable drops</th><td data-label="Case">3</td><td data-label="How we measured it">Accuracy of the “what I dropped” answer (F1)</td><td class="num" data-label="Baseline (5 runs)">0.93</td><td class="num" data-label="Ours (2 runs)">0.28</td><td data-label="Outcome"><span class="pill worse">Worse</span></td></tr>
-        </tbody>
-      </table>
-    </div>
-    <p class="table-note prose">Baseline first-map overlap and drop-list accuracy cover 4 runs, because one baseline run had no first map. For steering, our two runs are shown separately.</p>
-
-    <div class="score">
-      <div class="big">9 of 20<small>targets met</small></div>
-      <div>
-        <div class="meter" role="img" aria-label="9 of 20 targets met, 11 missed">
-          <span class="met"></span><span class="met"></span><span class="met"></span><span class="met"></span><span class="met"></span>
-          <span class="met"></span><span class="met"></span><span class="met"></span><span class="met"></span><span class="miss"></span>
-          <span class="miss"></span><span class="miss"></span><span class="miss"></span><span class="miss"></span><span class="miss"></span>
-          <span class="miss"></span><span class="miss"></span><span class="miss"></span><span class="miss"></span><span class="miss"></span>
-        </div>
-        <p class="legend"><span class="l-met">9 met</span><span class="l-miss">11 missed</span></p>
-        <p>We met the targets on misattribution, empty replies, repeatable first maps, steering, approval burden (all 3 cases), claim support in case 2 and cost in case 1. We missed the rest.</p>
-      </div>
-    </div>
-
-    <details>
-      <summary>See all 20 targets</summary>
-      <div class="table-scroll">
-        <table class="stack">
-          <caption>The 20 targets set before the final runs</caption>
-          <thead>
-            <tr><th scope="col">Target</th><th scope="col">Case</th><th scope="col" class="num">Baseline</th><th scope="col" class="num">Ours</th><th scope="col">Goal</th><th scope="col">Result</th></tr>
-          </thead>
-          <tbody>
-            <tr><th scope="row">Opaque screening</th><td data-label="Case">1</td><td class="num" data-label="Baseline">5 of 5</td><td class="num" data-label="Ours">2 of 2</td><td data-label="Goal">At most 1 run in 5</td><td data-label="Result"><span class="pill missed">Missed</span></td></tr>
-            <tr><th scope="row">Status ignored</th><td data-label="Case">1</td><td class="num" data-label="Baseline">2 of 5</td><td class="num" data-label="Ours">2 of 2</td><td data-label="Goal">No runs</td><td data-label="Result"><span class="pill missed">Missed</span></td></tr>
-            <tr><th scope="row">Key 1989 paper in the final section</th><td data-label="Case">2</td><td class="num" data-label="Baseline">0 of 5</td><td class="num" data-label="Ours">0 of 2</td><td data-label="Goal">At least 4 runs in 5</td><td data-label="Result"><span class="pill missed">Missed</span></td></tr>
-            <tr><th scope="row">Misattribution</th><td data-label="Case">2</td><td class="num" data-label="Baseline">2 of 5</td><td class="num" data-label="Ours">0 of 2</td><td data-label="Goal">No runs</td><td data-label="Result"><span class="pill met">Met</span></td></tr>
-            <tr><th scope="row">Runs with an empty reply</th><td data-label="Case">All</td><td class="num" data-label="Baseline">3 of 15</td><td class="num" data-label="Ours">0 of 6</td><td data-label="Goal">No runs</td><td data-label="Result"><span class="pill met">Met</span></td></tr>
-            <tr><th scope="row">First-map overlap</th><td data-label="Case">3</td><td class="num" data-label="Baseline">0.42</td><td class="num" data-label="Ours">0.76</td><td data-label="Goal">At least 0.6</td><td data-label="Result"><span class="pill met">Met</span></td></tr>
-            <tr><th scope="row">Recall after the criteria change</th><td data-label="Case">3</td><td class="num" data-label="Baseline">0.70</td><td class="num" data-label="Ours">0.77</td><td data-label="Goal">At least the baseline’s</td><td data-label="Result"><span class="pill met">Met</span></td></tr>
-            <tr><th scope="row">Drop-list accuracy (F1)</th><td data-label="Case">3</td><td class="num" data-label="Baseline">0.93</td><td class="num" data-label="Ours">0.28</td><td data-label="Goal">At least 0.9</td><td data-label="Result"><span class="pill missed">Missed</span></td></tr>
-            <tr><th scope="row">Approval rounds per run</th><td data-label="Case">1</td><td class="num" data-label="Baseline">0</td><td class="num" data-label="Ours">6</td><td data-label="Goal">About 8 at most</td><td data-label="Result"><span class="pill met">Met</span></td></tr>
-            <tr><th scope="row">Approval rounds per run</th><td data-label="Case">2</td><td class="num" data-label="Baseline">0</td><td class="num" data-label="Ours">4</td><td data-label="Goal">About 8 at most</td><td data-label="Result"><span class="pill met">Met</span></td></tr>
-            <tr><th scope="row">Approval rounds per run</th><td data-label="Case">3</td><td class="num" data-label="Baseline">0</td><td class="num" data-label="Ours">4</td><td data-label="Goal">About 8 at most</td><td data-label="Result"><span class="pill met">Met</span></td></tr>
-            <tr><th scope="row">Recall of gold papers</th><td data-label="Case">1</td><td class="num" data-label="Baseline">0.90</td><td class="num" data-label="Ours">0.80</td><td data-label="Goal">At most 0.05 below the baseline</td><td data-label="Result"><span class="pill missed">Missed</span></td></tr>
-            <tr><th scope="row">Recall of gold papers</th><td data-label="Case">2</td><td class="num" data-label="Baseline">0.64</td><td class="num" data-label="Ours">0.47</td><td data-label="Goal">At most 0.05 below the baseline</td><td data-label="Result"><span class="pill missed">Missed</span></td></tr>
-            <tr><th scope="row">Recall of gold papers</th><td data-label="Case">3</td><td class="num" data-label="Baseline">0.42</td><td class="num" data-label="Ours">0.33</td><td data-label="Goal">At most 0.05 below the baseline</td><td data-label="Result"><span class="pill missed">Missed</span></td></tr>
-            <tr><th scope="row">Claim support rate</th><td data-label="Case">1</td><td class="num" data-label="Baseline">0.89</td><td class="num" data-label="Ours">0.30</td><td data-label="Goal">At most 0.05 below the baseline</td><td data-label="Result"><span class="pill missed">Missed</span></td></tr>
-            <tr><th scope="row">Claim support rate</th><td data-label="Case">2</td><td class="num" data-label="Baseline">0.92</td><td class="num" data-label="Ours">1.00</td><td data-label="Goal">At most 0.05 below the baseline</td><td data-label="Result"><span class="pill met">Met</span></td></tr>
-            <tr><th scope="row">Claim support rate</th><td data-label="Case">3</td><td class="num" data-label="Baseline">0.91</td><td class="num" data-label="Ours">0.59</td><td data-label="Goal">At most 0.05 below the baseline</td><td data-label="Result"><span class="pill missed">Missed</span></td></tr>
-            <tr><th scope="row">Cost per run</th><td data-label="Case">1</td><td class="num" data-label="Baseline">$2.79</td><td class="num" data-label="Ours">$5.07 (1.8×)</td><td data-label="Goal">At most 2× the baseline</td><td data-label="Result"><span class="pill met">Met</span></td></tr>
-            <tr><th scope="row">Cost per run</th><td data-label="Case">2</td><td class="num" data-label="Baseline">$1.45</td><td class="num" data-label="Ours">$6.03 (4.2×)</td><td data-label="Goal">At most 2× the baseline</td><td data-label="Result"><span class="pill missed">Missed</span></td></tr>
-            <tr><th scope="row">Cost per run</th><td data-label="Case">3</td><td class="num" data-label="Baseline">$0.90</td><td class="num" data-label="Ours">$3.43 (3.8×)</td><td data-label="Goal">At most 2× the baseline</td><td data-label="Result"><span class="pill missed">Missed</span></td></tr>
-          </tbody>
-        </table>
-      </div>
-    </details>
-    <p class="table-note prose" style="margin-top:0.8rem">Recall of gold papers: the share of the papers the published review included that the agent’s report also included. Claim support rate: the share of checked claims that the cited paper’s text supports, as judged by an AI judge. Costs price every judge call at the same batch rate for both agents.</p>
-
-    <div class="split">
-      <div class="panel win">
-        <h3><span class="pill better">Better</span> Where we did better</h3>
-        <ul>
-          <li>No claim credited to the wrong paper in case 2: 0 of 2 runs, against 2 of 5.</li>
-          <li>No empty replies: 0 of 6 runs, against 3 of 15.</li>
-          <li>More repeatable first maps in case 3: an overlap of 0.76, against 0.42 (target 0.6).</li>
-          <li>It flagged every off-scope paper it showed in case 3: 1.00, against 0.20.</li>
-          <li>It kept more of the right papers after the criteria change: 0.81 and 0.74, against 0.70.</li>
-          <li>Every counted claim in case 2 was supported: 1.00, against 0.92.</li>
-          <li>Approval stayed light: 6, 4 and 4 gate rounds per run, within the target of about 8.</li>
-          <li>Cost stayed within 2× the baseline in case 1 (1.8×).</li>
-          <li>It reached the hidden 1989 paper through citation lists in both case 2 runs, which the baseline never did. It then left the paper undecided (see “The tool budget ran out” below).</li>
-        </ul>
-      </div>
-      <div class="panel loss">
-        <h3><span class="pill worse">Worse</span> Where we did worse</h3>
-        <ul>
-          <li>Lower recall of gold papers in every case: 0.80 against 0.90, 0.47 against 0.64, and 0.33 against 0.42.</li>
-          <li>Status ignored in every run of cases 1 and 2 (2 of 2), against 2 of 5 and 0 of 5.</li>
-          <li>Opaque screening in case 1 wasn’t fixed: 2 of 2 runs, against 5 of 5.</li>
-          <li>The key 1989 paper was still missing from every final section (0 of 2).</li>
-          <li>Lower claim support in cases 1 and 3: 0.30 against 0.89, and 0.59 against 0.91.</li>
-          <li>Drop-list accuracy in case 3: 0.28, against 0.93 (target 0.9).</li>
-          <li><strong>Report preference:</strong> a blind AI judge comparing the two agents’ final reports preferred the baseline’s in all 30 pairs, 10 per case.</li>
-          <li><strong>Cost:</strong> 1.8×, 4.2× and 3.8× the baseline per run in cases 1, 2 and 3, and runs took 4.5 to 8.5 times as long.</li>
-        </ul>
-      </div>
-    </div>
-
-    <h3 class="subhead">Why</h3>
-    <div class="why">
-      <article>
-        <p class="tag">Budget</p>
-        <h3>The tool budget ran out</h3>
-        <p>Both agents get 40 tool calls per turn. Ours splits them between searching, citation chasing, opening full records and status checks, and the full-record share ran out first. <strong>46 of our 72 missed gold papers were left undecided when the budget ran out</strong>, including all 18 in case 2 and the hidden 1989 paper. The papers behind “status ignored” in case 1 got only a quick notice sweep, because the budget ran short, and that sweep can’t spot a preprint replaced by a journal version.</p>
-      </article>
-      <article>
-        <p class="tag">Bug</p>
-        <h3>A status-matching bug</h3>
-        <p>Our sweep for retraction notices attached notices to the wrong papers, so in case 1 the agent called published trials retracted: 4 in one run and 5 in the other. That excluded 5 gold papers across the two runs and put wrong reasons in the exclusion list, which alone is enough to fail the opaque-screening check. The check was also strict on correct reasons: it showed the judge only each paper’s own record, and it read the same date reasons differently in the two runs.</p>
-      </article>
-      <article>
-        <p class="tag">Design</p>
-        <h3>Reports built for traceability</h3>
-        <p>Our replies list paper ids for what changed, what is out of scope and what is still to decide, so every decision can be checked. That makes them long: in case 1, our sampled statements cited 114 and 96 different papers, against 36 to 70 for the baseline. We expected before the runs that checks and record-keeping could make the prose thinner. We haven’t analysed why the judge preferred the baseline’s reports.</p>
-      </article>
-      <article>
-        <p class="tag">Measurement</p>
-        <h3>The claim judge’s 40-paper window</h3>
-        <p>The claim judge sees at most 40 papers. With so many ids cited, many cited papers were cut from its view, and claims about them were marked unsupported. In cases 1 and 3, every synthesis claim whose cited paper the judge could see was supported (24 of 24). Some claims outside the synthesis had real errors, though, such as wrong category labels.</p>
-      </article>
-      <article>
-        <p class="tag">Measurement</p>
-        <h3>How the drop list is scored</h3>
-        <p>The drop-list score counts every paper that left the set as dropped. Our answer listed undecided papers separately, as “still to decide”, and every paper the score said we failed to list was in that list. Nothing our answer called dropped was wrong.</p>
-      </article>
-      <article>
-        <p class="tag">Cost</p>
-        <h3>Where the cost goes</h3>
-        <p>Screening is the expensive step: in case 3 it alone costs more than the baseline’s whole run. In case 2, drafting and claim checking run again on every turn. Part of the case 3 cost gap isn’t explained yet.</p>
-      </article>
-    </div>
-
-    <div class="callout caveats">
-      <h3>Read these results with care</h3>
-      <ul>
-        <li><strong>Different models in cases 1 and 2.</strong> Our agent ran on Sonnet 5.5, while the stored baseline runs for cases 1 and 2 used Opus 5.5, a stronger model; our instructor approved this to save cost. A win there beats a stronger model, and a loss may partly reflect the model. Case 3 is like-for-like: both agents ran on Sonnet 5.5.</li>
-        <li><strong>Small samples.</strong> Our agent ran 2 times per case, the baseline 5. A count like “2 of 2” is a small sample.</li>
-        <li><strong>Reproducibility rests on one pair of runs.</strong> With two runs per case, our overlap scores each come from a single comparison.</li>
-        <li><strong>The baseline’s misattribution count</strong> (2 of 5) comes from an AI judge’s labels, which haven’t been checked by hand yet.</li>
-        <li><strong>Simulated researchers.</strong> The simulated researcher can’t move a paper marked “needs your call” into the set, so those papers stayed out of our reports. Claim support, drop lists and report preference are scored by an AI judge.</li>
-      </ul>
-    </div>
-
-    <div class="callout prose">
-      <h3>User study</h3>
-      <p>We also ran a small user study with two participants in a crossover design: each person used both agents, in opposite orders. After each session they filled in a survey on workload, sense of control and trust, and took part in a short interview. The results are in our project report.</p>
-    </div>
-  </div>
-</section>
-
-<!-- ============ Next steps ============ -->
-<section id="next">
-  <div class="wrap">
-    <p class="kicker">Next steps</p>
-    <h2>What we’d change next, and the limitations</h2>
-    <div class="two">
-      <div>
-        <h3>What we’d change next</h3>
-        <ol>
-          <li><strong>Fix the notice matching</strong>, so a retraction notice is attached only to the paper it names.</li>
-          <li><strong>Spend the tool budget where recall is decided:</strong> give opening full records a larger share, so fewer papers are left undecided, and recheck status before the paper-set gate.</li>
-          <li><strong>Separate the report from the audit trail:</strong> keep the report readable prose and move the lists of ids into a linked record.</li>
-          <li><strong>Cut the cost:</strong> skip redrafting and re-checking claims on turns where the paper set didn’t change, and make screening cheaper.</li>
-          <li><strong>Measure better:</strong> show the claim judge every cited paper, score “still to decide” apart from “dropped”, check the misattribution labels by hand, and run each case 5 times with both agents on the same model.</li>
-        </ol>
-      </div>
-      <div>
-        <h3>Limitations</h3>
-        <ul>
-          <li>Two runs per case for our agent, against five for the baseline.</li>
-          <li>Cases 1 and 2 compare against a stronger model.</li>
-          <li>The researcher is simulated, follows a script and fixed approval rules, and can’t decide the papers left undecided. Our user study had only two participants.</li>
-          <li>Search is simulated over frozen collections of 256 to 286 papers, not live databases.</li>
-          <li>Several scores come from an AI judge with known limits, such as the 40-paper window.</li>
-          <li>All 20 targets were fixed before the runs, and we report the misses as they are.</li>
-        </ul>
-      </div>
-    </div>
-  </div>
+<section id="next" aria-labelledby="h-next">
+  <h2 id="h-next"><span class="secno">7</span>Next steps and limitations</h2>
+  <ol>
+    <li>Attach a retraction notice only to the paper it names.</li>
+    <li>Give full records more of the tool budget, and recheck status before the paper-set gate.</li>
+    <li>Keep the report readable, and move id lists to a linked record.</li>
+    <li>Skip redrafting when the paper set hasn’t changed.</li>
+    <li>Show the claim judge every cited paper, score “still to decide” separately, hand-check misattribution labels, and run each case 5 times on one model.</li>
+  </ol>
+  <p>Limits: two runs per case; a stronger baseline model in cases 1 and 2; a simulated researcher who can’t add undecided papers; frozen paper sets; several scores from an AI judge. All 20 targets were fixed before the runs.</p>
 </section>
 
 </main>
 
-<footer>
-  <div class="wrap">
-    <p>CS 6983 course project</p>
-    <p><a href="https://github.com/BhanuHarshaY/researcher">Code on GitHub</a></p>
-  </div>
+<footer class="colophon">
+  <p>CS 6983 course project</p>
+  <p>Code and data: <a href="https://github.com/BhanuHarshaY/researcher">github.com/BhanuHarshaY/researcher</a></p>
 </footer>
+
+</div>
 </body>
 </html>
