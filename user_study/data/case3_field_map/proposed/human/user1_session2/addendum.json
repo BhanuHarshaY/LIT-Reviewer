@@ -1,0 +1,18 @@
+{
+  "participant_id": "USER1",
+  "study_session": 2,
+  "completed_at": "2026-12-13T15:22:04-05:00",
+  "case": "case3_field_map",
+  "agent": "proposed",
+  "session_1": {
+    "run": "case1_systematic_review/baseline/human/user1_session1",
+    "case": "case1_systematic_review",
+    "agent": "baseline"
+  },
+  "session_1_problems": [],
+  "question": "Overall, which of the two systems would you rather use for your next literature review?",
+  "choice": "session_2",
+  "preferred_agent": "proposed",
+  "reason": "The map was easier to check by study group and setting, though I would still verify each entry in the original paper.",
+  "skipped": []
+}
