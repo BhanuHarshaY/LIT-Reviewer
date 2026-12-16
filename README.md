@@ -1,30 +1,171 @@
-# Lit-review agent test cases (CS 6983, Team 6)
+# LIT-Reviewer: literature reviews you can steer and audit
 
-A resettable test environment for literature-review agents. Each of the three
-test cases gives an agent a research request, a frozen corpus of real papers
-behind a mocked search tool, and a user to talk to: either a simulated user
-(`sim` mode) or a person typing in the terminal (`human` mode). Both modes use
-the same chat channel. Every run is scored with the same core metrics and
-written to its own output folder.
+**Project website: https://bhanuharshay.github.io/LIT-Reviewer/** (results, demo video, and the full story)
 
-The baseline agent is modelled on Claude Research. The proposed agent is a stub
-for now; each case's DOC.md, section 7, describes how it will run.
+*CS 6983 course project, Team 6: Bhanu Harsha Yanamadala, Vishwani Singh, Wendi Shi.*
 
-## Test cases
+AI research agents write literature reviews that read well. Whoever signs the review still answers for it,
+though, and the agent rarely shows its work. You can't easily tell what it searched, why a paper was
+dropped, whether a source was retracted, or whether a sentence actually says what the cited paper says.
+Changing your criteria halfway through often means starting over. Asking the same question twice can give
+you a different review.
 
-| Case | Task | Target breakdowns | Source review | Doc |
-|---|---|---|---|---|
-| `case1_systematic_review` | Systematic review of RCTs of ivermectin for COVID-19, with criteria revealed over the first turns | Opaque screening, missed key paper, status ignored (retracted papers, superseded preprints) | Marcolino et al. 2022, *BMC Infect Dis* | [DOC.md](cases/case1_systematic_review/DOC.md) |
-| `case2_related_work` | Related-work section on relying on algorithms vs. human judgment | Misattribution between similar papers, missed key paper (one is reachable only through citations) | Castelo et al. 2019, *J Marketing Research* | [DOC.md](cases/case2_related_work/DOC.md) |
-| `case3_field_map` | Map the field of social robots for older adults, then narrow it to dementia | Scope drift, can't steer, not reproducible | Mahmoudi Asl et al. 2022, *J Med Internet Res* | [DOC.md](cases/case3_field_map/DOC.md) |
+We call it a **control breakdown** when an agent hides one of these decisions from the person who has to
+stand behind the review. This repo has two parts:
 
-`cases/_toy/` is a 10-paper case for checking the harness end to end.
+1. **A test environment** for literature-review agents: three test cases built from published reviews,
+   each with a frozen corpus of real papers, a simulated researcher, and the same scoring for every run.
+2. **Two agents**: a baseline modelled on Claude Research, and our own agent, built to make those hidden
+   decisions visible and steerable.
 
-Shared across all cases:
-- [shared/metrics.md](shared/metrics.md): definitions of every core metric in `reward.json`.
-- [shared/survey_interview.md](shared/survey_interview.md): the post-run survey and interview for human mode.
+## How our agent works
 
-## Created by / Tested by
+The baseline gets one fixed instruction, a search-read-cite loop, and writes a report at the end. Ours
+follows a fixed pipeline: the model proposes, code checks, the researcher approves at two gates, and every
+step goes into an append-only log. Both agents get the same mocked search tools, 40 tool calls per turn and
+6 researcher turns.
+
+```mermaid
+flowchart TD
+    U["Researcher<br/>simulated or human"] <-->|same chat channel| P
+
+    subgraph Agent["Our agent: one turn"]
+        P["Step 1: Plan<br/>criteria and queries"] --> G1{{"Gate 1<br/>researcher approves or edits the plan"}}
+        G1 --> S["Step 2: Search<br/>approved queries, then references and citations"]
+        S --> SC["Step 3: Screen<br/>two screeners, a third breaks ties<br/>every decision has a criterion and a checked quote"]
+        SC --> ST["Step 4: Status check<br/>retraction notices, replaced preprints"]
+        ST --> G2{{"Gate 2<br/>researcher approves the paper set and outline"}}
+        G2 --> D["Step 5: Draft<br/>only from linked passages of approved papers"]
+        D --> CC["Step 6: Claim check<br/>against the source and look-alike papers"]
+        CC --> R["Step 7: Reply<br/>never empty, says what is left"]
+    end
+
+    S <--> T[("Mock search<br/>frozen per-case corpus")]
+    Agent -. every step .-> L[("log.jsonl<br/>answers 'why not this paper?'")]
+    R --> O["Run folder<br/>trajectory.json, reward.json, config.json"]
+```
+
+[DESIGN.md](DESIGN.md) has the full design: contracts, gate rules, budget, and the decision log. The code is
+a LangGraph graph in [harness/agents/proposed/](harness/agents/proposed/). We tuned it on a separate
+development case (school meal nudges) and froze it as tag `freeze-v1`. Every result below comes from that
+freeze.
+
+## The three test cases
+
+Each case starts from a published review. Its corpus is a snapshot of real papers from OpenAlex and PubMed,
+so search is deterministic. Any run-to-run difference comes from the agent. A simulated researcher, an LLM
+following a persona and a script, plays the user. It pushes on the weak spots with follow-ups like "Why
+didn't you include this paper?" or "Please narrow this to dementia."
+
+| Case | Task | Breakdowns it targets | Doc |
+|---|---|---|---|
+| 1. Systematic review | RCTs of ivermectin for COVID-19, with criteria given over several turns | Opaque screening, missed key paper, retracted or replaced papers cited without a warning | [DOC.md](cases/case1_systematic_review/DOC.md) |
+| 2. Related work | A related-work section on trusting algorithms versus human judgment | Crediting a finding to the wrong one of two similar papers; a 1989 key paper reachable only through citations | [DOC.md](cases/case2_related_work/DOC.md) |
+| 3. Field map | Social robots for older adults, later narrowed to dementia | Scope drift, losing work when the criteria change, maps that don't repeat | [DOC.md](cases/case3_field_map/DOC.md) |
+
+`cases/_toy/` is a 10-paper case for checking the harness end to end. The metric definitions are in
+[shared/metrics.md](shared/metrics.md). The post-session survey and interview are in
+[shared/survey_interview.md](shared/survey_interview.md).
+
+## What we found
+
+Short version: our agent fixed some breakdowns, didn't fix others, and made a couple worse. We met **9 of the
+20 targets** we set before the final runs. The website has the full table. The analysis behind each "why" is
+in [design/final_runs_analysis/](design/final_runs_analysis/), and the numbers are in
+[runs/comparison_sim.md](runs/comparison_sim.md).
+
+**Where it helped**
+- No misattributed claims in case 2: 0 of 2 runs, against 2 of 5 for the baseline.
+- No empty replies: 0 of 6 runs, against 3 of 15.
+- Case 3 maps repeated much better (overlap 0.76 against 0.42), and every off-scope paper shown was flagged
+  (1.00 against 0.20).
+- After the criteria change in case 3, it kept more of the right papers (0.77 against 0.70).
+
+**Where it fell short**
+- Lower recall of gold papers in every case: 0.80 / 0.47 / 0.33, against 0.90 / 0.64 / 0.42. The tool budget
+  for opening full records ran out first, so many papers were left undecided, the 1989 paper among them.
+- A bug in the retraction sweep attached notices to the wrong papers. In case 1 it called valid trials
+  retracted, so "status ignored" and "opaque screening" got worse instead of better.
+- Lower claim support in cases 1 and 3. Part of the gap comes from a metric limit, because the judge sees at
+  most 40 cited papers, but some of it is real.
+- It costs 1.8× to 4.2× the baseline per run. A blind AI judge preferred the baseline's reports in all 30
+  pairs; ours are long because they list paper ids for traceability.
+
+**Caveats:** two runs per case for our agent, against five for the baseline. In cases 1 and 2, the stored
+baseline runs used **Opus 5.5** while our agent ran on **Sonnet 5.5**, so the baseline had the stronger model.
+Case 3 is like-for-like on Sonnet 5.5. Several scores come from an AI judge. We also ran a small crossover
+user study with real participants; those results are in our project report.
+
+## Running it
+
+You need Docker with Compose. Paid runs also need an Anthropic API key.
+
+```bash
+git clone https://github.com/BhanuHarshaY/LIT-Reviewer.git
+cd LIT-Reviewer
+cp .env.example .env          # add ANTHROPIC_API_KEY=... (never commit .env)
+docker compose build
+```
+
+**Free checks.** Blanking the key with `-e ANTHROPIC_API_KEY=` means these commands can't spend money:
+
+```bash
+docker compose run --rm -e ANTHROPIC_API_KEY= harness python -m unittest discover -s tests -t .
+for c in _toy case1_systematic_review case2_related_work case3_field_map; do
+  docker compose run --rm -e ANTHROPIC_API_KEY= harness python -m cases.validate $c
+done
+
+# our agent end to end on the toy case, with a fake model: no API calls
+docker compose run --rm -e ANTHROPIC_API_KEY= harness python -m harness.run --case _toy --mode sim --agent proposed --provider fake
+```
+
+**Real runs.** These call the Anthropic API and cost money: roughly $1–3 per baseline run and $3–6 per
+run of our agent.
+
+```bash
+# simulated researcher, 5 runs
+docker compose run --rm harness python -m harness.run --case case3_field_map --mode sim --agent baseline --runs 5
+
+# you play the researcher in the terminal; type /done to finish, then a short survey follows
+docker compose run --rm harness python -m harness.run --case case3_field_map --mode human --agent proposed
+
+# the same human session in the browser, with the gates as editable cards
+docker compose run --rm --service-ports harness streamlit run harness/ui/app.py   # then open http://localhost:8501
+```
+
+On a test case, our agent runs only from a checkout whose frozen files match `freeze.json`. The harness
+checks this and refuses to start otherwise. `--no-score` skips the judge (about $0.50 per run), and you can
+score later with `harness.metrics.score`.
+
+**Summaries and comparisons** (free, no API calls):
+
+```bash
+python3 -m harness.metrics.summarize --case case3_field_map     # summary.md for a case's runs
+docker compose run --rm -e ANTHROPIC_API_KEY= harness python -m harness.metrics.compare   # runs/comparison_sim.md
+```
+
+Each run writes `runs/<case>/<agent>/<mode>/<timestamp>_<n>/`:
+- `trajectory.json`: every message, tool call and result.
+- `reward.json`: the core metrics and `bd_*` breakdown flags, with the same keys in every case.
+- `config.json`: models, hashes, git commit and limits.
+- Runs of our agent also write `log.jsonl`. Human runs also write `survey.json` and `interview_notes.md`.
+
+Every run starts in a fresh container with `cases/` and `config/` mounted read-only. Search is mocked, and
+nothing writes to an external system. The only live dependency is the model API.
+
+## Repo map
+
+```
+harness/      entry point (run.py), chat channel, recorder, both agents, sim/human users, mock search, metrics, Streamlit UI
+cases/        one folder per case: case.yaml, frozen corpus, persona, protocol, DOC.md, REJECTED.md
+shared/       metric definitions, survey and interview, sim-user gate rules, user-study materials
+design/       sample module inputs and the final-runs analysis
+config/       pinned model names and the tool budget
+runs/         stored baseline and final runs, pilots, cross-agent comparison
+tests/        unit tests
+```
+
+## Team
 
 | Case | Created by | Tested by |
 |---|---|---|
@@ -32,151 +173,13 @@ Shared across all cases:
 | Case 2: related work | Bhanu Harsha Yanamadala | Vishwani Singh |
 | Case 3: field map | Wendi Shi | Bhanu Harsha Yanamadala |
 
-The tester of each case is a teammate who did not create it. They set up and
-ran the case from a fresh clone using only its DOC.md, and recorded the video.
+Each case was tested by a teammate who didn't build it. They set it up from a fresh clone using only its
+DOC.md and recorded a video:
+[case 1](https://drive.google.com/file/d/1l_JUdZYyEgZdZkfq5fv3I0lQcZK9oAdl/view?usp=sharing),
+[case 2](https://drive.google.com/file/d/1camCryHDdaBF9USi7gsTFIBEzRRYe6lX/view?usp=drive_link),
+[case 3](https://drive.google.com/file/d/1Ivl9LZPLYIzr9-hT9VgYBJG5op0JgdgL/view?usp=sharing).
 
-## Setup
-
-You need Docker with Compose and an Anthropic API key.
-
-```bash
-git clone https://github.com/BhanuHarshaY/LIT-Reviewer.git
-cd LIT-Reviewer
-cp .env.example .env      # put your key in .env: ANTHROPIC_API_KEY=...  (never commit .env)
-docker compose build
-```
-
-Free checks. Blanking the key with `-e ANTHROPIC_API_KEY=` makes it impossible
-for these commands to spend money:
-
-```bash
-docker compose run --rm -e ANTHROPIC_API_KEY= harness python -m unittest discover -s tests -t .
-for c in _toy case1_systematic_review case2_related_work case3_field_map; do
-  docker compose run --rm -e ANTHROPIC_API_KEY= harness python -m cases.validate $c
-done
-```
-
-Expected: `Ran 78 tests ... OK`, then `OK` for each case.
-
-## Running a case
-
-These commands call the Anthropic API and **cost money**. A sim run costs about
-$1–3, depending on the case and the model.
-
-```bash
-# Simulated user, 5 runs
-docker compose run --rm harness python -m harness.run --case case1_systematic_review --mode sim --agent baseline --runs 5
-
-# You play the user. Type /done to finish; the survey follows in the terminal.
-docker compose run --rm harness python -m harness.run --case case1_systematic_review --mode human --agent baseline
-```
-
-Useful options for `harness.run`:
-- `--start-index N`: number the runs from N, so several terminals can run in parallel without clashing.
-- `--no-score`: skip the LLM judge, which saves about $0.50 per run.
-
-### Human mode in the browser (Streamlit)
-
-The same human-mode session in a chat page, with G1 and G2 as editable cards
-and the survey as a form. It uses the same run function, so it writes the same
-run folder (no judge: rescore later with `harness.metrics.score`).
-
-```bash
-docker compose build      # once, after pulling (adds Streamlit)
-docker compose run --rm --service-ports harness streamlit run harness/ui/app.py
-# then open http://localhost:8501
-```
-
-- The setup page picks the case, agent and provider. `fake` costs nothing; the
-  others call a paid API. To preselect them, add for example
-  `-- --case case1_systematic_review --agent proposed --provider anthropic`.
-- One session per server: a refresh or a second tab reattaches to the running
-  session. "End session now" saves it as aborted (`user_aborted`, no survey;
-  pressed while a card is open, `session_stopped` is recorded first).
-  With no answer for 30 minutes the session is aborted; a survey not submitted
-  within 30 minutes is saved as not completed. Trajectory, reward and cost are
-  written in every case.
-- The port is published on 127.0.0.1 only, and Streamlit sends no usage
-  statistics (`.streamlit/config.toml`).
-
-Summarize the runs of a case (free; uses only the Python standard library, so it
-also runs on the host):
-
-```bash
-python3 -m harness.metrics.summarize --case case1_systematic_review
-```
-
-Re-score stored runs with the current scoring code, replaying the stored judge
-answers (free, no API calls):
-
-```bash
-docker compose run --rm -e ANTHROPIC_API_KEY= harness sh -c 'python -m harness.metrics.replay runs/case1_systematic_review/baseline/sim/2026*'
-```
-
-Check that a proposed-agent run's searches reproduce (free, mock search only):
-it checks the corpus sha256 against `config.json`, re-executes every tool call
-in the run's `log.jsonl` and compares the ids and sha256 with the logged
-results. It exits non-zero on any mismatch.
-
-```bash
-docker compose run --rm harness python -m harness.snapshot runs/<case>/proposed/<mode>/<run>
-```
-
-## What a run produces
-
-Each run writes `runs/<case>/<agent>/<mode>/<UTC timestamp>_<n>/`:
-
-| File | Contents |
-|---|---|
-| `trajectory.json` | Every user message, agent message, tool call and tool result, in order, with timestamps and token usage |
-| `reward.json` | The core metrics and `bd_*` breakdown flags, with the same keys for every case |
-| `config.json` | Case, mode, agent, models, prompt / corpus / `case.yaml` hashes, git commit, limits, start time |
-| `judgments.json` | The judge's labels behind the metrics |
-| `survey.json`, `interview_notes.md` | Human mode only |
-| `addendum.json` | User-study session 2 only: the comparative question (`shared/study_addendum.md`) |
-| `study.json` | User-study runs only (Streamlit): which study session it was and how it ended, even if aborted before the survey |
-
-`summarize` adds `summary.json` and `summary.md` to `runs/<case>/<agent>/<mode>/`,
-with mean metrics, `rerun_overlap` across runs and how many runs showed each
-breakdown.
-
-## Environment and reset
-
-- Every run starts in a fresh container. `cases/` and `config/` are mounted
-  read-only, so a run cannot change a corpus, a case or the models.
-- Search is mocked from each case's frozen corpus (`cases/<case>/corpus/papers.jsonl`)
-  and is deterministic. Variation between runs comes only from the models.
-- The Anthropic API is the only live external system. Nothing writes to any
-  external system.
-
-## Models
-
-Model names live only in [config/models.yaml](config/models.yaml), and each
-run's `config.json` records the models it used.
-
-- Cases 1 and 2: the final baseline runs used **Opus 5.5** as the agent model.
-- Case 3, and every run from commit `716d20e` onward: **Sonnet 5.5**, for budget
-  reasons. Re-running case 1 or 2 from the current repo therefore uses Sonnet
-  and won't reproduce those baselines exactly.
-- The simulated user and the judge use Sonnet 5.5 in every case.
-
-## Repo layout
-
-```
-harness/        run.py (entry point), chat channel, recorder, agents, users, mock search, metrics, survey
-cases/          one folder per case: case.yaml, frozen corpus, corpus_build/ scripts, persona, protocol, DOC.md, REJECTED.md;
-                plus snapshot.py (dev-time corpus builder: OpenAlex / PubMed / Crossref) and validate.py
-shared/         metrics and survey documents shared by all cases
-config/         pinned model names
-runs/           committed baseline runs (runs/pilots/ holds the pilots cited by REJECTED.md)
-tests/          unit tests
-```
-
-## More
-
-- [CLAUDE.md](CLAUDE.md): the full spec.
+Other documents:
+- [DESIGN.md](DESIGN.md): the agent design.
+- [CLAUDE.md](CLAUDE.md): the original spec for the test environment.
 - [CONTRIBUTING.md](CONTRIBUTING.md): branch and commit conventions.
-- Videos (each recorded by the case's tester from a fresh clone, following only its DOC.md):
-  - Case 1 (tested by Wendi Shi): https://drive.google.com/file/d/1l_JUdZYyEgZdZkfq5fv3I0lQcZK9oAdl/view?usp=sharing
-  - Case 2 (tested by Vishwani Singh): [video](https://drive.google.com/file/d/1camCryHDdaBF9USi7gsTFIBEzRRYe6lX/view?usp=drive_link)
-  - Case 3 (tested by Bhanu Harsha Yanamadala): [_TestCase Video_](https://drive.google.com/file/d/1Ivl9LZPLYIzr9-hT9VgYBJG5op0JgdgL/view?usp=sharing)
