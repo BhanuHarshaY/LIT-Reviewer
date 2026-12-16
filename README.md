@@ -2,7 +2,7 @@
 
 **Project website: https://bhanuharshay.github.io/LIT-Reviewer/** (results, demo video, and the full story)
 
-*CS 6983 course project, Team 6: Bhanu Harsha Yanamadala, Vishwani Singh, Wendi Shi.*
+*Team: Bhanu Harsha Yanamadala, Vishwani Singh, Wendi Shi.*
 
 AI research agents write literature reviews that read well. Whoever signs the review still answers for it,
 though, and the agent rarely shows its work. You can't easily tell what it searched, why a paper was
