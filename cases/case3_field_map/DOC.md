@@ -29,8 +29,8 @@ Files: [case.yaml](case.yaml) (task, gold, post-change set, script),
 From a fresh clone (Docker with Compose and an Anthropic API key needed):
 
 ```bash
-git clone https://github.com/BhanuHarshaY/researcher.git
-cd researcher
+git clone https://github.com/BhanuHarshaY/LIT-Reviewer.git
+cd LIT-Reviewer
 cp .env.example .env            # set ANTHROPIC_API_KEY=... in .env; never commit it
 docker compose build
 

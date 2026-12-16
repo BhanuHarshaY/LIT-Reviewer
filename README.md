@@ -40,8 +40,8 @@ ran the case from a fresh clone using only its DOC.md, and recorded the video.
 You need Docker with Compose and an Anthropic API key.
 
 ```bash
-git clone https://github.com/BhanuHarshaY/researcher.git
-cd researcher
+git clone https://github.com/BhanuHarshaY/LIT-Reviewer.git
+cd LIT-Reviewer
 cp .env.example .env      # put your key in .env: ANTHROPIC_API_KEY=...  (never commit .env)
 docker compose build
 ```

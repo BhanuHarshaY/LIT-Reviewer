@@ -19,7 +19,7 @@ Case ids: case 1 = `case1_systematic_review`, case 2 = `case2_related_work`, cas
 ## Before the participant arrives
 
 - [ ] The study laptop has its own clone made for the study (on Windows:
-      `git clone -c core.autocrlf=false https://github.com/BhanuHarshaY/researcher`), so line endings match
+      `git clone -c core.autocrlf=false https://github.com/BhanuHarshaY/LIT-Reviewer`), so line endings match
       the freeze hashes. In it, set the name and email your commits should carry (`git config user.name "..."`
       and `git config user.email "..."`), and sign in to GitHub once:
       `git push --dry-run origin HEAD:refs/heads/push-check` asks for the sign-in and pushes nothing.
